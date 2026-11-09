@@ -117,7 +117,7 @@ camera, and printed structural components.
 - Finish assembling and fit-testing Masthead V2; record physical results (pedestal seat, collar on tube,
   belt tension at C 38-48, wingnut clamp, wire feed through the solid tube).
 - After drilling the head-lock hole: report how the collar clamps and whether the head sits square.
-- Reprint the rotor (with M2 heat-set pockets) when convenient.
+- Reprint the rotor: now release step 12 (M3 screws into captured nuts, ring merged into the pedestal); print and fit (see the step 12 section below).
 - Optional, for the CAD: how far the hub recess had to be sanded out along the arms.
 - Print plate E (carriage + stronger yoke) and report the servo fit in both and whether the yoke holds.
 - Next head revision (release step 11 or later, not started): hub recess tapered out along the arms (roof and
@@ -150,3 +150,13 @@ Read this file first for project status.
 Consult engineering documentation for technical details.
 Verify live hardware state before claiming operation.
 Update this file after meaningful project changes.
+
+
+## Pan rotor to pedestal clamp - release step 12 (Claude, 2026-11-09)
+
+Jim: "My rotor is not retaining well to the pedestal." Step 12 replaces the 4 M2 self-tap screws with 4 M3 x 10 socket heads into
+captured M3 nuts in a flanged rotor; the Pan_Retainer ring is merged into a 6 mm pedestal base (heads counterbored flush, the
+drive pulley is 1 mm above). Re-use list change: Pan_Rotor and Pan_Retainer are no longer re-used; print 09_Pan_Rotor_M3Nuts and
+03_Pan_Raised_Pedestal_M3Clamp from ~/3D-Printer/Incoming/Gladiator_PanClamp_M3_20261109/ (START_HERE + picture there).
+Full release build passed (motion sweep included). NOT printed; nut slot fit and clamp feel untested. Waiting on Jim: print, fit,
+report.

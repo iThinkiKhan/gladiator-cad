@@ -114,3 +114,13 @@ declined for now. Plate ORCA-D v4 (1 h 40 m, 18.9 g, no supports) in ~/3D-Printe
   from F06 with the pockets moved; asserts the pockets are fully in v06 plastic and the old ones are filled.
 - Full release build passed (motion sweep included). Old STL moved to release/superseded_step7_pockets_56/ and, in
   Incoming, to Gladiator_Masthead_v2_20261031/superseded_20261104_pockets56/. Not printed yet.
+
+
+## Pan stack clamp, release step 12 (2026-11-09)
+
+- Room around the rotor (v2 release, world Z): neck arm r 22.5 at Z 151-163 in the 195-255 deg sector (servo side), pad r 25.5
+  at Z 163-166, carriage r 26.0 at C 38 up to Z 167.7, SG90 ears r 27.2 above Z 168. Drive pulley bottom Z 181, 1 mm over the
+  pedestal base; its near edge is at r = C - 20.34 from the pan axis, so anything on the base top sweeping r > 17.7 hits it at C 38.
+- The yoke floor covers the 225/315 screw heads (not 45/135); a 2.5 key passes through the yoke's old r18.8 hole / opening.
+- `shape.common(cylinder.cut(cylinder))` band slices segfaulted cad-lab FreeCAD late in the release build (after many booleans);
+  the same call in a fresh probe works. Keep such reports in separate probe scripts.

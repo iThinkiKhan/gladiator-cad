@@ -1,3 +1,15 @@
+## Masthead v2 release step 12: pan rotor to pedestal M3 clamp - 2026-11-09 (Claude)
+
+Jim: "My rotor is not retaining well to the pedestal" (asked for a redesign of the rotor, ring and pedestal connection and a reprint).
+Release step 12 in scripts/build_head_v2_release.py: rotor with a flange and 4 sideways M3 nut slots; pedestal base 6 mm with the
+ring merged in and 4 counterbored M3 x 10; top-plate access holes moved to r 20.75 (old ones filled). The step first proves the
+re-used rotor, retainer and old pedestal base are exactly the v04 generator geometry. Checks: pan -20..180 x C 38/41/44/48 against
+neck, tube, lead path, bearings, carriage, SG90, pulley, horn, no overlap; full release build incl. motion sweep passed. Closest:
+rotor-neck 1.0, flange-carriage 1.5, heads-pulley 1.2, base-pulley 1.0; thinnest wall 1.1 (nut slot corner to upper seat).
+Bolts at 225/315 sit under the yoke floor: screw the pedestal down before fitting the yoke (a 2.5 key still reaches them).
+Print files: 03_Pan_Raised_Pedestal_M3Clamp, 09_Pan_Rotor_M3Nuts in ~/3D-Printer/Incoming/Gladiator_PanClamp_M3_20261109/.
+Old 03_Pan_Raised_Pedestal.stl moved to release/superseded_step12_m2_pedestal/. Not printed. Render: scripts/render_pan_clamp_step12.py.
+
 ## Masthead v2 release steps 8-10: servo openings, stronger tilt yoke - 2026-11-04 (Claude)
 
 Jim: the pan servo only just went into the carriage ("lets go 3/4mm wider and at least 1mm longer"); then the tilt yoke broke

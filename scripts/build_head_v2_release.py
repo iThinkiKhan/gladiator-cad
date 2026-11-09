@@ -14,13 +14,15 @@ and applies every later change, in order, as numbered steps:
   9. Tilt yoke: the same 12.75 x 23.8 servo body opening in the ear plate (Jim 2026-11-04)
  10. Tilt yoke: ear plate 3 -> 8 mm thick on the servo-body side, trimmed where the receiver swings (Jim 2026-11-04)
  11. Screen frame: the 4 side-board pockets 0.75 mm closer together each along the 60 mm board length, 56 -> 54.5 (Jim 2026-11-04)
+ 12. Pan stack clamp: 4 M3 x 10 into captured nuts in a flanged rotor; Pan_Retainer ring merged into a 6 mm pedestal base,
+     heads counterbored flush (Jim 2026-11-09, rotor not retaining to the pedestal)
 Every print STL gets the bed chamfer (0.5 mm on hole edges on the bed, Jim 2026-10-15); the patch folders had
 dropped it for the neck, tube, yoke and receiver.
 
 FUTURE CHANGES GO HERE AS A NEW STEP, NOT A NEW FOLDER.
 
 Run on cad-lab:  python3 scripts/build_head_v2_release.py [--quick]   (--quick skips the long motion sweep)
-Output: cad/head/v2-mast-20261028/release/ (assembly FCStd + STEP, 8 print STLs, validation.json, MANIFEST.json)
+Output: cad/head/v2-mast-20261028/release/ (assembly FCStd + STEP, 9 print STLs, validation.json, MANIFEST.json)
 """
 import sys, os, json, math, hashlib
 sys.path.append('/usr/lib/freecad/lib')
@@ -562,6 +564,213 @@ R['steps']['11_side_board_pockets_spacing_54.5'] = {
     'pocket_min_wall_mm': walls11}
 print('step 11 ok', R['steps']['11_side_board_pockets_spacing_54.5'], flush=True)
 
+# ============================================================ STEP 12: pan stack clamp - M3 bolts into captured nuts, ring merged into the pedestal
+# Jim 2026-11-09: "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be
+# more robust and reprint them". Until now the pedestal (3 mm base) and the Pan_Retainer ring (3 mm) were held to the rotor by
+# 4 M2 self-tap screws in 2.35 pilots at r 18.8, about 1.5 mm of wall each side; one hole had already stripped (2026-11-03).
+# Fastener rule (DECISIONS 2026-11-03): metal threads on service joints, captured nuts where a clamp takes load.
+# Room around the rotor (measured on this assembly): the neck arm is at r 22.5 from Z 151 to 163 (rotor r 21.5), the servo pad
+# r 25.5 and the carriage r 26.0 (C 38) up to Z 168, the SG90 ears r 27.2 above Z 168. The drive pulley starts 1 mm above the
+# pedestal base (Z 181), so bolt heads must sit below Z 180. So:
+#  - Rotor: lower body unchanged (r 21.5, both bearing seats unchanged at the tested 32.35). From Z 163.3 a 45 deg cone grows it
+#    to r 24.5 for the top 7.7 mm. Four M3 nuts slide sideways into hex slots in that flange (r 20.75; 6.0 AF, 2.6 tall, the
+#    tested nut pocket), open to the outside. The old M2 pilots are gone.
+#  - Ring merged into the pedestal: the pedestal base is now Z 174-180 (6 mm) and its underside is exactly the old ring (bore
+#    r 14.5, bears on the bearing outer race) plus the old pocket (r 13 to Z 179). This is what lets the M3 heads sink flush:
+#    counterbores 6.2 x 3.2 leave 2.8 mm of plate under each head, head top 0.2 below the base top.
+#  - Four M3 x 10 socket head screws from above, through the pedestal and into the nuts. The rotor is clamped between nut and head.
+#  - Top-plate access holes moved from r 18.8 to r 20.75 (r 3.5, the head passes through). Old holes filled.
+ANG12 = (45.0, 135.0, 225.0, 315.0)
+AX12 = V(39.5, 113, 0)
+RB12 = 20.75                                  # bolt circle
+SEAT12 = 32.35 / 2                            # bearing seat radius, unchanged (plate F coupon #2)
+R_LOW12, R_FL12, FL_Z12 = 21.5, 24.5, 163.3   # rotor lower radius (unchanged), flange radius, cone start
+ROT_Z0, ROT_Z1 = 151.0, 174.0
+M3C12, NUT_AF12, NUT_H12 = 3.6, 6.0, 2.6      # M3 clearance, tested nut pocket AF and depth
+SLOT_Z12 = 167.6                              # nut slot floor; slot 167.6-170.2, nut pulled up to 167.8-170.2
+HOLE_Z12 = 166.0                              # bolt hole bottom in the rotor (M3 x 10 tip 166.8)
+BASE_Z0, BASE_Z1, R_BASE12 = 174.0, 180.0, 25.5
+CB_D12, CB_H12 = 6.2, 3.2                     # counterbore for an M3 socket head (5.5 x 3.0)
+BOLT_L12 = 10.0
+ACC_R12, TOP_Z0, TOP_Z1 = 3.5, 196.5, 200.5   # access hole through the pedestal top plate
+
+
+def cz12(r, z, h, x=0.0, y=0.0):
+    return Part.makeCylinder(r, h, V(AX12.x + x, AX12.y + y, z))
+
+
+def xy12(r, a):
+    return r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+
+
+def hex12(af, a, z, h):
+    """hex prism on the bolt axis at angle a, corners pointing in and out along the radius"""
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    hc = af / math.sqrt(3)
+    pts = []
+    for k in range(6):
+        t = math.radians(60 * k)
+        u, v = hc * math.cos(t), hc * math.sin(t)          # u radial, v tangential: corners at u = +-hc
+        pts.append(V(AX12.x + (RB12 + u) * c - v * s, AX12.y + (RB12 + u) * s + v * c, z))
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, 0, h))
+
+
+# 1. the re-used parts are exactly what the v04/v05 generator made (so this step changes only what it says)
+rot_old = cz12(R_LOW12, ROT_Z0, 23).cut(cz12(SEAT12, ROT_Z0 - .1, 7.2)).cut(cz12(15, 158, 9)).cut(cz12(SEAT12, 167, 7.2))
+ret_old = cz12(R_LOW12, 174, 3).cut(cz12(14.5, 173.9, 3.2))
+for a in ANG12:
+    rot_old = rot_old.cut(cz12(2.35 / 2, 167, 8, *xy12(18.8, a)))
+    ret_old = ret_old.cut(cz12(1.3, 173.5, 4, *xy12(18.8, a)))
+print('step 12 rebuild check: rotor %.4f retainer %.4f' % (xor(rot_old, S['Pan_Rotor']), xor(ret_old, S['Pan_Retainer'])), flush=True)
+assert xor(rot_old, S['Pan_Rotor']) < 0.05
+assert xor(ret_old, S['Pan_Retainer']) < 0.05
+P0 = S['Pan_Raised_Pedestal']
+assert P0.BoundBox.ZMin > 176.99
+base_old = cz12(R_LOW12, 177, 3).cut(cz12(13, 176.9, 2.1)).cut(cz12(6.5, 176, 5))
+for a in ANG12:
+    base_old = base_old.cut(cz12(1.3, 176.8, 3.4, *xy12(18.8, a)))
+slab_old = P0.common(Part.makeBox(200, 200, 3, V(-60, 0, 177)))
+print('step 12 old base check: %.4f' % (slab_old.cut(base_old).Volume + base_old.cut(slab_old).Volume), flush=True)
+assert slab_old.cut(base_old).Volume + base_old.cut(slab_old).Volume < 0.05
+
+# 2. new rotor
+rot = cz12(R_LOW12, ROT_Z0, ROT_Z1 - ROT_Z0)
+rot = rot.fuse(Part.makeCone(R_LOW12, R_FL12, R_FL12 - R_LOW12, V(AX12.x, AX12.y, FL_Z12)))
+rot = rot.fuse(cz12(R_FL12, FL_Z12 + R_FL12 - R_LOW12, ROT_Z1 - (FL_Z12 + R_FL12 - R_LOW12)))
+rot = rot.cut(cz12(SEAT12, ROT_Z0 - .1, 7.2)).cut(cz12(15, 158, 9)).cut(cz12(SEAT12, 167, 7.2))
+
+
+def nut_slot12(a):
+    """hex pocket on the bolt axis plus a 6.0 wide lane out through the flange face (the nut slides in sideways)"""
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    lane = Part.makeBox(10, NUT_AF12, NUT_H12, V(0, -NUT_AF12 / 2, SLOT_Z12))
+    lane.rotate(V(0, 0, SLOT_Z12), V(0, 0, 1), a)
+    lane.translate(V(AX12.x + RB12 * c, AX12.y + RB12 * s, 0))
+    return hex12(NUT_AF12, a, SLOT_Z12, NUT_H12).fuse(lane)
+
+
+for a in ANG12:
+    rot = rot.cut(cz12(M3C12 / 2, HOLE_Z12, ROT_Z1 - HOLE_Z12 + .1, *xy12(RB12, a))).cut(nut_slot12(a))
+rot = rot.removeSplitter()
+assert rot.isValid() and len(rot.Solids) == 1
+
+# 3. new pedestal: old part above Z 180 unchanged, new 6 mm base = old ring + old base, old access holes filled
+upper_old = P0.common(Part.makeBox(200, 200, 100, V(-60, 0, 180)))
+fill12 = None
+for a in ANG12:
+    f = cz12(ACC_R12, TOP_Z0, TOP_Z1 - TOP_Z0, *xy12(18.8, a)).common(cz12(R_LOW12, TOP_Z0, TOP_Z1 - TOP_Z0))
+    assert ov(f, P0) < 1e-3                       # it was a hole
+    fill12 = f if fill12 is None else fill12.fuse(f)
+base12 = cz12(R_BASE12, BASE_Z0, BASE_Z1 - BASE_Z0).cut(cz12(14.5, BASE_Z0 - .1, 3.1)).cut(cz12(13, BASE_Z0 - .1, 5.1)).cut(cz12(6.5, 170, 20))
+ped = upper_old.fuse(base12).fuse(fill12)
+acc_tools = []
+for a in ANG12:
+    x, y = xy12(RB12, a)
+    ped = ped.cut(cz12(M3C12 / 2, BASE_Z0 - .1, BASE_Z1 - BASE_Z0 + .2, x, y))
+    ped = ped.cut(cz12(CB_D12 / 2, BASE_Z1 - CB_H12, CB_H12 + .1, x, y))
+    t_ = cz12(ACC_R12, TOP_Z0 - .1, TOP_Z1 - TOP_Z0 + .2, x, y)
+    acc_tools.append(t_)
+    ped = ped.cut(t_)
+ped = ped.removeSplitter()
+assert ped.isValid() and len(ped.Solids) == 1
+# above the base nothing changed except the access holes (filled at r18.8, cut at r20.75)
+upper_new = ped.common(Part.makeBox(200, 200, 100, V(-60, 0, 180)))
+diff12 = upper_new.cut(upper_old).fuse(upper_old.cut(upper_new))
+for t_ in acc_tools:
+    diff12 = diff12.cut(t_)
+diff12 = diff12.cut(fill12)
+assert diff12.Volume < 0.05, diff12.Volume
+
+# 4. hardware references: M3 x 10 socket head (head 5.5 x 3.0) and M3 nut (5.5 AF x 2.4), nut pulled up to the slot roof
+NUT_LO12 = SLOT_Z12 + NUT_H12 - 2.4
+TIP12 = BASE_Z1 - CB_H12 - BOLT_L12
+bolts12 = nuts12 = None
+for a in ANG12:
+    x, y = xy12(RB12, a)
+    b_ = cz12(2.75, BASE_Z1 - CB_H12, 3.0, x, y).fuse(cz12(1.5, TIP12, BOLT_L12 + .01, x, y))
+    n_ = hex12(5.5, a, NUT_LO12, 2.4).cut(cz12(1.5, NUT_LO12 - 1, 5, x, y))
+    bolts12 = b_ if bolts12 is None else bolts12.fuse(b_)
+    nuts12 = n_ if nuts12 is None else nuts12.fuse(n_)
+
+S['Pan_Rotor'] = rot
+S['Pan_Raised_Pedestal'] = ped
+del S['Pan_Retainer']
+pan.remove('Pan_Retainer')
+S['Pan_M3x10_Bolts'] = bolts12
+S['Pan_M3_Nuts'] = nuts12
+pan += ['Pan_M3x10_Bolts', 'Pan_M3_Nuts']
+GROUP['Pan_M3x10_Bolts'] = GROUP['Pan_M3_Nuts'] = 'Hardware'
+
+# 5. checks: hardware in its holes, walls, pan x belt-setting sweep against the fixed parts, screw service path
+hw12 = {'bolts_in_rotor': ov(bolts12, rot), 'bolts_in_pedestal': ov(bolts12, ped), 'nuts_in_rotor': ov(nuts12, rot)}
+assert max(hw12.values()) < 1e-3, hw12
+assert HOLE_Z12 < TIP12 < NUT_LO12 - 0.5
+walls12 = {
+    'nut_slot_corner_to_upper_bearing_seat_mm': round(RB12 - NUT_AF12 / math.sqrt(3) - SEAT12, 2),
+    'bolt_hole_to_upper_bearing_seat_mm': round(RB12 - M3C12 / 2 - SEAT12, 2),
+    'bolt_hole_to_flange_face_mm': round(R_FL12 - RB12 - M3C12 / 2, 2),
+    'bolt_hole_bottom_to_cone_mm': round((R_LOW12 + (HOLE_Z12 - FL_Z12)) - (RB12 + M3C12 / 2), 2),
+    'rotor_above_nut_slot_mm': round(ROT_Z1 - SLOT_Z12 - NUT_H12, 2),
+    'counterbore_to_base_edge_mm': round(R_BASE12 - RB12 - CB_D12 / 2, 2),
+    'plate_under_head_mm': round(BASE_Z1 - CB_H12 - BASE_Z0, 2),
+    'head_top_below_base_top_mm': round(CB_H12 - 3.0, 2),
+    'bolt_tip_past_nut_mm': round(NUT_LO12 - TIP12, 2),
+    'bolt_tip_above_hole_bottom_mm': round(TIP12 - HOLE_Z12, 2)}
+assert min(walls12['nut_slot_corner_to_upper_bearing_seat_mm'], walls12['bolt_hole_to_flange_face_mm'],
+           walls12['bolt_hole_bottom_to_cone_mm'], walls12['counterbore_to_base_edge_mm']) >= 1.0, walls12
+FIX12 = ['Neck_Main', 'Mast_Tube_v2', 'Pan_Bearing_Lower', 'Pan_Bearing_Upper', 'Pan_Inner_Spacer', 'Pan_Circlip_Envelope']
+CAR12 = ['Pan_Servo_Carriage', 'SG90_Pan_Reference', 'Pan_Drive_Pulley', 'Pan_Horn_Reference']
+NEW12 = ['Pan_Rotor', 'Pan_Raised_Pedestal', 'Pan_M3x10_Bolts', 'Pan_M3_Nuts']
+fx12 = {n: S[n] for n in FIX12}
+fx12['Pan_Lead_Route'] = pan_lead_route
+hits12, near12 = [], {}
+for C in (38, 41, 44, 48):
+    obs = dict(fx12)
+    for n in CAR12:
+        q = S[n].copy(); q.translate(UDIR * (C - p['C_NOM'])); obs[n] = q
+    for pn in range(-20, 181, 10):
+        for m in NEW12:
+            q = S[m].copy(); q.rotate(AX12, V(0, 0, 1), pn)
+            for n, o_ in obs.items():
+                v = ov(q, o_)
+                if v > 0.01:
+                    hits12.append([C, pn, m, n, round(v, 3)])
+    for m in ('Pan_Rotor', 'Pan_Raised_Pedestal', 'Pan_M3x10_Bolts'):
+        for n in ('Neck_Main', 'Pan_Servo_Carriage', 'SG90_Pan_Reference', 'Pan_Drive_Pulley'):
+            k_ = '%s_to_%s' % (m, n)
+            near12[k_] = round(min(near12.get(k_, 99), S[m].distToShape(obs[n])[0]), 2)
+    print('step 12 sweep C', C, len(hits12), flush=True)
+R['checks']['step12_pan_sweep_collisions'] = hits12
+assert not hits12, hits12[:10]
+# screw service path: the head (r 2.75 + 0.35) goes straight down through the access hole into the counterbore
+svc12 = {}
+for a in ANG12:
+    path = cz12(3.1, BASE_Z1 - CB_H12 + .01, 80, *xy12(RB12, a))
+    assert ov(path, ped) < 1e-3, ('access path blocked in the pedestal', a)
+    svc12['bolt_%d_under_yoke_floor' % a] = ov(path, S['Tilt_Yoke']) > 1e-3
+for C in (38, 44):
+    q = S['Pan_Drive_Pulley'].copy(); q.translate(UDIR * (C - p['C_NOM']))
+    ok = [pn for pn in range(-20, 181, 5)
+          if all(ov(cz12(3.1, BASE_Z1 - CB_H12 + .01, 25, *xy12(RB12, a + pn)), q) < 1e-3 for a in ANG12)]
+    svc12['all_four_clear_of_pulley_C%d_pan_deg' % C] = ok
+assert svc12['all_four_clear_of_pulley_C38_pan_deg'], svc12
+R['steps']['12_pan_stack_m3_clamp'] = {
+    'jim': 'My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them',
+    'before': '4 x M2 self-tap (2.35 pilots, r 18.8, about 1.5 mm walls) through pedestal base 3 + Pan_Retainer 3 into the rotor',
+    'now': '4 x M3 x 10 socket head from above, counterbored flush in a 6 mm pedestal base, into M3 nuts in side slots in the rotor flange',
+    'ring': 'Pan_Retainer merged into the pedestal base (same 14.5 bore on the bearing outer race, same r13 pocket); no separate ring',
+    'bolt_circle_r_mm': RB12, 'angles_deg': list(ANG12),
+    'rotor': 'r 21.5 to Z %.1f (unchanged), 45 deg cone to r %.1f, flange to the top; bearing seats unchanged %.2f' % (FL_Z12, R_FL12, 2 * SEAT12),
+    'nut_slot': '%.1f AF x %.1f tall, Z %.1f-%.1f, open to the flange face' % (NUT_AF12, NUT_H12, SLOT_Z12, SLOT_Z12 + NUT_H12),
+    'pedestal_base': 'Z %.0f-%.0f, r %.1f; counterbores %.1f x %.1f' % (BASE_Z0, BASE_Z1, R_BASE12, CB_D12, CB_H12),
+    'top_plate_access_holes': 'r %.1f, moved from r 18.8 to r %.2f; old holes filled' % (ACC_R12, RB12),
+    'walls_mm': walls12, 'closest_mm': near12, 'service_path': svc12,
+    'volumes_mm3': {'rotor_before': round(rot_old.Volume, 1), 'rotor_now': round(rot.Volume, 1),
+                    'pedestal_plus_ring_before': round(P0.Volume + ret_old.Volume, 1), 'pedestal_now': round(ped.Volume, 1)},
+    'sweep': 'pan -20..180 by 10 at C 38/41/44/48 against neck, tube, lead route, bearings, carriage, SG90, pulley, horn: no overlap'}
+print('step 12 ok', json.dumps(R['steps']['12_pan_stack_m3_clamp']), flush=True)
+
+
 # ============================================================ CHECKS on the finished assembly
 intent = {frozenset(('Pan_Bearing_Lower', 'Neck_Main')), frozenset(('Pan_Bearing_Upper', 'Neck_Main'))}
 movers = set(tilt + pan + fixed)
@@ -686,13 +895,14 @@ def pose(n, s):
 
 PRINT = [('01_Neck_Main_PanLead', 'Neck_Main', 'collar on the bed; supports ON (painted) under the servo-pad frame, flange and arm'),
          ('02_Mast_Tube_v2_Solid', 'Mast_Tube_v2', 'upright, pin end on the bed; no support'),
-         ('03_Pan_Raised_Pedestal', 'Pan_Raised_Pedestal', 'base plate on the bed; supports ON under the top plate, none within 17 mm of the hub'),
+         ('03_Pan_Raised_Pedestal_M3Clamp', 'Pan_Raised_Pedestal', 'base plate on the bed; supports ON under the top plate, none within 17 mm of the hub or in the 4 counterbores'),
          ('04_Tilt_Yoke_Strong_WideBody', 'Tilt_Yoke', 'floor on the bed; no support'),
          ('05_GH44_Tilt_Receiver_Balanced', 'GH44_Tilt_Receiver', 'GH44 face down, arms up; no support'),
          ('06_Pan_Drive_Pulley', 'Pan_Drive_Pulley', 'horn plate on the bed; no support'),
          ('07_Pan_Servo_Carriage_WideBody', 'Pan_Servo_Carriage', 'top face on the bed, tensioner lug up; no support'),
-         ('08_Screen_Frame_v06_Pockets_54.5x36', 'Rear_Display_Frame', 'bezel face down, as the v06 frame; no support')]
-BASE_STL = {'Pan_Raised_Pedestal', 'Pan_Drive_Pulley'}   # unchanged since v2: must match the v2 STLs (carriage: step 8)
+         ('08_Screen_Frame_v06_Pockets_54.5x36', 'Rear_Display_Frame', 'bezel face down, as the v06 frame; no support'),
+         ('09_Pan_Rotor_M3Nuts', 'Pan_Rotor', 'lower bearing seat on the bed (flange up); no support')]
+BASE_STL = {'Pan_Drive_Pulley'}   # unchanged since v2: must match the v2 STLs (carriage: step 8, pedestal: step 12)
 man = []
 for fname, n, how in PRINT:
     # the v06 frame already has its own bed chamfers on the 4 screen pilots: leave its geometry as it is

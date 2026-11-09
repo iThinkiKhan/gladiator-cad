@@ -23,12 +23,13 @@ Steps applied in order (each one is proven identical to the folder it replaces, 
 | 8 | pan servo carriage: servo body opening 12.0 x 22.8 -> 12.75 x 23.8, centred on the body; ear pilots unchanged (0.5 mm wall); no bed chamfer on those pilots (Jim 2026-11-04) | - |
 | 9 | tilt yoke: the same 12.75 x 23.8 opening in the ear plate (Jim 2026-11-04) | - |
 | 10 | tilt yoke: ear plate 3 -> 8 mm (5 mm on the servo-body side, ear face unchanged, 45 deg underside, pilots through), trimmed by the receiver/carrier sweep so the printed receiver still fits (Jim 2026-11-04, after the yoke snapped) | - |
+| 12 | pan stack clamp: 4 M3 x 10 socket heads into M3 nuts in side slots of a new rotor flange (r 24.5 above Z 163.3, lower body and bearing seats unchanged); the Pan_Retainer ring merged into a 6 mm pedestal base so the heads sit flush in counterbores under the drive pulley; top-plate access holes r 18.8 -> 20.75 (Jim 2026-11-09: "My rotor is not retaining well to the pedestal") | 4 M2 self-tap screws, Pan_Retainer, re-used v05 Pan_Rotor |
 
 **Future changes: add a step 11, 12 ... to the script. Do not start a new patch folder.**
 
 Outputs:
 - `Gladiator_Head_v2_RELEASE.FCStd` / `_assembly.step`: the whole head at its world position.
-- `stl/01..08_*.stl`: the 8 print parts in print orientation; `MANIFEST.json` has size, grams, bed chamfers, sha256.
+- `stl/01..09_*.stl`: the 9 print parts in print orientation; `MANIFEST.json` has size, grams, bed chamfers, sha256.
 - `validation.json`: step equivalence, home clashes, tensioner travel (C 38-48), tilt -38..34 x pan -20..180 sweep,
   and the two known end stops (receiver at -40, camera tray at +36).
 
@@ -39,7 +40,16 @@ export's chamfer loop had skipped one (-12 mm3).
 
 Not included: camera case (left off this print, drafts in `cad/head/camera-service-v3/v4`). Nothing here has been printed.
 
-## Side board pockets (step 11, 2026-11-04) - current
+## Pan stack clamp (step 12, 2026-11-09) - current
+
+- Jim: "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them".
+- `09_Pan_Rotor_M3Nuts.stl` (new print part; the v05 rotor was re-used before) and `03_Pan_Raised_Pedestal_M3Clamp.stl`
+  (base now Z 174-180 with the old ring's underside). The old ring is NOT used with these. Hardware: 4 x M3 x 10 socket head, 4 x M3 nut.
+- Screw the pedestal down before fitting the yoke: the 225/315 heads are under the yoke floor (a 2.5 key still reaches them).
+- Checks in `validation.json` "12_pan_stack_m3_clamp": pan -20..180 x C 38..48, walls, service path. Picture: `pan_clamp_step12.png`
+  (`scripts/render_pan_clamp_step12.py`). Old pedestal STL: `superseded_step12_m2_pedestal/`. Not printed.
+
+## Side board pockets (step 11, 2026-11-04)
 
 - Jim: "the heat set holes are about 1.5mm too far apart. Bring each in by .75" (the spacing along the 60 mm board length).
 - `08_Screen_Frame_v06_Pockets_54.5x36.stl`: the step 7 frame with the 4 pockets 54.5 mm apart along the board

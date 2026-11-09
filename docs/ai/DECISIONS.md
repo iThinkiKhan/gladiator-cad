@@ -193,3 +193,17 @@ Jim, on the printed step 7 frame ("the heat sets to hold the new mast power dist
 Asked which spacing; Jim: "Along the 60 mm length". Each pocket moves 0.75 mm toward the middle of the board:
 56.0 -> 54.5 mm apart along the frame, 36.0 across unchanged, pockets still 2.8 x 4.5. Release step 11,
 08_Screen_Frame_v06_Pockets_54.5x36.stl (replaces ..._40x60). Implies the board holes are about 2.75 mm in from its short edges.
+
+
+## 2026-11-09 - Pan stack clamp: M3 screws into captured nuts, ring merged into the pedestal (release step 12)
+
+Jim: "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust
+and reprint them". Design (Claude, under the 2026-11-03 fastener rule), not yet confirmed by Jim:
+- 4 x M3 x 10 socket head from above, counterbored flush (6.2 x 3.2) in the pedestal base, into 4 M3 nuts in sideways slots
+  (6.0 AF x 2.6, the tested pocket) in a new rotor flange (r 24.5 above Z 163.3; lower body r 21.5 and both 32.35 seats unchanged).
+  Bolt circle r 20.75 at 45/135/225/315 (was M2 self-tap at r 18.8).
+- The Pan_Retainer ring is merged into the pedestal: base Z 174-180 (6 mm), underside = old ring (14.5 bore on the bearing outer
+  race) + old r13 pocket. Reason: the drive pulley is 1 mm above the base top, so heads must be counterbored, and a 3 mm base
+  cannot take a 3 mm head. The old ring must not be fitted with the new parts.
+- Rotor growth is limited by the neck arm (r 22.5, Z 151-163) and the servo pad / carriage (r 25.5 / 26.0 to Z 168): the flange
+  only exists above Z 163.3 (45 deg cone), max r 24.5.

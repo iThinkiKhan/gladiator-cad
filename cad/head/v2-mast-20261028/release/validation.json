@@ -1,7 +1,7 @@
 {
  "base": "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd",
  "base_sha256": "36f3f52e8e4d4324a097d45638e80f47f8c3f27467cdf7da35e7922503c626a3",
- "script_sha256": "32000e0feb127b6215ccdf34f99c7f1dd4b5ce6ad00f2a2dcb29f4870acbba9c",
+ "script_sha256": "039d7d1b414a6bfc784606cbb090d8f05cc6b729fe1bb2ed7c94df341b786dde",
  "steps": {
   "1_balance_tensioner": {
    "matches_balance_folder_xor_mm3_max": 0.0,
@@ -316,9 +316,113 @@
     1.5,
     1.5
    ]
+  },
+  "12_pan_stack_m3_clamp": {
+   "jim": "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them",
+   "before": "4 x M2 self-tap (2.35 pilots, r 18.8, about 1.5 mm walls) through pedestal base 3 + Pan_Retainer 3 into the rotor",
+   "now": "4 x M3 x 10 socket head from above, counterbored flush in a 6 mm pedestal base, into M3 nuts in side slots in the rotor flange",
+   "ring": "Pan_Retainer merged into the pedestal base (same 14.5 bore on the bearing outer race, same r13 pocket); no separate ring",
+   "bolt_circle_r_mm": 20.75,
+   "angles_deg": [
+    45.0,
+    135.0,
+    225.0,
+    315.0
+   ],
+   "rotor": "r 21.5 to Z 163.3 (unchanged), 45 deg cone to r 24.5, flange to the top; bearing seats unchanged 32.35",
+   "nut_slot": "6.0 AF x 2.6 tall, Z 167.6-170.2, open to the flange face",
+   "pedestal_base": "Z 174-180, r 25.5; counterbores 6.2 x 3.2",
+   "top_plate_access_holes": "r 3.5, moved from r 18.8 to r 20.75; old holes filled",
+   "walls_mm": {
+    "nut_slot_corner_to_upper_bearing_seat_mm": 1.11,
+    "bolt_hole_to_upper_bearing_seat_mm": 2.77,
+    "bolt_hole_to_flange_face_mm": 1.95,
+    "bolt_hole_bottom_to_cone_mm": 1.65,
+    "rotor_above_nut_slot_mm": 3.8,
+    "counterbore_to_base_edge_mm": 1.65,
+    "plate_under_head_mm": 2.8,
+    "head_top_below_base_top_mm": 0.2,
+    "bolt_tip_past_nut_mm": 1.0,
+    "bolt_tip_above_hole_bottom_mm": 0.8
+   },
+   "closest_mm": {
+    "Pan_Rotor_to_Neck_Main": 1.0,
+    "Pan_Rotor_to_Pan_Servo_Carriage": 1.5,
+    "Pan_Rotor_to_SG90_Pan_Reference": 2.7,
+    "Pan_Rotor_to_Pan_Drive_Pulley": 7.0,
+    "Pan_Raised_Pedestal_to_Neck_Main": 1.9,
+    "Pan_Raised_Pedestal_to_Pan_Servo_Carriage": 6.32,
+    "Pan_Raised_Pedestal_to_SG90_Pan_Reference": 4.16,
+    "Pan_Raised_Pedestal_to_Pan_Drive_Pulley": 1.0,
+    "Pan_M3x10_Bolts_to_Neck_Main": 3.87,
+    "Pan_M3x10_Bolts_to_Pan_Servo_Carriage": 3.75,
+    "Pan_M3x10_Bolts_to_SG90_Pan_Reference": 4.95,
+    "Pan_M3x10_Bolts_to_Pan_Drive_Pulley": 1.2
+   },
+   "service_path": {
+    "bolt_45_under_yoke_floor": false,
+    "bolt_135_under_yoke_floor": false,
+    "bolt_225_under_yoke_floor": true,
+    "bolt_315_under_yoke_floor": true,
+    "all_four_clear_of_pulley_C38_pan_deg": [
+     35,
+     40,
+     45,
+     50,
+     55,
+     125,
+     130,
+     135,
+     140,
+     145
+    ],
+    "all_four_clear_of_pulley_C44_pan_deg": [
+     -20,
+     -15,
+     -10,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50,
+     55,
+     60,
+     65,
+     70,
+     75,
+     80,
+     100,
+     105,
+     110,
+     115,
+     120,
+     125,
+     130,
+     135,
+     140,
+     145,
+     150,
+     155,
+     160,
+     165,
+     170
+    ]
+   },
+   "volumes_mm3": {
+    "rotor_before": 15398.8,
+    "rotor_now": 18882.6,
+    "pedestal_plus_ring_before": 18778.8,
+    "pedestal_now": 22035.8
+   },
+   "sweep": "pan -20..180 by 10 at C 38/41/44/48 against neck, tube, lead route, bearings, carriage, SG90, pulley, horn: no overlap"
   }
  },
  "checks": {
+  "step12_pan_sweep_collisions": [],
   "home_collisions": [],
   "tensioner_full_travel_collisions": [],
   "motion_grid": {
@@ -371,25 +475,19 @@
    "sha256": "1522b0e4903184323c83c7a4de0955e234aac8fdd252896be226b4f44f5ca706"
   },
   {
-   "file": "03_Pan_Raised_Pedestal.stl",
+   "file": "03_Pan_Raised_Pedestal_M3Clamp.stl",
    "part": "Pan_Raised_Pedestal",
-   "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub",
+   "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub or in the 4 counterbores",
    "size_mm": [
     54.0,
-    43.0,
-    23.5
+    51.0,
+    26.5
    ],
-   "grams_solid_pla": 20.38,
+   "grams_solid_pla": 27.28,
    "bed_chamfers": 6,
    "mesh_closed": true,
    "fits_220x220x250": true,
-   "sha256": "6fead9472365d8bc5046e976795a4a5722805e5210e82dd6de7286637db80dcd",
-   "vs_v2_stl": {
-    "volume_diff_mm3": 0.0,
-    "bed_chamfers_v2": 6,
-    "bed_chamfers_now": 6,
-    "same_size": true
-   }
+   "sha256": "10d486604044db9c0512349e693a2fa2c14a7df4fc850967dc927821aa9b3337"
   },
   {
    "file": "04_Tilt_Yoke_Strong_WideBody.stl",
@@ -471,6 +569,21 @@
    "mesh_closed": true,
    "fits_220x220x250": true,
    "sha256": "92d10b18111287a1cfd3a4c8adb09c1df6fa86d6b2d5df9e09fec8dead8c796f"
+  },
+  {
+   "file": "09_Pan_Rotor_M3Nuts.stl",
+   "part": "Pan_Rotor",
+   "orientation": "lower bearing seat on the bed (flange up); no support",
+   "size_mm": [
+    49.0,
+    49.0,
+    23.0
+   ],
+   "grams_solid_pla": 23.38,
+   "bed_chamfers": 2,
+   "mesh_closed": true,
+   "fits_220x220x250": true,
+   "sha256": "ab12466a4c30a2d9a9fd93da2cb5f48ae2b085cb6198641dd06b815fbd0d843f"
   }
  ]
 }

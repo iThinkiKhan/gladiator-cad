@@ -30,25 +30,19 @@
   "sha256": "1522b0e4903184323c83c7a4de0955e234aac8fdd252896be226b4f44f5ca706"
  },
  {
-  "file": "03_Pan_Raised_Pedestal.stl",
+  "file": "03_Pan_Raised_Pedestal_M3Clamp.stl",
   "part": "Pan_Raised_Pedestal",
-  "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub",
+  "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub or in the 4 counterbores",
   "size_mm": [
    54.0,
-   43.0,
-   23.5
+   51.0,
+   26.5
   ],
-  "grams_solid_pla": 20.38,
+  "grams_solid_pla": 27.28,
   "bed_chamfers": 6,
   "mesh_closed": true,
   "fits_220x220x250": true,
-  "sha256": "6fead9472365d8bc5046e976795a4a5722805e5210e82dd6de7286637db80dcd",
-  "vs_v2_stl": {
-   "volume_diff_mm3": 0.0,
-   "bed_chamfers_v2": 6,
-   "bed_chamfers_now": 6,
-   "same_size": true
-  }
+  "sha256": "10d486604044db9c0512349e693a2fa2c14a7df4fc850967dc927821aa9b3337"
  },
  {
   "file": "04_Tilt_Yoke_Strong_WideBody.stl",
@@ -130,5 +124,20 @@
   "mesh_closed": true,
   "fits_220x220x250": true,
   "sha256": "92d10b18111287a1cfd3a4c8adb09c1df6fa86d6b2d5df9e09fec8dead8c796f"
+ },
+ {
+  "file": "09_Pan_Rotor_M3Nuts.stl",
+  "part": "Pan_Rotor",
+  "orientation": "lower bearing seat on the bed (flange up); no support",
+  "size_mm": [
+   49.0,
+   49.0,
+   23.0
+  ],
+  "grams_solid_pla": 23.38,
+  "bed_chamfers": 2,
+  "mesh_closed": true,
+  "fits_220x220x250": true,
+  "sha256": "ab12466a4c30a2d9a9fd93da2cb5f48ae2b085cb6198641dd06b815fbd0d843f"
  }
 ]
