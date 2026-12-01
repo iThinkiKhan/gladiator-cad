@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "Net order and supplied colours match Jim latest report",
+    "One buffer row recorded",
+    "Unsupported mirrored-face/CAD mapping removed"
+  ],
+  "scope": "Documentation only; cable continuity, voltage and mechanical clearance not tested"
+}

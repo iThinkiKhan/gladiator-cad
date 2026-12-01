@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "kicad_cli": true,
+    "freecad_cli": true,
+    "wireviz": true,
+    "graphviz": true,
+    "stepup_git": true,
+    "stepup_workbench_entrypoint": true,
+    "library_3dmodels": true,
+    "library_footprints": true,
+    "library_symbols": true,
+    "library_template": true,
+    "standard_step_model": true,
+    "symbol_table": true,
+    "footprint_table": true,
+    "ecad_profile": true,
+    "modern_step_profile": true,
+    "printer_guard_unchanged_from_setup": true,
+    "ecad_mcad_smoke_record": true,
+    "ecad_mcad_smoke_passed": true
+  },
+  "versions": {
+    "kicad": "10.0.8",
+    "freecad": "FreeCAD 1.0.0 Revision:",
+    "wireviz": "WireViz 0.4.1",
+    "graphviz": "dot - graphviz version 2.42.4 (0)",
+    "stepup_commit": "3db98be23aae40413eab041f19de5ab2e168157e"
+  },
+  "paths": {
+    "3dmodels": "/home/buralien/.local/share/ecad-mcad-lab/kicad-libraries/3dmodels",
+    "footprints": "/home/buralien/.local/share/ecad-mcad-lab/kicad-libraries/footprints",
+    "symbols": "/home/buralien/.local/share/ecad-mcad-lab/kicad-libraries/symbols",
+    "template": "/home/buralien/.local/share/ecad-mcad-lab/kicad-libraries/template",
+    "freecad_ecad_profile": "/home/buralien/.config/ecad-mcad-lab/freecad-ecad.cfg"
+  },
+  "scope": "Toolchain readiness; not physical circuit/fit validation",
+  "printer_guard_sha256": "d6ae7e42568f8546c7f910803fd98383191ff9582dd643b42fce2ee62162247a",
+  "smoke_checks": {
+    "stepup_registered": true,
+    "stepup_active": true,
+    "board_dimensions_preserved": true,
+    "populated_model_loaded": true,
+    "all_imported_solids_valid": true,
+    "board_drills_present": true,
+    "kicad_step_populated_and_valid": true,
+    "reference_model_datum_transform_verified": true,
+    "step_roundtrip_valid": true,
+    "step_volume_preserved": true,
+    "clearance_case_detected": true,
+    "intentional_collision_detected": true,
+    "native_document_reopens": true,
+    "pcb_source_unchanged": true
+  },
+  "validation_purpose": "SYNTHETIC TOOLCHAIN VALIDATION ONLY \u2014 not controller geometry",
+  "passed": true
+}

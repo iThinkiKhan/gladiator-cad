@@ -1,0 +1,1649 @@
+{
+"01 - Movable mechanical/component assemblies": [
+-50.5,
+-32.0,
+-36.0,
+129.5,
+164.0,
+275.9,
+"App::Part"
+],
+"Chassis / deck layout": [
+-50.5,
+-32.0,
+-36.0,
+129.5,
+164.0,
+267.5,
+"App::Part"
+],
+"Mast fixed assembly - adjustable placement": [
+-35.8,
+37.7,
+6.0,
+83.5,
+147.7,
+275.9,
+"App::Part"
+],
+"Pan assembly - construction pose, not measured neutral": [
+-51.5,
+-61.6,
+151.0,
+44.0,
+34.7,
+275.9,
+"App::Part"
+],
+"Tilt assembly - construction pose, not measured neutral": [
+-42.0,
+-61.6,
+42.6,
+44.0,
+34.7,
+98.9,
+"App::Part"
+],
+"Frame": [
+-50.5,
+-24.0,
+-36.0,
+129.5,
+164.0,
+267.5,
+"App::Part"
+],
+"FixedMast": [
+-75.3,
+-75.3,
+6.0,
+15.0,
+26.0,
+177.1,
+"App::Part"
+],
+"PanHardware": [
+-51.5,
+-51.5,
+-26.0,
+33.0,
+21.5,
+93.5,
+"App::Part"
+],
+"TiltHardware": [
+-42.0,
+-61.5,
+-27.9,
+44.0,
+34.7,
+28.4,
+"App::Part"
+],
+"U1 - ESP32-S3 + expander": [
+-2.4,
+3.0,
+64.5,
+45.5,
+77.0,
+92.8,
+"App::Part"
+],
+"U3 - BTS7960 LEFT": [
+-33.9,
+90.0,
+74.0,
+4.5,
+139.5,
+112.3,
+"App::Part"
+],
+"U4 - BTS7960 RIGHT": [
+74.5,
+90.0,
+74.0,
+112.9,
+139.5,
+112.3,
+"App::Part"
+],
+"U5 - INA226 R002 monitor": [
+25.0,
+2.9,
+8.5,
+58.0,
+14.7,
+30.5,
+"App::Part"
+],
+"U7 - SEN0628 matrix LiDAR": [
+-36.0,
+-58.0,
+-13.8,
+6.0,
+-36.6,
+13.8,
+"App::Part"
+],
+"U8 - ESP32-CAM masthead": [
+14.5,
+-61.6,
+-19.7,
+41.5,
+-43.1,
+20.8,
+"App::Part"
+],
+"DS1 - ST7789 landscape display": [
+-31.2,
+28.5,
+-14.5,
+31.2,
+31.7,
+14.5,
+"App::Part"
+],
+"M3 - Pan SG90": [
+-50.8,
+-50.8,
+150.2,
+-19.2,
+-19.2,
+182.2,
+"App::Part"
+],
+"M4 - Tilt SG90": [
+-17.3,
+-6.0,
+-10.8,
+14.7,
+6.0,
+21.8,
+"App::Part"
+],
+"J1 - Masthead four-way logical view": [
+-38.5,
+11.9,
+-10.8,
+-28.7,
+24.3,
+-5.0,
+"App::Part"
+],
+"J2 - PDB GND bank B4-F4": [
+-38.5,
+-18.8,
+-10.2,
+-30.0,
+-6.1,
+-7.6,
+"App::Part"
+],
+"J3 - PDB 5V bank B11-F11": [
+-38.5,
+-18.8,
+7.6,
+-30.0,
+-6.1,
+10.2,
+"App::Part"
+],
+"J4 - PDB SCL bank N10-Q10": [
+-38.5,
+11.7,
+5.1,
+-30.0,
+21.9,
+7.6,
+"App::Part"
+],
+"J5 - PDB SDA bank S8-S11": [
+-38.5,
+24.4,
+0.0,
+-30.0,
+27.0,
+10.2,
+"App::Part"
+],
+"J6 - Main PDB functional boundary": [
+19.5,
+29.0,
+30.8,
+59.5,
+89.0,
+32.4,
+"App::Part"
+],
+"BT1 - 4S holder / battery": [
+0.0,
+21.0,
+2.0,
+79.0,
+96.5,
+21.5,
+"App::Part"
+],
+"SW1 - Power slide switch": [
+63.7,
+-32.0,
+30.5,
+78.3,
+-12.0,
+48.4,
+"App::Part"
+],
+"Neck_Main - fitted per Jim2026-11-23": [
+-66.4,
+-66.4,
+113.0,
+15.0,
+26.0,
+177.1,
+"Part::Feature"
+],
+"Pan_Servo_Carriage": [
+-75.3,
+-75.3,
+157.3,
+-12.4,
+-12.4,
+167.7,
+"Part::Feature"
+],
+"Pan_Bearing_Lower": [
+-16.0,
+-16.0,
+-26.0,
+16.0,
+16.0,
+-19.0,
+"Part::Feature"
+],
+"Pan_Bearing_Upper": [
+-16.0,
+-16.0,
+-10.0,
+16.0,
+16.0,
+-3.0,
+"Part::Feature"
+],
+"Pan_Inner_Spacer": [
+-12.0,
+-12.0,
+-19.0,
+12.0,
+12.0,
+-10.0,
+"Part::Feature"
+],
+"Pan_Circlip_Envelope": [
+-12.4,
+-12.4,
+-2.8,
+12.4,
+12.4,
+-1.6,
+"Part::Feature"
+],
+"Pan_Raised_Pedestal": [
+-27.0,
+-21.5,
+-0.0,
+27.0,
+21.5,
+23.5,
+"Part::Feature"
+],
+"Pan_Drive_Pulley": [
+-51.5,
+-51.5,
+4.0,
+-10.8,
+-10.8,
+18.1,
+"Part::Feature"
+],
+"SG90_Pan_Reference": [
+-15.8,
+-15.8,
+-16.0,
+15.8,
+15.8,
+16.0,
+"Part::Feature"
+],
+"Pan_Horn_Reference": [
+-49.1,
+-40.6,
+1.9,
+-13.1,
+-21.6,
+7.2,
+"Part::Feature"
+],
+"Pan_Belt_Reference": [
+-51.1,
+-51.1,
+9.5,
+13.6,
+13.6,
+15.5,
+"Part::Feature"
+],
+"SG90_Tilt_Reference": [
+-16.0,
+-6.0,
+-16.3,
+16.0,
+6.0,
+16.3,
+"Part::Feature"
+],
+"Tilt_Horn_Reference": [
+20.2,
+95.0,
+238.0,
+25.5,
+131.0,
+257.0,
+"Part::Feature"
+],
+"Tilt_Yoke": [
+-27.0,
+-21.0,
+23.5,
+33.0,
+14.0,
+93.5,
+"Part::Feature"
+],
+"Tilt_Pivot_Bolt": [
+22.0,
+-2.8,
+-2.8,
+36.0,
+2.8,
+2.8,
+"Part::Feature"
+],
+"GH44_Tilt_Receiver": [
+-27.0,
+-23.5,
+-22.0,
+27.0,
+20.1,
+22.0,
+"Part::Feature"
+],
+"GH44_Dual_Carrier": [
+-42.0,
+-29.5,
+-22.0,
+42.0,
+-22.1,
+22.0,
+"Part::Feature"
+],
+"ToF_Sensor_Frame": [
+-41.8,
+-46.5,
+-20.2,
+9.8,
+-29.5,
+19.2,
+"Part::Feature"
+],
+"Dual_ToF_Envelope": [
+-21.0,
+-10.7,
+-13.8,
+21.0,
+10.7,
+13.8,
+"Part::Feature"
+],
+"Rear_Display_Frame": [
+-38.5,
+-26.5,
+-22.0,
+38.5,
+34.7,
+22.0,
+"Part::Feature"
+],
+"ST7789_Board": [
+-31.2,
+-1.6,
+-14.5,
+31.2,
+1.6,
+14.5,
+"Part::Feature"
+],
+"ESP32_CAM_Reference": [
+-13.5,
+-9.2,
+-20.3,
+13.5,
+9.2,
+20.2,
+"Part::Feature"
+],
+"Mast_Tube_v2": [
+-10.0,
+-10.0,
+6.0,
+10.0,
+10.0,
+150.0,
+"Part::Feature"
+],
+"Tensioner_M3x20_Envelope": [
+-73.9,
+-73.9,
+159.4,
+-54.4,
+-54.4,
+165.4,
+"Part::Feature"
+],
+"Tensioner_Nut_Envelope": [
+-65.5,
+-65.5,
+159.1,
+-59.7,
+-59.7,
+165.8,
+"Part::Feature"
+],
+"Pan_Rotor - fitted per Jim2026-11-23": [
+-21.5,
+-21.5,
+-26.0,
+21.5,
+21.5,
+-3.0,
+"Part::Feature"
+],
+"Camera_Tray_v4": [
+12.0,
+-59.5,
+-27.9,
+44.0,
+-29.5,
+28.4,
+"Part::Feature"
+],
+"Camera_Cover_v4": [
+12.0,
+-61.5,
+-27.9,
+44.0,
+-37.0,
+28.4,
+"Part::Feature"
+],
+"Tablet_L": [
+-15.3,
+-10.0,
+62.0,
+-13.8,
+52.0,
+78.0,
+"Part::Feature"
+],
+"Letters_L": [
+-15.9,
+0.8,
+67.0,
+-15.3,
+41.3,
+73.0,
+"Part::Feature"
+],
+"Tablet_R": [
+92.8,
+-10.0,
+62.0,
+94.3,
+52.0,
+78.0,
+"Part::Feature"
+],
+"Letters_R": [
+94.3,
+0.7,
+67.0,
+94.9,
+41.2,
+73.0,
+"Part::Feature"
+],
+"Scutum_Field_L": [
+2.3,
+149.2,
+58.2,
+29.7,
+154.3,
+99.8,
+"Part::Feature"
+],
+"Scutum_Emblem_L": [
+2.3,
+150.2,
+58.2,
+29.7,
+155.7,
+99.8,
+"Part::Feature"
+],
+"Scutum_Boss_L": [
+11.8,
+155.3,
+74.8,
+20.2,
+158.0,
+83.2,
+"Part::Feature"
+],
+"Scutum_Field_R": [
+49.3,
+149.2,
+58.2,
+76.7,
+154.3,
+99.8,
+"Part::Feature"
+],
+"Scutum_Emblem_R": [
+49.3,
+150.2,
+58.2,
+76.7,
+155.7,
+99.8,
+"Part::Feature"
+],
+"Scutum_Boss_R": [
+58.8,
+155.3,
+74.8,
+67.2,
+158.0,
+83.2,
+"Part::Feature"
+],
+"Aquila_Relief": [
+5.2,
+-40.3,
+59.4,
+46.8,
+-36.2,
+78.4,
+"Part::Feature"
+],
+"Rear_Hood": [
+-41.0,
+-37.8,
+0.0,
+120.0,
+90.0,
+111.9,
+"Part::Feature"
+],
+"Front_Left": [
+-43.8,
+65.0,
+0.0,
+82.0,
+152.8,
+109.4,
+"Part::Feature"
+],
+"Front_Right": [
+-3.0,
+65.0,
+0.0,
+122.8,
+152.8,
+109.4,
+"Part::Feature"
+],
+"Lens_Plate": [
+5.2,
+4.2,
+97.9,
+38.8,
+23.8,
+110.6,
+"Part::Feature"
+],
+"Ref_ChassisDeck": [
+0.0,
+0.0,
+0.0,
+79.0,
+140.0,
+2.0,
+"Part::Feature"
+],
+"Ref_UpperDeck": [
+-3.0,
+0.0,
+54.5,
+82.0,
+140.0,
+68.5,
+"Part::Feature"
+],
+"Ref_MastBase": [
+16.0,
+99.0,
+-3.5,
+63.0,
+127.0,
+20.0,
+"Part::Feature"
+],
+"Ref_BatteryBox": [
+-39.5,
+-37.8,
+-9.8,
+39.5,
+37.8,
+9.8,
+"Part::Feature"
+],
+"Ref_BatteryCells": [
+0.0,
+21.0,
+21.5,
+79.0,
+96.5,
+22.0,
+"Part::Feature"
+],
+"Ref_S3Board": [
+-24.0,
+-37.0,
+-14.2,
+24.0,
+37.0,
+14.1,
+"Part::Feature"
+],
+"Ref_DrvV5_Base_L": [
+0.0,
+89.0,
+58.5,
+23.0,
+140.5,
+86.5,
+"Part::Feature"
+],
+"Ref_DrvV5_Base_R": [
+56.0,
+89.0,
+58.5,
+79.0,
+140.5,
+86.5,
+"Part::Feature"
+],
+"Ref_DrvV5_Wedge_L": [
+-18.8,
+89.0,
+50.1,
+28.3,
+140.5,
+95.0,
+"Part::Feature"
+],
+"Ref_DrvV5_Wedge_R": [
+50.7,
+89.0,
+50.1,
+97.8,
+140.5,
+95.0,
+"Part::Feature"
+],
+"Ref_DrvV5_Board_L": [
+-19.2,
+-24.8,
+-19.2,
+19.2,
+24.8,
+19.2,
+"Part::Feature"
+],
+"Ref_DrvV5_Board_R": [
+-19.2,
+-24.8,
+-19.2,
+19.2,
+24.8,
+19.2,
+"Part::Feature"
+],
+"Ref_DrvV5_Fins_L": [
+-46.9,
+98.8,
+83.0,
+-4.5,
+130.8,
+125.4,
+"Part::Feature"
+],
+"Ref_DrvV5_Fins_R": [
+83.5,
+98.8,
+83.0,
+125.9,
+130.8,
+125.4,
+"Part::Feature"
+],
+"Ref_PowerBoardTray": [
+18.1,
+23.7,
+6.2,
+60.9,
+136.9,
+40.0,
+"Part::Feature"
+],
+"Ref_BaseLeft": [
+18.4,
+127.4,
+2.2,
+38.0,
+139.9,
+17.2,
+"Part::Feature"
+],
+"Ref_BaseRight": [
+41.0,
+127.4,
+2.2,
+60.6,
+139.9,
+17.2,
+"Part::Feature"
+],
+"Ref_BoardReference": [
+-20.0,
+-30.0,
+-0.8,
+20.0,
+30.0,
+0.8,
+"Part::Feature"
+],
+"Track_Approx": [
+-50.0,
+-15.0,
+-36.0,
+0.0,
+155.0,
+7.0,
+"Part::Feature"
+],
+"Track_Approx001": [
+79.0,
+-15.0,
+-36.0,
+129.0,
+155.0,
+7.0,
+"Part::Feature"
+],
+"Ref_INA_Mount_v3": [
+21.0,
+14.7,
+2.5,
+58.0,
+28.0,
+35.3,
+"Part::Feature"
+],
+"Ref_INA226_v3_envelope": [
+-16.5,
+-5.9,
+-11.0,
+16.5,
+5.9,
+11.0,
+"Part::Feature"
+],
+"Ref_ArchRail_Left_v4": [
+2.8,
+1.9,
+2.0,
+16.2,
+135.0,
+58.2,
+"Part::Feature"
+],
+"Ref_ArchRail_Right_v4": [
+62.5,
+-22.1,
+2.0,
+78.9,
+135.0,
+58.2,
+"Part::Feature"
+],
+"Hood_Switch_Holder_v3": [
+-7.2,
+-10.0,
+-8.5,
+7.2,
+10.0,
+9.4,
+"Part::Feature"
+],
+"Hood_Speaker_envelope": [
+-18.5,
+-15.0,
+-7.0,
+16.5,
+29.0,
+8.0,
+"Part::Feature"
+],
+"PCB - 60 x 40 x 1.5 mm (grid origin nominal)": [
+-0.5,
+87.1,
+227.5,
+1.0,
+147.1,
+267.5,
+"Part::Feature"
+],
+"GND - 5 sockets - B4-F4": [
+-4.2,
+-6.4,
+-1.3,
+4.2,
+6.3,
+1.3,
+"Part::Feature"
+],
+"5V - 5 sockets - B11-F11": [
+-4.2,
+-6.4,
+-1.3,
+4.2,
+6.3,
+1.3,
+"Part::Feature"
+],
+"SCL - 4 sockets - N10-Q10": [
+-4.2,
+-5.1,
+-1.3,
+4.2,
+5.1,
+1.3,
+"Part::Feature"
+],
+"SDA - 4 sockets - S8-S11": [
+-4.2,
+-1.3,
+-5.1,
+4.2,
+1.3,
+5.1,
+"Part::Feature"
+],
+"JST-XH straight input - catalog envelope / estimated center": [
+-4.9,
+-6.2,
+-2.9,
+4.9,
+6.2,
+2.9,
+"Part::Feature"
+],
+"Breadboard_Base_Measured": [
+46.1,
+15.0,
+58.5,
+81.6,
+61.3,
+67.8,
+"Part::Feature"
+],
+"Pan_Retainer_Half_A - fitted per Jim2026-11-23": [
+-21.5,
+0.1,
+-3.0,
+21.5,
+21.5,
+0.0,
+"Part::Feature"
+],
+"Pan_Retainer_Half_B - fitted per Jim2026-11-23": [
+-21.5,
+-21.5,
+-3.0,
+21.5,
+-0.1,
+0.0,
+"Part::Feature"
+],
+"Pan_M2x20_Screws - fitted per Jim2026-11-23": [
+-15.3,
+-15.3,
+-17.0,
+15.3,
+15.3,
+4.6,
+"Part::Feature"
+],
+"Pan_M2_Nuts - fitted per Jim2026-11-23": [
+-15.5,
+-15.5,
+-12.8,
+15.5,
+15.5,
+-11.2,
+"Part::Feature"
+],
+"LEFT arch rail - installed-layout reference": [
+2.8,
+1.9,
+2.0,
+16.2,
+135.0,
+58.2,
+"App::Part"
+],
+"RIGHT arch rail and switch shelf - installed-layout reference": [
+62.5,
+-22.1,
+2.0,
+78.9,
+135.0,
+58.2,
+"App::Part"
+],
+"Fit-confirmed upper deck v4.1": [
+-3.0,
+0.0,
+54.5,
+82.0,
+140.0,
+68.5,
+"App::Part"
+],
+"Measured aluminium chassis - existing openings": [
+0.0,
+0.0,
+0.0,
+79.0,
+140.0,
+2.0,
+"App::Part"
+],
+"Rail_L_Peg_1 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Rail_L_Peg_2 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Rail_L_Peg_3 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Hood_RearLow - Shell hard point": [
+-1e+100,
+-1e+100,
+-1e+100,
+1e+100,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Hood_RearHigh - Shell hard point": [
+-1e+100,
+-1e+100,
+-1e+100,
+1e+100,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Hood_Middle - Shell hard point": [
+-1e+100,
+-1e+100,
+-1e+100,
+1e+100,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Peg_1 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Peg_2 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Rail_R_Peg_3 - Deck seating peg": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_1 - Deck wire passage": [
+-1e+100,
+-1e+100,
+56.9,
+1e+100,
+1e+100,
+56.9,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_2 - Deck wire passage": [
+-1e+100,
+-1e+100,
+56.9,
+1e+100,
+1e+100,
+56.9,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_3 - Mast bearing / locating bore": [
+-1e+100,
+-1e+100,
+61.7,
+1e+100,
+1e+100,
+61.7,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_4 - S3 expander deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_5 - S3 expander deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_6 - Legacy antenna-pylon deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_7 - Legacy antenna-pylon deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_8 - S3 expander deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_9 - Driver-mount deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_10 - Driver-mount deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_11 - S3 expander deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_12 - Driver-mount deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_UpperDeck_Bore_13 - Driver-mount deck insert": [
+-1e+100,
+-1e+100,
+60.8,
+1e+100,
+1e+100,
+60.8,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_1 - Existing chassis clearance hole": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_2 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_3 - Existing chassis clearance hole": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_4 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_5 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_6 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_7 - Original chassis mast opening": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_8 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_ChassisDeck_Bore_9 - Chassis M2 self-tap pilot": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_MastBase_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+12.6,
+1e+100,
+1e+100,
+12.6,
+"PartDesign::CoordinateSystem"
+],
+"Ref_MastBase_Bore_4 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+4.0,
+1e+100,
+1e+100,
+4.0,
+"PartDesign::CoordinateSystem"
+],
+"Ref_MastBase_Bore_5 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+4.0,
+1e+100,
+1e+100,
+4.0,
+"PartDesign::CoordinateSystem"
+],
+"Neck_Main_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+163.6,
+1e+100,
+1e+100,
+163.6,
+"PartDesign::CoordinateSystem"
+],
+"Neck_Main_Bore_2 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+132.0,
+1e+100,
+1e+100,
+132.0,
+"PartDesign::CoordinateSystem"
+],
+"Neck_Main_Bore_3 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+163.8,
+1e+100,
+1e+100,
+163.8,
+"PartDesign::CoordinateSystem"
+],
+"Neck_Main_Bore_4 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+163.8,
+1e+100,
+1e+100,
+163.8,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Servo_Carriage_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+-1e+100,
+1e+100,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Servo_Carriage_Bore_2 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+166.2,
+1e+100,
+1e+100,
+166.2,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Servo_Carriage_Bore_3 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+166.2,
+1e+100,
+1e+100,
+166.2,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Servo_Carriage_Bore_4 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+-1e+100,
+1e+100,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+10.8,
+1e+100,
+1e+100,
+10.8,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_2 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+21.5,
+1e+100,
+1e+100,
+21.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_3 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+1.0,
+1e+100,
+1e+100,
+1.0,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_4 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+21.5,
+1e+100,
+1e+100,
+21.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_5 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+21.5,
+1e+100,
+1e+100,
+21.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_6 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+22.8,
+1e+100,
+1e+100,
+22.8,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_7 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+22.8,
+1e+100,
+1e+100,
+22.8,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_8 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+1.5,
+1e+100,
+1e+100,
+1.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_9 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+1.5,
+1e+100,
+1e+100,
+1.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_10 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+1.5,
+1e+100,
+1e+100,
+1.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Raised_Pedestal_Bore_11 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+1.5,
+1e+100,
+1e+100,
+1.5,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Drive_Pulley_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+13.6,
+1e+100,
+1e+100,
+13.6,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Drive_Pulley_Bore_2 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+8.4,
+1e+100,
+1e+100,
+8.4,
+"PartDesign::CoordinateSystem"
+],
+"Pan_Drive_Pulley_Bore_3 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+7.0,
+1e+100,
+1e+100,
+7.0,
+"PartDesign::CoordinateSystem"
+],
+"Tilt_Yoke_Bore_1 - CAD bore axis - function not classified": [
+31.8,
+-1e+100,
+-1e+100,
+31.8,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Tilt_Yoke_Bore_2 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+25.5,
+1e+100,
+1e+100,
+25.5,
+"PartDesign::CoordinateSystem"
+],
+"Tilt_Yoke_Bore_3 - CAD bore axis - function not classified": [
+-1e+100,
+-1e+100,
+25.5,
+1e+100,
+1e+100,
+25.5,
+"PartDesign::CoordinateSystem"
+],
+"Tilt_Yoke_Bore_4 - CAD bore axis - function not classified": [
+1.2,
+-1e+100,
+-1e+100,
+1.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Tilt_Yoke_Bore_5 - CAD bore axis - function not classified": [
+1.2,
+-1e+100,
+-1e+100,
+1.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"GH44_Tilt_Receiver_Bore_6 - CAD bore axis - function not classified": [
+-19.1,
+-1e+100,
+-1e+100,
+-19.1,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"GH44_Tilt_Receiver_Bore_7 - CAD bore axis - function not classified": [
+25.5,
+-1e+100,
+-1e+100,
+25.5,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rear_Display_Frame_Bore_1 - CAD bore axis - function not classified": [
+-1e+100,
+32.9,
+-1e+100,
+1e+100,
+32.9,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rear_Display_Frame_Bore_6 - CAD bore axis - function not classified": [
+-1e+100,
+32.9,
+-1e+100,
+1e+100,
+32.9,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rear_Display_Frame_Bore_7 - CAD bore axis - function not classified": [
+-1e+100,
+32.9,
+-1e+100,
+1e+100,
+32.9,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Rear_Display_Frame_Bore_8 - CAD bore axis - function not classified": [
+-1e+100,
+32.9,
+-1e+100,
+1e+100,
+32.9,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Perfboard_60x40_Bore_1 - CAD bore axis - function not classified": [
+0.2,
+-1e+100,
+-1e+100,
+0.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Perfboard_60x40_Bore_2 - CAD bore axis - function not classified": [
+0.2,
+-1e+100,
+-1e+100,
+0.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Perfboard_60x40_Bore_3 - CAD bore axis - function not classified": [
+0.2,
+-1e+100,
+-1e+100,
+0.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Perfboard_60x40_Bore_4 - CAD bore axis - function not classified": [
+0.2,
+-1e+100,
+-1e+100,
+0.2,
+1e+100,
+1e+100,
+"PartDesign::CoordinateSystem"
+],
+"Deck_SeatPlane - Upper deck seating plane": [
+-1e+100,
+-1e+100,
+54.5,
+1e+100,
+1e+100,
+54.5,
+"PartDesign::CoordinateSystem"
+],
+"03 - Individual parametric conductors and connector envelopes": [
+-73.9,
+-26.3,
+-18.6,
+128.0,
+143.2,
+281.3,
+"App::DocumentObjectGroup"
+]
+}

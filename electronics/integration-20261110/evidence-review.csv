@@ -1,0 +1,11 @@
+ID,Source,Observation,Evidence class,Limit,Question
+PH01,Nov9 assembled photos,Masthead distribution board and multicolour harness visible,Photo observed,"Presence does not prove continuity, contact numbering or cable-safe travel",Q05/Q08
+PH02,20261109_113254.jpg / ina-photo-detail.png,INA header LEFT in component-side view; top->bottom GND/SCL/SDA/VCC. Apparent colours brown/green/blue/orange.,Labels visible; colour appearance provisional,No origin inferred by following hidden wires; four screw terminal roles unassigned,Q04
+PH03,20261109_113234.jpg,C6 and purple IMU module visible on upper-deck breadboard area,Photo observed,No calibrated scale or exact XYZ contact coordinates extracted,Q10
+PH04,Nov9 assembled photos,Outer shell off; mast camera case present; drive motors visible below deck,Photo observed,"Does not establish shell preference, case revision, motor polarity or exact envelopes",Q01/Q11/Q13
+H01,codex-manual-calibration-20261023.md excerpt,Existing5V buck reported powering electronics/servos except drive motors,Historical user report,"Current installation, ratings and branch mapping need confirmation",Q03
+F01,Nov9 HANDOFF excerpt,Right reverse failure was reported; GPIO17/RPWM implicated as a possible path,"Historical fault report, cause unproven",No drive test or rewiring performed during this task,Q11
+J01,Jim November10 Q02/Q04,Switch -> INA -> fuse -> distro; motor branchesVBATT and buck-to5V path,Current user report,Buck takeoff and exact INA contacts still unlocated,Q02-Q04
+J02,Jim November10 Q05/Q08,Mast orderYE/BK/GN/BU; greenSCL blueSDA; almost allDupont,Current user report,No wire lengths/gauges or socket occupancy inferred,Q05/Q08
+J03,Jim November10 Q09/Q11,Rotor unrepaired; reverse fault repaired; audio disconnected; LiDAR working,Current user report supersedes prior fault state,No assistant motor test or physical acceptance inferred,Q09/Q11
+J04,Jim November10 Q12/Q13,C6-only external antenna; latest holder fitted without clips,Current user report,Coax route unmeasured; no clips added,Q12/Q13

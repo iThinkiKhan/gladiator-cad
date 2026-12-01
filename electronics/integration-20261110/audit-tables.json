@@ -1,0 +1,1137 @@
+{
+  "Power_Domains": {
+    "headers": [
+      "Domain",
+      "Recorded voltage / status",
+      "Modules",
+      "Connection qualification",
+      "Question",
+      "Notes"
+    ],
+    "rows": [
+      [
+        "Battery / 4S",
+        "4S inferred in firmware; 15.84V historical snapshot",
+        "BT1",
+        "Battery -> switch -> INA -> fuse -> distro (Jim Nov10)",
+        "Q02 answered",
+        "Not a current measurement or cell-capacity specification"
+      ],
+      [
+        "Driver supply",
+        "VBATT per firmware/project record",
+        "U3/U4 B_PLUS",
+        "VBATT branches from distribution after reported fuse",
+        "Physical contacts unassigned",
+        "B_MINUS and logic GND common per record"
+      ],
+      [
+        "Buck converter",
+        "Current VBATT-to5V path confirmed",
+        "U10",
+        "VIN return/output returnGND;5V power domain joined; exact VBATT takeoffTBD",
+        "Model/rating/tap still needed",
+        "Historical equipment reference; no invented box dimensions"
+      ],
+      [
+        "Mast accessory",
+        "5V supply reported Nov6/9",
+        "J6/J1/J3,U7,U8,DS1",
+        "5V power domain from buck/distribution confirmed; power feeds only",
+        "SDA/SCL explicitly unmeasured",
+        "Dedicated accessory feed carries no VBATT or servo PWM"
+      ],
+      [
+        "Servo harnesses",
+        "5V supply reported Nov10",
+        "M3/M4",
+        "Dedicated leads on shared5V power domain; exact plugs unmeasured",
+        "Rotor repair pending",
+        "Separate harness does not prove separate regulator"
+      ],
+      [
+        "S3 / body IMU",
+        "3.3V documented IMU feed; exact S3 input untraced",
+        "U1/U6",
+        "S3 supply5V reported; internal3V3/IMU record retained pending specific correction",
+        "Do not interpret general5V as GPIO level",
+        "Header order and fitted IMU strap state not surveyed"
+      ],
+      [
+        "CAM logic / TFT reset",
+        "About3.3V CAM reading Nov9",
+        "U8/DS1 RES",
+        "3V3_CAM recorded; reset not tied to5V",
+        "Q07",
+        "Working display does not establish breakout input ratings"
+      ],
+      [
+        "Shared I2C",
+        "3.3V logic required; actual SDA/SCL idle unmeasured",
+        "U1/U5/U6/U7/J1/J4/J5",
+        "Jim explicitly confirms SDA/SCL have not been measured;5V refers only to power feeds",
+        "Clarification resolved; idle measurement remains unknown",
+        "No level-shifter or new pull-ups invented"
+      ]
+    ]
+  },
+  "Firmware_Pins": {
+    "headers": [
+      "Module",
+      "GPIO / resource",
+      "Function / net",
+      "Scope",
+      "Evidence"
+    ],
+    "rows": [
+      [
+        "U1",
+        "GPIO2",
+        "LEFT_EN",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO42",
+        "LEFT_RPWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO41",
+        "LEFT_LPWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO16",
+        "RIGHT_REN",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO11",
+        "RIGHT_LEN",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO17",
+        "RIGHT_RPWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO12",
+        "RIGHT_LPWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO8",
+        "I2C_SDA",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO9",
+        "I2C_SCL",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO4_TX",
+        "S3_TO_C6",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO5_RX",
+        "C6_TO_S3",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO10",
+        "PAN_PWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO13",
+        "TILT_PWM",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U1",
+        "GPIO7_BENCH",
+        "OPEN_BENCH_JUMPER",
+        "External logical assignment",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U2",
+        "GPIO17_RX",
+        "S3_TO_C6",
+        "External logical assignment",
+        "source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U2",
+        "GPIO16_TX",
+        "C6_TO_S3",
+        "External logical assignment",
+        "source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U8",
+        "GPIO2_DC",
+        "TFT_DC",
+        "External logical assignment",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+      ],
+      [
+        "U8",
+        "GPIO13_MOSI",
+        "TFT_MOSI",
+        "External logical assignment",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+      ],
+      [
+        "U8",
+        "GPIO15_CS",
+        "TFT_CS",
+        "External logical assignment",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+      ],
+      [
+        "U8",
+        "GPIO14_SCLK",
+        "TFT_SCLK",
+        "External logical assignment",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+      ],
+      [
+        "U1",
+        "GPIO19",
+        "Native USB D-",
+        "Reserved USB; not general I2C",
+        "BoardConfig.h"
+      ],
+      [
+        "U1",
+        "GPIO20",
+        "Native USB D+",
+        "Reserved USB; not general I2C",
+        "BoardConfig.h"
+      ],
+      [
+        "U1",
+        "GPIO48",
+        "Onboard WS2812",
+        "Firmware-configured status LED; physical revision may differ",
+        "BoardConfig.h"
+      ],
+      [
+        "U2",
+        "GPIO3",
+        "RF enable active low",
+        "Internal RF switch control",
+        "GatewayConfig.h"
+      ],
+      [
+        "U2",
+        "GPIO14",
+        "RF select external high",
+        "Internal RF switch control",
+        "GatewayConfig.h"
+      ],
+      [
+        "U8",
+        "GPIO4",
+        "Spotlight LED",
+        "Onboard PWM, LEDC2; not mast servo",
+        "Config.h"
+      ],
+      [
+        "U8",
+        "GPIO33",
+        "Status LED active low",
+        "Onboard indicator",
+        "Config.h"
+      ],
+      [
+        "U8",
+        "LEDC0 / timer0",
+        "Camera XCLK resource",
+        "20MHz camera clock in source; not an external harness",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO5",
+        "Camera D0",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO18",
+        "Camera D1",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO19",
+        "Camera D2",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO21",
+        "Camera D3",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO36",
+        "Camera D4",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO39",
+        "Camera D5",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO34",
+        "Camera D6",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO35",
+        "Camera D7",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO0",
+        "Camera XCLK",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO22",
+        "Camera PCLK",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO25",
+        "Camera VSYNC",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO23",
+        "Camera HREF",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO26",
+        "Camera SCCB SDA",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO27",
+        "Camera SCCB SCL",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ],
+      [
+        "U8",
+        "GPIO32",
+        "Camera PWDN",
+        "Internal ribbon/module connection; no factory FPC cavity map assigned",
+        "camera-pin-excerpt.cpp"
+      ]
+    ]
+  },
+  "Evidence_Review": {
+    "headers": [
+      "ID",
+      "Source",
+      "Observation",
+      "Evidence class",
+      "Limit",
+      "Question"
+    ],
+    "rows": [
+      [
+        "PH01",
+        "Nov9 assembled photos",
+        "Masthead distribution board and multicolour harness visible",
+        "Photo observed",
+        "Presence does not prove continuity, contact numbering or cable-safe travel",
+        "Q05/Q08"
+      ],
+      [
+        "PH02",
+        "20261109_113254.jpg / ina-photo-detail.png",
+        "INA header LEFT in component-side view; top->bottom GND/SCL/SDA/VCC. Apparent colours brown/green/blue/orange.",
+        "Labels visible; colour appearance provisional",
+        "No origin inferred by following hidden wires; four screw terminal roles unassigned",
+        "Q04"
+      ],
+      [
+        "PH03",
+        "20261109_113234.jpg",
+        "C6 and purple IMU module visible on upper-deck breadboard area",
+        "Photo observed",
+        "No calibrated scale or exact XYZ contact coordinates extracted",
+        "Q10"
+      ],
+      [
+        "PH04",
+        "Nov9 assembled photos",
+        "Outer shell off; mast camera case present; drive motors visible below deck",
+        "Photo observed",
+        "Does not establish shell preference, case revision, motor polarity or exact envelopes",
+        "Q01/Q11/Q13"
+      ],
+      [
+        "H01",
+        "codex-manual-calibration-20261023.md excerpt",
+        "Existing5V buck reported powering electronics/servos except drive motors",
+        "Historical user report",
+        "Current installation, ratings and branch mapping need confirmation",
+        "Q03"
+      ],
+      [
+        "F01",
+        "Nov9 HANDOFF excerpt",
+        "Right reverse failure was reported; GPIO17/RPWM implicated as a possible path",
+        "Historical fault report, cause unproven",
+        "No drive test or rewiring performed during this task",
+        "Q11"
+      ],
+      [
+        "J01",
+        "Jim November10 Q02/Q04",
+        "Switch -> INA -> fuse -> distro; motor branchesVBATT and buck-to5V path",
+        "Current user report",
+        "Buck takeoff and exact INA contacts still unlocated",
+        "Q02-Q04"
+      ],
+      [
+        "J02",
+        "Jim November10 Q05/Q08",
+        "Mast orderYE/BK/GN/BU; greenSCL blueSDA; almost allDupont",
+        "Current user report",
+        "No wire lengths/gauges or socket occupancy inferred",
+        "Q05/Q08"
+      ],
+      [
+        "J03",
+        "Jim November10 Q09/Q11",
+        "Rotor unrepaired; reverse fault repaired; audio disconnected; LiDAR working",
+        "Current user report supersedes prior fault state",
+        "No assistant motor test or physical acceptance inferred",
+        "Q09/Q11"
+      ],
+      [
+        "J04",
+        "Jim November10 Q12/Q13",
+        "C6-only external antenna; latest holder fitted without clips",
+        "Current user report",
+        "Coax route unmeasured; no clips added",
+        "Q12/Q13"
+      ]
+    ]
+  },
+  "Component_Inventory": {
+    "headers": [
+      "Ref",
+      "Module / assembly",
+      "Qty",
+      "CAD object",
+      "Evidence status",
+      "Source"
+    ],
+    "rows": [
+      [
+        "U1",
+        "ESP32-S3 + expander",
+        1,
+        "Ref_S3Board",
+        "Firmware GPIOs retained.5V power feed reported by Jim; internal3.3V rail and logic-level qualifications retained.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U2",
+        "XIAO ESP32-C6 gateway",
+        1,
+        "C6_Photo_Outline",
+        "Jim: C6 is the only board with an external antenna.5V power feed and existing crossed UART retained; exact breadboard position awaits photo. November11 photos locate C6 to right of S3, USB toward rear; pose is estimated, not measured.",
+        "source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U3",
+        "BTS7960 LEFT",
+        1,
+        "Ref_DrvV5_Board_L",
+        "GPIO assignments retained. Jim reports reverse fault repaired; no new wiring change reported.5V logic supply and VBATT motor supply domains recorded; physical header positions unmeasured.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U4",
+        "BTS7960 RIGHT",
+        1,
+        "Ref_DrvV5_Board_R",
+        "GPIO assignments retained. Jim reports right-track reverse fault repaired; cause/repair details not supplied.5V logic supply and VBATT motor supply domains recorded.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "M1",
+        "LEFT track motor",
+        1,
+        "UNLOCATED / logical-only",
+        "Driver-to-motor logical connection retained; Jim reports reverse fault repaired. Physical motor lead polarity remains unmeasured.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "M2",
+        "RIGHT track motor",
+        1,
+        "UNLOCATED / logical-only",
+        "Driver-to-motor logical connection retained; Jim reports reverse fault repaired. Physical motor lead polarity remains unmeasured.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "U5",
+        "INA226 R002 monitor",
+        1,
+        "Ref_INA226_v3_envelope",
+        "Jim confirms series power into INA then through fuse to distro. Monitoring leads to VBATT header/GND use ferrules adapted to jumper leads. Four screw-contact locations and header tap position remain unassigned.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/components.md; source-evidence/ina-photo-detail.png; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U6",
+        "GY-BNO08X body IMU",
+        1,
+        "IMU_Photo_Outline",
+        "Documented 3.3V I2C hookup; current pose intermittent; header order/straps not surveyed November11 photos show GY-BNO08X toward front/outboard of C6, header toward S3; pose estimated.",
+        "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "U7",
+        "SEN0628 matrix LiDAR",
+        1,
+        "Dual_ToF_Envelope",
+        "Jim confirms LiDAR functioning and5V power feeds. Jim explicitly says SDA/SCL are not measured; bus voltage remains unknown.",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "U8",
+        "ESP32-CAM masthead",
+        1,
+        "ESP32_CAM_Reference",
+        "Display physically verified 2026-11-09; onboard camera/spotlight/LED internal to module Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+      ],
+      [
+        "DS1",
+        "ST7789 landscape display",
+        1,
+        "ST7789_Board",
+        "Purple DC GPIO2; green MOSI13; blue CS15; white SCLK14; RES=CAM3V3 Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+        "source-evidence/MASTHEAD_DISPLAY_WIRING.md"
+      ],
+      [
+        "M3",
+        "Pan SG90",
+        1,
+        "SG90_Pan_Reference",
+        "Jim confirms rotor not yet repaired. Dedicated mostly-Dupont lead represented on5V supply; no new angle/cable-travel acceptance.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "M4",
+        "Tilt SG90",
+        1,
+        "SG90_Tilt_Reference",
+        "Dedicated mostly-Dupont servo lead represented on5V supply; saved1150/1450/1450us contract retained without angle inference.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "J1",
+        "Masthead four-way logical view",
+        1,
+        "JST_A_Mated_Reference",
+        "Jim reconfirmed yellow5V/blackGND/greenSCL/blueSDA order. Logical V1-V4 follow that reported sequence; manufacturer cavity numbers and CAD contact locations remain unset. November11: same general colour scheme on mast; local display signals explicitly excluded.",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "J2",
+        "PDB GND bank B4-F4",
+        1,
+        "Female_GND",
+        "Five sockets commoned by solder wiring, not by plastic strip",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+      ],
+      [
+        "J3",
+        "PDB 5V bank B11-F11",
+        1,
+        "Female_5V",
+        "Five sockets; exact device-to-socket occupancy unknown",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+      ],
+      [
+        "J4",
+        "PDB SCL bank N10-Q10",
+        1,
+        "Female_SCL",
+        "Four sockets; exact occupancy unknown",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+      ],
+      [
+        "J5",
+        "PDB SDA bank S8-S11",
+        1,
+        "Female_SDA",
+        "Four sockets; exact occupancy unknown",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+      ],
+      [
+        "J6",
+        "Main PDB functional boundary",
+        1,
+        "Ref_BoardReference",
+        "Jim confirms distro and motor branches on VBATT, plus buck path to5V. VBATT input and driver domain recorded; exact buck branch takeoff remains unlocated.",
+        "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+      ],
+      [
+        "BT1",
+        "4S holder / battery",
+        1,
+        "Ref_BatteryBox",
+        "Jim confirms battery path through switch, INA, fuse and distribution; battery cell count remains firmware-derived.",
+        "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "SW1",
+        "Power slide switch",
+        1,
+        "Hood_Switch_Holder_v3",
+        "Jim confirms switch before INA. Functional in/out recorded; actual switch common/throw cavity mapping remains unassigned.",
+        "source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "LS1",
+        "Speaker / audio assembly",
+        1,
+        "Hood_Speaker_envelope",
+        "Jim confirms no audio hooked up. Historical speaker envelope retained hidden; no active audio net is connected.",
+        "Round5 native mechanical reference; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "U9",
+        "C4001 radar - OFFLINE / wiring TBD",
+        1,
+        "UNLOCATED / logical-only",
+        "Firmware supports I2C; current wiring, supply and current V2 mounting not established. Not joined to live bus.",
+        "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md"
+      ],
+      [
+        "AE1",
+        "External WiFi antenna / pigtail",
+        1,
+        "UNLOCATED / logical-only",
+        "Jim confirms C6 is the only board with an external antenna; RF_C6 ownership resolved. Coax dimensions/route remain unmeasured.",
+        "source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "U10",
+        "5V buck - historical report / current hookup TBD",
+        1,
+        "UNLOCATED / logical-only",
+        "Jim confirms current VBATT-to5V buck path. Electronics/servo supply distribution represented as5V; converter model, current rating and exact VBATT takeoff remain unknown.",
+        "source-evidence/buck-history-excerpt.md; source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "F1",
+        "Inline fuse - rating/body TBD",
+        1,
+        "UNLOCATED / logical-only",
+        "Jim: fuse after INA, before distro. Rating, holder dimensions and actual pin hardware unrecorded.",
+        "source-evidence/JIM_ANSWERS_20261110.md"
+      ],
+      [
+        "J7",
+        "VBATT monitoring header - tap location TBD",
+        1,
+        "UNLOCATED / logical-only",
+        "Jim: monitoring leads to VBATT header/GND through ferrules and jumper leads. Exact VBATT tap position relative to fuse/shunt unassigned.",
+        "source-evidence/JIM_ANSWERS_20261110.md"
+      ]
+    ]
+  },
+  "Survey_Questions": {
+    "headers": [
+      "ID",
+      "Priority",
+      "Topic",
+      "Original question",
+      "Answer",
+      "Status",
+      "Remaining"
+    ],
+    "rows": [
+      [
+        "Q01",
+        "First",
+        "Current hardware",
+        "What has changed since the November 9 assembly photos: rotor/split ring fitted, camera case, radar, audio, wiring or shell?",
+        "Nothing changed since November9 photos.",
+        "Answered",
+        ""
+      ],
+      [
+        "Q02",
+        "First",
+        "Battery power path",
+        "In order, where does battery + go through the switch, INA226, distribution board and motor-driver branches? Where are any fuse, protection board, charging connector or disconnect in that path?",
+        "Switch -> INA -> fuse -> distro; motor branches on VBATT; additional buck path to5V.",
+        "Answered - topology",
+        "Exact buck takeoff/fuse coverage and fuse rating still needed."
+      ],
+      [
+        "Q03",
+        "First",
+        "Buck and supply feeds",
+        "What is the buck/regulator model, set voltage and marked rating, and which output feeds each device today? Is it part of the main PDB or separate?",
+        "Buck path to5V confirmed; Jim refers to Q02.",
+        "Partial",
+        "Converter model/current rating and exact tap location were not supplied."
+      ],
+      [
+        "Q04",
+        "First",
+        "INA terminals",
+        "What is printed beside each of the four INA226 screw terminals, and where does each attached wire go? Where is the orange VCC lead sourced?",
+        "Power in on VBATT, out through fuse to distro. Monitoring leads to VBATT header and GND, ferrules adapted to jumper leads.",
+        "Partial",
+        "Need only physical four-terminal mapping and location of that VBATT header tap."
+      ],
+      [
+        "Q05",
+        "First",
+        "Mast connector view",
+        "For the 4-way mast plug, which face/view did connector facing down mean? With the PCB/header mating face toward you and latch/key UP, what is left-to-right? What is the mating cable face order in the same defined view?",
+        "Yellow / black / green / blue; greenSCL, blueSDA.",
+        "Answered - reported order",
+        "Factory cavity numbers/physical CAD contact map remain a photo/survey detail."
+      ],
+      [
+        "Q06",
+        "Next",
+        "Occupied sockets and body bus",
+        "Which mast PDB sockets feed CAM, TFT VCC/BLK/GND and LiDAR? Which numbered breadboard rows/holes carry SDA and SCL, and where do S3, INA and IMU join?",
+        "No socket occupancy or breadboard row answer yet.",
+        "Unanswered",
+        "Optional top-down/board-face photos can supply much of this."
+      ],
+      [
+        "Q07",
+        "Next",
+        "Measured rails",
+        "Do you have measured 5V at mast/CAM/servos, 3.3V at CAM, and idle SDA/SCL voltage relative to GND? Identify the location and power condition for each reading.",
+        "Jim clarified:5V power feeds; SDA/SCL not measured.",
+        "Clarification answered; signal measurement unknown",
+        "No wording clarification remains. Future SDA/SCL measurement can refine the electrical record; known CAM3V3/reset unchanged."
+      ],
+      [
+        "Q08",
+        "Next",
+        "Cable dimensions",
+        "What are the wire gauges or measured insulation diameters, connector types, approximate end-to-end lengths and secured/service-loop locations for mast trunk, servo leads, motor power and UART?",
+        "Almost all connectors are Dupont. November11: white/purple UART+driver controls; orange/yellow5V; grey/brown/blackGND; greenSCL/blueSDA. Body+mast; camera/display signals excepted, power/GND included.",
+        "Partial",
+        "Lengths/gauges/OD, exact white/purple per-signal mapping and specific connector exceptions remain unrecorded."
+      ],
+      [
+        "Q09",
+        "Next",
+        "Mast reference and cable travel",
+        "After fitting the rotor/ring, what physical camera direction corresponds to saved pan neutral1500 and tilt1450, and what pan/tilt travel leaves the harness relaxed? Does it pull anywhere?",
+        "Rotor has not yet been repaired.",
+        "Deferred until repair",
+        "No new motion measurements requested now."
+      ],
+      [
+        "Q10",
+        "Detail",
+        "C6 and IMU position",
+        "Can you give C6 and IMU positions/orientations relative to the upper deck or the numbered breadboard rows? Include underside/edge height only if known.",
+        "Two close-up upper-deck photographs show C6 adjacent to S3, USB rearward; GY-BNO08X forward and outboard with header inward.",
+        "Photos received November11",
+        "Relative placement resolved. XYZ/height are explicitly estimated until a dimensional datum or row/hole IDs are available."
+      ],
+      [
+        "Q11",
+        "Detail",
+        "Radar, audio and motor state",
+        "Are radar and speaker/audio electronics physically fitted and connected now? If so, what module/pins/supply? Has the November9 right-track reverse fault been repaired, and did any motor wires change?",
+        "Reverse fault repaired; no audio connected; LiDAR functioning.",
+        "Mostly answered",
+        "Only radar installation/connection remains unanswered; LiDAR and radar are separate entries."
+      ],
+      [
+        "Q12",
+        "Detail",
+        "Antenna endpoints",
+        "How many external antennas are installed, which board owns each, and what is each coax/pigtail connector and route?",
+        "C6 is the only board with an external antenna.",
+        "Answered",
+        "Coax length/connector dimensions can be refined later; ownership no longer open."
+      ],
+      [
+        "Q13",
+        "Detail",
+        "Camera case and mechanical changes",
+        "Which camera case/cover/clip or plug-stop version is physically fitted, and do any printed parts differ from the latest V2 release? Is the shell currently mounted or intentionally off?",
+        "Latest camera holder fitted without any clips.",
+        "Answered",
+        "No clip or plug-stop added to installed geometry; retain separately proposed repairs hidden."
+      ]
+    ]
+  },
+  "Known_Dimensions": {
+    "headers": [
+      "Item",
+      "Recorded envelope / dimensions mm",
+      "Evidence",
+      "Geometry qualification",
+      "Still needed"
+    ],
+    "rows": [
+      [
+        "S3 expander",
+        "48 x74; tallest header envelope28.3",
+        "Jim September20 correction in components.md",
+        "42mm width is explicitly superseded; native envelope uses48",
+        "Actual connector/pin contact coordinates"
+      ],
+      [
+        "Body breadboard",
+        "35.5 x46.3; base9.3 high, assembly21.5",
+        "measurements/components.md",
+        "Combined envelope includes C6/IMU; not individual boards",
+        "Rows, device poses, pin/plug positions"
+      ],
+      [
+        "BNO breakout",
+        "26 x15; overhang9.5, only5.5 over breadboard",
+        "measurements/components.md",
+        "Width/length known; thickness and current pose unknown",
+        "Thickness, orientation, body position"
+      ],
+      [
+        "INA board",
+        "26 x22 x1.6; header7, terminal total14",
+        "Jim October1 measurements",
+        "Hole locations inferred; exact4terminal labels not traced",
+        "Terminal-to-wire map, loaded supply"
+      ],
+      [
+        "BTS7960 each",
+        "49.5 x51 board; total fin/component depth41",
+        "measurements/components.md",
+        "Current detailed board/fins references included",
+        "Contact/plug positions and actual logic rail"
+      ],
+      [
+        "Mast PDB",
+        "60 x40 x1.5; mount54.5 x36; nominal grid2.54",
+        "Selected board model; Jim November4/6",
+        "Lattice origin, hole diameters and header bodies partly nominal",
+        "As-built socket registration / feed/contact map"
+      ],
+      [
+        "Mated PDB plug stack",
+        "25 total including PCB; inward23.5",
+        "Jim November6",
+        "Existing optional all-port study; no actual port occupancy assumed",
+        "Selected occupied ports, actual plugs/wire bends"
+      ],
+      [
+        "Main PDB",
+        "40 x60 x1.6 PCB reference",
+        "Existing native tray model",
+        "Bare board reference is not regulator/component envelope",
+        "PDB/buck identity, component heights, terminals"
+      ],
+      [
+        "ST7789",
+        "Native reference62.5 x29 x3.2; earlier user length62",
+        "Head release and mast-head dimensions",
+        "0.5mm nominal/reference discrepancy retained, not silently rounded",
+        "Exact breakout identity / active window / ratings"
+      ],
+      [
+        "C6, buck, motors, antenna",
+        "No separate currently surveyed XYZ envelopes",
+        "Existing records/photos",
+        "No guessed solids introduced",
+        "Device identity, placement, dimensions where absent"
+      ]
+    ]
+  },
+  "Harness_Schedule": {
+    "headers": [
+      "Harness",
+      "Nets",
+      "Endpoints",
+      "Cut length",
+      "Gauge / OD",
+      "Connector / cavity map",
+      "Strain relief / slack",
+      "Qualification"
+    ],
+    "rows": [
+      [
+        "UART",
+        "S3_TO_C6, C6_TO_S3, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "MotorLeft",
+        "LEFT_EN, LEFT_RPWM, LEFT_LPWM, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "MotorRight",
+        "RIGHT_REN, RIGHT_LEN, RIGHT_RPWM, RIGHT_LPWM, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "I2CBody",
+        "I2C_SDA, I2C_SCL, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "AccessoryPower",
+        "5V_REGULATED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "MastI2C",
+        "I2C_SDA, I2C_SCL",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "Lidar",
+        "5V_REGULATED, GND, I2C_SDA, I2C_SCL",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "CameraPower",
+        "5V_REGULATED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "DisplayPower",
+        "5V_REGULATED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "DisplaySPI",
+        "TFT_DC, TFT_MOSI, TFT_CS, TFT_SCLK, 3V3_CAM",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "PanServo",
+        "PAN_PWM, 5V_REGULATED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "TiltServo",
+        "TILT_PWM, 5V_REGULATED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ],
+      [
+        "DriverPower",
+        "VBATT_FUSED, GND",
+        "See linked module properties",
+        "UNMEASURED",
+        "UNKNOWN",
+        "Mostly Dupont per Jim; exact exceptions TBD",
+        "UNKNOWN",
+        "Concept only; not a cut length or motion/clearance result"
+      ]
+    ]
+  },
+  "Body_Mast_Colour_Key": {
+    "headers": [
+      "Colours / exception",
+      "Function",
+      "Qualification"
+    ],
+    "rows": [
+      [
+        "White / purple",
+        "C6 TX/RX and motor-driver controls",
+        "Signal group confirmed; individual lead mapping not inferred"
+      ],
+      [
+        "Orange / yellow",
+        "5V power feeds",
+        "Individual feed colour not assigned unless separately known"
+      ],
+      [
+        "Grey / brown / black",
+        "Common GND leads",
+        "Individual lead colour not assigned unless separately known"
+      ],
+      [
+        "Green",
+        "SCL",
+        "Shared I2C on body and mast"
+      ],
+      [
+        "Blue",
+        "SDA",
+        "Shared I2C on body and mast"
+      ],
+      [
+        "Local camera-to-screen signals",
+        "EXCEPTION to general signal colours",
+        "PurpleDC / greenMOSI / blueCS / whiteSCLK per verified November9 record; Jim reconfirmed exception November11"
+      ],
+      [
+        "Camera/screen power and GND",
+        "INCLUDED in general power/GND colours",
+        "Reset tie to CAM3V3 remains separately recorded"
+      ]
+    ]
+  },
+  "Photo_Placement": {
+    "headers": [
+      "Module",
+      "Nominal outline mm (X xY)",
+      "Estimated centre XYZ mm",
+      "Orientation from photos",
+      "Metric status",
+      "Evidence"
+    ],
+    "rows": [
+      [
+        "C6",
+        "17.8 x21 (Seeed catalog)",
+        "67.4,25.5,74.0",
+        "USB rearward (-Y), top up (+Z)",
+        "PHOTO ESTIMATE: position/height not measured; no PCB thickness inferred",
+        "20261111_072753/072746; official Seeed page"
+      ],
+      [
+        "GY-BNO08X",
+        "15 x26 (Jim prior measurements)",
+        "83.6,48.3,74.0",
+        "Long axisY; header inward (-X), top up (+Z)",
+        "PHOTO ESTIMATE: uses prior9.5mm overhang; current height/row IDs unmeasured",
+        "20261111_072753/072746; measurements/components.md"
+      ]
+    ]
+  }
+}

@@ -23,13 +23,15 @@ Steps applied in order (each one is proven identical to the folder it replaces, 
 | 8 | pan servo carriage: servo body opening 12.0 x 22.8 -> 12.75 x 23.8, centred on the body; ear pilots unchanged (0.5 mm wall); no bed chamfer on those pilots (Jim 2026-11-04) | - |
 | 9 | tilt yoke: the same 12.75 x 23.8 opening in the ear plate (Jim 2026-11-04) | - |
 | 10 | tilt yoke: ear plate 3 -> 8 mm (5 mm on the servo-body side, ear face unchanged, 45 deg underside, pilots through), trimmed by the receiver/carrier sweep so the printed receiver still fits (Jim 2026-11-04, after the yoke snapped) | - |
-| 12 | pan stack clamp: 4 M3 x 10 socket heads into M3 nuts in side slots of a new rotor flange (r 24.5 above Z 163.3, lower body and bearing seats unchanged); the Pan_Retainer ring merged into a 6 mm pedestal base so the heads sit flush in counterbores under the drive pulley; top-plate access holes r 18.8 -> 20.75 (Jim 2026-11-09: "My rotor is not retaining well to the pedestal") | 4 M2 self-tap screws, Pan_Retainer, re-used v05 Pan_Rotor |
+| 12 | pan stack clamp rev 2: the pedestal is NOT changed; 4 M2 x 20 pan heads through its own r 18.8 holes and a split ring (the Pan_Retainer cut in 2 identical halves) into M2 nuts in side slots in the rotor, below the upper bearing seat (Jim 2026-11-09: "My rotor is not retaining well to the pedestal.", then "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."). Replaces the first step 12 (M3, ring merged into a new pedestal, never printed) | 4 M2 self-tap screws, one-piece Pan_Retainer, re-used v05 Pan_Rotor |
+
+| 13 | neck reprint, stiffer and fully seating (Jim 2026-11-13, neck broke during the rotor change: "it flexes forward towards the mast too much, the spindle is likely to break off, and it doesnt seat fully on the mast"): two 4 mm truss ribs from the collar wall to the pad underside and on under the pad strips; collar OD 28 -> 30; post plate: 0.6 mm ring out to r 13.0 stopping 0.4 mm under the bearing face (seat, post, groove, rotor fit untouched); bore 10.2 -> 10.3 with a 1.0 lead-in; key 34 mm -> two 12 mm pads; bolt hole -> 5.6 mm tall slot. All interfaces unchanged. Old STL in `superseded_step13_neck/` with the old shape as a BREP; picture `neck_step13.png`, rough FE `neck_stiffness_step13.json` | `01_Neck_Main_PanLead.stl` |
 
 **Future changes: add a step 11, 12 ... to the script. Do not start a new patch folder.**
 
 Outputs:
 - `Gladiator_Head_v2_RELEASE.FCStd` / `_assembly.step`: the whole head at its world position.
-- `stl/01..09_*.stl`: the 9 print parts in print orientation; `MANIFEST.json` has size, grams, bed chamfers, sha256.
+- `stl/01..10_*.stl`: the 10 print parts in print orientation; `MANIFEST.json` has size, grams, bed chamfers, sha256.
 - `validation.json`: step equivalence, home clashes, tensioner travel (C 38-48), tilt -38..34 x pan -20..180 sweep,
   and the two known end stops (receiver at -40, camera tray at +36).
 
@@ -40,14 +42,16 @@ export's chamfer loop had skipped one (-12 mm3).
 
 Not included: camera case (left off this print, drafts in `cad/head/camera-service-v3/v4`). Nothing here has been printed.
 
-## Pan stack clamp (step 12, 2026-11-09) - current
+## Pan stack clamp (step 12 rev 2, 2026-11-09) - current
 
-- Jim: "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them".
-- `09_Pan_Rotor_M3Nuts.stl` (new print part; the v05 rotor was re-used before) and `03_Pan_Raised_Pedestal_M3Clamp.stl`
-  (base now Z 174-180 with the old ring's underside). The old ring is NOT used with these. Hardware: 4 x M3 x 10 socket head, 4 x M3 nut.
-- Screw the pedestal down before fitting the yoke: the 225/315 heads are under the yoke floor (a 2.5 key still reaches them).
-- Checks in `validation.json` "12_pan_stack_m3_clamp": pan -20..180 x C 38..48, walls, service path. Picture: `pan_clamp_step12.png`
-  (`scripts/render_pan_clamp_step12.py`). Old pedestal STL: `superseded_step12_m2_pedestal/`. Not printed.
+- Jim: "My rotor is not retaining well to the pedestal." Then, on the first version: "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."
+- Print: `09_Pan_Rotor_M2Nuts.stl` (new; the v05 rotor was re-used before) and `10_Pan_Retainer_Half_print2.stl` (print 2).
+  `03_Pan_Raised_Pedestal.stl` is the unchanged v2 pedestal (same sha256): do not reprint it for this.
+- Hardware: 4 x M2 x 20 (or x 18) pan head, 4 x M2 nut (nylon-insert fits). Heads sit 1.0 mm under the drive pulley as before:
+  a 1.6 mm pan head clears it only at C >= 41.5 (validation "screw_heads_under_pulley_pan_deg").
+- Ring swap with the head on the post: screws out (they pass the top plate and yoke floor), pan 10..80, slide the halves out.
+- Picture `pan_clamp_step12.png` (`scripts/render_pan_clamp_step12.py`). The withdrawn M3 version's STLs: `superseded_step12_m3/`.
+- Belt tension review (Jim's next question, nothing built): `belt_tension_review.png` (`scripts/render_belt_tension_review.py`). ON HOLD until the rotor is fitted. Jim: "servo ears arent flexing - its pulling the larger puller ring toward the smaller one, mostly by the servo horn. Lets put that on hold until we get the new rotor in place - it should go a ways toward fixing too and no other stiffening will matter until this one is stiff."
 
 ## Side board pockets (step 11, 2026-11-04)
 

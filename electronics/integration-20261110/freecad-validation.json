@@ -1,0 +1,1151 @@
+{
+  "scope": "Module-level connectivity reconstruction; no fabrication or electrical safety approval",
+  "checks": {
+    "camera_v4_registration": true,
+    "native_reopens": true,
+    "all_copied_solids_valid": true,
+    "all_logical_terminals_present": true,
+    "all_modules_have_metadata": true,
+    "source_files_unchanged": true,
+    "no_legacy_head_or_placeholder": true,
+    "saved_sources_match_volumes": true,
+    "guide_paths_valid": true,
+    "audit_sheets_reopen": true,
+    "question_count": true,
+    "embedded_registry_preserved": true,
+    "proposed_repairs_hidden": true,
+    "no_camera_clips_installed": true,
+    "photo_modules_link_to_individual_outlines": true,
+    "photo_outlines_not_fabrication_solids": true
+  },
+  "source_files": {
+    "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd": "61a1a78465c280f2800a404b83dea38f0abb5887e2b181e453c7c603d186473b",
+    "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd": "36f3f52e8e4d4324a097d45638e80f47f8c3f27467cdf7da35e7922503c626a3",
+    "cad/head/camera-service-v4-20261031/Gladiator_Camera_Service_v4_REVIEW.FCStd": "a3e15021bdfb415b543d4bd5afbd9d26132bdc9d1dd592c70c62ac8f6e211706",
+    "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd": "c8de2fe9b0dfb436746b8ce243103cfc60f7a28640f48503b77e2890381a0d32",
+    "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd": "96c51a6f8dc7ce6326a0b9b91f31256f4bbc41e2eb45a85be5207d8c5303402d",
+    "cad/v2/upper-deck/v4-20261016/Gladiator_UpperDeck_v4.FCStd": "d9f83a4510ecc41fb6c024f846092b7487c9d39508df0519e86e89fe71fc55ae"
+  },
+  "mechanical_parts": [
+    {
+      "name": "Neck_Main",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Neck_Main",
+      "volume_mm3": 25966.215239789002,
+      "valid": true
+    },
+    {
+      "name": "Pan_Servo_Carriage",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Servo_Carriage",
+      "volume_mm3": 4322.285627377827,
+      "valid": true
+    },
+    {
+      "name": "Pan_Bearing_Lower",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Bearing_Lower",
+      "volume_mm3": 3430.619177720054,
+      "valid": true
+    },
+    {
+      "name": "Pan_Bearing_Upper",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Bearing_Upper",
+      "volume_mm3": 3430.619177720054,
+      "valid": true
+    },
+    {
+      "name": "Pan_Inner_Spacer",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Inner_Spacer",
+      "volume_mm3": 1187.2392797181196,
+      "valid": true
+    },
+    {
+      "name": "Pan_Circlip_Envelope",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Circlip_Envelope",
+      "volume_mm3": 230.41461539040097,
+      "valid": true
+    },
+    {
+      "name": "Proposed_Pan_Rotor",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Rotor",
+      "volume_mm3": 15016.533427160382,
+      "valid": true
+    },
+    {
+      "name": "Pan_Raised_Pedestal",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Raised_Pedestal",
+      "volume_mm3": 16467.456337464788,
+      "valid": true
+    },
+    {
+      "name": "Pan_Drive_Pulley",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Drive_Pulley",
+      "volume_mm3": 8937.97296798485,
+      "valid": true
+    },
+    {
+      "name": "SG90_Pan_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "SG90_Pan_Reference",
+      "volume_mm3": 7283.717452324098,
+      "valid": true
+    },
+    {
+      "name": "Pan_Horn_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Horn_Reference",
+      "volume_mm3": 561.730094748543,
+      "valid": true
+    },
+    {
+      "name": "Pan_Belt_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Belt_Reference",
+      "volume_mm3": 1148.6159571062317,
+      "valid": true
+    },
+    {
+      "name": "SG90_Tilt_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "SG90_Tilt_Reference",
+      "volume_mm3": 7283.717452324097,
+      "valid": true
+    },
+    {
+      "name": "Tilt_Horn_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Tilt_Horn_Reference",
+      "volume_mm3": 561.7300947485481,
+      "valid": true
+    },
+    {
+      "name": "Tilt_Yoke",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Tilt_Yoke",
+      "volume_mm3": 14403.883097645788,
+      "valid": true
+    },
+    {
+      "name": "Tilt_Pivot_Bolt",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Tilt_Pivot_Bolt",
+      "volume_mm3": 149.0293015046658,
+      "valid": true
+    },
+    {
+      "name": "GH44_Tilt_Receiver",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "GH44_Tilt_Receiver",
+      "volume_mm3": 9635.661811390934,
+      "valid": true
+    },
+    {
+      "name": "GH44_Dual_Carrier",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "GH44_Dual_Carrier",
+      "volume_mm3": 15390.975266065177,
+      "valid": true
+    },
+    {
+      "name": "ToF_Sensor_Frame",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "ToF_Sensor_Frame",
+      "volume_mm3": 3127.0751570680804,
+      "valid": true
+    },
+    {
+      "name": "Dual_ToF_Envelope",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Dual_ToF_Envelope",
+      "volume_mm3": 20072.582518268377,
+      "valid": true
+    },
+    {
+      "name": "Rear_Display_Frame",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Rear_Display_Frame",
+      "volume_mm3": 21458.63152303164,
+      "valid": true
+    },
+    {
+      "name": "ST7789_Board",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "ST7789_Board",
+      "volume_mm3": 5799.999999999993,
+      "valid": true
+    },
+    {
+      "name": "ESP32_CAM_Reference",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "ESP32_CAM_Reference",
+      "volume_mm3": 4604.172421083103,
+      "valid": true
+    },
+    {
+      "name": "Mast_Tube_v2",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Mast_Tube_v2",
+      "volume_mm3": 27361.48924627832,
+      "valid": true
+    },
+    {
+      "name": "Tensioner_M3x20_Envelope",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Tensioner_M3x20_Envelope",
+      "volume_mm3": 226.19467105846482,
+      "valid": true
+    },
+    {
+      "name": "Tensioner_Nut_Envelope",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Tensioner_Nut_Envelope",
+      "volume_mm3": 52.954826670555775,
+      "valid": true
+    },
+    {
+      "name": "Proposed_Pan_Retainer_Half_A",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Retainer_Half_A",
+      "volume_mm3": 1149.366197765075,
+      "valid": true
+    },
+    {
+      "name": "Proposed_Pan_Retainer_Half_B",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_Retainer_Half_B",
+      "volume_mm3": 1149.3661977650752,
+      "valid": true
+    },
+    {
+      "name": "Proposed_Pan_M2x20_Screws",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_M2x20_Screws",
+      "volume_mm3": 331.7521842190818,
+      "valid": true
+    },
+    {
+      "name": "Proposed_Pan_M2_Nuts",
+      "source": "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd",
+      "source_object": "Pan_M2_Nuts",
+      "volume_mm3": 68.57480836455187,
+      "valid": true
+    },
+    {
+      "name": "Pan_Rotor",
+      "source": "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd",
+      "source_object": "Pan_Rotor",
+      "volume_mm3": 15398.832710680672,
+      "valid": true
+    },
+    {
+      "name": "Pan_Retainer",
+      "source": "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd",
+      "source_object": "Pan_Retainer",
+      "volume_mm3": 2311.3325470990812,
+      "valid": true
+    },
+    {
+      "name": "Camera_Tray",
+      "source": "cad/head/camera-service-v4-20261031/Gladiator_Camera_Service_v4_REVIEW.FCStd",
+      "source_object": "Camera_Tray_v4",
+      "volume_mm3": 10905.560052917308,
+      "valid": true
+    },
+    {
+      "name": "Camera_Cover",
+      "source": "cad/head/camera-service-v4-20261031/Gladiator_Camera_Service_v4_REVIEW.FCStd",
+      "source_object": "Camera_Cover_v4",
+      "volume_mm3": 4505.034366399441,
+      "valid": true
+    },
+    {
+      "name": "Tablet_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Tablet_L",
+      "volume_mm3": 1340.0721252462995,
+      "valid": true
+    },
+    {
+      "name": "Letters_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Letters_L",
+      "volume_mm3": 70.31517931064221,
+      "valid": true
+    },
+    {
+      "name": "Tablet_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Tablet_R",
+      "volume_mm3": 1340.0721252462995,
+      "valid": true
+    },
+    {
+      "name": "Letters_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Letters_R",
+      "volume_mm3": 70.31517931064197,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Field_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Field_L",
+      "volume_mm3": 4023.3515031949955,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Emblem_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Emblem_L",
+      "volume_mm3": 1052.413060869188,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Boss_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Boss_L",
+      "volume_mm3": 84.12770486182909,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Field_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Field_R",
+      "volume_mm3": 4023.351503194994,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Emblem_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Emblem_R",
+      "volume_mm3": 1052.4130608691898,
+      "valid": true
+    },
+    {
+      "name": "Scutum_Boss_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Scutum_Boss_R",
+      "volume_mm3": 84.12770486182906,
+      "valid": true
+    },
+    {
+      "name": "Aquila_Relief",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Aquila_Relief",
+      "volume_mm3": 652.3096090709616,
+      "valid": true
+    },
+    {
+      "name": "Rear_Hood",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Rear_Hood",
+      "volume_mm3": 115331.17821314126,
+      "valid": true
+    },
+    {
+      "name": "Front_Left",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Front_Left",
+      "volume_mm3": 36732.30296614054,
+      "valid": true
+    },
+    {
+      "name": "Front_Right",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Front_Right",
+      "volume_mm3": 36732.31090925367,
+      "valid": true
+    },
+    {
+      "name": "Lens_Plate",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Lens_Plate",
+      "volume_mm3": 1048.402167179414,
+      "valid": true
+    },
+    {
+      "name": "Ref_ChassisDeck",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_ChassisDeck",
+      "volume_mm3": 19501.73100591119,
+      "valid": true
+    },
+    {
+      "name": "Ref_UpperDeck",
+      "source": "cad/v2/upper-deck/v4-20261016/Gladiator_UpperDeck_v4.FCStd",
+      "source_object": "UpperDeck_v4",
+      "volume_mm3": 46907.758848886304,
+      "valid": true
+    },
+    {
+      "name": "Ref_MastBase",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_MastBase",
+      "volume_mm3": 7887.069621129505,
+      "valid": true
+    },
+    {
+      "name": "Ref_BatteryBox",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_BatteryBox",
+      "volume_mm3": 116307.75,
+      "valid": true
+    },
+    {
+      "name": "Ref_BatteryCells",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_BatteryCells",
+      "volume_mm3": 2982.25,
+      "valid": true
+    },
+    {
+      "name": "Ref_S3Board",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_S3Board",
+      "volume_mm3": 100521.59999999998,
+      "valid": true
+    },
+    {
+      "name": "Ref_Breadboard",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_Breadboard",
+      "volume_mm3": 35338.475,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Base_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Base_L",
+      "volume_mm3": 16586.798475898388,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Base_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Base_R",
+      "volume_mm3": 16586.798475898384,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Wedge_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Wedge_L",
+      "volume_mm3": 24378.093879607382,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Wedge_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Wedge_R",
+      "volume_mm3": 24378.09387960737,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Board_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Board_L",
+      "volume_mm3": 8078.400000000001,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Board_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Board_R",
+      "volume_mm3": 8078.4,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Fins_L",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Fins_L",
+      "volume_mm3": 28671.99999999998,
+      "valid": true
+    },
+    {
+      "name": "Ref_DrvV5_Fins_R",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_DrvV5_Fins_R",
+      "volume_mm3": 28672.000000000007,
+      "valid": true
+    },
+    {
+      "name": "Ref_PowerBoardTray",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_PowerBoardTray",
+      "volume_mm3": 19443.435946421025,
+      "valid": true
+    },
+    {
+      "name": "Ref_BaseLeft",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_BaseLeft",
+      "volume_mm3": 1389.7358276786579,
+      "valid": true
+    },
+    {
+      "name": "Ref_BaseRight",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_BaseRight",
+      "volume_mm3": 1389.7358276786574,
+      "valid": true
+    },
+    {
+      "name": "Ref_BoardReference",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_BoardReference",
+      "volume_mm3": 3815.6715064905957,
+      "valid": true
+    },
+    {
+      "name": "Track_Approx",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Track_Approx",
+      "volume_mm3": 365500.0,
+      "valid": true
+    },
+    {
+      "name": "Wheel_Approx",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Wheel_Approx",
+      "volume_mm3": 57839.86234524172,
+      "valid": true
+    },
+    {
+      "name": "Wheel_Approx001",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Wheel_Approx001",
+      "volume_mm3": 57839.862345241716,
+      "valid": true
+    },
+    {
+      "name": "Track_Approx001",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Track_Approx001",
+      "volume_mm3": 365500.0,
+      "valid": true
+    },
+    {
+      "name": "Wheel_Approx002",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Wheel_Approx002",
+      "volume_mm3": 57839.86234524172,
+      "valid": true
+    },
+    {
+      "name": "Wheel_Approx003",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Wheel_Approx003",
+      "volume_mm3": 57839.862345241716,
+      "valid": true
+    },
+    {
+      "name": "Ref_INA_Mount_v3",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_INA_Mount_v3",
+      "volume_mm3": 4459.804239306628,
+      "valid": true
+    },
+    {
+      "name": "Ref_INA226_v3_envelope",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_INA226_v3_envelope",
+      "volume_mm3": 3341.2469035085123,
+      "valid": true
+    },
+    {
+      "name": "Ref_ArchRail_Left_v4",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_ArchRail_Left_v4",
+      "volume_mm3": 19374.409338473888,
+      "valid": true
+    },
+    {
+      "name": "Ref_ArchRail_Right_v4",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Ref_ArchRail_Right_v4",
+      "volume_mm3": 23668.113961411484,
+      "valid": true
+    },
+    {
+      "name": "Hood_Switch_Holder_v3",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Hood_Switch_Holder_v3",
+      "volume_mm3": 2930.997018101102,
+      "valid": true
+    },
+    {
+      "name": "Hood_Speaker_envelope",
+      "source": "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd",
+      "source_object": "Hood_Speaker_envelope",
+      "volume_mm3": 13567.999999999995,
+      "valid": true
+    },
+    {
+      "name": "Perfboard_60x40",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "Perfboard_60x40",
+      "volume_mm3": 3581.1504440784615,
+      "valid": true
+    },
+    {
+      "name": "Female_GND",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "Female_GND",
+      "volume_mm3": 244.19299999999936,
+      "valid": true
+    },
+    {
+      "name": "Female_5V",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "Female_5V",
+      "volume_mm3": 244.19299999999936,
+      "valid": true
+    },
+    {
+      "name": "Female_SCL",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "Female_SCL",
+      "volume_mm3": 195.35439999999926,
+      "valid": true
+    },
+    {
+      "name": "Female_SDA",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "Female_SDA",
+      "volume_mm3": 195.35439999999988,
+      "valid": true
+    },
+    {
+      "name": "JST_A_Mated_Reference",
+      "source": "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd",
+      "source_object": "JST_A_Mated_Reference",
+      "volume_mm3": 698.7399999999996,
+      "valid": true
+    }
+  ],
+  "route_guides": [
+    {
+      "name": "Route_UART",
+      "nets": [
+        "S3_TO_C6",
+        "C6_TO_S3",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          44.0,
+          30.0,
+          96.0
+        ],
+        [
+          64.0,
+          30.0,
+          96.0
+        ],
+        [
+          67.4,
+          25.5,
+          74.0
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_MotorLeft",
+      "nets": [
+        "LEFT_EN",
+        "LEFT_RPWM",
+        "LEFT_LPWM",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          4.0,
+          78.0,
+          97.0
+        ],
+        [
+          -12.0,
+          93.0,
+          118.0
+        ],
+        [
+          -14.698127676088188,
+          114.75,
+          93.13568183557425
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_MotorRight",
+      "nets": [
+        "RIGHT_REN",
+        "RIGHT_LEN",
+        "RIGHT_RPWM",
+        "RIGHT_LPWM",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          43.0,
+          78.0,
+          99.0
+        ],
+        [
+          92.0,
+          90.0,
+          120.0
+        ],
+        [
+          93.69812767608823,
+          114.75,
+          93.13568183557425
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_I2CBody",
+      "nets": [
+        "I2C_SDA",
+        "I2C_SCL",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          41.5,
+          8.799999999999999,
+          19.5
+        ],
+        [
+          22.0,
+          12.0,
+          44.0
+        ],
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          50.0,
+          25.0,
+          98.0
+        ],
+        [
+          63.849999999999994,
+          38.15,
+          69.25
+        ],
+        [
+          83.6,
+          48.3,
+          74.0
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_AccessoryPower",
+      "nets": [
+        "5V_REGULATED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          39.5,
+          59.0,
+          31.6
+        ],
+        [
+          50.0,
+          85.0,
+          41.0
+        ],
+        [
+          39.5,
+          125.0,
+          30.0
+        ],
+        [
+          39.5,
+          113.0,
+          30.0
+        ],
+        [
+          39.5,
+          113.0,
+          148.0
+        ],
+        [
+          39.5,
+          113.0,
+          201.0
+        ],
+        [
+          17.0,
+          131.0,
+          218.0
+        ],
+        [
+          5.9,
+          131.07,
+          239.58
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_MastI2C",
+      "nets": [
+        "I2C_SDA",
+        "I2C_SCL"
+      ],
+      "points_mm": [
+        [
+          63.849999999999994,
+          38.15,
+          69.25
+        ],
+        [
+          56.0,
+          75.0,
+          92.0
+        ],
+        [
+          39.5,
+          125.0,
+          96.0
+        ],
+        [
+          39.5,
+          113.0,
+          96.0
+        ],
+        [
+          39.5,
+          113.0,
+          148.0
+        ],
+        [
+          39.5,
+          113.0,
+          201.0
+        ],
+        [
+          20.0,
+          129.0,
+          216.0
+        ],
+        [
+          5.9,
+          131.07,
+          239.58
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_Lidar",
+      "nets": [
+        "5V_REGULATED",
+        "GND",
+        "I2C_SDA",
+        "I2C_SCL"
+      ],
+      "points_mm": [
+        [
+          5.9,
+          131.07,
+          239.58
+        ],
+        [
+          17.0,
+          104.0,
+          235.0
+        ],
+        [
+          17.0,
+          83.0,
+          242.0
+        ],
+        [
+          24.5,
+          65.7,
+          247.5
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_CameraPower",
+      "nets": [
+        "5V_REGULATED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          5.9,
+          131.07,
+          239.58
+        ],
+        [
+          23.0,
+          100.0,
+          263.0
+        ],
+        [
+          62.0,
+          83.0,
+          268.0
+        ],
+        [
+          67.49999999999997,
+          60.64607894153548,
+          248.05
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_DisplayPower",
+      "nets": [
+        "5V_REGULATED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          5.9,
+          131.07,
+          239.58
+        ],
+        [
+          18.0,
+          149.0,
+          242.0
+        ],
+        [
+          39.5,
+          143.1,
+          247.5
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_DisplaySPI",
+      "nets": [
+        "TFT_DC",
+        "TFT_MOSI",
+        "TFT_CS",
+        "TFT_SCLK",
+        "3V3_CAM"
+      ],
+      "points_mm": [
+        [
+          67.49999999999997,
+          60.64607894153548,
+          248.05
+        ],
+        [
+          78.0,
+          88.0,
+          270.0
+        ],
+        [
+          78.0,
+          139.0,
+          270.0
+        ],
+        [
+          39.5,
+          143.1,
+          247.5
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_PanServo",
+      "nets": [
+        "PAN_PWM",
+        "5V_REGULATED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          18.0,
+          85.0,
+          110.0
+        ],
+        [
+          35.0,
+          126.0,
+          128.0
+        ],
+        [
+          39.5,
+          113.0,
+          135.0
+        ],
+        [
+          11.0,
+          85.0,
+          154.0
+        ],
+        [
+          4.4982143312658796,
+          77.99821433126594,
+          166.2
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_TiltServo",
+      "nets": [
+        "TILT_PWM",
+        "5V_REGULATED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          21.549999999999997,
+          40.05,
+          78.65
+        ],
+        [
+          20.0,
+          84.0,
+          111.0
+        ],
+        [
+          39.5,
+          125.0,
+          96.0
+        ],
+        [
+          39.5,
+          113.0,
+          96.0
+        ],
+        [
+          39.5,
+          113.0,
+          201.0
+        ],
+        [
+          58.0,
+          128.0,
+          220.0
+        ],
+        [
+          38.2,
+          113.0,
+          253.0
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    },
+    {
+      "name": "Route_DriverPower",
+      "nets": [
+        "VBATT_FUSED",
+        "GND"
+      ],
+      "points_mm": [
+        [
+          -14.698127676088188,
+          114.75,
+          93.13568183557425
+        ],
+        [
+          -12.0,
+          85.0,
+          44.0
+        ],
+        [
+          39.5,
+          90.0,
+          44.0
+        ],
+        [
+          92.0,
+          85.0,
+          44.0
+        ],
+        [
+          93.69812767608823,
+          114.75,
+          93.13568183557425
+        ]
+      ],
+      "status": "Unmeasured concept centerline; ends are module/schematic anchors, not header contacts. Rebuild after editing source paths."
+    }
+  ],
+  "camera_v4_transform": {
+    "rotation_deg": 180,
+    "rotation_axis": [
+      0,
+      0,
+      1
+    ],
+    "rotation_origin": [
+      39.5,
+      113,
+      0
+    ],
+    "translation_mm": [
+      -2.842170943040401e-14,
+      28.499999999999993,
+      31.0
+    ],
+    "verification": "All rounded0.0001mm reference vertices and volume match existing107-solid CAM reference"
+  },
+  "photo_references": {
+    "C6": "Catalog17.8x21, estimated centre67.4/25.5/74",
+    "IMU": "Measured15x26, estimated centre83.6/48.3/74",
+    "qualifications": "Zero-thickness outlines; estimates not cleared for fit; previous combined envelope retained hidden"
+  },
+  "module_count": 27,
+  "terminal_count": 131,
+  "net_count": 40,
+  "freecad_version": [
+    "1",
+    "0",
+    "0",
+    "",
+    "https://code.launchpad.net/~vcs-imports/freecad/trunk",
+    "2026/08/25 11:49:11"
+  ],
+  "native_sha256": "8ba589c205a71bb8b9d5cb3842317ecde16cfeaf81bec8e46be7c0d7d5d7e803",
+  "passed": true
+}

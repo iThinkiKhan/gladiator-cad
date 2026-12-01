@@ -1,0 +1,35 @@
+{
+  "physical_shapes_unchanged": {
+    "Perfboard_60x40": {
+      "valid": true,
+      "volume_mm3": 3581.1504440784615
+    },
+    "Female_GND": {
+      "valid": true,
+      "volume_mm3": 244.19299999999936
+    },
+    "Female_5V": {
+      "valid": true,
+      "volume_mm3": 244.19299999999936
+    },
+    "Female_SCL": {
+      "valid": true,
+      "volume_mm3": 195.35439999999926
+    },
+    "Female_SDA": {
+      "valid": true,
+      "volume_mm3": 195.35439999999988
+    },
+    "JST_A_Mated_Reference": {
+      "valid": true,
+      "volume_mm3": 698.7399999999996
+    }
+  },
+  "files": [
+    "Gladiator_Masthead_PDB_CutDown.FCStd",
+    "Gladiator_Masthead_PDB_BoardOnly.FCStd",
+    "Gladiator_Masthead_PDB_PlugClearance.FCStd"
+  ],
+  "gui_view_data_saved": true,
+  "references": "Grid markers, colors and labels are view aids only; no holder/PCB physical geometry added"
+}

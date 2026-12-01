@@ -1,0 +1,32 @@
+{
+  "scope": "Module-level connectivity reconstruction; no fabrication or electrical safety approval",
+  "checks": {
+    "native_reopens": true,
+    "all_copied_solids_valid": true,
+    "all_logical_terminals_present": true,
+    "all_modules_have_metadata": true,
+    "source_files_unchanged": true,
+    "no_legacy_head_or_placeholder": true,
+    "saved_sources_match_volumes": true,
+    "guide_paths_valid": true
+  },
+  "source_files": {
+    "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd": "61a1a78465c280f2800a404b83dea38f0abb5887e2b181e453c7c603d186473b",
+    "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd": "c8de2fe9b0dfb436746b8ce243103cfc60f7a28640f48503b77e2890381a0d32",
+    "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd": "96c51a6f8dc7ce6326a0b9b91f31256f4bbc41e2eb45a85be5207d8c5303402d",
+    "cad/v2/upper-deck/v4-20261016/Gladiator_UpperDeck_v4.FCStd": "d9f83a4510ecc41fb6c024f846092b7487c9d39508df0519e86e89fe71fc55ae"
+  },
+  "module_count": 24,
+  "terminal_count": 120,
+  "net_count": 49,
+  "freecad_version": [
+    "1",
+    "0",
+    "0",
+    "",
+    "https://code.launchpad.net/~vcs-imports/freecad/trunk",
+    "2026/08/25 11:49:11"
+  ],
+  "native_sha256": "ce18dcf0c87f5034376a13a494b31464016dbae5ff4fd1c9588325fb0aed1f9c",
+  "passed": true
+}

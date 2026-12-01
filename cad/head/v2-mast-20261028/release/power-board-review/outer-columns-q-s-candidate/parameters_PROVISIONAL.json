@@ -1,0 +1,111 @@
+{
+  "status": "User-proposed outer columns / Q-S candidate: GND column3, 5V column12, SCL Q8-Q11, SDA S9-S12. Check rail and receiver intersections; not yet physically accepted.",
+  "board_length_mm": 60.0,
+  "board_height_mm": 40.0,
+  "board_thickness_mm": 1.5,
+  "mounting_pitch_mm": [
+    54.5,
+    36.0
+  ],
+  "mounting_hole_diameter_mm": 2.0,
+  "header_pitch_mm": 2.54,
+  "header_width_mm": 2.54,
+  "header_height_mm": 8.5,
+  "socket_opening_mm": 1.0,
+  "socket_depth_mm": 6.0,
+  "socket_direction": "inward",
+  "socket_direction_status": "Confirmed by Jim 2026-11-06: inward through the frame opening",
+  "mounting_fit_status": "Jim 2026-11-06: on screen frame; revised mounting holes NOT PRINTED YET",
+  "grid_reference": {
+    "rows": "ABCDEFGHIJKLMNOPQRST",
+    "columns": 14,
+    "pitch_mm": 2.54,
+    "first_uv_mm": [
+      5.87,
+      3.49
+    ],
+    "status": "User-proposed pin columns/rows, centered lattice datum nominal; up interpreted toward column12."
+  },
+  "headers": [
+    {
+      "net": "GND",
+      "count": 11,
+      "axis": "horizontal",
+      "first_pin_uv_mm": [
+        5.87,
+        8.57
+      ],
+      "photo_grid_estimate": "PROPOSAL column3, 11 sockets from A; end letter K derived from earlier count"
+    },
+    {
+      "net": "5V",
+      "count": 10,
+      "axis": "horizontal",
+      "first_pin_uv_mm": [
+        5.87,
+        31.43
+      ],
+      "photo_grid_estimate": "PROPOSAL column12, 10 sockets from A; end letter J derived from earlier count"
+    },
+    {
+      "net": "SCL",
+      "count": 4,
+      "axis": "vertical",
+      "first_pin_uv_mm": [
+        46.51,
+        21.27
+      ],
+      "photo_grid_estimate": "PROPOSAL Q8-Q11"
+    },
+    {
+      "net": "SDA",
+      "count": 4,
+      "axis": "vertical",
+      "first_pin_uv_mm": [
+        51.59,
+        23.81
+      ],
+      "photo_grid_estimate": "PROPOSAL S9-S12: up one toward 5V compared with SCL"
+    }
+  ],
+  "incoming_feed": "Jim selected configuration in latest clipboard photo: STRAIGHT JST-XH in the gap beside spaced/staggered four-socket I2C strips; long housing axis along board length. 4-pin to dual 2-pin. Precise center, supplied housing dimensions, split location and pin order unconfirmed.",
+  "holder_labels": "Jim proposes recessed labels on interior faces of next screen holder; placement pending actual header offsets",
+  "plugged_stack_including_pcb_mm": 25.0,
+  "male_plug_envelope": "Jim measured 25 mm INCLUDING 1.5 mm PCB: 23.5 mm inward projection; representative measured stack applied to all rows. Individual female/plug split and widths still nominal.",
+  "service_method": "Jim will unmount PCB from screen holder to plug in connections, then remount; no mounted insertion/finger-access requirement assumed",
+  "physical_fit_report": "User observed earlier 5V and SCL tilt-horn collisions; this latest outer-column / Q-S proposal has not yet been physically confirmed.",
+  "jst_reference": {
+    "type": "Straight/perpendicular direction CONFIRMED by Jim 2026-11-06; B4B-XH-A + XHP-4 is a representative catalog envelope, actual supplied housing dimensions unmeasured",
+    "pitch_mm": 2.5,
+    "mated_height_mm": 9.8,
+    "body_length_mm": 12.4,
+    "body_width_mm": 5.75,
+    "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+    "wire_exit_probe_mm": [
+      8.0,
+      9.4,
+      1.9
+    ],
+    "probe_status": "Assumed 8 mm straight exit space, 4 wires at 2.5 pitch with 1.9 max insulation OD; NOT a measured wire shape or specified bend radius"
+  },
+  "connector_options": [
+    {
+      "id": "A",
+      "center_uv_mm": [
+        43.97,
+        12.08
+      ],
+      "description": "Selected final photo configuration; center estimated from photo, not measured"
+    }
+  ],
+  "provenance": {
+    "user_proposal": "Original layout with 5V moved to12, GND to3, SCL toQ, SDA inS offset one space up. Up interpreted as increasing column toward5V, giving SDA9-12 versus SCL8-11.",
+    "scope": "Latest user-proposed virtual arrangement; original11/10 power counts retained until trimming decided. No holder or horn geometry changed.",
+    "unconfirmed": "Physical candidate fit, nominal centered grid datum, body widths/heights and exact JST center; power end letters versus counted lengths remain one-hole discrepancy."
+  },
+  "review_variant": "outer-columns-q-s-candidate",
+  "show_clearance_mask": true,
+  "layout_title": "Masthead PDB \u2014 latest outer-column proposal\nGND column 3 \u00b7 5V column 12 \u00b7 SCL Q8\u2013Q11 \u00b7 SDA S9\u2013S12",
+  "layout_footer": "Latest user proposal \u2014 existing frame/receiver unchanged \u2022 Red: projected hardware at full plug depth\nOuter columns approach the rails \u2022 Check review.json for bare-header and full-stack overlaps",
+  "stack_title": "Outer-column / Q-S proposal with potential full plug stacks\nCollision-study geometry; not yet accepted or physically validated"
+}

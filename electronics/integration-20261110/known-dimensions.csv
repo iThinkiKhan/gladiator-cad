@@ -1,0 +1,11 @@
+Item,Recorded envelope / dimensions mm,Evidence,Geometry qualification,Still needed
+S3 expander,48 x74; tallest header envelope28.3,Jim September20 correction in components.md,42mm width is explicitly superseded; native envelope uses48,Actual connector/pin contact coordinates
+Body breadboard,"35.5 x46.3; base9.3 high, assembly21.5",measurements/components.md,Combined envelope includes C6/IMU; not individual boards,"Rows, device poses, pin/plug positions"
+BNO breakout,"26 x15; overhang9.5, only5.5 over breadboard",measurements/components.md,Width/length known; thickness and current pose unknown,"Thickness, orientation, body position"
+INA board,"26 x22 x1.6; header7, terminal total14",Jim October1 measurements,Hole locations inferred; exact4terminal labels not traced,"Terminal-to-wire map, loaded supply"
+BTS7960 each,49.5 x51 board; total fin/component depth41,measurements/components.md,Current detailed board/fins references included,Contact/plug positions and actual logic rail
+Mast PDB,60 x40 x1.5; mount54.5 x36; nominal grid2.54,Selected board model; Jim November4/6,"Lattice origin, hole diameters and header bodies partly nominal",As-built socket registration / feed/contact map
+Mated PDB plug stack,25 total including PCB; inward23.5,Jim November6,Existing optional all-port study; no actual port occupancy assumed,"Selected occupied ports, actual plugs/wire bends"
+Main PDB,40 x60 x1.6 PCB reference,Existing native tray model,Bare board reference is not regulator/component envelope,"PDB/buck identity, component heights, terminals"
+ST7789,Native reference62.5 x29 x3.2; earlier user length62,Head release and mast-head dimensions,"0.5mm nominal/reference discrepancy retained, not silently rounded",Exact breakout identity / active window / ratings
+"C6, buck, motors, antenna",No separate currently surveyed XYZ envelopes,Existing records/photos,No guessed solids introduced,"Device identity, placement, dimensions where absent"

@@ -1,0 +1,525 @@
+{
+  "status": "SELECTED BY JIM FOR BOARD BUILD 2026-11-06: 5 GND / 5 5V / 4 SCL / 4 SDA. Final soldered-board physical fit not yet verified.",
+  "parameters": {
+    "status": "SELECTED BY JIM FOR BOARD BUILD 2026-11-06: 5 GND / 5 5V / 4 SCL / 4 SDA. Final soldered-board physical fit not yet verified.",
+    "board_length_mm": 60.0,
+    "board_height_mm": 40.0,
+    "board_thickness_mm": 1.5,
+    "mounting_pitch_mm": [
+      54.5,
+      36.0
+    ],
+    "mounting_hole_diameter_mm": 2.0,
+    "header_pitch_mm": 2.54,
+    "header_width_mm": 2.54,
+    "header_height_mm": 8.5,
+    "socket_opening_mm": 1.0,
+    "socket_depth_mm": 6.0,
+    "socket_direction": "inward",
+    "socket_direction_status": "Confirmed by Jim 2026-11-06: inward through the frame opening",
+    "mounting_fit_status": "Jim 2026-11-06: on screen frame; revised mounting holes NOT PRINTED YET",
+    "grid_reference": {
+      "rows": "ABCDEFGHIJKLMNOPQRST",
+      "columns": 14,
+      "pitch_mm": 2.54,
+      "first_uv_mm": [
+        5.87,
+        3.49
+      ],
+      "status": "Selected pin ranges accepted by Jim; nominal 2.54 pitch and centered lattice origin remain model assumptions for physical comparison."
+    },
+    "headers": [
+      {
+        "net": "GND",
+        "count": 5,
+        "axis": "horizontal",
+        "first_pin_uv_mm": [
+          8.41,
+          11.11
+        ],
+        "photo_grid_estimate": "SELECTED B4-F4, cut to 5; not yet assembled"
+      },
+      {
+        "net": "5V",
+        "count": 5,
+        "axis": "horizontal",
+        "first_pin_uv_mm": [
+          8.41,
+          28.89
+        ],
+        "photo_grid_estimate": "SELECTED B11-F11, cut to 5; not yet assembled"
+      },
+      {
+        "net": "SCL",
+        "count": 4,
+        "axis": "horizontal",
+        "first_pin_uv_mm": [
+          38.89,
+          26.35
+        ],
+        "photo_grid_estimate": "SELECTED N10-Q10, rotate signal strip along board length"
+      },
+      {
+        "net": "SDA",
+        "count": 4,
+        "axis": "vertical",
+        "first_pin_uv_mm": [
+          51.59,
+          21.27
+        ],
+        "photo_grid_estimate": "S8-S11 retained"
+      }
+    ],
+    "incoming_feed": "Straight JST-XH retained in selected right-hand gap, estimated center u43.97,v12.08. Four-pin to dual two-pin plan; exact housing dimensions, pin order, split location and wire route remain to finalize.",
+    "holder_labels": "Jim proposes recessed labels on interior faces of next screen holder; placement pending actual header offsets",
+    "plugged_stack_including_pcb_mm": 25.0,
+    "male_plug_envelope": "Jim measured 25 mm INCLUDING 1.5 mm PCB: 23.5 mm inward projection; representative measured stack applied to all rows. Individual female/plug split and widths still nominal.",
+    "service_method": "Jim will unmount PCB from screen holder to plug in connections, then remount; no mounted insertion/finger-access requirement assumed",
+    "physical_fit_report": "Jim has done the best unsoldered physical fit testing he can and selected the cut-down plan. Next step is board assembly; final assembled clearances are not yet confirmed.",
+    "jst_reference": {
+      "type": "Straight/perpendicular direction CONFIRMED by Jim 2026-11-06; B4B-XH-A + XHP-4 is a representative catalog envelope, actual supplied housing dimensions unmeasured",
+      "pitch_mm": 2.5,
+      "mated_height_mm": 9.8,
+      "body_length_mm": 12.4,
+      "body_width_mm": 5.75,
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "wire_exit_probe_mm": [
+        8.0,
+        9.4,
+        1.9
+      ],
+      "probe_status": "Assumed 8 mm straight exit space, 4 wires at 2.5 pitch with 1.9 max insulation OD; NOT a measured wire shape or specified bend radius"
+    },
+    "connector_options": [
+      {
+        "id": "A",
+        "center_uv_mm": [
+          43.97,
+          12.08
+        ],
+        "description": "Selected final photo configuration; center estimated from photo, not measured"
+      }
+    ],
+    "provenance": {
+      "selection_20261106": "Jim accepted cut-down layout as best bet, will build board and follow the plan; asks for native FreeCAD to compare model with physical board.",
+      "selected_pin_ranges": "GND B4-F4 (5); 5V B11-F11 (5); SCL N10-Q10 (4, turned along board length); SDA S8-S11 (4). Previous 11/10 and outer-column variants superseded.",
+      "inherited_from_release": "60x40 board pose and 54.5x36 mount pitch inherited; PCB1.5 and total plugged stack25 measured. Existing frame/receiver geometry untouched.",
+      "unconfirmed": "Soldered-board fit, actual socket widths/individual heights, centered grid datum, exact JST center/housing dimensions, solder joints, wires/service slack and full travel still require comparison."
+    },
+    "show_clearance_mask": true,
+    "layout_title": "Selected masthead power + I2C board\n5 GND / 5 5V / 4 SCL / 4 SDA \u2014 board assembly next",
+    "layout_footer": "Selected: GND B4-F4 / 5V B11-F11 / SCL N10-Q10 / SDA S8-S11\nPCB1.5 mm / total plugged stack25 mm measured; red marks projected hardware at that depth",
+    "stack_title": "Selected cut-down board: potential full 25 mm plug stacks\nNominal CAD clearance checked; soldered-board fit remains to be verified",
+    "selected_for_build": true
+  },
+  "source_assembly_sha256": "70fe2dab08bcf482cf79232ffc8b2425af9b915b8697a908305531f08142c885",
+  "mount_holes_board_uv_mm": [
+    [
+      2.75,
+      2.0
+    ],
+    [
+      2.75,
+      38.0
+    ],
+    [
+      57.25,
+      2.0
+    ],
+    [
+      57.25,
+      38.0
+    ]
+  ],
+  "socket_centers": [
+    {
+      "net": "GND",
+      "socket": 1,
+      "uv_mm": [
+        8.41,
+        11.11
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 2,
+      "uv_mm": [
+        10.95,
+        11.11
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 3,
+      "uv_mm": [
+        13.49,
+        11.11
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 4,
+      "uv_mm": [
+        16.03,
+        11.11
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 5,
+      "uv_mm": [
+        18.57,
+        11.11
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 1,
+      "uv_mm": [
+        8.41,
+        28.89
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 2,
+      "uv_mm": [
+        10.95,
+        28.89
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 3,
+      "uv_mm": [
+        13.49,
+        28.89
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 4,
+      "uv_mm": [
+        16.03,
+        28.89
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 5,
+      "uv_mm": [
+        18.57,
+        28.89
+      ]
+    },
+    {
+      "net": "SCL",
+      "socket": 1,
+      "uv_mm": [
+        38.89,
+        26.35
+      ]
+    },
+    {
+      "net": "SCL",
+      "socket": 2,
+      "uv_mm": [
+        41.43,
+        26.35
+      ]
+    },
+    {
+      "net": "SCL",
+      "socket": 3,
+      "uv_mm": [
+        43.97,
+        26.35
+      ]
+    },
+    {
+      "net": "SCL",
+      "socket": 4,
+      "uv_mm": [
+        46.51,
+        26.35
+      ]
+    },
+    {
+      "net": "SDA",
+      "socket": 1,
+      "uv_mm": [
+        51.59,
+        21.27
+      ]
+    },
+    {
+      "net": "SDA",
+      "socket": 2,
+      "uv_mm": [
+        51.59,
+        23.81
+      ]
+    },
+    {
+      "net": "SDA",
+      "socket": 3,
+      "uv_mm": [
+        51.59,
+        26.35
+      ]
+    },
+    {
+      "net": "SDA",
+      "socket": 4,
+      "uv_mm": [
+        51.59,
+        28.89
+      ]
+    }
+  ],
+  "valid_solids": {
+    "Perfboard_60x40": {
+      "valid": true,
+      "solids": 1
+    },
+    "Female_GND": {
+      "valid": true,
+      "solids": 1
+    },
+    "Female_5V": {
+      "valid": true,
+      "solids": 1
+    },
+    "Female_SCL": {
+      "valid": true,
+      "solids": 1
+    },
+    "Female_SDA": {
+      "valid": true,
+      "solids": 1
+    }
+  },
+  "nominal_header_body_overlaps_at_zero_tilt": [],
+  "plugged_envelope_overlaps_at_zero_tilt": [],
+  "jst_options": [
+    {
+      "id": "A",
+      "center_uv_mm": [
+        43.97,
+        12.08
+      ],
+      "body_context_overlaps": [],
+      "body_row_overlaps": [],
+      "wire_exit_probe_context_overlaps": []
+    }
+  ],
+  "per_socket_full_stack_checks": [
+    {
+      "net": "GND",
+      "socket": 1,
+      "uv_mm": [
+        8.41,
+        11.11
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "GND",
+      "socket": 2,
+      "uv_mm": [
+        10.95,
+        11.11
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "GND",
+      "socket": 3,
+      "uv_mm": [
+        13.49,
+        11.11
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "GND",
+      "socket": 4,
+      "uv_mm": [
+        16.03,
+        11.11
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "GND",
+      "socket": 5,
+      "uv_mm": [
+        18.57,
+        11.11
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "5V",
+      "socket": 1,
+      "uv_mm": [
+        8.41,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "5V",
+      "socket": 2,
+      "uv_mm": [
+        10.95,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "5V",
+      "socket": 3,
+      "uv_mm": [
+        13.49,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "5V",
+      "socket": 4,
+      "uv_mm": [
+        16.03,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "5V",
+      "socket": 5,
+      "uv_mm": [
+        18.57,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SCL",
+      "socket": 1,
+      "uv_mm": [
+        38.89,
+        26.35
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SCL",
+      "socket": 2,
+      "uv_mm": [
+        41.43,
+        26.35
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SCL",
+      "socket": 3,
+      "uv_mm": [
+        43.97,
+        26.35
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SCL",
+      "socket": 4,
+      "uv_mm": [
+        46.51,
+        26.35
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SDA",
+      "socket": 1,
+      "uv_mm": [
+        51.59,
+        21.27
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SDA",
+      "socket": 2,
+      "uv_mm": [
+        51.59,
+        23.81
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SDA",
+      "socket": 3,
+      "uv_mm": [
+        51.59,
+        26.35
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    },
+    {
+      "net": "SDA",
+      "socket": 4,
+      "uv_mm": [
+        51.59,
+        28.89
+      ],
+      "full_stack_static_overlaps": [],
+      "pan_sample_row_envelope_clear": true
+    }
+  ],
+  "motion_sample": {
+    "tilt_deg": [
+      -38,
+      34,
+      2
+    ],
+    "against": [
+      "Tilt_Yoke",
+      "SG90_Tilt_Reference",
+      "Tilt_Pivot_Bolt",
+      "Pan_Raised_Pedestal",
+      "Pan_Rotor",
+      "Pan_Retainer"
+    ],
+    "overlaps": [],
+    "scope": "New envelopes only against pan-level parts; canonical frame and robot geometry unchanged. No full robot/pan/harness sweep."
+  },
+  "plugged_projection_from_inner_pcb_mm": 23.5,
+  "limitations": [
+    "Header counts and pin assignments are defined in parameters: distinguish confirmed photo data from proposed candidates. Centered grid datum, widths and individual socket height nominal; total plugged stack and PCB thickness measured",
+    "All-ports plug study is optional potential occupancy, NOT actual installed wiring; reported overlap depends on endpoint/grid datum and receiver reference accuracy",
+    "No solder tails, joints, full cables, strain relief or screw heads modelled",
+    "Straight/perpendicular JST-XH confirmed; catalog housing dimensions remain representative; wire exit probe is assumed space, not a measured harness or bend-radius specification",
+    "Sampled clearance only, not a full robot/pan/harness sweep or physical motion validation",
+    "Revised hole holder not yet printed; configuration acceptance is recorded in parameters, exact inlet center remains estimated",
+    "This is a reference model, not a printable part or PCB fabrication file"
+  ]
+}

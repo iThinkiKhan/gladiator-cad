@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": {
+    "source_files_unchanged": true,
+    "all_geometry_valid": true,
+    "no_geometry_errors": true,
+    "wire_nets_match_ports": true,
+    "stock_lengths_include_connectors": true
+  },
+  "sources": {
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/source-evidence/BASELINE_20261111.FCStd": "8ba589c205a71bb8b9d5cb3842317ecde16cfeaf81bec8e46be7c0d7d5d7e803",
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/source-evidence/FITTED_HEAD_RELEASE_20261123.FCStd": "e0ab03868ab0799ea309f04fe279ad3dd84b025a3177d95b2982e98f1040af9c"
+  },
+  "notes": [
+    "Design geometry uses study OD/connector dimensions and planning anchor coordinates where physical surveys are absent.",
+    "Source-recorded electrical endpoints and proposed branch/contact allocations remain separate evidence."
+  ],
+  "mechanical_interface_count": 169,
+  "reviewed_interface_count": 58,
+  "module_count": 31,
+  "canonical_port_count": 131,
+  "total_port_count": 160,
+  "connection_count": 120,
+  "conductor_count": 97,
+  "logical_equivalence_count": 23,
+  "geometry_fallbacks": [],
+  "native_sha256": "df8d91169b59ed697c85904ebc2e85379522bdc6a85919590b3201be06191048"
+}

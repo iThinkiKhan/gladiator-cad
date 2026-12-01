@@ -1,0 +1,53 @@
+{
+  "verified_on": "2026-11-06",
+  "selection_status": "Selected for board build; finished-board physical fit pending",
+  "native_files": {
+    "Gladiator_Masthead_PDB_CutDown.FCStd": {
+      "native_reopened": true,
+      "saved_gui_data": true,
+      "physical_shapes_match_checked_candidate": true,
+      "net_counts": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "annotations_and_reference_grid": true
+    },
+    "Gladiator_Masthead_PDB_BoardOnly.FCStd": {
+      "native_reopened": true,
+      "saved_gui_data": true,
+      "physical_shapes_match_checked_candidate": true,
+      "net_counts": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "annotations_and_reference_grid": true
+    },
+    "Gladiator_Masthead_PDB_PlugClearance.FCStd": {
+      "native_reopened": true,
+      "saved_gui_data": true,
+      "physical_shapes_match_checked_candidate": true,
+      "net_counts": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "annotations_and_reference_grid": true
+    }
+  },
+  "primary_step_valid": true,
+  "all18_nominal_plug_stacks_clear_checked_geometry": true,
+  "sampled_tilt_deg": [
+    -38,
+    34,
+    2
+  ],
+  "scope": "Checked pan-level hardware only; full robot/pan/flexible wires not certified",
+  "source_assembly_sha256": "70fe2dab08bcf482cf79232ffc8b2425af9b915b8697a908305531f08142c885",
+  "generator_sha256": "1679bbc205b4cc587b5e0c4644db5a34c0c2451546c3932018842ec6130e0c7a",
+  "gui_preparation_sha256": "767e4ad47191a68cf3ab20d6ffaf6c2a8b1cb6c86905d9bd948d41a1a1fef58a"
+}

@@ -1,0 +1,5118 @@
+{
+  "schema_version": 1,
+  "scope": "Editable design snapshot; proposed physical routes/contact allocations are not as-built verification",
+  "assemblies": {
+    "Mechanical": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Frame_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Mast_Fixed": {
+      "placement_base": [
+        39.5,
+        113.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Pan_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        177.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Tilt_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        70.5
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Rail_Left_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Rail_Right_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Upper_Deck_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Lower_Deck_Assembly": {
+      "placement_base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Head_Rear_PassThrough": {
+      "placement_base": [
+        0.0,
+        22.0,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "components": {
+    "Component_U1": {
+      "reference": "U1",
+      "placement_base": [
+        21.549999999999997,
+        40.05,
+        78.65
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U2": {
+      "reference": "U2",
+      "placement_base": [
+        67.4,
+        25.5,
+        74.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U3": {
+      "reference": "U3",
+      "placement_base": [
+        -14.698127676088177,
+        114.75,
+        93.13568183557422
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U4": {
+      "reference": "U4",
+      "placement_base": [
+        93.69812767608818,
+        114.75,
+        93.13568183557422
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_M1": {
+      "reference": "M1",
+      "placement_base": [
+        -15.0,
+        110.0,
+        -18.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_M2": {
+      "reference": "M2",
+      "placement_base": [
+        94.0,
+        10.0,
+        -18.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U5": {
+      "reference": "U5",
+      "placement_base": [
+        41.5,
+        8.799999999999999,
+        19.5
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U6": {
+      "reference": "U6",
+      "placement_base": [
+        83.6,
+        48.3,
+        74.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U7": {
+      "reference": "U7",
+      "placement_base": [
+        -15.0,
+        -47.3,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U8": {
+      "reference": "U8",
+      "placement_base": [
+        28.0,
+        -52.35392105846452,
+        0.5500000000000114
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_DS1": {
+      "reference": "DS1",
+      "placement_base": [
+        0.0,
+        30.099999999999994,
+        0.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_M3": {
+      "reference": "M3",
+      "placement_base": [
+        -35.0017856687341,
+        -35.00178566873409,
+        166.2
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_M4": {
+      "reference": "M4",
+      "placement_base": [
+        -1.2999999999999972,
+        0.0,
+        5.5
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J1": {
+      "reference": "J1",
+      "placement_base": [
+        -33.6,
+        18.069999999999993,
+        -7.9199999999999875
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J2": {
+      "reference": "J2",
+      "placement_base": [
+        -34.25,
+        -12.409999999999997,
+        -8.889999999999986
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J3": {
+      "reference": "J3",
+      "placement_base": [
+        -34.25,
+        -12.409999999999997,
+        8.889999999999986
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J4": {
+      "reference": "J4",
+      "placement_base": [
+        -34.25,
+        16.80000000000001,
+        6.349999999999966
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J5": {
+      "reference": "J5",
+      "placement_base": [
+        -34.25,
+        25.689999999999998,
+        5.0800000000000125
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J6": {
+      "reference": "J6",
+      "placement_base": [
+        39.5,
+        59.0,
+        31.6
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_BT1": {
+      "reference": "BT1",
+      "placement_base": [
+        39.5,
+        58.75,
+        11.75
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_SW1": {
+      "reference": "SW1",
+      "placement_base": [
+        71.0,
+        -22.0,
+        39.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_LS1": {
+      "reference": "LS1",
+      "placement_base": [
+        67.0,
+        -5.0,
+        98.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U9": {
+      "reference": "U9",
+      "placement_base": [
+        103.0,
+        65.0,
+        82.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_AE1": {
+      "reference": "AE1",
+      "placement_base": [
+        43.0,
+        25.0,
+        98.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_U10": {
+      "reference": "U10",
+      "placement_base": [
+        39.5,
+        60.0,
+        38.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_F1": {
+      "reference": "F1",
+      "placement_base": [
+        67.0,
+        8.0,
+        24.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_J7": {
+      "reference": "J7",
+      "placement_base": [
+        45.0,
+        18.0,
+        31.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_PWR5": {
+      "reference": "PWR5",
+      "placement_base": [
+        60.0,
+        70.0,
+        38.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_BB_SDA": {
+      "reference": "BB_SDA",
+      "placement_base": [
+        50.0,
+        38.81,
+        74.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_BB_SCL": {
+      "reference": "BB_SCL",
+      "placement_base": [
+        50.0,
+        51.51,
+        74.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Component_RETURN": {
+      "reference": "RETURN",
+      "placement_base": [
+        21.0,
+        70.0,
+        38.0
+      ],
+      "rotation_quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "ports": {
+    "Port_U1_GPIO2": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        24.0,
+        5.0
+      ],
+      "net": "LEFT_EN",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO42": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        18.92,
+        5.0
+      ],
+      "net": "LEFT_RPWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO41": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        13.84,
+        5.0
+      ],
+      "net": "LEFT_LPWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO16": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        8.76,
+        5.0
+      ],
+      "net": "RIGHT_REN",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO11": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        3.6799999999999997,
+        5.0
+      ],
+      "net": "RIGHT_LEN",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO17": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        -1.3999999999999986,
+        5.0
+      ],
+      "net": "RIGHT_RPWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO12": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        -6.48,
+        5.0
+      ],
+      "net": "RIGHT_LPWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO8": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        -11.560000000000002,
+        5.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO9": {
+      "component": "Component_U1",
+      "offset": [
+        -25.5,
+        -16.64,
+        5.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO4_TX": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        24.0,
+        5.0
+      ],
+      "net": "S3_TO_C6",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO5_RX": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        18.92,
+        5.0
+      ],
+      "net": "C6_TO_S3",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO10": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        13.84,
+        5.0
+      ],
+      "net": "PAN_PWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO13": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        8.76,
+        5.0
+      ],
+      "net": "TILT_PWM",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GND": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        3.6799999999999997,
+        5.0
+      ],
+      "net": "GND",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_3V3": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        -1.3999999999999986,
+        5.0
+      ],
+      "net": "3V3_S3",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_SUPPLY": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        -6.48,
+        5.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U1_GPIO7_BENCH": {
+      "component": "Component_U1",
+      "offset": [
+        25.5,
+        -11.560000000000002,
+        5.0
+      ],
+      "net": "OPEN_BENCH_JUMPER",
+      "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U2_GPIO17_RX": {
+      "component": "Component_U2",
+      "offset": [
+        -10.2,
+        7.62,
+        0.0
+      ],
+      "net": "S3_TO_C6",
+      "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U2_GPIO16_TX": {
+      "component": "Component_U2",
+      "offset": [
+        -10.2,
+        5.08,
+        0.0
+      ],
+      "net": "C6_TO_S3",
+      "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U2_GND": {
+      "component": "Component_U2",
+      "offset": [
+        -10.2,
+        2.54,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U2_SUPPLY": {
+      "component": "Component_U2",
+      "offset": [
+        -10.2,
+        0.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U2_RF_UFL": {
+      "component": "Component_U2",
+      "offset": [
+        -10.2,
+        -2.54,
+        0.0
+      ],
+      "net": "RF_C6",
+      "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_R_EN": {
+      "component": "Component_U3",
+      "offset": [
+        -11.43,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_EN",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_L_EN": {
+      "component": "Component_U3",
+      "offset": [
+        -8.89,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_EN",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_RPWM": {
+      "component": "Component_U3",
+      "offset": [
+        -6.35,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_RPWM",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_LPWM": {
+      "component": "Component_U3",
+      "offset": [
+        -3.81,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_LPWM",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_GND": {
+      "component": "Component_U3",
+      "offset": [
+        -1.27,
+        -28.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_B_MINUS": {
+      "component": "Component_U3",
+      "offset": [
+        1.27,
+        -28.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_B_PLUS": {
+      "component": "Component_U3",
+      "offset": [
+        3.81,
+        -28.0,
+        0.0
+      ],
+      "net": "VBATT_FUSED",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_VCC": {
+      "component": "Component_U3",
+      "offset": [
+        6.35,
+        -28.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_M_PLUS": {
+      "component": "Component_U3",
+      "offset": [
+        8.89,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_M_A",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U3_M_MINUS": {
+      "component": "Component_U3",
+      "offset": [
+        11.43,
+        -28.0,
+        0.0
+      ],
+      "net": "LEFT_M_B",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_R_EN": {
+      "component": "Component_U4",
+      "offset": [
+        -11.43,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_REN",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_L_EN": {
+      "component": "Component_U4",
+      "offset": [
+        -8.89,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_LEN",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_RPWM": {
+      "component": "Component_U4",
+      "offset": [
+        -6.35,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_RPWM",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_LPWM": {
+      "component": "Component_U4",
+      "offset": [
+        -3.81,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_LPWM",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_GND": {
+      "component": "Component_U4",
+      "offset": [
+        -1.27,
+        -28.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_B_MINUS": {
+      "component": "Component_U4",
+      "offset": [
+        1.27,
+        -28.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_B_PLUS": {
+      "component": "Component_U4",
+      "offset": [
+        3.81,
+        -28.0,
+        0.0
+      ],
+      "net": "VBATT_FUSED",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_VCC": {
+      "component": "Component_U4",
+      "offset": [
+        6.35,
+        -28.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_M_PLUS": {
+      "component": "Component_U4",
+      "offset": [
+        8.89,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_M_A",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U4_M_MINUS": {
+      "component": "Component_U4",
+      "offset": [
+        11.43,
+        -28.0,
+        0.0
+      ],
+      "net": "RIGHT_M_B",
+      "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M1_LEAD_A": {
+      "component": "Component_M1",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "LEFT_M_A",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M1_LEAD_B": {
+      "component": "Component_M1",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "LEFT_M_B",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M2_LEAD_A": {
+      "component": "Component_M2",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "RIGHT_M_A",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M2_LEAD_B": {
+      "component": "Component_M2",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "RIGHT_M_B",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_SDA": {
+      "component": "Component_U5",
+      "offset": [
+        -11.549999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_SCL": {
+      "component": "Component_U5",
+      "offset": [
+        -8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_GND": {
+      "component": "Component_U5",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_VCC": {
+      "component": "Component_U5",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_SHUNT_IN": {
+      "component": "Component_U5",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_SWITCHED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_SHUNT_OUT": {
+      "component": "Component_U5",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_MONITORED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_BUS_SENSE": {
+      "component": "Component_U5",
+      "offset": [
+        8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U5_SENSE_RETURN": {
+      "component": "Component_U5",
+      "offset": [
+        11.549999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U6_SDA": {
+      "component": "Component_U6",
+      "offset": [
+        -9.0,
+        4.0,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U6_SCL": {
+      "component": "Component_U6",
+      "offset": [
+        -9.0,
+        1.46,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U6_GND": {
+      "component": "Component_U6",
+      "offset": [
+        -9.0,
+        -1.08,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U6_VCC": {
+      "component": "Component_U6",
+      "offset": [
+        -9.0,
+        -3.62,
+        0.0
+      ],
+      "net": "3V3_S3",
+      "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U7_SDA_DT": {
+      "component": "Component_U7",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U7_SCL_CR": {
+      "component": "Component_U7",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U7_GND": {
+      "component": "Component_U7",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U7_VIN": {
+      "component": "Component_U7",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_GPIO2_DC": {
+      "component": "Component_U8",
+      "offset": [
+        -9.899999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_DC",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_GPIO13_MOSI": {
+      "component": "Component_U8",
+      "offset": [
+        -6.6,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_MOSI",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_GPIO15_CS": {
+      "component": "Component_U8",
+      "offset": [
+        -3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_CS",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_GPIO14_SCLK": {
+      "component": "Component_U8",
+      "offset": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_SCLK",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_3V3": {
+      "component": "Component_U8",
+      "offset": [
+        3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "3V3_CAM",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_5V": {
+      "component": "Component_U8",
+      "offset": [
+        6.6,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U8_GND": {
+      "component": "Component_U8",
+      "offset": [
+        9.899999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_DC": {
+      "component": "Component_DS1",
+      "offset": [
+        -11.549999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_DC",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_SDA_MOSI": {
+      "component": "Component_DS1",
+      "offset": [
+        -8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_MOSI",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_CS": {
+      "component": "Component_DS1",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_CS",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_SCL_SCLK": {
+      "component": "Component_DS1",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "TFT_SCLK",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_RES": {
+      "component": "Component_DS1",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "3V3_CAM",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_VCC": {
+      "component": "Component_DS1",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_BLK": {
+      "component": "Component_DS1",
+      "offset": [
+        8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_DS1_GND": {
+      "component": "Component_DS1",
+      "offset": [
+        11.549999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M3_PWM": {
+      "component": "Component_M3",
+      "offset": [
+        -3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "PAN_PWM",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M3_GND": {
+      "component": "Component_M3",
+      "offset": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M3_VPLUS": {
+      "component": "Component_M3",
+      "offset": [
+        3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M4_PWM": {
+      "component": "Component_M4",
+      "offset": [
+        -3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "TILT_PWM",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M4_GND": {
+      "component": "Component_M4",
+      "offset": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_M4_VPLUS": {
+      "component": "Component_M4",
+      "offset": [
+        3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J1_V1": {
+      "component": "Component_J1",
+      "offset": [
+        0.0,
+        -3.75,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J1_V2": {
+      "component": "Component_J1",
+      "offset": [
+        0.0,
+        -1.25,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J1_V3": {
+      "component": "Component_J1",
+      "offset": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J1_V4": {
+      "component": "Component_J1",
+      "offset": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J2_B4": {
+      "component": "Component_J2",
+      "offset": [
+        4.75,
+        -5.079999999999998,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J2_C4": {
+      "component": "Component_J2",
+      "offset": [
+        4.75,
+        -2.539999999999992,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J2_D4": {
+      "component": "Component_J2",
+      "offset": [
+        4.75,
+        0.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J2_E4": {
+      "component": "Component_J2",
+      "offset": [
+        4.75,
+        2.5400000000000063,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J2_F4": {
+      "component": "Component_J2",
+      "offset": [
+        4.75,
+        5.079999999999998,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J3_B11": {
+      "component": "Component_J3",
+      "offset": [
+        4.75,
+        -5.079999999999998,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J3_C11": {
+      "component": "Component_J3",
+      "offset": [
+        4.75,
+        -2.539999999999992,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J3_D11": {
+      "component": "Component_J3",
+      "offset": [
+        4.75,
+        0.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J3_E11": {
+      "component": "Component_J3",
+      "offset": [
+        4.75,
+        2.5400000000000063,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J3_F11": {
+      "component": "Component_J3",
+      "offset": [
+        4.75,
+        5.079999999999998,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J4_N10": {
+      "component": "Component_J4",
+      "offset": [
+        4.75,
+        -3.8100000000000165,
+        2.842170943040401e-14
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J4_O10": {
+      "component": "Component_J4",
+      "offset": [
+        4.75,
+        -1.2700000000000102,
+        2.842170943040401e-14
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J4_P10": {
+      "component": "Component_J4",
+      "offset": [
+        4.75,
+        1.2699999999999818,
+        2.842170943040401e-14
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J4_Q10": {
+      "component": "Component_J4",
+      "offset": [
+        4.75,
+        3.809999999999974,
+        2.842170943040401e-14
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J5_S8": {
+      "component": "Component_J5",
+      "offset": [
+        4.75,
+        0.0,
+        -3.8100000000000023
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J5_S9": {
+      "component": "Component_J5",
+      "offset": [
+        4.75,
+        0.0,
+        -1.2700000000000102
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J5_S10": {
+      "component": "Component_J5",
+      "offset": [
+        4.75,
+        0.0,
+        1.2700000000000102
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J5_S11": {
+      "component": "Component_J5",
+      "offset": [
+        4.75,
+        0.0,
+        3.809999999999974
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_INPUT": {
+      "component": "Component_J6",
+      "offset": [
+        -8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_FUSED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_DRIVER_FEED": {
+      "component": "Component_J6",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_FUSED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_BUCK_FEED_TAP_TBD": {
+      "component": "Component_J6",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_BUCK_TAP_TBD",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_REGULATED_5V": {
+      "component": "Component_J6",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_SERVO_5V": {
+      "component": "Component_J6",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J6_GND": {
+      "component": "Component_J6",
+      "offset": [
+        8.25,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BT1_PLUS": {
+      "component": "Component_BT1",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_RAW",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BT1_MINUS": {
+      "component": "Component_BT1",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_SW1_FUNCTIONAL_IN": {
+      "component": "Component_SW1",
+      "offset": [
+        -3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_RAW",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_SW1_FUNCTIONAL_OUT": {
+      "component": "Component_SW1",
+      "offset": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_SWITCHED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_SW1_UNUSED_CONTACT_TBD": {
+      "component": "Component_SW1",
+      "offset": [
+        3.3,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_SWITCH_UNUSED_CONTACT",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_LS1_LEAD_A": {
+      "component": "Component_LS1",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_AUDIO_A",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_LS1_LEAD_B": {
+      "component": "Component_LS1",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_AUDIO_B",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U9_SDA_DT": {
+      "component": "Component_U9",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_RADAR_SDA",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U9_SCL_CR": {
+      "component": "Component_U9",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_RADAR_SCL",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U9_VCC": {
+      "component": "Component_U9",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_RADAR_VCC",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U9_GND": {
+      "component": "Component_U9",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "OPEN_RADAR_GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_AE1_RF": {
+      "component": "Component_AE1",
+      "offset": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "net": "RF_C6",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U10_VIN_PLUS": {
+      "component": "Component_U10",
+      "offset": [
+        -4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_BUCK_TAP_TBD",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U10_VIN_RETURN": {
+      "component": "Component_U10",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U10_VOUT_5V": {
+      "component": "Component_U10",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_U10_VOUT_RETURN": {
+      "component": "Component_U10",
+      "offset": [
+        4.949999999999999,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_F1_IN": {
+      "component": "Component_F1",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_MONITORED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_F1_OUT": {
+      "component": "Component_F1",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_FUSED",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J7_VBATT": {
+      "component": "Component_J7",
+      "offset": [
+        -1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_J7_GND": {
+      "component": "Component_J7",
+      "offset": [
+        1.65,
+        -3.0,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "Unsurveyed functional port layout anchor",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_U1": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        -9.899999999999999,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_U2": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        -6.6,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_U3": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        -3.3,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_U4": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_U5": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        3.3,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_M3": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        6.6,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_PWR5_M4": {
+      "component": "Component_PWR5",
+      "offset": [
+        0.0,
+        9.899999999999999,
+        0.0
+      ],
+      "net": "5V_REGULATED",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SDA_ROW1": {
+      "component": "Component_BB_SDA",
+      "offset": [
+        0.0,
+        -3.81,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SDA_ROW2": {
+      "component": "Component_BB_SDA",
+      "offset": [
+        0.0,
+        -1.27,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SDA_ROW3": {
+      "component": "Component_BB_SDA",
+      "offset": [
+        0.0,
+        1.27,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SDA_ROW4": {
+      "component": "Component_BB_SDA",
+      "offset": [
+        0.0,
+        3.81,
+        0.0
+      ],
+      "net": "I2C_SDA",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SCL_ROW1": {
+      "component": "Component_BB_SCL",
+      "offset": [
+        0.0,
+        -3.81,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SCL_ROW2": {
+      "component": "Component_BB_SCL",
+      "offset": [
+        0.0,
+        -1.27,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SCL_ROW3": {
+      "component": "Component_BB_SCL",
+      "offset": [
+        0.0,
+        1.27,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_BB_SCL_ROW4": {
+      "component": "Component_BB_SCL",
+      "offset": [
+        0.0,
+        3.81,
+        0.0
+      ],
+      "net": "I2C_SCL",
+      "coordinate_status": "PROPOSED body bus row anchor; nominal2.54mm grid, actual row/hole IDs unknown",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_BT1_MINUS": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -21.45,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U10_VIN_RETURN": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -18.15,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U10_VOUT_RETURN": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -14.85,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U1_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -11.549999999999999,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U2_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -8.25,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U3_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -4.949999999999999,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U3_B_MINUS": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        -1.65,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U4_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U4_B_MINUS": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        4.949999999999999,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U5_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        8.25,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_U6_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        11.549999999999999,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_J7_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        14.85,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_M3_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        18.15,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    },
+    "Port_RETURN_M4_GND": {
+      "component": "Component_RETURN",
+      "offset": [
+        0.0,
+        21.45,
+        0.0
+      ],
+      "net": "GND",
+      "coordinate_status": "PROPOSED separate distribution outlet; no actual header/hole number assigned",
+      "physical_contact": "UNASSIGNED - actual header/socket/hole not traced",
+      "contact_verified": false
+    }
+  },
+  "wires": {
+    "W001": {
+      "Net": "S3_TO_C6",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO4_TX",
+      "to_port": "Port_U2_GPIO17_RX",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W002": {
+      "Net": "C6_TO_S3",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO5_RX",
+      "to_port": "Port_U2_GPIO16_TX",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W003": {
+      "Net": "LEFT_RPWM",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO42",
+      "to_port": "Port_U3_RPWM",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W004": {
+      "Net": "LEFT_LPWM",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO41",
+      "to_port": "Port_U3_LPWM",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W005": {
+      "Net": "RIGHT_REN",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO16",
+      "to_port": "Port_U4_R_EN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W006": {
+      "Net": "RIGHT_LEN",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO11",
+      "to_port": "Port_U4_L_EN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W007": {
+      "Net": "RIGHT_RPWM",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO17",
+      "to_port": "Port_U4_RPWM",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W008": {
+      "Net": "RIGHT_LPWM",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO12",
+      "to_port": "Port_U4_LPWM",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W009": {
+      "Net": "TFT_DC",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U8_GPIO2_DC",
+      "to_port": "Port_DS1_DC",
+      "waypoints": [
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": "Head_Rear_PassThrough"
+    },
+    "W010": {
+      "Net": "TFT_MOSI",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U8_GPIO13_MOSI",
+      "to_port": "Port_DS1_SDA_MOSI",
+      "waypoints": [
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": "Head_Rear_PassThrough"
+    },
+    "W011": {
+      "Net": "TFT_CS",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U8_GPIO15_CS",
+      "to_port": "Port_DS1_CS",
+      "waypoints": [
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": "Head_Rear_PassThrough"
+    },
+    "W012": {
+      "Net": "TFT_SCLK",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U8_GPIO14_SCLK",
+      "to_port": "Port_DS1_SCL_SCLK",
+      "waypoints": [
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": "Head_Rear_PassThrough"
+    },
+    "W013": {
+      "Net": "3V3_CAM",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U8_3V3",
+      "to_port": "Port_DS1_RES",
+      "waypoints": [
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": "Head_Rear_PassThrough"
+    },
+    "W014": {
+      "Net": "PAN_PWM",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO10",
+      "to_port": "Port_M3_PWM",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W015": {
+      "Net": "TILT_PWM",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_GPIO13",
+      "to_port": "Port_M4_PWM",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W016": {
+      "Net": "3V3_S3",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U1_3V3",
+      "to_port": "Port_U6_VCC",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W017": {
+      "Net": "RF_C6",
+      "LengthClass": "Coax",
+      "EndAType": "Coax",
+      "EndBType": "Coax",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.2,
+      "DesignBendRadius": 10.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "from_port": "Port_U2_RF_UFL",
+      "to_port": "Port_AE1_RF",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W018": {
+      "Net": "LEFT_EN",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Both left enables tied toGPIO2; physical tie location unverified",
+      "from_port": "Port_U1_GPIO2",
+      "to_port": "Port_U3_R_EN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W019": {
+      "Net": "LEFT_EN",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Design tie at driver; both enables onGPIO2 confirmed, actual tie location unverified",
+      "from_port": "Port_U3_R_EN",
+      "to_port": "Port_U3_L_EN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W020": {
+      "Net": "VBATT_RAW",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "from_port": "Port_BT1_PLUS",
+      "to_port": "Port_SW1_FUNCTIONAL_IN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W021": {
+      "Net": "VBATT_SWITCHED",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "from_port": "Port_SW1_FUNCTIONAL_OUT",
+      "to_port": "Port_U5_SHUNT_IN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W022": {
+      "Net": "VBATT_MONITORED",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "from_port": "Port_U5_SHUNT_OUT",
+      "to_port": "Port_F1_IN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W023": {
+      "Net": "VBATT_FUSED",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "from_port": "Port_F1_OUT",
+      "to_port": "Port_J6_INPUT",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W025": {
+      "Net": "VBATT_FUSED",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "VBATT driver feed confirmed; exact branch contact layout proposed",
+      "from_port": "Port_J6_DRIVER_FEED",
+      "to_port": "Port_U3_B_PLUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W026": {
+      "Net": "VBATT_FUSED",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "VBATT driver feed confirmed; exact branch contact layout proposed",
+      "from_port": "Port_J6_DRIVER_FEED",
+      "to_port": "Port_U4_B_PLUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W027": {
+      "Net": "LEFT_M_A",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "JimNov23: LEFT motor connection FRONT (+Y); A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "from_port": "Port_U3_M_PLUS",
+      "to_port": "Port_M1_LEAD_A",
+      "waypoints": [
+        [
+          0.0,
+          86.0,
+          22.0
+        ],
+        [
+          -12.0,
+          107.0,
+          4.0
+        ]
+      ],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Frame_Assembly"
+    },
+    "W028": {
+      "Net": "LEFT_M_B",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "JimNov23: LEFT motor connection FRONT (+Y); A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "from_port": "Port_U3_M_MINUS",
+      "to_port": "Port_M1_LEAD_B",
+      "waypoints": [
+        [
+          0.0,
+          86.0,
+          22.0
+        ],
+        [
+          -12.0,
+          107.0,
+          4.0
+        ]
+      ],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Frame_Assembly"
+    },
+    "W029": {
+      "Net": "RIGHT_M_A",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "JimNov23: RIGHT custom extended motor leads through power bay to BACK; A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "from_port": "Port_U4_M_PLUS",
+      "to_port": "Port_M2_LEAD_A",
+      "waypoints": [
+        [
+          72.0,
+          66.0,
+          32.0
+        ],
+        [
+          72.0,
+          32.0,
+          22.0
+        ],
+        [
+          90.0,
+          12.0,
+          4.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Frame_Assembly"
+    },
+    "W030": {
+      "Net": "RIGHT_M_B",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "JimNov23: RIGHT custom extended motor leads through power bay to BACK; A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "from_port": "Port_U4_M_MINUS",
+      "to_port": "Port_M2_LEAD_B",
+      "waypoints": [
+        [
+          72.0,
+          66.0,
+          32.0
+        ],
+        [
+          72.0,
+          32.0,
+          22.0
+        ],
+        [
+          90.0,
+          12.0,
+          4.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Frame_Assembly"
+    },
+    "W031": {
+      "Net": "VBATT_BUCK_TAP_TBD",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Buck input onVBATT confirmed; takeoff relative to fuse/shunt not assigned",
+      "from_port": "Port_J6_BUCK_FEED_TAP_TBD",
+      "to_port": "Port_U10_VIN_PLUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W032": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Buck-to5V supply reported; exact board/header contact and rating unknown",
+      "from_port": "Port_U10_VOUT_5V",
+      "to_port": "Port_J6_REGULATED_5V",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W035": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "from_port": "Port_PWR5_U1",
+      "to_port": "Port_U1_SUPPLY",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W037": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "from_port": "Port_PWR5_U2",
+      "to_port": "Port_U2_SUPPLY",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W039": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "from_port": "Port_PWR5_U3",
+      "to_port": "Port_U3_VCC",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W041": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "from_port": "Port_PWR5_U4",
+      "to_port": "Port_U4_VCC",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W043": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "from_port": "Port_PWR5_U5",
+      "to_port": "Port_U5_VCC",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W045": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Dedicated servo5V lead; custom mast length unmeasured",
+      "from_port": "Port_PWR5_M3",
+      "to_port": "Port_M3_VPLUS",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W047": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Dedicated servo5V lead; custom mast length unmeasured",
+      "from_port": "Port_PWR5_M4",
+      "to_port": "Port_M4_VPLUS",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W048": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Custom accessory feed through lower mast window; connector view order recorded",
+      "from_port": "Port_J6_REGULATED_5V",
+      "to_port": "Port_J1_V1",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W049": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Design feed tailF11 from prior plan; soldered-board actual contact unverified",
+      "from_port": "Port_J1_V1",
+      "to_port": "Port_J3_F11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W050": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "from_port": "Port_J3_B11",
+      "to_port": "Port_U7_VIN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W051": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "from_port": "Port_J3_C11",
+      "to_port": "Port_U8_5V",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W052": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "from_port": "Port_J3_D11",
+      "to_port": "Port_DS1_VCC",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W053": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "from_port": "Port_J3_E11",
+      "to_port": "Port_DS1_BLK",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W054": {
+      "Net": "GND",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J2_B4",
+      "to_port": "Port_J2_C4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W055": {
+      "Net": "GND",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J2_C4",
+      "to_port": "Port_J2_D4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W056": {
+      "Net": "GND",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J2_D4",
+      "to_port": "Port_J2_E4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W057": {
+      "Net": "GND",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J2_E4",
+      "to_port": "Port_J2_F4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W058": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J3_B11",
+      "to_port": "Port_J3_C11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W059": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J3_C11",
+      "to_port": "Port_J3_D11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W060": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J3_D11",
+      "to_port": "Port_J3_E11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W061": {
+      "Net": "5V_REGULATED",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J3_E11",
+      "to_port": "Port_J3_F11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W062": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J4_N10",
+      "to_port": "Port_J4_O10",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W063": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J4_O10",
+      "to_port": "Port_J4_P10",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W064": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J4_P10",
+      "to_port": "Port_J4_Q10",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W065": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J5_S8",
+      "to_port": "Port_J5_S9",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W066": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J5_S9",
+      "to_port": "Port_J5_S10",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W067": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "from_port": "Port_J5_S10",
+      "to_port": "Port_J5_S11",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W068": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SDA_ROW1",
+      "to_port": "Port_BB_SDA_ROW2",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W069": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SDA_ROW2",
+      "to_port": "Port_BB_SDA_ROW3",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W070": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SDA_ROW3",
+      "to_port": "Port_BB_SDA_ROW4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W071": {
+      "Net": "I2C_SDA",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SDA_ROW1",
+      "to_port": "Port_U1_GPIO8",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W072": {
+      "Net": "I2C_SDA",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SDA_ROW2",
+      "to_port": "Port_U5_SDA",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W073": {
+      "Net": "I2C_SDA",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SDA_ROW3",
+      "to_port": "Port_U6_SDA",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W074": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SDA_ROW4",
+      "to_port": "Port_J1_V4",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W075": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Design feed tail from prior plan; actual solder contact unverified",
+      "from_port": "Port_J1_V4",
+      "to_port": "Port_J5_S8",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W076": {
+      "Net": "I2C_SDA",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "LiDAR I2C function confirmed; selected PDB socket PROPOSED",
+      "from_port": "Port_J5_S9",
+      "to_port": "Port_U7_SDA_DT",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W077": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SCL_ROW1",
+      "to_port": "Port_BB_SCL_ROW2",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W078": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SCL_ROW2",
+      "to_port": "Port_BB_SCL_ROW3",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W079": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "from_port": "Port_BB_SCL_ROW3",
+      "to_port": "Port_BB_SCL_ROW4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W080": {
+      "Net": "I2C_SCL",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SCL_ROW1",
+      "to_port": "Port_U1_GPIO9",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W081": {
+      "Net": "I2C_SCL",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SCL_ROW2",
+      "to_port": "Port_U5_SCL",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W082": {
+      "Net": "I2C_SCL",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SCL_ROW3",
+      "to_port": "Port_U6_SCL",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W083": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "from_port": "Port_BB_SCL_ROW4",
+      "to_port": "Port_J1_V3",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W084": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Design feed tail from prior plan; actual solder contact unverified",
+      "from_port": "Port_J1_V3",
+      "to_port": "Port_J4_Q10",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W085": {
+      "Net": "I2C_SCL",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "LiDAR I2C function confirmed; selected PDB socket PROPOSED",
+      "from_port": "Port_J4_N10",
+      "to_port": "Port_U7_SCL_CR",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W086": {
+      "Net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "LengthClass": "Dupont117",
+      "EndAType": "Ferrule",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim reports ferrules toVBATT-header monitoring jumpers; exact tap/cavity unlocated",
+      "from_port": "Port_U5_BUS_SENSE",
+      "to_port": "Port_J7_VBATT",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W087": {
+      "Net": "GND",
+      "LengthClass": "Dupont117",
+      "EndAType": "Ferrule",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Jim reports ferrule/jumper monitoring ground",
+      "from_port": "Port_U5_SENSE_RETURN",
+      "to_port": "Port_J7_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W089": {
+      "Net": "GND",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_BT1_MINUS",
+      "to_port": "Port_BT1_MINUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W091": {
+      "Net": "GND",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U10_VIN_RETURN",
+      "to_port": "Port_U10_VIN_RETURN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W093": {
+      "Net": "GND",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U10_VOUT_RETURN",
+      "to_port": "Port_U10_VOUT_RETURN",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W095": {
+      "Net": "GND",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U1_GND",
+      "to_port": "Port_U1_GND",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W097": {
+      "Net": "GND",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U2_GND",
+      "to_port": "Port_U2_GND",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W099": {
+      "Net": "GND",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U3_GND",
+      "to_port": "Port_U3_GND",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W101": {
+      "Net": "GND",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U3_B_MINUS",
+      "to_port": "Port_U3_B_MINUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W103": {
+      "Net": "GND",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U4_GND",
+      "to_port": "Port_U4_GND",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W105": {
+      "Net": "GND",
+      "LengthClass": "CustomPower",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 3.0,
+      "DesignBendRadius": 15.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U4_B_MINUS",
+      "to_port": "Port_U4_B_MINUS",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W107": {
+      "Net": "GND",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U5_GND",
+      "to_port": "Port_U5_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W109": {
+      "Net": "GND",
+      "LengthClass": "Dupont220",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_U6_GND",
+      "to_port": "Port_U6_GND",
+      "waypoints": [],
+      "slack_direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": null
+    },
+    "W111": {
+      "Net": "GND",
+      "LengthClass": "Dupont117",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_J7_GND",
+      "to_port": "Port_J7_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W113": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_M3_GND",
+      "to_port": "Port_M3_GND",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W115": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "from_port": "Port_RETURN_M4_GND",
+      "to_port": "Port_M4_GND",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W116": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 35.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Mast custom ground through lower window; exact wire dimensions unknown",
+      "from_port": "Port_J6_GND",
+      "to_port": "Port_J1_V2",
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          148.0
+        ],
+        [
+          0.0,
+          0.0,
+          201.0
+        ]
+      ],
+      "slack_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_frame": "Mast_Fixed"
+    },
+    "W117": {
+      "Net": "GND",
+      "LengthClass": "CustomInternal",
+      "EndAType": "Solder",
+      "EndBType": "Solder",
+      "EndAAdvance": 0.0,
+      "EndBAdvance": 0.0,
+      "ConnectorWidth": 1.0,
+      "InsulationOD": 0.6,
+      "DesignBendRadius": 0.0,
+      "ServiceAllowance": 0.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Design feed tailF4 from prior plan; actual solder contact unverified",
+      "from_port": "Port_J1_V2",
+      "to_port": "Port_J2_F4",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W118": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "from_port": "Port_J2_B4",
+      "to_port": "Port_U7_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W119": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "from_port": "Port_J2_C4",
+      "to_port": "Port_U8_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    },
+    "W120": {
+      "Net": "GND",
+      "LengthClass": "CustomMast",
+      "EndAType": "Unknown",
+      "EndBType": "Unknown",
+      "EndAAdvance": 8.0,
+      "EndBAdvance": 8.0,
+      "ConnectorWidth": 2.6,
+      "InsulationOD": 1.4,
+      "DesignBendRadius": 7.0,
+      "ServiceAllowance": 20.0,
+      "CustomDesignLength": 0.0,
+      "InstalledMeasuredLength": 0.0,
+      "MappingStatus": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "from_port": "Port_J2_D4",
+      "to_port": "Port_DS1_GND",
+      "waypoints": [],
+      "slack_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_frame": null
+    }
+  }
+}

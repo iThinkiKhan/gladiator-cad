@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": {
+    "registered": true,
+    "activated": true,
+    "commands_available": true
+  }
+}

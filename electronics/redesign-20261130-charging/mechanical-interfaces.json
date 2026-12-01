@@ -1,0 +1,3893 @@
+{
+  "frame": "+X right,+Y front(mast),+Z up; rear-left lower-deck origin; mm",
+  "scope": "Reviewed rail/deck/chassis interfaces plus unclassified source-CAD bore axes. Native coordinate systems move with their parent assemblies; origin semantics and evidence are per row.",
+  "interfaces": [
+    {
+      "id": "Rail_L_Hood_RearLow",
+      "object": "Mount_Rail_L_Hood_RearLow",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        7.521069233014355,
+        21.949558160703315,
+        40.0
+      ],
+      "axis": [
+        0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Hood_RearHigh",
+      "object": "Mount_Rail_L_Hood_RearHigh",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        7.369393413738534,
+        35.44870607625143,
+        46.0
+      ],
+      "axis": [
+        0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Hood_Middle",
+      "object": "Mount_Rail_L_Hood_Middle",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        7.105365135739884,
+        58.947222818131486,
+        45.0
+      ],
+      "axis": [
+        0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Deck_Retention",
+      "object": "Mount_Rail_L_Deck_Retention",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Upper-deck hold-down insert",
+      "origin_mm": [
+        11.329817583718322,
+        83.49623504907001,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3x12 + washer",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "One insert per rail per JimOct15; actual transformed axis from installed-layout CAD. Deck slot center deliberately differs from rail insert center.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Foot_Rear",
+      "object": "Mount_Rail_L_Foot_Rear",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Rail foot through-hole",
+      "origin_mm": [
+        8.655829066114944,
+        9.961550814977274,
+        6.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 4,
+      "fastener": "M3 with nut beneath; see source assumptions",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Existing printed rail CAD. Nuts securing the feet confirmed; transformed coordinates are modelled installed layout, not independent caliper XYZ.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Foot_Front",
+      "object": "Mount_Rail_L_Foot_Front",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Rail foot through-hole",
+      "origin_mm": [
+        10.341115946957414,
+        126.9878718206778,
+        6.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 4,
+      "fastener": "M3 with nut beneath; see source assumptions",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Existing printed rail CAD. Nuts securing the feet confirmed; transformed coordinates are modelled installed layout, not independent caliper XYZ.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Peg_1",
+      "object": "Mount_Rail_L_Peg_1",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        12.000000000000002,
+        23.85,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Peg_2",
+      "object": "Mount_Rail_L_Peg_2",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        11.500031558683409,
+        68.34719127717712,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_L_Peg_3",
+      "object": "Mount_Rail_L_Peg_3",
+      "reference": "Ref_ArchRail_Left_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        11.000063117366816,
+        112.84438255435424,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Hood_RearLow",
+      "object": "Mount_Rail_R_Hood_RearLow",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        71.47893076698564,
+        21.94955816070332,
+        40.0
+      ],
+      "axis": [
+        -0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Hood_RearHigh",
+      "object": "Mount_Rail_R_Hood_RearHigh",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        71.63060658626146,
+        35.44870607625144,
+        46.0
+      ],
+      "axis": [
+        -0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Hood_Middle",
+      "object": "Mount_Rail_R_Hood_Middle",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Shell hard point",
+      "origin_mm": [
+        71.89463486426011,
+        58.94722281813149,
+        45.0
+      ],
+      "axis": [
+        -0.9999368826331937,
+        0.011235245872282994,
+        0.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3; existing hood uses M3x20; M3x25 bottoms out",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 rail construction; Oct16 spacing/symmetric splay from Jim, fit-confirmed deck; Oct22 saved-solid axis/access audit. Surface entry derived from saved rail transform. CAD bore diameter is insert-pocket geometry, not measured thread diameter.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Deck_Retention",
+      "object": "Mount_Rail_R_Deck_Retention",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Upper-deck hold-down insert",
+      "origin_mm": [
+        67.67018241628168,
+        83.49623504907001,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3x12 + washer",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "One insert per rail per JimOct15; actual transformed axis from installed-layout CAD. Deck slot center deliberately differs from rail insert center.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Foot_Rear",
+      "object": "Mount_Rail_R_Foot_Rear",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Rail foot through-hole",
+      "origin_mm": [
+        70.34417093388505,
+        9.961550814977281,
+        6.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 4,
+      "fastener": "M3 with nut beneath; see source assumptions",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Existing printed rail CAD. Nuts securing the feet confirmed; transformed coordinates are modelled installed layout, not independent caliper XYZ.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Foot_Front",
+      "object": "Mount_Rail_R_Foot_Front",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Rail foot through-hole",
+      "origin_mm": [
+        68.65888405304258,
+        126.9878718206778,
+        6.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 4,
+      "fastener": "M3 with nut beneath; see source assumptions",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Existing printed rail CAD. Nuts securing the feet confirmed; transformed coordinates are modelled installed layout, not independent caliper XYZ.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Peg_1",
+      "object": "Mount_Rail_R_Peg_1",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        67.0,
+        23.850000000000005,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Peg_2",
+      "object": "Mount_Rail_R_Peg_2",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        67.4999684413166,
+        68.34719127717712,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Peg_3",
+      "object": "Mount_Rail_R_Peg_3",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Deck seating peg",
+      "origin_mm": [
+        67.9999368826332,
+        112.84438255435424,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "3.0 X x 8.1 Y x 3.7 Z; 0.7 tip chamfer; seat plane Z54.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Oct15 CAD peg dimensions; Oct16 installed-spacing model and successful v4.1 deck fit. These are peg centers, not deck-slot centers.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Switch_1",
+      "object": "Mount_Rail_R_Switch_1",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Frame switch shelf insert",
+      "origin_mm": [
+        72.61930822302239,
+        -10.0652749523673,
+        12.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Later Oct15 shelf update: insert X71, not obsolete X68. Installed rail transform applies to shelf too.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Rail_R_Switch_2",
+      "object": "Mount_Rail_R_Switch_2",
+      "reference": "Ref_ArchRail_Right_v4",
+      "role": "Frame switch shelf insert",
+      "origin_mm": [
+        72.72042543587293,
+        -1.0658430086685573,
+        12.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Later Oct15 shelf update: insert X71, not obsolete X68. Installed rail transform applies to shelf too.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_L_1",
+      "object": "Mount_Deck_PegSlot_L_1",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        12.5,
+        23.85,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_R_1",
+      "object": "Mount_Deck_PegSlot_R_1",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        67.0,
+        23.85,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_L_2",
+      "object": "Mount_Deck_PegSlot_L_2",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        11.75,
+        68.35,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_R_2",
+      "object": "Mount_Deck_PegSlot_R_2",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        67.75,
+        68.35,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_L_3",
+      "object": "Mount_Deck_PegSlot_L_3",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        11.0,
+        112.85,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_PegSlot_R_3",
+      "object": "Mount_Deck_PegSlot_R_3",
+      "reference": "Ref_UpperDeck",
+      "role": "Loose rail-peg through-slot",
+      "origin_mm": [
+        68.5,
+        112.85,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "",
+      "dimensions": "6.0 X x 12.6 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "v4.1 source parameters; JimOct16 perfect-fit report. Slots provide clearance; mast and two tie-down screws locate/hold deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_TieSlot_L",
+      "object": "Mount_Deck_TieSlot_L",
+      "reference": "Ref_UpperDeck",
+      "role": "Deck hold-down clearance slot",
+      "origin_mm": [
+        11.8,
+        83.5,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "M3x12 + washer",
+      "dimensions": "6.8 X x 5.4 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Fit-confirmed v4.1 source; do not replace with original six deck screw positions.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_TieSlot_R",
+      "object": "Mount_Deck_TieSlot_R",
+      "reference": "Ref_UpperDeck",
+      "role": "Deck hold-down clearance slot",
+      "origin_mm": [
+        68.0,
+        83.5,
+        58.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 4,
+      "fastener": "M3x12 + washer",
+      "dimensions": "6.8 X x 5.4 Y; underside chamfer0.8",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Fit-confirmed v4.1 source; do not replace with original six deck screw positions.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_RearSlot_L",
+      "object": "Mount_Chassis_RearSlot_L",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium rear slot",
+      "origin_mm": [
+        10.5,
+        24.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x33 Y; X8.5..12.5 or66.5..70.5; Y7.5..40.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md dated legacy front slot; now REAR. Right slot termination physical-fit discrepancy remains unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_RearSlot_R",
+      "object": "Mount_Chassis_RearSlot_R",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium rear slot",
+      "origin_mm": [
+        68.5,
+        24.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x33 Y; X8.5..12.5 or66.5..70.5; Y7.5..40.5",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md dated legacy front slot; now REAR. Right slot termination physical-fit discrepancy remains unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_FrontSlot_L_Inner",
+      "object": "Mount_Chassis_FrontSlot_L_Inner",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium front slit",
+      "origin_mm": [
+        25.5,
+        95.625,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x73.75 Y; modeled square ends",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md legacy rear slits; now FRONT. Inner startY58.75 approximate; exact end profiles unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_FrontSlot_L_Outer",
+      "object": "Mount_Chassis_FrontSlot_L_Outer",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium front slit",
+      "origin_mm": [
+        13.5,
+        116.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x33 Y; modeled square ends",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md legacy rear slits; now FRONT. Inner startY58.75 approximate; exact end profiles unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_FrontSlot_R_Inner",
+      "object": "Mount_Chassis_FrontSlot_R_Inner",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium front slit",
+      "origin_mm": [
+        53.5,
+        95.625,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x73.75 Y; modeled square ends",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md legacy rear slits; now FRONT. Inner startY58.75 approximate; exact end profiles unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Chassis_FrontSlot_R_Outer",
+      "object": "Mount_Chassis_FrontSlot_R_Outer",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing aluminium front slit",
+      "origin_mm": [
+        65.5,
+        116.0,
+        2.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 2,
+      "fastener": "",
+      "dimensions": "4 X x33 Y; modeled square ends",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "measurements/chassis.md legacy rear slits; now FRONT. Inner startY58.75 approximate; exact end profiles unmeasured.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_1",
+      "object": "Mount_Ref_UpperDeck_Bore_1",
+      "reference": "Ref_UpperDeck",
+      "role": "Deck wire passage",
+      "origin_mm": [
+        23.0,
+        44.0,
+        56.89999999999999
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 10.0,
+      "cad_depth_mm": 3.1999999999999957,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "D10 source CAD opening; chosen wire-hole placement, not separately measured routing.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_2",
+      "object": "Mount_Ref_UpperDeck_Bore_2",
+      "reference": "Ref_UpperDeck",
+      "role": "Deck wire passage",
+      "origin_mm": [
+        56.0,
+        44.0,
+        56.89999999999999
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 10.0,
+      "cad_depth_mm": 3.1999999999999957,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "D10 source CAD opening; chosen wire-hole placement, not separately measured routing.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_3",
+      "object": "Mount_Ref_UpperDeck_Bore_3",
+      "reference": "Ref_UpperDeck",
+      "role": "Mast bearing / locating bore",
+      "origin_mm": [
+        39.5,
+        113.0,
+        61.675
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 20.4,
+      "cad_depth_mm": 13.65,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "CAD D20.4; tube D20.0; fit-confirmed v4.1 deck.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_4",
+      "object": "Mount_Ref_UpperDeck_Bore_4",
+      "reference": "Ref_UpperDeck",
+      "role": "S3 expander deck insert",
+      "origin_mm": [
+        1.5,
+        8.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "CAD40.10x64.10 pattern; written S3 hole-diameter readings have a documented conflict. Saved deck fit does not independently measure board holes.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_5",
+      "object": "Mount_Ref_UpperDeck_Bore_5",
+      "reference": "Ref_UpperDeck",
+      "role": "S3 expander deck insert",
+      "origin_mm": [
+        41.6,
+        8.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "CAD40.10x64.10 pattern; written S3 hole-diameter readings have a documented conflict. Saved deck fit does not independently measure board holes.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_6",
+      "object": "Mount_Ref_UpperDeck_Bore_6",
+      "reference": "Ref_UpperDeck",
+      "role": "Legacy antenna-pylon deck insert",
+      "origin_mm": [
+        60.0,
+        10.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing deck feature; current RF antenna belongs to C6. Feature presence does not establish pylon occupancy.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_7",
+      "object": "Mount_Ref_UpperDeck_Bore_7",
+      "reference": "Ref_UpperDeck",
+      "role": "Legacy antenna-pylon deck insert",
+      "origin_mm": [
+        76.0,
+        10.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing deck feature; current RF antenna belongs to C6. Feature presence does not establish pylon occupancy.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_8",
+      "object": "Mount_Ref_UpperDeck_Bore_8",
+      "reference": "Ref_UpperDeck",
+      "role": "S3 expander deck insert",
+      "origin_mm": [
+        1.5,
+        72.1,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "CAD40.10x64.10 pattern; written S3 hole-diameter readings have a documented conflict. Saved deck fit does not independently measure board holes.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_9",
+      "object": "Mount_Ref_UpperDeck_Bore_9",
+      "reference": "Ref_UpperDeck",
+      "role": "Driver-mount deck insert",
+      "origin_mm": [
+        14.5,
+        95.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Preserved v4.1 deck insert geometry. JimOct15 reports20mm driver standoffs; board references include later5mm outward offset.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_10",
+      "object": "Mount_Ref_UpperDeck_Bore_10",
+      "reference": "Ref_UpperDeck",
+      "role": "Driver-mount deck insert",
+      "origin_mm": [
+        14.5,
+        135.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Preserved v4.1 deck insert geometry. JimOct15 reports20mm driver standoffs; board references include later5mm outward offset.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_11",
+      "object": "Mount_Ref_UpperDeck_Bore_11",
+      "reference": "Ref_UpperDeck",
+      "role": "S3 expander deck insert",
+      "origin_mm": [
+        41.6,
+        72.1,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "CAD40.10x64.10 pattern; written S3 hole-diameter readings have a documented conflict. Saved deck fit does not independently measure board holes.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_12",
+      "object": "Mount_Ref_UpperDeck_Bore_12",
+      "reference": "Ref_UpperDeck",
+      "role": "Driver-mount deck insert",
+      "origin_mm": [
+        64.5,
+        95.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Preserved v4.1 deck insert geometry. JimOct15 reports20mm driver standoffs; board references include later5mm outward offset.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_UpperDeck_Bore_13",
+      "object": "Mount_Ref_UpperDeck_Bore_13",
+      "reference": "Ref_UpperDeck",
+      "role": "Driver-mount deck insert",
+      "origin_mm": [
+        64.5,
+        135.0,
+        60.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.6,
+      "cad_depth_mm": 7.5,
+      "fastener": "M3",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Preserved v4.1 deck insert geometry. JimOct15 reports20mm driver standoffs; board references include later5mm outward offset.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_1",
+      "object": "Mount_Ref_ChassisDeck_Bore_1",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing chassis clearance hole",
+      "origin_mm": [
+        15.5,
+        12.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.0,
+      "cad_depth_mm": 2.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_2",
+      "object": "Mount_Ref_ChassisDeck_Bore_2",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        15.5,
+        15.8,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_3",
+      "object": "Mount_Ref_ChassisDeck_Bore_3",
+      "reference": "Ref_ChassisDeck",
+      "role": "Existing chassis clearance hole",
+      "origin_mm": [
+        63.5,
+        12.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 4.0,
+      "cad_depth_mm": 2.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_4",
+      "object": "Mount_Ref_ChassisDeck_Bore_4",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        63.5,
+        15.8,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_5",
+      "object": "Mount_Ref_ChassisDeck_Bore_5",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        17.8,
+        111.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_6",
+      "object": "Mount_Ref_ChassisDeck_Bore_6",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        17.8,
+        128.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_7",
+      "object": "Mount_Ref_ChassisDeck_Bore_7",
+      "reference": "Ref_ChassisDeck",
+      "role": "Original chassis mast opening",
+      "origin_mm": [
+        39.5,
+        113.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 14.0,
+      "cad_depth_mm": 2.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_8",
+      "object": "Mount_Ref_ChassisDeck_Bore_8",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        61.2,
+        111.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_ChassisDeck_Bore_9",
+      "object": "Mount_Ref_ChassisDeck_Bore_9",
+      "reference": "Ref_ChassisDeck",
+      "role": "Chassis M2 self-tap pilot",
+      "origin_mm": [
+        61.2,
+        128.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 1.6,
+      "cad_depth_mm": 2.0,
+      "fastener": "M2 self-tap",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Existing aluminium deck CAD / measurements/chassis.md, preserved current frame. Physical-fit corrections recorded separately. Legacy straight-rail Y128 obstruction is not automatically valid for current outboard arch rails; see current access probe report.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Ref_MastBase_Bore_1",
+      "object": "Mount_Ref_MastBase_Bore_1",
+      "reference": "Ref_MastBase",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        12.6
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 20.4,
+      "cad_depth_mm": 13.2,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Ref_MastBase_Bore_2",
+      "object": "Mount_Ref_MastBase_Bore_2",
+      "reference": "Ref_MastBase",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        51.01996015920445,
+        113.0,
+        12.999999999999991
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -1.1e-16
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.960079681591097,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Ref_MastBase_Bore_3",
+      "object": "Mount_Ref_MastBase_Bore_3",
+      "reference": "Ref_MastBase",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        27.980833167206207,
+        113.0,
+        12.99999999999999
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -1.1e-16
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.966906172846743,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Ref_MastBase_Bore_4",
+      "object": "Mount_Ref_MastBase_Bore_4",
+      "reference": "Ref_MastBase",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        17.8,
+        111.0,
+        4.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Ref_MastBase_Bore_5",
+      "object": "Mount_Ref_MastBase_Bore_5",
+      "reference": "Ref_MastBase",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        61.2,
+        111.0,
+        4.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Neck_Main_Bore_1",
+      "object": "Mount_Neck_Main_Bore_1",
+      "reference": "Neck_Main",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        163.55
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 12.0,
+      "cad_depth_mm": 27.099999999999994,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Neck_Main_Bore_2",
+      "object": "Mount_Neck_Main_Bore_2",
+      "reference": "Neck_Main",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        132.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 20.6,
+      "cad_depth_mm": 36.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Neck_Main_Bore_3",
+      "object": "Mount_Neck_Main_Bore_3",
+      "reference": "Neck_Main",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        -19.89696961966996,
+        69.15937956643401,
+        163.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.9000000000000057,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Neck_Main_Bore_4",
+      "object": "Mount_Neck_Main_Bore_4",
+      "reference": "Neck_Main",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        -4.340620433565903,
+        53.60303038032998,
+        163.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.9000000000000057,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Servo_Carriage_Bore_1",
+      "object": "Mount_Pan_Servo_Carriage_Bore_1",
+      "reference": "Pan_Servo_Carriage",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        -24.785977757546863,
+        48.71402224245339,
+        162.44999999999996
+      ],
+      "axis": [
+        0.7071067811865489,
+        0.7071067811865461,
+        0.0
+      ],
+      "cad_diameter_mm": 3.5999999999999996,
+      "cad_depth_mm": 2.0999999999999805,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Servo_Carriage_Bore_2",
+      "object": "Mount_Pan_Servo_Carriage_Bore_2",
+      "reference": "Pan_Servo_Carriage",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        -5.118437892871228,
+        68.38156210712894,
+        166.19999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.3499999999999996,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Servo_Carriage_Bore_3",
+      "object": "Mount_Pan_Servo_Carriage_Bore_3",
+      "reference": "Pan_Servo_Carriage",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        14.114866555402898,
+        87.614866555403,
+        166.19999999999996
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.3499999999999996,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Servo_Carriage_Bore_4",
+      "object": "Mount_Pan_Servo_Carriage_Bore_4",
+      "reference": "Pan_Servo_Carriage",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        -21.32115452973278,
+        52.17884547026746,
+        162.44999999999996
+      ],
+      "axis": [
+        0.7071067811865489,
+        0.7071067811865461,
+        0.0
+      ],
+      "cad_diameter_mm": 3.5999999999999996,
+      "cad_depth_mm": 2.1000000000000085,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_1",
+      "object": "Mount_Pan_Rotor_Bore_1",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692904,
+        99.7063925136929,
+        169.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 8.200000000000045,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_2",
+      "object": "Mount_Pan_Rotor_Bore_2",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.79360748630709,
+        99.7063925136929,
+        169.9
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 8.199999999999989,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_3",
+      "object": "Mount_Pan_Rotor_Bore_3",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692908,
+        126.2936074863071,
+        169.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 8.200000000000017,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_4",
+      "object": "Mount_Pan_Rotor_Bore_4",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        170.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 32.35,
+      "cad_depth_mm": 7.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_5",
+      "object": "Mount_Pan_Rotor_Bore_5",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.793607486307096,
+        126.2936074863071,
+        169.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 8.200000000000017,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_6",
+      "object": "Mount_Pan_Rotor_Bore_6",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        154.55
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 32.35,
+      "cad_depth_mm": 7.100000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_7",
+      "object": "Mount_Pan_Rotor_Bore_7",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        162.55
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 30.0,
+      "cad_depth_mm": 8.900000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_8",
+      "object": "Mount_Pan_Rotor_Bore_8",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.793607486307096,
+        126.2936074863071,
+        160.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.799999999999983,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_9",
+      "object": "Mount_Pan_Rotor_Bore_9",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692908,
+        126.2936074863071,
+        160.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.799999999999983,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_10",
+      "object": "Mount_Pan_Rotor_Bore_10",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692904,
+        99.7063925136929,
+        160.89999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.799999999999955,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Rotor_Bore_11",
+      "object": "Mount_Pan_Rotor_Bore_11",
+      "reference": "Pan_Rotor",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.79360748630709,
+        99.7063925136929,
+        160.9
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.8000000000000114,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Retainer_Half_A_Bore_1",
+      "object": "Mount_Pan_Retainer_Half_A_Bore_1",
+      "reference": "Pan_Retainer_Half_A",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692908,
+        126.2936074863071,
+        175.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Retainer_Half_A_Bore_2",
+      "object": "Mount_Pan_Retainer_Half_A_Bore_2",
+      "reference": "Pan_Retainer_Half_A",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.793607486307096,
+        126.2936074863071,
+        175.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Retainer_Half_B_Bore_1",
+      "object": "Mount_Pan_Retainer_Half_B_Bore_1",
+      "reference": "Pan_Retainer_Half_B",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.79360748630711,
+        99.7063925136929,
+        175.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Retainer_Half_B_Bore_2",
+      "object": "Mount_Pan_Retainer_Half_B_Bore_2",
+      "reference": "Pan_Retainer_Half_B",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.20639251369292,
+        99.7063925136929,
+        175.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_1",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_1",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        187.75
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 13.0,
+      "cad_depth_mm": 17.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_2",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_2",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        198.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 13.0,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_3",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_3",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        39.5,
+        113.0,
+        178.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 26.0,
+      "cad_depth_mm": 2.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_4",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_4",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692904,
+        99.7063925136929,
+        198.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 7.0,
+      "cad_depth_mm": 3.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_5",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_5",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.79360748630709,
+        99.7063925136929,
+        198.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 7.0,
+      "cad_depth_mm": 3.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_6",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_6",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        19.5,
+        114.0,
+        199.79999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.400000000000034,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_7",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_7",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        59.5,
+        114.0,
+        199.79999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.400000000000034,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_8",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_8",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692904,
+        99.7063925136929,
+        178.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_9",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_9",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.79360748630709,
+        99.7063925136929,
+        178.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_10",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_10",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692908,
+        126.2936074863071,
+        178.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Raised_Pedestal_Bore_11",
+      "object": "Mount_Pan_Raised_Pedestal_Bore_11",
+      "reference": "Pan_Raised_Pedestal",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        52.793607486307096,
+        126.2936074863071,
+        178.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Drive_Pulley_Bore_1",
+      "object": "Mount_Pan_Drive_Pulley_Bore_1",
+      "reference": "Pan_Drive_Pulley",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        8.387301627791903,
+        81.88730162779191,
+        190.55
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 31.18918634205488,
+      "cad_depth_mm": 9.099999999999994,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Drive_Pulley_Bore_2",
+      "object": "Mount_Pan_Drive_Pulley_Bore_2",
+      "reference": "Pan_Drive_Pulley",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        8.387301627791903,
+        81.88730162779191,
+        185.39999999999998
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.4,
+      "cad_depth_mm": 1.200000000000017,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Pan_Drive_Pulley_Bore_3",
+      "object": "Mount_Pan_Drive_Pulley_Bore_3",
+      "reference": "Pan_Drive_Pulley",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        8.387301627791903,
+        81.88730162779191,
+        184.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 7.6499999999999995,
+      "cad_depth_mm": 1.5999999999999774,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Tilt_Yoke_Bore_1",
+      "object": "Mount_Tilt_Yoke_Bore_1",
+      "reference": "Tilt_Yoke",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.3,
+        113.0,
+        247.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.399999999999999,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Tilt_Yoke_Bore_2",
+      "object": "Mount_Tilt_Yoke_Bore_2",
+      "reference": "Tilt_Yoke",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        26.206392513692904,
+        99.7063925136929,
+        202.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 7.0,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Tilt_Yoke_Bore_3",
+      "object": "Mount_Tilt_Yoke_Bore_3",
+      "reference": "Tilt_Yoke",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        19.5,
+        114.0,
+        202.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Tilt_Yoke_Bore_4",
+      "object": "Mount_Tilt_Yoke_Bore_4",
+      "reference": "Tilt_Yoke",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        40.7,
+        113.0,
+        266.6
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 8.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Tilt_Yoke_Bore_5",
+      "object": "Mount_Tilt_Yoke_Bore_5",
+      "reference": "Tilt_Yoke",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        40.7,
+        113.0,
+        239.4
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 8.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_1",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_1",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        16.949999999999996,
+        113.0,
+        247.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 7.0,
+      "cad_depth_mm": 2.899999999999995,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_2",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_2",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        23.5,
+        90.20000000000002,
+        231.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.40000000000002,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_3",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_3",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        23.5,
+        90.20000000000002,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.40000000000002,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_4",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_4",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.5,
+        90.2,
+        231.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.399999999999999,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_5",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_5",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.5,
+        90.2,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 1.399999999999999,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_6",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_6",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        20.400000000000006,
+        113.0,
+        247.5
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 7.6499999999999995,
+      "cad_depth_mm": 1.600000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_7",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_7",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        65.0,
+        113.0,
+        247.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Tilt_Receiver_Bore_8",
+      "object": "Mount_GH44_Tilt_Receiver_Bore_8",
+      "reference": "GH44_Tilt_Receiver",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        19.0,
+        113.0,
+        247.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.4,
+      "cad_depth_mm": 1.2000000000000064,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_1",
+      "object": "Mount_GH44_Dual_Carrier_Bore_1",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.5,
+        85.0,
+        229.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_2",
+      "object": "Mount_GH44_Dual_Carrier_Bore_2",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.5,
+        85.0,
+        265.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_3",
+      "object": "Mount_GH44_Dual_Carrier_Bore_3",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        23.5,
+        86.5,
+        231.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 6.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_4",
+      "object": "Mount_GH44_Dual_Carrier_Bore_4",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        23.5,
+        86.5,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 6.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_5",
+      "object": "Mount_GH44_Dual_Carrier_Bore_5",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.5,
+        86.5,
+        231.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 6.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_6",
+      "object": "Mount_GH44_Dual_Carrier_Bore_6",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        46.0,
+        88.0,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 4.5,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_7",
+      "object": "Mount_GH44_Dual_Carrier_Bore_7",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.5,
+        86.5,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 6.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_8",
+      "object": "Mount_GH44_Dual_Carrier_Bore_8",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        15.5,
+        85.0,
+        230.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_9",
+      "object": "Mount_GH44_Dual_Carrier_Bore_9",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        1.0,
+        85.0,
+        254.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_10",
+      "object": "Mount_GH44_Dual_Carrier_Bore_10",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        64.0,
+        85.0,
+        259.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_11",
+      "object": "Mount_GH44_Dual_Carrier_Bore_11",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.5,
+        85.0,
+        229.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_12",
+      "object": "Mount_GH44_Dual_Carrier_Bore_12",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.5,
+        85.0,
+        265.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_13",
+      "object": "Mount_GH44_Dual_Carrier_Bore_13",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        77.0,
+        85.0,
+        239.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_14",
+      "object": "Mount_GH44_Dual_Carrier_Bore_14",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        46.0,
+        85.0,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "GH44_Dual_Carrier_Bore_15",
+      "object": "Mount_GH44_Dual_Carrier_Bore_15",
+      "reference": "GH44_Dual_Carrier",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        77.0,
+        85.0,
+        255.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 3.0000000000000004,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_1",
+      "object": "Mount_ToF_Sensor_Frame_Bore_1",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        15.5,
+        82.0,
+        230.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999645,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_2",
+      "object": "Mount_ToF_Sensor_Frame_Bore_2",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        17.0,
+        82.0,
+        237.25
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_3",
+      "object": "Mount_ToF_Sensor_Frame_Bore_3",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        1.0,
+        82.0,
+        254.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_4",
+      "object": "Mount_ToF_Sensor_Frame_Bore_4",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.0,
+        81.99999999999999,
+        257.75
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.9999999999999787,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_5",
+      "object": "Mount_ToF_Sensor_Frame_Bore_5",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        32.0,
+        82.0,
+        237.25
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_6",
+      "object": "Mount_ToF_Sensor_Frame_Bore_6",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        42.0,
+        82.0,
+        257.75
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 2.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_7",
+      "object": "Mount_ToF_Sensor_Frame_Bore_7",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        46.0,
+        82.0,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999645,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_8",
+      "object": "Mount_ToF_Sensor_Frame_Bore_8",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        32.0,
+        72.2,
+        237.25
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 11.400000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_9",
+      "object": "Mount_ToF_Sensor_Frame_Bore_9",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        42.0,
+        72.2,
+        257.75
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 11.400000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_10",
+      "object": "Mount_ToF_Sensor_Frame_Bore_10",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.0,
+        72.2,
+        257.75
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 11.399999999999999,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "ToF_Sensor_Frame_Bore_11",
+      "object": "Mount_ToF_Sensor_Frame_Bore_11",
+      "reference": "ToF_Sensor_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        17.0,
+        72.2,
+        237.25
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 3.6,
+      "cad_depth_mm": 11.400000000000006,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_1",
+      "object": "Mount_Rear_Display_Frame_Bore_1",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        68.625,
+        145.95,
+        234.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.4999999999999996,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_2",
+      "object": "Mount_Rear_Display_Frame_Bore_2",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        3.25,
+        144.35,
+        229.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 4.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_3",
+      "object": "Mount_Rear_Display_Frame_Bore_3",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        3.25,
+        89.85,
+        229.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 4.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_4",
+      "object": "Mount_Rear_Display_Frame_Bore_4",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        3.25,
+        144.35,
+        265.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 4.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_5",
+      "object": "Mount_Rear_Display_Frame_Bore_5",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        3.25,
+        89.85,
+        265.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 4.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_6",
+      "object": "Mount_Rear_Display_Frame_Bore_6",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        10.375,
+        145.95,
+        234.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.4999999999999996,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_7",
+      "object": "Mount_Rear_Display_Frame_Bore_7",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        10.375,
+        145.95,
+        260.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.4999999999999996,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_8",
+      "object": "Mount_Rear_Display_Frame_Bore_8",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        68.625,
+        145.95,
+        260.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.4999999999999996,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_9",
+      "object": "Mount_Rear_Display_Frame_Bore_9",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.5,
+        88.5,
+        265.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 4.000000000000007,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_10",
+      "object": "Mount_Rear_Display_Frame_Bore_10",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.5,
+        88.5,
+        229.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 4.000000000000007,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_11",
+      "object": "Mount_Rear_Display_Frame_Bore_11",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.5,
+        88.5,
+        229.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Rear_Display_Frame_Bore_12",
+      "object": "Mount_Rear_Display_Frame_Bore_12",
+      "reference": "Rear_Display_Frame",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        7.5,
+        88.5,
+        265.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_1",
+      "object": "Mount_Camera_Tray_Bore_1",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.49999999999997,
+        81.95,
+        229.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 5.4,
+      "cad_depth_mm": 3.0999999999999943,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_2",
+      "object": "Mount_Camera_Tray_Bore_2",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        79.29999999999997,
+        55.54000000000002,
+        223.225
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 3.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_3",
+      "object": "Mount_Camera_Tray_Bore_3",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.49999999999997,
+        81.95,
+        263.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 6.8,
+      "cad_depth_mm": 3.0999999999999943,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_4",
+      "object": "Mount_Camera_Tray_Bore_4",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.699999999999974,
+        55.54000000000002,
+        272.275
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.8,
+      "cad_depth_mm": 3.9999999999999716,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_5",
+      "object": "Mount_Camera_Tray_Bore_5",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.49999999999997,
+        81.95,
+        231.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 6.8,
+      "cad_depth_mm": 3.0999999999999943,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_6",
+      "object": "Mount_Camera_Tray_Bore_6",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        63.99999999999997,
+        82.0,
+        259.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999933,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_7",
+      "object": "Mount_Camera_Tray_Bore_7",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        76.99999999999997,
+        82.0,
+        239.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999933,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_8",
+      "object": "Mount_Camera_Tray_Bore_8",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        71.49999999999997,
+        82.0,
+        265.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 5.4,
+      "cad_depth_mm": 2.9999999999999933,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_9",
+      "object": "Mount_Camera_Tray_Bore_9",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        76.99999999999997,
+        82.0,
+        255.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.35,
+      "cad_depth_mm": 2.9999999999999933,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_10",
+      "object": "Mount_Camera_Tray_Bore_10",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        79.29999999999997,
+        59.540000000000006,
+        223.225
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.2,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Tray_Bore_11",
+      "object": "Mount_Camera_Tray_Bore_11",
+      "reference": "Camera_Tray",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.699999999999974,
+        59.540000000000006,
+        272.275
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.2,
+      "cad_depth_mm": 4.0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Cover_Bore_1",
+      "object": "Mount_Camera_Cover_Bore_1",
+      "reference": "Camera_Cover",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        55.699999999999974,
+        52.71500000000002,
+        272.275
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 1.6500000000000346,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Cover_Bore_2",
+      "object": "Mount_Camera_Cover_Bore_2",
+      "reference": "Camera_Cover",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        67.49999999999997,
+        52.74000000000002,
+        256.4
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 9.0,
+      "cad_depth_mm": 1.6000000000000232,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Camera_Cover_Bore_3",
+      "object": "Mount_Camera_Cover_Bore_3",
+      "reference": "Camera_Cover",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        79.29999999999997,
+        52.71500000000002,
+        223.225
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.6,
+      "cad_depth_mm": 1.6500000000000346,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Perfboard_60x40_Bore_1",
+      "object": "Mount_Perfboard_60x40_Bore_1",
+      "reference": "Perfboard_60x40",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        0.25,
+        144.35,
+        229.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.0,
+      "cad_depth_mm": 1.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Perfboard_60x40_Bore_2",
+      "object": "Mount_Perfboard_60x40_Bore_2",
+      "reference": "Perfboard_60x40",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        0.25,
+        144.35,
+        265.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.0,
+      "cad_depth_mm": 1.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Perfboard_60x40_Bore_3",
+      "object": "Mount_Perfboard_60x40_Bore_3",
+      "reference": "Perfboard_60x40",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        0.25,
+        89.85,
+        229.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.0,
+      "cad_depth_mm": 1.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Perfboard_60x40_Bore_4",
+      "object": "Mount_Perfboard_60x40_Bore_4",
+      "reference": "Perfboard_60x40",
+      "role": "CAD bore axis - function not classified",
+      "origin_mm": [
+        0.25,
+        89.85,
+        265.5
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cad_diameter_mm": 2.0,
+      "cad_depth_mm": 1.5,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Center of cylindrical face segment; Z along analytic cylinder axis. Not necessarily a mating entry plane.",
+      "evidence": "Derived from saved current reference CAD cylindrical surface; physical diameter/fastener/fit not inferred.",
+      "reviewed_interface": false
+    },
+    {
+      "id": "Chassis_Origin",
+      "object": "Mount_Chassis_Origin",
+      "reference": "Ref_ChassisDeck",
+      "role": "Robot frame origin",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "ORIENTATION.md: rear-left lower-deck origin; +X right,+Y front/mast,+Z up.",
+      "reviewed_interface": true
+    },
+    {
+      "id": "Deck_SeatPlane",
+      "object": "Mount_Deck_SeatPlane",
+      "reference": "Ref_UpperDeck",
+      "role": "Upper deck seating plane",
+      "origin_mm": [
+        39.5,
+        68.35,
+        54.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cad_diameter_mm": 0,
+      "cad_depth_mm": 0,
+      "fastener": "",
+      "dimensions": "",
+      "origin_meaning": "Mating datum; Z axis points into the reference feature",
+      "evidence": "Current arch rails and v4.1 deck CAD; undersideZ54.5/topZ58.5.",
+      "reviewed_interface": true
+    }
+  ]
+}

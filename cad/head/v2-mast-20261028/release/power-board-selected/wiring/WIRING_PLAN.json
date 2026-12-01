@@ -1,0 +1,113 @@
+{
+  "status": "USER-REPORTED board complete and connector order/colours selected; top-deck buses assembled with one buffer row; cable assembly/continuity not verified",
+  "view_reference": "Jim: with the connector facing down, left to right = 5V, GND, SCL, SDA. This handling orientation has not been mapped to a photographed mating face or the CAD carrier-to-screen axis.",
+  "position_numbering": "V1-V4 are this drawing's left-to-right positions in Jim's stated view, not molded cavity numbers or earlier P1-P4 labels.",
+  "mirror_convention": "Do not infer opposite-face contact order from the phrase connector facing down. Verify each contact by continuity through the actually mated connector.",
+  "split_harness": {
+    "POWER": "5V yellow + GND -> primary PDB hookup through lower mast window",
+    "I2C": "SCL green + SDA blue -> breadboard buses through upper mast window; male Dupont ends proposed, termination not reported complete"
+  },
+  "construction": "Bridge each bank only to its own net on solder side; insulated feed jumpers solder to listed bank tails, preserving all output sockets.",
+  "electrical_limits": "5V is accessory power only. Shared S3 SDA/SCL must remain 3.3V logic. Board is passive, has no regulator or level shifter. Servo harnesses stay separate.",
+  "voltage_open_items": [
+    "SEN0628 reference schematic R2/R3 10k pull-ups to VIN; supplied at 5V in this build. Actual powered idle SDA/SCL voltage and shared S3 bus compatibility unverified."
+  ],
+  "mechanical_harness": "Fit four-pin masthead end first; route loose lower ends through yoke/mast before lower connector housings. SCL/SDA upper-window exit;5V/GND lower. Leave service/motion slack.",
+  "sources": {
+    "firmware": "firmware/src/BoardConfig.h: I2C_SDA=8, I2C_SCL=9",
+    "SEN0628_schematic": "https://dfimg.dfrobot.com/wiki/21121/SEN0628_rp2040-8-8-matrix_schematics_v1.0.pdf",
+    "JST": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+    "ESP32_S3": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+  },
+  "confirmed_by_user": {
+    "ST7789_supply_V": 5,
+    "SEN0628_supply_V": 5,
+    "SEN0628_communication": "reported working",
+    "idle_SDA_SCL_voltage": "not measured",
+    "masthead_board_finished": true,
+    "primary_PDB_masthead_JST_hookup_finished": true,
+    "top_deck_buses_assembled": true,
+    "buffer_rows": 1,
+    "buffer_constraint": "C6 blocks access to one row",
+    "cable_status": "four-pin end being prepared; completion not reported"
+  },
+  "second_deck_bus": {
+    "source_chat": {
+      "title": "Extend SDA SCL Rows",
+      "id": "6aed0c57-4b34-83e9-9902-453fe6f32f36"
+    },
+    "row_labels": "RELATIVE R1-R9 illustration only; actual row numbers, occupied holes and source/takeoff coordinates unreported",
+    "SDA_rows": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "empty_rows": [
+      5
+    ],
+    "SCL_rows": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "holes_per_row": 5,
+    "added_pullups": false,
+    "firmware_Hz_unchanged": 400000,
+    "construction": "Four commoned male pins per group were proposed by Jim; buses now reported assembled. Exact construction and number of free holes unverified.",
+    "state": "assembled per Jim",
+    "buffer_constraint": "C6 blocks access to one row",
+    "capacity": "No as-built free-hole count claimed"
+  },
+  "contacts_user_view": [
+    {
+      "position": "V1",
+      "net": "+5V",
+      "colour": "yellow",
+      "bank": "B11-F11",
+      "feed_tail": "F11",
+      "lower_branch": "POWER",
+      "source": "existing regulated 5V accessory supply",
+      "color_hex": "#ad8100",
+      "colour_status": "confirmed by Jim"
+    },
+    {
+      "position": "V2",
+      "net": "GND",
+      "colour": "black",
+      "bank": "B4-F4",
+      "feed_tail": "F4",
+      "lower_branch": "POWER",
+      "source": "common supply / S3 ground",
+      "color_hex": "#475569",
+      "colour_status": "black retained from earlier plan; not explicitly reconfirmed"
+    },
+    {
+      "position": "V3",
+      "net": "SCL",
+      "colour": "green",
+      "bank": "N10-Q10",
+      "feed_tail": "Q10",
+      "lower_branch": "I2C",
+      "source": "expanded second-deck SCL group, S3 GPIO9",
+      "color_hex": "#218153",
+      "colour_status": "confirmed by Jim"
+    },
+    {
+      "position": "V4",
+      "net": "SDA",
+      "colour": "blue",
+      "bank": "S8-S11",
+      "feed_tail": "S8",
+      "lower_branch": "I2C",
+      "source": "expanded second-deck SDA group, S3 GPIO8",
+      "color_hex": "#2475b4",
+      "colour_status": "confirmed by Jim"
+    }
+  ],
+  "supersedes": "Earlier proposed carrier-to-screen 5V/GND/SDA/SCL order and red5V/yellowSDA/blueSCL colours. No CAD pin-to-net orientation inferred.",
+  "reserved_colours": {
+    "red": "VBATT"
+  }
+}

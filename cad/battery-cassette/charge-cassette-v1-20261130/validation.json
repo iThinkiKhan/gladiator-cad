@@ -1,0 +1,128 @@
+{
+ "inputs": {
+  "motor_gap_Y": [
+   37.5,
+   103.5
+  ],
+  "motor_top_Z": 0.0,
+  "nut_xy": [
+   [
+    9.3,
+    63.0
+   ],
+   [
+    71.0,
+    62.0
+   ]
+  ],
+  "rail_nut_inner_face_x": 4.0
+ },
+ "size_mm": {
+  "tray": [
+   68.0,
+   96.7,
+   24.6
+  ],
+  "lid": [
+   68.0,
+   93.5,
+   2.0
+  ]
+ },
+ "interference_mm3": {
+  "tray_vs_deck": 0.0,
+  "tray_vs_motor_front": 0.0,
+  "tray_vs_motor_rear": 0.0,
+  "tray_vs_skirts": 0.0,
+  "tray_vs_mast_spigot": 0.0,
+  "tray_vs_hex_nuts": 0.0,
+  "tray_vs_rail_nut": 0.0,
+  "tray_vs_rail_foot_L": 0.0,
+  "lid_vs_deck": 0.0,
+  "lid_vs_motor_front": 0.0,
+  "lid_vs_motor_rear": 0.0,
+  "lid_vs_skirts": 0.0,
+  "lid_vs_mast_spigot": 0.0,
+  "lid_vs_hex_nuts": 0.0,
+  "lid_vs_rail_nut": 0.0,
+  "lid_vs_rail_foot_L": 0.0,
+  "washerA_vs_deck": 0.0,
+  "washerA_vs_holder": 0.0,
+  "washerA_vs_mast_base_bbox": 0.0,
+  "washerB_vs_deck": 0.0,
+  "washerB_vs_holder": 0.0,
+  "washerB_vs_mast_base_bbox": 0.0
+ },
+ "clearance_mm": {
+  "cassette_to_motor_front": 1.5,
+  "cassette_to_motor_rear": 2.0,
+  "cassette_to_skirts": 1.0,
+  "cassette_to_rail_nut": 2.2
+ },
+ "fit": {
+  "bms_vs_tray_mm3": 0.0,
+  "bms_vs_lid_mm3": 0.0,
+  "charger_vs_tray_mm3": 0.0,
+  "charger_vs_lid_mm3": 0.0,
+  "usb_plug_90deg_vs_tray_mm3": 0.0,
+  "usb_plug_90deg_vs_lid_mm3": 0.0,
+  "usb_cable_vs_tray_mm3": 0.0,
+  "usb_cable_vs_lid_mm3": 0.0,
+  "screwA_vs_deck_lid_washer_tray": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "screwA_thread_in_insert_mm": 4.4,
+  "screwB_vs_deck_lid_washer_tray": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "screwB_thread_in_insert_mm": 4.4,
+  "screwC_vs_tray_lid_mm3": [
+   0.0,
+   0.0
+  ],
+  "screwC_tip_below_deck_top_mm": 0.5,
+  "screwC_thread_in_alu_mm": 1.5,
+  "pegC_vs_deck_mm3": 0.0,
+  "pegC_vs_rail_foot_mm3": 0.0,
+  "charger_to_lid_gap_mm": 1.0
+ },
+ "depth_below_deck_mm": 23.0,
+ "motor_top_sweep_clear_front_rear_mm": {
+  "0.0": [
+   1.5,
+   2.0
+  ],
+  "-1.0": [
+   1.77,
+   2.0
+  ],
+  "-3.0": [
+   2.0,
+   2.0
+  ],
+  "-6.0": [
+   2.0,
+   2.0
+  ]
+ },
+ "solids_tray": 1,
+ "solids_lid": 1,
+ "print_bboxes_mm": {
+  "tray": [
+   68.0,
+   96.7,
+   24.6
+  ],
+  "lid": [
+   68.0,
+   93.5,
+   2.0
+  ]
+ }
+}

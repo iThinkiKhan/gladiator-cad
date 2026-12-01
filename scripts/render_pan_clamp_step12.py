@@ -1,4 +1,5 @@
-"""Picture of release step 12 (pan stack M3 clamp): old vs new section through one screw, plus a top view of the new rotor.
+"""Picture of release step 12 rev 2 (pan stack M2 nut clamp): old vs new section through one screw, plus top views of the rotor nut
+slots and the split ring.
 
 Run on cad-lab: python3 scripts/render_pan_clamp_step12.py
 Reads the release FCStd (new) and the v2 base FCStd (old). Writes cad/head/v2-mast-20261028/release/pan_clamp_step12.png
@@ -34,7 +35,7 @@ def load(fc):
 COL = {'Pan_Rotor': '#8fb4d9', 'Pan_Retainer': '#e3b04b', 'Pan_Raised_Pedestal': '#7fc47f',
        'Neck_Main': '#bbbbbb', 'Pan_Bearing_Lower': '#666', 'Pan_Bearing_Upper': '#666', 'Pan_Inner_Spacer': '#999',
        'Pan_Circlip_Envelope': '#444', 'Pan_Drive_Pulley': '#d9a0c8', 'Pan_Servo_Carriage': '#cfcfcf',
-       'Pan_M3x10_Bolts': '#202020', 'Pan_M3_Nuts': '#505050'}
+       'Pan_M2x20_Screws': '#202020', 'Pan_M2_Nuts': '#505050', 'Pan_Retainer_Half_A': '#e3b04b', 'Pan_Retainer_Half_B': '#e3b04b'}
 
 
 def faces_section(shape, a=ANG):
@@ -88,12 +89,13 @@ gs = fig.add_gridspec(2, 2, height_ratios=[1.25, 1])
 axo = fig.add_subplot(gs[0, 0]); axn = fig.add_subplot(gs[0, 1]); axt = fig.add_subplot(gs[1, 0]); axk = fig.add_subplot(gs[1, 1])
 
 ORDER = ['Neck_Main', 'Pan_Servo_Carriage', 'Pan_Drive_Pulley', 'Pan_Bearing_Lower', 'Pan_Bearing_Upper', 'Pan_Inner_Spacer',
-         'Pan_Circlip_Envelope', 'Pan_Rotor', 'Pan_Retainer', 'Pan_Raised_Pedestal', 'Pan_M3x10_Bolts', 'Pan_M3_Nuts']
+         'Pan_Circlip_Envelope', 'Pan_Rotor', 'Pan_Retainer', 'Pan_Retainer_Half_A', 'Pan_Retainer_Half_B', 'Pan_Raised_Pedestal',
+         'Pan_M2x20_Screws', 'Pan_M2_Nuts']
 for ax, S, ttl in ((axo, OLD, 'BEFORE: 4 x M2 self-tap, 3 mm ring + 3 mm pedestal base'),
-                   (axn, NEW, 'NEW: 4 x M3 x 10 into captured nuts, ring merged into pedestal')):
+                   (axn, NEW, 'NEW: 4 x M2 x 20 into M2 nuts in the rotor; same pedestal, ring split in 2')):
     for n in ORDER:
         if n in S:
-            fill_faces(ax, S[n], COL.get(n, '#ccc'), z=4 if 'M3' in n else 2)
+            fill_faces(ax, S[n], COL.get(n, '#ccc'), z=4 if 'M2' in n else 2)
     ax.set_xlim(-30, 30); ax.set_ylim(147, 207); ax.set_aspect('equal')
     ax.set_title(ttl, fontsize=10.5, loc='left')
     ax.set_xlabel('mm from the pan axis, cut through one screw (servo side is right)', fontsize=8)
@@ -101,59 +103,62 @@ for ax, S, ttl in ((axo, OLD, 'BEFORE: 4 x M2 self-tap, 3 mm ring + 3 mm pedesta
     ax.grid(alpha=.25, lw=.4)
     ax.tick_params(labelsize=7)
 
-# old M2 screw drawn by hand (not modelled in the CAD): M2 x 10 pan head from the pedestal top
+
+# old M2 screw drawn by hand (not modelled in the CAD): pan head from the pedestal top into the 2.35 pilot
 for sgn in (1, -1):
     u = 18.8 * sgn
-    axo.add_patch(plt.Rectangle((u - 1.0, 170.0), 2.0, 10.0, fc='#202020', zorder=4))
-    axo.add_patch(plt.Rectangle((u - 1.9, 180.0), 3.8, 1.4, fc='#202020', zorder=4))
-axo.annotate('M2 self-tap in a 2.35 pilot,\n~1.5 mm wall each side\n(one already stripped)', xy=(18.0, 172), xytext=(-5, 151.5), fontsize=8,
-             arrowprops=dict(arrowstyle='->', lw=.7))
-axo.annotate('Pan_Retainer ring (3 mm)', xy=(-21, 175.5), xytext=(-29, 162.5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
+    axo.add_patch(plt.Rectangle((u - 1.0, 167.0), 2.0, 13.0, fc='#202020', zorder=4))
+    axo.add_patch(plt.Rectangle((u - 2.0, 180.0), 4.0, 1.6, fc='#202020', zorder=4))
+axo.annotate('M2 self-tap in a 2.35 pilot,\n7 mm deep, ~1.5 mm wall each side\n(one already stripped)', xy=(18.0, 171), xytext=(-5, 151.5),
+             fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
+axo.annotate('Pan_Retainer ring (3 mm)', xy=(-17, 175.5), xytext=(-29, 162.5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
 axo.annotate('pedestal base 3 mm', xy=(-21, 178.5), xytext=(-29, 186), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
-axo.annotate('drive pulley 1 mm above the base:\nM2 heads stand up into that gap', xy=(24, 181.6), xytext=(-5, 202.5), fontsize=8,
+axo.annotate('drive pulley 1 mm above the base', xy=(24, 181.6), xytext=(-5, 202.5), fontsize=8,
              arrowprops=dict(arrowstyle='->', lw=.7))
 
-axn.annotate('M3 x 10 socket head,\nflush in a 6.2 x 3.2 counterbore', xy=(19.5, 179.3), xytext=(-5, 202.5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
-axn.annotate('M3 nut slides in sideways\n(slot 6.0 AF x 2.6, open to the outside)', xy=(22.5, 169), xytext=(-5, 151.5), fontsize=8,
+axn.annotate('same pedestal, not reprinted\n(its own 2.6 holes, same screw place)', xy=(-21, 178.5), xytext=(-29, 186), fontsize=8,
              arrowprops=dict(arrowstyle='->', lw=.7))
-axn.annotate('6 mm pedestal base = old ring + old base\n(bears on the bearing outer race as before)', xy=(-16, 175.5), xytext=(-29, 186), fontsize=8,
-             arrowprops=dict(arrowstyle='->', lw=.7))
-axn.annotate('rotor flange r 24.5\n(lower body r 21.5 unchanged:\nneck arm 1 mm away)', xy=(-24.4, 170), xytext=(-29, 160), fontsize=8,
-             arrowprops=dict(arrowstyle='->', lw=.7))
+axn.annotate('ring: same shape, split in 2 halves', xy=(-17, 175.5), xytext=(-29, 158), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
+axn.annotate('M2 x 20 through a 2.6 hole', xy=(18.8, 171), xytext=(-5, 202.5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
+axn.annotate('M2 nut slides in from the side (slot 4.5 AF x 3.0),\nbelow the bearing seat where the wall is 6.5 mm', xy=(20.5, 164.3),
+             xytext=(-14, 150), fontsize=8, arrowprops=dict(arrowstyle='->', lw=.7))
 
-# top view of the new rotor (looking down), slots and screws
+
+def draw_slice(ax, shape, z, dx=0.0, dy=0.0, **kw):
+    for w in shape.slice(V(0, 0, 1), z):
+        pts = [((p_.x - AX.x) + dx, (p_.y - AX.y) + dy) for p_ in w.discretize(Deflection=0.02)]
+        ax.add_patch(Polygon(pts, closed=True, **kw))
+
+
 rot = NEW['Pan_Rotor']
-for z, col, lab in ((172.0, '#8fb4d9', None),):
-    for w in rot.slice(V(0, 0, 1), z):
-        pts = [((p_.x - AX.x), (p_.y - AX.y)) for p_ in w.discretize(Deflection=0.02)]
-        axt.add_patch(Polygon(pts, closed=True, fc='none', ec='#2a5a8a', lw=1.0))
-for w in rot.slice(V(0, 0, 1), 168.9):
-    pts = [((p_.x - AX.x), (p_.y - AX.y)) for p_ in w.discretize(Deflection=0.02)]
-    axt.add_patch(Polygon(pts, closed=True, fc='#8fb4d9', ec='#222', lw=0.6, alpha=.85))
-for w in NEW['Pan_M3_Nuts'].slice(V(0, 0, 1), 169.0):
-    pts = [((p_.x - AX.x), (p_.y - AX.y)) for p_ in w.discretize(Deflection=0.02)]
-    axt.add_patch(Polygon(pts, closed=True, fc='#505050', ec='#111', lw=0.5))
-axt.set_xlim(-28, 28); axt.set_ylim(-28, 28); axt.set_aspect('equal'); axt.grid(alpha=.25, lw=.4); axt.tick_params(labelsize=7)
-axt.set_title('New rotor, top view, cut at the nut slots (Z 169)', fontsize=10, loc='left')
+draw_slice(axt, rot, 172.0, fc='none', ec='#2a5a8a', lw=1.0)
+draw_slice(axt, rot, 164.3, fc='#8fb4d9', ec='#222', lw=0.6, alpha=.85)
+draw_slice(axt, NEW['Pan_M2_Nuts'], 165.0, fc='#505050', ec='#111', lw=0.5)
+axt.set_xlim(-25, 25); axt.set_ylim(-25, 25); axt.set_aspect('equal'); axt.grid(alpha=.25, lw=.4); axt.tick_params(labelsize=7)
+axt.set_title('Rotor from above, cut at the nut slots (Z 164.3); blue line = bearing seat', fontsize=9.5, loc='left')
 u = UDIR
-axt.annotate('servo side', xy=(u.x * 24, u.y * 24), xytext=(u.x * 24 - 2, u.y * 24 - 3), fontsize=7, color='#555')
+axt.annotate('servo side', xy=(u.x * 22, u.y * 22), xytext=(u.x * 22 - 2, u.y * 22 - 3), fontsize=7, color='#555')
 
-axk.axis('off')
-txt = ('Parts to print (2 files, PLA):\n'
-       '  09  Pan_Rotor_M3Nuts             lower bearing seat on the bed, no support\n'
-       '  03  Pan_Raised_Pedestal_M3Clamp  base on the bed, supports under the top plate\n'
-       '        (the old Pan_Retainer ring is not needed any more)\n\n'
-       'Hardware: 4 x M3 x 10 socket head cap screw (not 8, not 12),\n'
-       '          4 x M3 hex nut.\n'
-       'Bearings, spacer, circlip, pulley: re-used, unchanged.\n\n'
-       'Order: bearings into rotor, rotor onto the post, circlip.\n'
-       'Push the 4 nuts into the side slots. Pedestal on, 4 screws\n'
-       'down through the top-plate holes, then the yoke\n'
-       '(2 of the screws are under the yoke floor; a 2.5 mm hex key\n'
-       'still reaches all 4 with the yoke on).\n\n'
-       'Section drawn with the belt at C 40 (near the tight end).')
-axk.text(0, 1, txt, va='top', family='monospace', fontsize=8.6)
-fig.suptitle('Gladiator masthead v2, release step 12: pan rotor to pedestal clamp (2026-11-09)', fontsize=12.5, x=0.01, ha='left')
+for h, col in (('Pan_Retainer_Half_A', '#e3b04b'), ('Pan_Retainer_Half_B', '#d18f1f')):
+    draw_slice(axk, NEW[h], 175.5, dx=70, dy=-5, fc=col, ec='#222', lw=0.5)
+axk.text(48, -31, 'split ring, 2 identical halves', fontsize=8.5)
+axk.set_xlim(0, 95); axk.set_ylim(-35, 25); axk.set_aspect('equal'); axk.axis('off')
+txt = ('Print (PLA, your presets):\n'
+       ' 09 Pan_Rotor_M2Nuts\n'
+       '    lower seat on the bed, no support\n'
+       ' 10 Pan_Retainer_Half_print2\n'
+       '    flat, print 2\n'
+       ' Pedestal: NOT reprinted.\n\n'
+       'Hardware: 4 x M2 x 20 pan head\n'
+       ' (x 18 fits too), 4 x M2 nut\n'
+       ' (nylon-insert M2 nuts fit too).\n\n'
+       'Ring swap, head stays on the post:\n'
+       ' back the 4 screws up, lift the\n'
+       ' head a hair, slide halves out.\n'
+       'Rotor swap: lift the head off the\n'
+       ' post in one piece (yoke stays on).')
+axk.text(0, 24, txt, va='top', family='monospace', fontsize=7.8)
+fig.suptitle('Gladiator masthead v2, release step 12 rev 2: pan rotor to pedestal clamp (2026-11-09)', fontsize=12.5, x=0.01, ha='left')
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 out = REL / 'pan_clamp_step12.png'
 fig.savefig(out, dpi=130)

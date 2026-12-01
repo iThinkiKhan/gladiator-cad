@@ -1,0 +1,13 @@
+"""Run from Macro > Macros in an already-open FreeCAD session; no restart needed."""
+import sys
+from pathlib import Path
+import FreeCAD as App,FreeCADGui as Gui
+here=Path(__file__).resolve().parent if '__file__' in globals() else Path('/home/buralien/projects/gladiator-cad/electronics/redesign-20261123')
+sys.path.insert(0,str(here/'runtime/GladiatorHarness'))
+import gladiator_harness
+path=here/'Gladiator_Redesign.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:doc=App.openDocument(str(path))
+App.setActiveDocument(doc.Name)
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()

@@ -1,0 +1,4548 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "frame": "+X right, +Y mast/front, +Z up; rear-left lower-deck origin; mm",
+  "components": [
+    {
+      "ref": "U1",
+      "name": "ESP32-S3 + expander",
+      "cad_object": "Ref_S3Board",
+      "pins": [
+        {
+          "pin": "GPIO2",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO42",
+          "net": "LEFT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO41",
+          "net": "LEFT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO16",
+          "net": "RIGHT_REN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO11",
+          "net": "RIGHT_LEN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO17",
+          "net": "RIGHT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO12",
+          "net": "RIGHT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO8",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO9",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO4_TX",
+          "net": "S3_TO_C6",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO5_RX",
+          "net": "C6_TO_S3",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO10",
+          "net": "PAN_PWM"
+        },
+        {
+          "pin": "GPIO13",
+          "net": "TILT_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "3V3",
+          "net": "3V3_S3"
+        },
+        {
+          "pin": "SUPPLY",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO7_BENCH",
+          "net": "OPEN_BENCH_JUMPER"
+        }
+      ],
+      "status": "Firmware GPIOs retained.5V power feed reported by Jim; internal3.3V rail and logic-level qualifications retained.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U2",
+      "name": "XIAO ESP32-C6 gateway",
+      "cad_object": "C6_Photo_Outline",
+      "pins": [
+        {
+          "pin": "GPIO17_RX",
+          "net": "S3_TO_C6",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO16_TX",
+          "net": "C6_TO_S3",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SUPPLY",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RF_UFL",
+          "net": "RF_C6"
+        }
+      ],
+      "status": "Jim: C6 is the only board with an external antenna.5V power feed and existing crossed UART retained; exact breadboard position awaits photo. November11 photos locate C6 to right of S3, USB toward rear; pose is estimated, not measured.",
+      "source": "source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U3",
+      "name": "BTS7960 LEFT",
+      "cad_object": "Ref_DrvV5_Board_L",
+      "pins": [
+        {
+          "pin": "R_EN",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "L_EN",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RPWM",
+          "net": "LEFT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "LPWM",
+          "net": "LEFT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_MINUS",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_PLUS",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "M_PLUS",
+          "net": "LEFT_M_A"
+        },
+        {
+          "pin": "M_MINUS",
+          "net": "LEFT_M_B"
+        }
+      ],
+      "status": "GPIO assignments retained. Jim reports reverse fault repaired; no new wiring change reported.5V logic supply and VBATT motor supply domains recorded; physical header positions unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md",
+      "unused_terminals": [
+        "R_IS (unused in source)",
+        "L_IS (unused in source)"
+      ]
+    },
+    {
+      "ref": "U4",
+      "name": "BTS7960 RIGHT",
+      "cad_object": "Ref_DrvV5_Board_R",
+      "pins": [
+        {
+          "pin": "R_EN",
+          "net": "RIGHT_REN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "L_EN",
+          "net": "RIGHT_LEN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RPWM",
+          "net": "RIGHT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "LPWM",
+          "net": "RIGHT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_MINUS",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_PLUS",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "M_PLUS",
+          "net": "RIGHT_M_A"
+        },
+        {
+          "pin": "M_MINUS",
+          "net": "RIGHT_M_B"
+        }
+      ],
+      "status": "GPIO assignments retained. Jim reports right-track reverse fault repaired; cause/repair details not supplied.5V logic supply and VBATT motor supply domains recorded.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md",
+      "unused_terminals": [
+        "R_IS (unused in source)",
+        "L_IS (unused in source)"
+      ]
+    },
+    {
+      "ref": "M1",
+      "name": "LEFT track motor",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "LEFT_M_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "LEFT_M_B"
+        }
+      ],
+      "status": "Jim2026-11-23: LEFT motor connection at FRONT (+Y). Exact contact coordinates, polarity and lead dimensions unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "M2",
+      "name": "RIGHT track motor",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "RIGHT_M_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "RIGHT_M_B"
+        }
+      ],
+      "status": "Jim2026-11-23: RIGHT motor leads route to BACK through power bay, via custom extended leads. Length, splice/extension details and contact coordinates unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U5",
+      "name": "INA226 R002 monitor",
+      "cad_object": "Ref_INA226_v3_envelope",
+      "pins": [
+        {
+          "pin": "SDA",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SCL",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Brown (appears)",
+          "colour_evidence": "November9 labelled-header photo; appearance only"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange",
+          "colour_evidence": "November9 labelled-header photo; appearance only"
+        },
+        {
+          "pin": "SHUNT_IN",
+          "net": "VBATT_SWITCHED"
+        },
+        {
+          "pin": "SHUNT_OUT",
+          "net": "VBATT_MONITORED"
+        },
+        {
+          "pin": "BUS_SENSE",
+          "net": "VBATT_SENSE_HEADER_TAP_TBD"
+        },
+        {
+          "pin": "SENSE_RETURN",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        }
+      ],
+      "status": "Jim confirms series power into INA then through fuse to distro. Monitoring leads to VBATT header/GND use ferrules adapted to jumper leads. Four screw-contact locations and header tap position remain unassigned.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/components.md; source-evidence/ina-photo-detail.png; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U6",
+      "name": "GY-BNO08X body IMU",
+      "cad_object": "IMU_Photo_Outline",
+      "pins": [
+        {
+          "pin": "SDA",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SCL",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "VCC",
+          "net": "3V3_S3"
+        }
+      ],
+      "status": "Documented 3.3V I2C hookup; current pose intermittent; header order/straps not surveyed November11 photos show GY-BNO08X toward front/outboard of C6, header toward S3; pose estimated.",
+      "source": "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U7",
+      "name": "SEN0628 matrix LiDAR",
+      "cad_object": "Dual_ToF_Envelope",
+      "pins": [
+        {
+          "pin": "SDA_DT",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "SCL_CR",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VIN",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Jim confirms LiDAR functioning and5V power feeds. Jim explicitly says SDA/SCL are not measured; bus voltage remains unknown.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U8",
+      "name": "ESP32-CAM masthead",
+      "cad_object": "ESP32_CAM_Reference",
+      "pins": [
+        {
+          "pin": "GPIO2_DC",
+          "net": "TFT_DC",
+          "wire_colour": "Purple",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO13_MOSI",
+          "net": "TFT_MOSI",
+          "wire_colour": "Green",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO15_CS",
+          "net": "TFT_CS",
+          "wire_colour": "Blue",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO14_SCLK",
+          "net": "TFT_SCLK",
+          "wire_colour": "White",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "3V3",
+          "net": "3V3_CAM"
+        },
+        {
+          "pin": "5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        }
+      ],
+      "status": "Display physically verified 2026-11-09; onboard camera/spotlight/LED internal to module Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+      "source": "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+    },
+    {
+      "ref": "DS1",
+      "name": "ST7789 landscape display",
+      "cad_object": "ST7789_Board",
+      "pins": [
+        {
+          "pin": "DC",
+          "net": "TFT_DC",
+          "wire_colour": "Purple",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "SDA_MOSI",
+          "net": "TFT_MOSI",
+          "wire_colour": "Green",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "CS",
+          "net": "TFT_CS",
+          "wire_colour": "Blue",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "SCL_SCLK",
+          "net": "TFT_SCLK",
+          "wire_colour": "White",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "RES",
+          "net": "3V3_CAM"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "BLK",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        }
+      ],
+      "status": "Purple DC GPIO2; green MOSI13; blue CS15; white SCLK14; RES=CAM3V3 Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+      "source": "source-evidence/MASTHEAD_DISPLAY_WIRING.md"
+    },
+    {
+      "ref": "M3",
+      "name": "Pan SG90",
+      "cad_object": "SG90_Pan_Reference",
+      "pins": [
+        {
+          "pin": "PWM",
+          "net": "PAN_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VPLUS",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "M4",
+      "name": "Tilt SG90",
+      "cad_object": "SG90_Tilt_Reference",
+      "pins": [
+        {
+          "pin": "PWM",
+          "net": "TILT_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VPLUS",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J1",
+      "name": "Masthead four-way logical view",
+      "cad_object": "JST_A_Mated_Reference",
+      "pins": [
+        {
+          "pin": "V1",
+          "net": "5V_REGULATED",
+          "wire_colour": "Yellow",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V2",
+          "net": "GND",
+          "wire_colour": "Black",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V3",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V4",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        }
+      ],
+      "status": "Jim reconfirmed yellow5V/blackGND/greenSCL/blueSDA order. Logical V1-V4 follow that reported sequence; manufacturer cavity numbers and CAD contact locations remain unset. November11: same general colour scheme on mast; local display signals explicitly excluded.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J2",
+      "name": "PDB GND bank B4-F4",
+      "cad_object": "Female_GND",
+      "pins": [
+        {
+          "pin": "B4",
+          "net": "GND"
+        },
+        {
+          "pin": "C4",
+          "net": "GND"
+        },
+        {
+          "pin": "D4",
+          "net": "GND"
+        },
+        {
+          "pin": "E4",
+          "net": "GND"
+        },
+        {
+          "pin": "F4",
+          "net": "GND"
+        }
+      ],
+      "status": "Five sockets commoned by solder wiring, not by plastic strip",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J3",
+      "name": "PDB 5V bank B11-F11",
+      "cad_object": "Female_5V",
+      "pins": [
+        {
+          "pin": "B11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "C11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "D11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "E11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "F11",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Five sockets; exact device-to-socket occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J4",
+      "name": "PDB SCL bank N10-Q10",
+      "cad_object": "Female_SCL",
+      "pins": [
+        {
+          "pin": "N10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "O10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "P10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "Q10",
+          "net": "I2C_SCL"
+        }
+      ],
+      "status": "Four sockets; exact occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J5",
+      "name": "PDB SDA bank S8-S11",
+      "cad_object": "Female_SDA",
+      "pins": [
+        {
+          "pin": "S8",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S9",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S10",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S11",
+          "net": "I2C_SDA"
+        }
+      ],
+      "status": "Four sockets; exact occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J6",
+      "name": "Main PDB functional boundary",
+      "cad_object": "Ref_BoardReference",
+      "pins": [
+        {
+          "pin": "INPUT",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "DRIVER_FEED",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "BUCK_FEED_TAP_TBD",
+          "net": "VBATT_BUCK_TAP_TBD"
+        },
+        {
+          "pin": "REGULATED_5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SERVO_5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        }
+      ],
+      "status": "Jim confirms distro and motor branches on VBATT, plus buck path to5V. VBATT input and driver domain recorded; exact buck branch takeoff remains unlocated.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "BT1",
+      "name": "4S holder / cells (open holder on top of the lower deck)",
+      "cad_object": "Ref_BatteryBox",
+      "pins": [
+        {
+          "pin": "PLUS",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "TAP_4V2",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "TAP_8V4",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "TAP_12V6",
+          "net": "CELL_TAP_3"
+        }
+      ],
+      "status": "Rev6 2026-11-30: MINUS now goes to the BMS B- (through J8), not to robot GND. The three middle taps are NEW balance leads soldered to the holder cell links (cells in series inside the holder). PLUS still feeds the switch.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "SW1",
+      "name": "Power slide switch",
+      "cad_object": "Hood_Switch_Holder_v3",
+      "pins": [
+        {
+          "pin": "FUNCTIONAL_IN",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "FUNCTIONAL_OUT",
+          "net": "VBATT_SWITCHED"
+        },
+        {
+          "pin": "UNUSED_CONTACT_TBD",
+          "net": "OPEN_SWITCH_UNUSED_CONTACT"
+        }
+      ],
+      "status": "Jim confirms switch before INA. Functional in/out recorded; actual switch common/throw cavity mapping remains unassigned.",
+      "source": "source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "LS1",
+      "name": "Speaker / audio assembly",
+      "cad_object": "Hood_Speaker_envelope",
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "OPEN_AUDIO_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "OPEN_AUDIO_B"
+        }
+      ],
+      "status": "Jim confirms no audio hooked up. Historical speaker envelope retained hidden; no active audio net is connected.",
+      "source": "Round5 native mechanical reference; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U9",
+      "name": "C4001 radar - NOT INSTALLED",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "SDA_DT",
+          "net": "OPEN_RADAR_SDA"
+        },
+        {
+          "pin": "SCL_CR",
+          "net": "OPEN_RADAR_SCL"
+        },
+        {
+          "pin": "VCC",
+          "net": "OPEN_RADAR_VCC"
+        },
+        {
+          "pin": "GND",
+          "net": "OPEN_RADAR_GND"
+        }
+      ],
+      "status": "Radar NEVER INSTALLED per Jim November20 development record. All radar ports intentionally unwired.",
+      "source": "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md"
+    },
+    {
+      "ref": "AE1",
+      "name": "External WiFi antenna / pigtail",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "RF",
+          "net": "RF_C6"
+        }
+      ],
+      "status": "Jim confirms C6 is the only board with an external antenna; RF_C6 ownership resolved. Coax dimensions/route remain unmeasured.",
+      "source": "source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U10",
+      "name": "5V buck - model and rating unrecorded",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "VIN_PLUS",
+          "net": "VBATT_BUCK_TAP_TBD"
+        },
+        {
+          "pin": "VIN_RETURN",
+          "net": "GND"
+        },
+        {
+          "pin": "VOUT_5V",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "VOUT_RETURN",
+          "net": "GND"
+        }
+      ],
+      "status": "Jim confirms current VBATT-to5V buck path. Electronics/servo supply distribution represented as5V; converter model, current rating and exact VBATT takeoff remain unknown.",
+      "source": "source-evidence/buck-history-excerpt.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "F1",
+      "name": "Inline fuse - rating/body TBD",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "IN",
+          "net": "VBATT_MONITORED"
+        },
+        {
+          "pin": "OUT",
+          "net": "VBATT_FUSED"
+        }
+      ],
+      "status": "Jim: fuse after INA, before distro. Rating, holder dimensions and actual pin hardware unrecorded.",
+      "source": "source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J7",
+      "name": "VBATT monitoring header - tap location TBD",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "VBATT",
+          "net": "VBATT_SENSE_HEADER_TAP_TBD"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        }
+      ],
+      "status": "Jim: monitoring leads to VBATT header/GND through ferrules and jumper leads. Exact VBATT tap position relative to fuse/shunt unassigned.",
+      "source": "source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U11",
+      "name": "AITIAO 4S 40A BMS - charging cassette",
+      "cad_object": "Ref_BMS_U11",
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Pad positions on the board and thickness unmeasured.",
+      "pins": [
+        {
+          "pin": "B_MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "P_MINUS",
+          "net": "GND"
+        },
+        {
+          "pin": "B0_0V",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "B1_4V2",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "B2_8V4",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "B3_12V6",
+          "net": "CELL_TAP_3"
+        },
+        {
+          "pin": "B4_16V8",
+          "net": "VBATT_RAW"
+        }
+      ]
+    },
+    {
+      "ref": "U12",
+      "name": "DWEII USB-C 4S charger - charging cassette",
+      "cad_object": "Ref_Charger_U12",
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 design 2026-11-30. Own USB-C port faces forward at the deck front edge (no extension). 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.",
+      "pins": [
+        {
+          "pin": "USB_C_IN",
+          "net": "OPEN_USB_C_EXTERNAL_INPUT"
+        },
+        {
+          "pin": "OUT_PLUS",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "OUT_MINUS",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J8",
+      "name": "XT30 cassette power plug (B- in, P- out)",
+      "cad_object": null,
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 PROPOSED: one XT30 so the cassette unplugs. Pin 1 = cell negative to BMS B-, pin 2 = BMS P- to robot GND. Location above the lead windows proposed.",
+      "pins": [
+        {
+          "pin": "B_MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "P_MINUS",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J9",
+      "name": "JST-XH 5P balance plug",
+      "cad_object": null,
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 PROPOSED: balance leads from the holder links to the BMS, unpluggable. Pin 5 (16.8 V) also carries the 0.56 A charge current.",
+      "pins": [
+        {
+          "pin": "BAL0",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "BAL1",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "BAL2",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "BAL3",
+          "net": "CELL_TAP_3"
+        },
+        {
+          "pin": "BAL4",
+          "net": "VBATT_RAW"
+        }
+      ]
+    }
+  ],
+  "virtual_components": [
+    {
+      "ref": "PWR5",
+      "name": "PWR5 design distribution datum",
+      "deck": "Bottom"
+    },
+    {
+      "ref": "BB_SDA",
+      "name": "BB_SDA design distribution datum",
+      "deck": "Top"
+    },
+    {
+      "ref": "BB_SCL",
+      "name": "BB_SCL design distribution datum",
+      "deck": "Top"
+    },
+    {
+      "ref": "RETURN",
+      "name": "RETURN design distribution datum",
+      "deck": "Bottom"
+    }
+  ],
+  "ports": {
+    "U1.GPIO2": {
+      "net": "LEFT_EN",
+      "module": "U1",
+      "terminal": "GPIO2",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO42": {
+      "net": "LEFT_RPWM",
+      "module": "U1",
+      "terminal": "GPIO42",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO41": {
+      "net": "LEFT_LPWM",
+      "module": "U1",
+      "terminal": "GPIO41",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO16": {
+      "net": "RIGHT_REN",
+      "module": "U1",
+      "terminal": "GPIO16",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO11": {
+      "net": "RIGHT_LEN",
+      "module": "U1",
+      "terminal": "GPIO11",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO17": {
+      "net": "RIGHT_RPWM",
+      "module": "U1",
+      "terminal": "GPIO17",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO12": {
+      "net": "RIGHT_LPWM",
+      "module": "U1",
+      "terminal": "GPIO12",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO8": {
+      "net": "I2C_SDA",
+      "module": "U1",
+      "terminal": "GPIO8",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "U1.GPIO9": {
+      "net": "I2C_SCL",
+      "module": "U1",
+      "terminal": "GPIO9",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "U1.GPIO4_TX": {
+      "net": "S3_TO_C6",
+      "module": "U1",
+      "terminal": "GPIO4_TX",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO5_RX": {
+      "net": "C6_TO_S3",
+      "module": "U1",
+      "terminal": "GPIO5_RX",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U1.GPIO10": {
+      "net": "PAN_PWM",
+      "module": "U1",
+      "terminal": "GPIO10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U1.GPIO13": {
+      "net": "TILT_PWM",
+      "module": "U1",
+      "terminal": "GPIO13",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U1.GND": {
+      "net": "GND",
+      "module": "U1",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U1.3V3": {
+      "net": "3V3_S3",
+      "module": "U1",
+      "terminal": "3V3",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U1.SUPPLY": {
+      "net": "5V_REGULATED",
+      "module": "U1",
+      "terminal": "SUPPLY",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "U1.GPIO7_BENCH": {
+      "net": "OPEN_BENCH_JUMPER",
+      "module": "U1",
+      "terminal": "GPIO7_BENCH",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U2.GPIO17_RX": {
+      "net": "S3_TO_C6",
+      "module": "U2",
+      "terminal": "GPIO17_RX",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U2.GPIO16_TX": {
+      "net": "C6_TO_S3",
+      "module": "U2",
+      "terminal": "GPIO16_TX",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U2.GND": {
+      "net": "GND",
+      "module": "U2",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U2.SUPPLY": {
+      "net": "5V_REGULATED",
+      "module": "U2",
+      "terminal": "SUPPLY",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "U2.RF_UFL": {
+      "net": "RF_C6",
+      "module": "U2",
+      "terminal": "RF_UFL",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U3.R_EN": {
+      "net": "LEFT_EN",
+      "module": "U3",
+      "terminal": "R_EN",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U3.L_EN": {
+      "net": "LEFT_EN",
+      "module": "U3",
+      "terminal": "L_EN",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U3.RPWM": {
+      "net": "LEFT_RPWM",
+      "module": "U3",
+      "terminal": "RPWM",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U3.LPWM": {
+      "net": "LEFT_LPWM",
+      "module": "U3",
+      "terminal": "LPWM",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U3.GND": {
+      "net": "GND",
+      "module": "U3",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U3.B_MINUS": {
+      "net": "GND",
+      "module": "U3",
+      "terminal": "B_MINUS",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U3.B_PLUS": {
+      "net": "VBATT_FUSED",
+      "module": "U3",
+      "terminal": "B_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U3.VCC": {
+      "net": "5V_REGULATED",
+      "module": "U3",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "U3.M_PLUS": {
+      "net": "LEFT_M_A",
+      "module": "U3",
+      "terminal": "M_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U3.M_MINUS": {
+      "net": "LEFT_M_B",
+      "module": "U3",
+      "terminal": "M_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U4.R_EN": {
+      "net": "RIGHT_REN",
+      "module": "U4",
+      "terminal": "R_EN",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U4.L_EN": {
+      "net": "RIGHT_LEN",
+      "module": "U4",
+      "terminal": "L_EN",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U4.RPWM": {
+      "net": "RIGHT_RPWM",
+      "module": "U4",
+      "terminal": "RPWM",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U4.LPWM": {
+      "net": "RIGHT_LPWM",
+      "module": "U4",
+      "terminal": "LPWM",
+      "canonical": true,
+      "wire_colour": "White or purple (individual signal allocation unassigned)"
+    },
+    "U4.GND": {
+      "net": "GND",
+      "module": "U4",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U4.B_MINUS": {
+      "net": "GND",
+      "module": "U4",
+      "terminal": "B_MINUS",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U4.B_PLUS": {
+      "net": "VBATT_FUSED",
+      "module": "U4",
+      "terminal": "B_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U4.VCC": {
+      "net": "5V_REGULATED",
+      "module": "U4",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "U4.M_PLUS": {
+      "net": "RIGHT_M_A",
+      "module": "U4",
+      "terminal": "M_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U4.M_MINUS": {
+      "net": "RIGHT_M_B",
+      "module": "U4",
+      "terminal": "M_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M1.LEAD_A": {
+      "net": "LEFT_M_A",
+      "module": "M1",
+      "terminal": "LEAD_A",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M1.LEAD_B": {
+      "net": "LEFT_M_B",
+      "module": "M1",
+      "terminal": "LEAD_B",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M2.LEAD_A": {
+      "net": "RIGHT_M_A",
+      "module": "M2",
+      "terminal": "LEAD_A",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M2.LEAD_B": {
+      "net": "RIGHT_M_B",
+      "module": "M2",
+      "terminal": "LEAD_B",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U5.SDA": {
+      "net": "I2C_SDA",
+      "module": "U5",
+      "terminal": "SDA",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "U5.SCL": {
+      "net": "I2C_SCL",
+      "module": "U5",
+      "terminal": "SCL",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "U5.GND": {
+      "net": "GND",
+      "module": "U5",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Brown (appears)"
+    },
+    "U5.VCC": {
+      "net": "5V_REGULATED",
+      "module": "U5",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": "Orange"
+    },
+    "U5.SHUNT_IN": {
+      "net": "VBATT_SWITCHED",
+      "module": "U5",
+      "terminal": "SHUNT_IN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U5.SHUNT_OUT": {
+      "net": "VBATT_MONITORED",
+      "module": "U5",
+      "terminal": "SHUNT_OUT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U5.BUS_SENSE": {
+      "net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "module": "U5",
+      "terminal": "BUS_SENSE",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U5.SENSE_RETURN": {
+      "net": "GND",
+      "module": "U5",
+      "terminal": "SENSE_RETURN",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U6.SDA": {
+      "net": "I2C_SDA",
+      "module": "U6",
+      "terminal": "SDA",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "U6.SCL": {
+      "net": "I2C_SCL",
+      "module": "U6",
+      "terminal": "SCL",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "U6.GND": {
+      "net": "GND",
+      "module": "U6",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "U6.VCC": {
+      "net": "3V3_S3",
+      "module": "U6",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U7.SDA_DT": {
+      "net": "I2C_SDA",
+      "module": "U7",
+      "terminal": "SDA_DT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U7.SCL_CR": {
+      "net": "I2C_SCL",
+      "module": "U7",
+      "terminal": "SCL_CR",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U7.GND": {
+      "net": "GND",
+      "module": "U7",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U7.VIN": {
+      "net": "5V_REGULATED",
+      "module": "U7",
+      "terminal": "VIN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U8.GPIO2_DC": {
+      "net": "TFT_DC",
+      "module": "U8",
+      "terminal": "GPIO2_DC",
+      "canonical": true,
+      "wire_colour": "Purple"
+    },
+    "U8.GPIO13_MOSI": {
+      "net": "TFT_MOSI",
+      "module": "U8",
+      "terminal": "GPIO13_MOSI",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "U8.GPIO15_CS": {
+      "net": "TFT_CS",
+      "module": "U8",
+      "terminal": "GPIO15_CS",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "U8.GPIO14_SCLK": {
+      "net": "TFT_SCLK",
+      "module": "U8",
+      "terminal": "GPIO14_SCLK",
+      "canonical": true,
+      "wire_colour": "White"
+    },
+    "U8.3V3": {
+      "net": "3V3_CAM",
+      "module": "U8",
+      "terminal": "3V3",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U8.5V": {
+      "net": "5V_REGULATED",
+      "module": "U8",
+      "terminal": "5V",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "U8.GND": {
+      "net": "GND",
+      "module": "U8",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "DS1.DC": {
+      "net": "TFT_DC",
+      "module": "DS1",
+      "terminal": "DC",
+      "canonical": true,
+      "wire_colour": "Purple"
+    },
+    "DS1.SDA_MOSI": {
+      "net": "TFT_MOSI",
+      "module": "DS1",
+      "terminal": "SDA_MOSI",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "DS1.CS": {
+      "net": "TFT_CS",
+      "module": "DS1",
+      "terminal": "CS",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "DS1.SCL_SCLK": {
+      "net": "TFT_SCLK",
+      "module": "DS1",
+      "terminal": "SCL_SCLK",
+      "canonical": true,
+      "wire_colour": "White"
+    },
+    "DS1.RES": {
+      "net": "3V3_CAM",
+      "module": "DS1",
+      "terminal": "RES",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "DS1.VCC": {
+      "net": "5V_REGULATED",
+      "module": "DS1",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "DS1.BLK": {
+      "net": "5V_REGULATED",
+      "module": "DS1",
+      "terminal": "BLK",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "DS1.GND": {
+      "net": "GND",
+      "module": "DS1",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "M3.PWM": {
+      "net": "PAN_PWM",
+      "module": "M3",
+      "terminal": "PWM",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M3.GND": {
+      "net": "GND",
+      "module": "M3",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M3.VPLUS": {
+      "net": "5V_REGULATED",
+      "module": "M3",
+      "terminal": "VPLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M4.PWM": {
+      "net": "TILT_PWM",
+      "module": "M4",
+      "terminal": "PWM",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M4.GND": {
+      "net": "GND",
+      "module": "M4",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "M4.VPLUS": {
+      "net": "5V_REGULATED",
+      "module": "M4",
+      "terminal": "VPLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J1.V1": {
+      "net": "5V_REGULATED",
+      "module": "J1",
+      "terminal": "V1",
+      "canonical": true,
+      "wire_colour": "Yellow"
+    },
+    "J1.V2": {
+      "net": "GND",
+      "module": "J1",
+      "terminal": "V2",
+      "canonical": true,
+      "wire_colour": "Black"
+    },
+    "J1.V3": {
+      "net": "I2C_SCL",
+      "module": "J1",
+      "terminal": "V3",
+      "canonical": true,
+      "wire_colour": "Green"
+    },
+    "J1.V4": {
+      "net": "I2C_SDA",
+      "module": "J1",
+      "terminal": "V4",
+      "canonical": true,
+      "wire_colour": "Blue"
+    },
+    "J2.B4": {
+      "net": "GND",
+      "module": "J2",
+      "terminal": "B4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J2.C4": {
+      "net": "GND",
+      "module": "J2",
+      "terminal": "C4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J2.D4": {
+      "net": "GND",
+      "module": "J2",
+      "terminal": "D4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J2.E4": {
+      "net": "GND",
+      "module": "J2",
+      "terminal": "E4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J2.F4": {
+      "net": "GND",
+      "module": "J2",
+      "terminal": "F4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J3.B11": {
+      "net": "5V_REGULATED",
+      "module": "J3",
+      "terminal": "B11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J3.C11": {
+      "net": "5V_REGULATED",
+      "module": "J3",
+      "terminal": "C11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J3.D11": {
+      "net": "5V_REGULATED",
+      "module": "J3",
+      "terminal": "D11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J3.E11": {
+      "net": "5V_REGULATED",
+      "module": "J3",
+      "terminal": "E11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J3.F11": {
+      "net": "5V_REGULATED",
+      "module": "J3",
+      "terminal": "F11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J4.N10": {
+      "net": "I2C_SCL",
+      "module": "J4",
+      "terminal": "N10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J4.O10": {
+      "net": "I2C_SCL",
+      "module": "J4",
+      "terminal": "O10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J4.P10": {
+      "net": "I2C_SCL",
+      "module": "J4",
+      "terminal": "P10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J4.Q10": {
+      "net": "I2C_SCL",
+      "module": "J4",
+      "terminal": "Q10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J5.S8": {
+      "net": "I2C_SDA",
+      "module": "J5",
+      "terminal": "S8",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J5.S9": {
+      "net": "I2C_SDA",
+      "module": "J5",
+      "terminal": "S9",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J5.S10": {
+      "net": "I2C_SDA",
+      "module": "J5",
+      "terminal": "S10",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J5.S11": {
+      "net": "I2C_SDA",
+      "module": "J5",
+      "terminal": "S11",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J6.INPUT": {
+      "net": "VBATT_FUSED",
+      "module": "J6",
+      "terminal": "INPUT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J6.DRIVER_FEED": {
+      "net": "VBATT_FUSED",
+      "module": "J6",
+      "terminal": "DRIVER_FEED",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J6.BUCK_FEED_TAP_TBD": {
+      "net": "VBATT_BUCK_TAP_TBD",
+      "module": "J6",
+      "terminal": "BUCK_FEED_TAP_TBD",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J6.REGULATED_5V": {
+      "net": "5V_REGULATED",
+      "module": "J6",
+      "terminal": "REGULATED_5V",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "J6.SERVO_5V": {
+      "net": "5V_REGULATED",
+      "module": "J6",
+      "terminal": "SERVO_5V",
+      "canonical": true,
+      "wire_colour": "Orange or yellow (individual lead unassigned)"
+    },
+    "J6.GND": {
+      "net": "GND",
+      "module": "J6",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": "Grey, brown or black (individual lead unassigned)"
+    },
+    "BT1.PLUS": {
+      "net": "VBATT_RAW",
+      "module": "BT1",
+      "terminal": "PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "BT1.MINUS": {
+      "net": "CELL_NEG",
+      "module": "BT1",
+      "terminal": "MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "BT1.TAP_4V2": {
+      "net": "CELL_TAP_1",
+      "module": "BT1",
+      "terminal": "TAP_4V2",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "BT1.TAP_8V4": {
+      "net": "CELL_TAP_2",
+      "module": "BT1",
+      "terminal": "TAP_8V4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "BT1.TAP_12V6": {
+      "net": "CELL_TAP_3",
+      "module": "BT1",
+      "terminal": "TAP_12V6",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "SW1.FUNCTIONAL_IN": {
+      "net": "VBATT_RAW",
+      "module": "SW1",
+      "terminal": "FUNCTIONAL_IN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "SW1.FUNCTIONAL_OUT": {
+      "net": "VBATT_SWITCHED",
+      "module": "SW1",
+      "terminal": "FUNCTIONAL_OUT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "SW1.UNUSED_CONTACT_TBD": {
+      "net": "OPEN_SWITCH_UNUSED_CONTACT",
+      "module": "SW1",
+      "terminal": "UNUSED_CONTACT_TBD",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "LS1.LEAD_A": {
+      "net": "OPEN_AUDIO_A",
+      "module": "LS1",
+      "terminal": "LEAD_A",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "LS1.LEAD_B": {
+      "net": "OPEN_AUDIO_B",
+      "module": "LS1",
+      "terminal": "LEAD_B",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U9.SDA_DT": {
+      "net": "OPEN_RADAR_SDA",
+      "module": "U9",
+      "terminal": "SDA_DT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U9.SCL_CR": {
+      "net": "OPEN_RADAR_SCL",
+      "module": "U9",
+      "terminal": "SCL_CR",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U9.VCC": {
+      "net": "OPEN_RADAR_VCC",
+      "module": "U9",
+      "terminal": "VCC",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U9.GND": {
+      "net": "OPEN_RADAR_GND",
+      "module": "U9",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "AE1.RF": {
+      "net": "RF_C6",
+      "module": "AE1",
+      "terminal": "RF",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U10.VIN_PLUS": {
+      "net": "VBATT_BUCK_TAP_TBD",
+      "module": "U10",
+      "terminal": "VIN_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U10.VIN_RETURN": {
+      "net": "GND",
+      "module": "U10",
+      "terminal": "VIN_RETURN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U10.VOUT_5V": {
+      "net": "5V_REGULATED",
+      "module": "U10",
+      "terminal": "VOUT_5V",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U10.VOUT_RETURN": {
+      "net": "GND",
+      "module": "U10",
+      "terminal": "VOUT_RETURN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "F1.IN": {
+      "net": "VBATT_MONITORED",
+      "module": "F1",
+      "terminal": "IN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "F1.OUT": {
+      "net": "VBATT_FUSED",
+      "module": "F1",
+      "terminal": "OUT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J7.VBATT": {
+      "net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "module": "J7",
+      "terminal": "VBATT",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J7.GND": {
+      "net": "GND",
+      "module": "J7",
+      "terminal": "GND",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B_MINUS": {
+      "net": "CELL_NEG",
+      "module": "U11",
+      "terminal": "B_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.P_MINUS": {
+      "net": "GND",
+      "module": "U11",
+      "terminal": "P_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B0_0V": {
+      "net": "CELL_NEG",
+      "module": "U11",
+      "terminal": "B0_0V",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B1_4V2": {
+      "net": "CELL_TAP_1",
+      "module": "U11",
+      "terminal": "B1_4V2",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B2_8V4": {
+      "net": "CELL_TAP_2",
+      "module": "U11",
+      "terminal": "B2_8V4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B3_12V6": {
+      "net": "CELL_TAP_3",
+      "module": "U11",
+      "terminal": "B3_12V6",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U11.B4_16V8": {
+      "net": "VBATT_RAW",
+      "module": "U11",
+      "terminal": "B4_16V8",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U12.USB_C_IN": {
+      "net": "OPEN_USB_C_EXTERNAL_INPUT",
+      "module": "U12",
+      "terminal": "USB_C_IN",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U12.OUT_PLUS": {
+      "net": "VBATT_RAW",
+      "module": "U12",
+      "terminal": "OUT_PLUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "U12.OUT_MINUS": {
+      "net": "GND",
+      "module": "U12",
+      "terminal": "OUT_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J8.B_MINUS": {
+      "net": "CELL_NEG",
+      "module": "J8",
+      "terminal": "B_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J8.P_MINUS": {
+      "net": "GND",
+      "module": "J8",
+      "terminal": "P_MINUS",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J9.BAL0": {
+      "net": "CELL_NEG",
+      "module": "J9",
+      "terminal": "BAL0",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J9.BAL1": {
+      "net": "CELL_TAP_1",
+      "module": "J9",
+      "terminal": "BAL1",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J9.BAL2": {
+      "net": "CELL_TAP_2",
+      "module": "J9",
+      "terminal": "BAL2",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J9.BAL3": {
+      "net": "CELL_TAP_3",
+      "module": "J9",
+      "terminal": "BAL3",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "J9.BAL4": {
+      "net": "VBATT_RAW",
+      "module": "J9",
+      "terminal": "BAL4",
+      "canonical": true,
+      "wire_colour": ""
+    },
+    "PWR5.U1": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "U1",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.U2": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "U2",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.U3": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "U3",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.U4": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "U4",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.U5": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "U5",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.M3": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "M3",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "PWR5.M4": {
+      "net": "5V_REGULATED",
+      "module": "PWR5",
+      "terminal": "M4",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SDA.ROW1": {
+      "net": "I2C_SDA",
+      "module": "BB_SDA",
+      "terminal": "ROW1",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SDA.ROW2": {
+      "net": "I2C_SDA",
+      "module": "BB_SDA",
+      "terminal": "ROW2",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SDA.ROW3": {
+      "net": "I2C_SDA",
+      "module": "BB_SDA",
+      "terminal": "ROW3",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SDA.ROW4": {
+      "net": "I2C_SDA",
+      "module": "BB_SDA",
+      "terminal": "ROW4",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SCL.ROW1": {
+      "net": "I2C_SCL",
+      "module": "BB_SCL",
+      "terminal": "ROW1",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SCL.ROW2": {
+      "net": "I2C_SCL",
+      "module": "BB_SCL",
+      "terminal": "ROW2",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SCL.ROW3": {
+      "net": "I2C_SCL",
+      "module": "BB_SCL",
+      "terminal": "ROW3",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "BB_SCL.ROW4": {
+      "net": "I2C_SCL",
+      "module": "BB_SCL",
+      "terminal": "ROW4",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.J8_P_MINUS": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "J8_P_MINUS",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U10_VIN_RETURN": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U10_VIN_RETURN",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U10_VOUT_RETURN": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U10_VOUT_RETURN",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U1_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U1_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U2_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U2_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U3_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U3_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U3_B_MINUS": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U3_B_MINUS",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U4_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U4_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U4_B_MINUS": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U4_B_MINUS",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U5_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U5_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.U6_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "U6_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.J7_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "J7_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.M3_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "M3_GND",
+      "canonical": false,
+      "wire_colour": ""
+    },
+    "RETURN.M4_GND": {
+      "net": "GND",
+      "module": "RETURN",
+      "terminal": "M4_GND",
+      "canonical": false,
+      "wire_colour": ""
+    }
+  },
+  "connections": [
+    {
+      "id": "W001",
+      "from_port": "U1.GPIO4_TX",
+      "to_port": "U2.GPIO17_RX",
+      "net": "S3_TO_C6",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W002",
+      "from_port": "U1.GPIO5_RX",
+      "to_port": "U2.GPIO16_TX",
+      "net": "C6_TO_S3",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W003",
+      "from_port": "U1.GPIO42",
+      "to_port": "U3.RPWM",
+      "net": "LEFT_RPWM",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W004",
+      "from_port": "U1.GPIO41",
+      "to_port": "U3.LPWM",
+      "net": "LEFT_LPWM",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W005",
+      "from_port": "U1.GPIO16",
+      "to_port": "U4.R_EN",
+      "net": "RIGHT_REN",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W006",
+      "from_port": "U1.GPIO11",
+      "to_port": "U4.L_EN",
+      "net": "RIGHT_LEN",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W007",
+      "from_port": "U1.GPIO17",
+      "to_port": "U4.RPWM",
+      "net": "RIGHT_RPWM",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W008",
+      "from_port": "U1.GPIO12",
+      "to_port": "U4.LPWM",
+      "net": "RIGHT_LPWM",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W009",
+      "from_port": "U8.GPIO2_DC",
+      "to_port": "DS1.DC",
+      "net": "TFT_DC",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W010",
+      "from_port": "U8.GPIO13_MOSI",
+      "to_port": "DS1.SDA_MOSI",
+      "net": "TFT_MOSI",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W011",
+      "from_port": "U8.GPIO15_CS",
+      "to_port": "DS1.CS",
+      "net": "TFT_CS",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W012",
+      "from_port": "U8.GPIO14_SCLK",
+      "to_port": "DS1.SCL_SCLK",
+      "net": "TFT_SCLK",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W013",
+      "from_port": "U8.3V3",
+      "to_port": "DS1.RES",
+      "net": "3V3_CAM",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W014",
+      "from_port": "U1.GPIO10",
+      "to_port": "M3.PWM",
+      "net": "PAN_PWM",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W015",
+      "from_port": "U1.GPIO13",
+      "to_port": "M4.PWM",
+      "net": "TILT_PWM",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W016",
+      "from_port": "U1.3V3",
+      "to_port": "U6.VCC",
+      "net": "3V3_S3",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W017",
+      "from_port": "U2.RF_UFL",
+      "to_port": "AE1.RF",
+      "net": "RF_C6",
+      "length_class": "Coax",
+      "kind": "External",
+      "mapping_status": "Endpoint functions recorded in firmware/user wiring; physical connector contacts/genders still need survey",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W018",
+      "from_port": "U1.GPIO2",
+      "to_port": "U3.R_EN",
+      "net": "LEFT_EN",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Both left enables tied toGPIO2; physical tie location unverified",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W019",
+      "from_port": "U3.R_EN",
+      "to_port": "U3.L_EN",
+      "net": "LEFT_EN",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Design tie at driver; both enables onGPIO2 confirmed, actual tie location unverified",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W020",
+      "from_port": "BT1.PLUS",
+      "to_port": "SW1.FUNCTIONAL_IN",
+      "net": "VBATT_RAW",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W021",
+      "from_port": "SW1.FUNCTIONAL_OUT",
+      "to_port": "U5.SHUNT_IN",
+      "net": "VBATT_SWITCHED",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W022",
+      "from_port": "U5.SHUNT_OUT",
+      "to_port": "F1.IN",
+      "net": "VBATT_MONITORED",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W023",
+      "from_port": "F1.OUT",
+      "to_port": "J6.INPUT",
+      "net": "VBATT_FUSED",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Jim November10 confirms switch -> INA -> fuse -> distribution chain; factory contact map unresolved",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W024",
+      "from_port": "J6.INPUT",
+      "to_port": "J6.DRIVER_FEED",
+      "net": "VBATT_FUSED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical distribution equivalence; actual copper/branch geometry unrecorded",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W025",
+      "from_port": "J6.DRIVER_FEED",
+      "to_port": "U3.B_PLUS",
+      "net": "VBATT_FUSED",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "VBATT driver feed confirmed; exact branch contact layout proposed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W026",
+      "from_port": "J6.DRIVER_FEED",
+      "to_port": "U4.B_PLUS",
+      "net": "VBATT_FUSED",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "VBATT driver feed confirmed; exact branch contact layout proposed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W027",
+      "from_port": "U3.M_PLUS",
+      "to_port": "M1.LEAD_A",
+      "net": "LEFT_M_A",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "JimNov23: LEFT motor connection FRONT (+Y); A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W028",
+      "from_port": "U3.M_MINUS",
+      "to_port": "M1.LEAD_B",
+      "net": "LEFT_M_B",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "JimNov23: LEFT motor connection FRONT (+Y); A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W029",
+      "from_port": "U4.M_PLUS",
+      "to_port": "M2.LEAD_A",
+      "net": "RIGHT_M_A",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "JimNov23: RIGHT custom extended motor leads through power bay to BACK; A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W030",
+      "from_port": "U4.M_MINUS",
+      "to_port": "M2.LEAD_B",
+      "net": "RIGHT_M_B",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "JimNov23: RIGHT custom extended motor leads through power bay to BACK; A/B descriptive, physical polarity/gauge/length/contact coordinates not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W031",
+      "from_port": "J6.BUCK_FEED_TAP_TBD",
+      "to_port": "U10.VIN_PLUS",
+      "net": "VBATT_BUCK_TAP_TBD",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Buck input onVBATT confirmed; takeoff relative to fuse/shunt not assigned",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W032",
+      "from_port": "U10.VOUT_5V",
+      "to_port": "J6.REGULATED_5V",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Buck-to5V supply reported; exact board/header contact and rating unknown",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W033",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "J6.SERVO_5V",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V equivalence, actual distribution geometry unresolved",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W034",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "PWR5.U1",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V bus; outlet contact allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W035",
+      "from_port": "PWR5.U1",
+      "to_port": "U1.SUPPLY",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W036",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "PWR5.U2",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V bus; outlet contact allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W037",
+      "from_port": "PWR5.U2",
+      "to_port": "U2.SUPPLY",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W038",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "PWR5.U3",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V bus; outlet contact allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W039",
+      "from_port": "PWR5.U3",
+      "to_port": "U3.VCC",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W040",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "PWR5.U4",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V bus; outlet contact allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W041",
+      "from_port": "PWR5.U4",
+      "to_port": "U4.VCC",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W042",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "PWR5.U5",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V bus; outlet contact allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W043",
+      "from_port": "PWR5.U5",
+      "to_port": "U5.VCC",
+      "net": "5V_REGULATED",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "5V feed reported; individual PDB outlet assignment PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W044",
+      "from_port": "J6.SERVO_5V",
+      "to_port": "PWR5.M3",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V servo bus; outlet allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W045",
+      "from_port": "PWR5.M3",
+      "to_port": "M3.VPLUS",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Dedicated servo5V lead; custom mast length unmeasured",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W046",
+      "from_port": "J6.SERVO_5V",
+      "to_port": "PWR5.M4",
+      "net": "5V_REGULATED",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical5V servo bus; outlet allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W047",
+      "from_port": "PWR5.M4",
+      "to_port": "M4.VPLUS",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Dedicated servo5V lead; custom mast length unmeasured",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W048",
+      "from_port": "J6.REGULATED_5V",
+      "to_port": "J1.V1",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Custom accessory feed through lower mast window; connector view order recorded",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W049",
+      "from_port": "J1.V1",
+      "to_port": "J3.F11",
+      "net": "5V_REGULATED",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Design feed tailF11 from prior plan; soldered-board actual contact unverified",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W050",
+      "from_port": "J3.B11",
+      "to_port": "U7.VIN",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W051",
+      "from_port": "J3.C11",
+      "to_port": "U8.5V",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W052",
+      "from_port": "J3.D11",
+      "to_port": "DS1.VCC",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W053",
+      "from_port": "J3.E11",
+      "to_port": "DS1.BLK",
+      "net": "5V_REGULATED",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Selected bank net confirmed; device-to-socket allocation PROPOSED for redesign",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W054",
+      "from_port": "J2.B4",
+      "to_port": "J2.C4",
+      "net": "GND",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W055",
+      "from_port": "J2.C4",
+      "to_port": "J2.D4",
+      "net": "GND",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W056",
+      "from_port": "J2.D4",
+      "to_port": "J2.E4",
+      "net": "GND",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W057",
+      "from_port": "J2.E4",
+      "to_port": "J2.F4",
+      "net": "GND",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W058",
+      "from_port": "J3.B11",
+      "to_port": "J3.C11",
+      "net": "5V_REGULATED",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W059",
+      "from_port": "J3.C11",
+      "to_port": "J3.D11",
+      "net": "5V_REGULATED",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W060",
+      "from_port": "J3.D11",
+      "to_port": "J3.E11",
+      "net": "5V_REGULATED",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W061",
+      "from_port": "J3.E11",
+      "to_port": "J3.F11",
+      "net": "5V_REGULATED",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W062",
+      "from_port": "J4.N10",
+      "to_port": "J4.O10",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W063",
+      "from_port": "J4.O10",
+      "to_port": "J4.P10",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W064",
+      "from_port": "J4.P10",
+      "to_port": "J4.Q10",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W065",
+      "from_port": "J5.S8",
+      "to_port": "J5.S9",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W066",
+      "from_port": "J5.S9",
+      "to_port": "J5.S10",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W067",
+      "from_port": "J5.S10",
+      "to_port": "J5.S11",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Bank commoning confirmed; exact solder bridge shape/design diameter not surveyed",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W068",
+      "from_port": "BB_SDA.ROW1",
+      "to_port": "BB_SDA.ROW2",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W069",
+      "from_port": "BB_SDA.ROW2",
+      "to_port": "BB_SDA.ROW3",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W070",
+      "from_port": "BB_SDA.ROW3",
+      "to_port": "BB_SDA.ROW4",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W071",
+      "from_port": "BB_SDA.ROW1",
+      "to_port": "U1.GPIO8",
+      "net": "I2C_SDA",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W072",
+      "from_port": "BB_SDA.ROW2",
+      "to_port": "U5.SDA",
+      "net": "I2C_SDA",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W073",
+      "from_port": "BB_SDA.ROW3",
+      "to_port": "U6.SDA",
+      "net": "I2C_SDA",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W074",
+      "from_port": "BB_SDA.ROW4",
+      "to_port": "J1.V4",
+      "net": "I2C_SDA",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W075",
+      "from_port": "J1.V4",
+      "to_port": "J5.S8",
+      "net": "I2C_SDA",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Design feed tail from prior plan; actual solder contact unverified",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W076",
+      "from_port": "J5.S9",
+      "to_port": "U7.SDA_DT",
+      "net": "I2C_SDA",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "LiDAR I2C function confirmed; selected PDB socket PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W077",
+      "from_port": "BB_SCL.ROW1",
+      "to_port": "BB_SCL.ROW2",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W078",
+      "from_port": "BB_SCL.ROW2",
+      "to_port": "BB_SCL.ROW3",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W079",
+      "from_port": "BB_SCL.ROW3",
+      "to_port": "BB_SCL.ROW4",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Four commoned rows confirmed; row numbering/positions PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W080",
+      "from_port": "BB_SCL.ROW1",
+      "to_port": "U1.GPIO9",
+      "net": "I2C_SCL",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W081",
+      "from_port": "BB_SCL.ROW2",
+      "to_port": "U5.SCL",
+      "net": "I2C_SCL",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W082",
+      "from_port": "BB_SCL.ROW3",
+      "to_port": "U6.SCL",
+      "net": "I2C_SCL",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W083",
+      "from_port": "BB_SCL.ROW4",
+      "to_port": "J1.V3",
+      "net": "I2C_SCL",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Shared I2C function confirmed; body row/contact assignment PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W084",
+      "from_port": "J1.V3",
+      "to_port": "J4.Q10",
+      "net": "I2C_SCL",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Design feed tail from prior plan; actual solder contact unverified",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W085",
+      "from_port": "J4.N10",
+      "to_port": "U7.SCL_CR",
+      "net": "I2C_SCL",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "LiDAR I2C function confirmed; selected PDB socket PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W086",
+      "from_port": "U5.BUS_SENSE",
+      "to_port": "J7.VBATT",
+      "net": "VBATT_SENSE_HEADER_TAP_TBD",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Jim reports ferrules toVBATT-header monitoring jumpers; exact tap/cavity unlocated",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Ferrule",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W087",
+      "from_port": "U5.SENSE_RETURN",
+      "to_port": "J7.GND",
+      "net": "GND",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Jim reports ferrule/jumper monitoring ground",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Ferrule",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W088",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.J8_P_MINUS",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W089",
+      "from_port": "RETURN.J8_P_MINUS",
+      "to_port": "J8.P_MINUS",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W090",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U10_VIN_RETURN",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W091",
+      "from_port": "RETURN.U10_VIN_RETURN",
+      "to_port": "U10.VIN_RETURN",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W092",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U10_VOUT_RETURN",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W093",
+      "from_port": "RETURN.U10_VOUT_RETURN",
+      "to_port": "U10.VOUT_RETURN",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W094",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U1_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W095",
+      "from_port": "RETURN.U1_GND",
+      "to_port": "U1.GND",
+      "net": "GND",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W096",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U2_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W097",
+      "from_port": "RETURN.U2_GND",
+      "to_port": "U2.GND",
+      "net": "GND",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W098",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U3_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W099",
+      "from_port": "RETURN.U3_GND",
+      "to_port": "U3.GND",
+      "net": "GND",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W100",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U3_B_MINUS",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W101",
+      "from_port": "RETURN.U3_B_MINUS",
+      "to_port": "U3.B_MINUS",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W102",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U4_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W103",
+      "from_port": "RETURN.U4_GND",
+      "to_port": "U4.GND",
+      "net": "GND",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W104",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U4_B_MINUS",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W105",
+      "from_port": "RETURN.U4_B_MINUS",
+      "to_port": "U4.B_MINUS",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W106",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U5_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W107",
+      "from_port": "RETURN.U5_GND",
+      "to_port": "U5.GND",
+      "net": "GND",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W108",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.U6_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W109",
+      "from_port": "RETURN.U6_GND",
+      "to_port": "U6.GND",
+      "net": "GND",
+      "length_class": "Dupont220",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 220,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W110",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.J7_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W111",
+      "from_port": "RETURN.J7_GND",
+      "to_port": "J7.GND",
+      "net": "GND",
+      "length_class": "Dupont117",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": 117,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Jim November23 overall connector-inclusive stock length and deck-use rule",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W112",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.M3_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W113",
+      "from_port": "RETURN.M3_GND",
+      "to_port": "M3.GND",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W114",
+      "from_port": "J6.GND",
+      "to_port": "RETURN.M4_GND",
+      "net": "GND",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "Logical common ground; physical distribution contact PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W115",
+      "from_port": "RETURN.M4_GND",
+      "to_port": "M4.GND",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Common GND confirmed; branch allocation/return routing PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W116",
+      "from_port": "J6.GND",
+      "to_port": "J1.V2",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Mast custom ground through lower window; exact wire dimensions unknown",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W117",
+      "from_port": "J1.V2",
+      "to_port": "J2.F4",
+      "net": "GND",
+      "length_class": "CustomInternal",
+      "kind": "SolderBridge",
+      "mapping_status": "Design feed tailF4 from prior plan; actual solder contact unverified",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W118",
+      "from_port": "J2.B4",
+      "to_port": "U7.GND",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W119",
+      "from_port": "J2.C4",
+      "to_port": "U8.GND",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W120",
+      "from_port": "J2.D4",
+      "to_port": "DS1.GND",
+      "net": "GND",
+      "length_class": "CustomMast",
+      "kind": "External",
+      "mapping_status": "Common GND bank confirmed; device socket allocation PROPOSED",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W121",
+      "from_port": "BT1.MINUS",
+      "to_port": "J8.B_MINUS",
+      "net": "CELL_NEG",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: holder negative to the cassette XT30",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W122",
+      "from_port": "J8.B_MINUS",
+      "to_port": "U11.B_MINUS",
+      "net": "CELL_NEG",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: XT30 to BMS B-",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W123",
+      "from_port": "U11.P_MINUS",
+      "to_port": "J8.P_MINUS",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: BMS P- back out through the XT30",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W124",
+      "from_port": "U11.B_MINUS",
+      "to_port": "U11.B0_0V",
+      "net": "CELL_NEG",
+      "length_class": "LogicalBus",
+      "kind": "LogicalBus",
+      "mapping_status": "BMS board copper: B- and the 0V balance pad are one node",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W125",
+      "from_port": "BT1.MINUS",
+      "to_port": "J9.BAL0",
+      "net": "CELL_NEG",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead soldered to the holder link",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W126",
+      "from_port": "J9.BAL0",
+      "to_port": "U11.B0_0V",
+      "net": "CELL_NEG",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead to the BMS pad",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W127",
+      "from_port": "BT1.TAP_4V2",
+      "to_port": "J9.BAL1",
+      "net": "CELL_TAP_1",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead soldered to the holder link",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W128",
+      "from_port": "J9.BAL1",
+      "to_port": "U11.B1_4V2",
+      "net": "CELL_TAP_1",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead to the BMS pad",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W129",
+      "from_port": "BT1.TAP_8V4",
+      "to_port": "J9.BAL2",
+      "net": "CELL_TAP_2",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead soldered to the holder link",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W130",
+      "from_port": "J9.BAL2",
+      "to_port": "U11.B2_8V4",
+      "net": "CELL_TAP_2",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead to the BMS pad",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W131",
+      "from_port": "BT1.TAP_12V6",
+      "to_port": "J9.BAL3",
+      "net": "CELL_TAP_3",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead soldered to the holder link",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W132",
+      "from_port": "J9.BAL3",
+      "to_port": "U11.B3_12V6",
+      "net": "CELL_TAP_3",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead to the BMS pad",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W133",
+      "from_port": "BT1.PLUS",
+      "to_port": "J9.BAL4",
+      "net": "VBATT_RAW",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead soldered to the holder link",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W134",
+      "from_port": "J9.BAL4",
+      "to_port": "U11.B4_16V8",
+      "net": "VBATT_RAW",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: balance lead to the BMS pad",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W135",
+      "from_port": "U12.OUT_PLUS",
+      "to_port": "U11.B4_16V8",
+      "net": "VBATT_RAW",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: charger OUT+ soldered at the BMS 16.8 V pad (= pack +)",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    },
+    {
+      "id": "W136",
+      "from_port": "U12.OUT_MINUS",
+      "to_port": "U11.P_MINUS",
+      "net": "GND",
+      "length_class": "CustomPower",
+      "kind": "External",
+      "mapping_status": "Rev6 2026-11-30 charging cassette design; contacts per BMS/charger listing, lengths and gauges unmeasured: charger OUT- to BMS P- so the charge passes through the BMS",
+      "stock_length_mm": null,
+      "installed_length_mm": null,
+      "installed_lead_identification": "Per-wire installed lead not traced; stock class follows user deck rule",
+      "length_evidence": "Not measured; model uses editable design length",
+      "end_a_type": "Unknown",
+      "end_b_type": "Unknown",
+      "coordinate_status": "Planning anchor/proposed contact allocation until separately surveyed"
+    }
+  ],
+  "stock_catalog": {
+    "Dupont117": {
+      "overall_length_mm": 117,
+      "includes_both_connectors": true,
+      "end_genders": "mixture; individual lead end types unrecorded",
+      "use": "body same-deck connections"
+    },
+    "Dupont220": {
+      "overall_length_mm": 220,
+      "includes_both_connectors": true,
+      "end_genders": "mixture; individual lead end types unrecorded",
+      "use": "body top-to-bottom-deck connections ONLY"
+    },
+    "CustomMast": {
+      "overall_length_mm": null,
+      "use": "mast custom leads; individual lengths unrecorded"
+    },
+    "CustomPower": {
+      "overall_length_mm": null,
+      "use": "battery/motor/high-current runs; do not classify as Dupont"
+    },
+    "Coax": {
+      "overall_length_mm": null,
+      "use": "C6 RF; not Dupont"
+    }
+  },
+  "decks": {
+    "U1": "Top",
+    "U2": "Top",
+    "U3": "Top",
+    "U4": "Top",
+    "M1": "Bottom",
+    "M2": "Bottom",
+    "U5": "Bottom",
+    "U6": "Top",
+    "U7": "Mast",
+    "U8": "Mast",
+    "DS1": "Mast",
+    "M3": "Mast",
+    "M4": "Mast",
+    "J1": "Mast",
+    "J2": "Mast",
+    "J3": "Mast",
+    "J4": "Mast",
+    "J5": "Mast",
+    "J6": "Bottom",
+    "BT1": "Bottom",
+    "SW1": "Bottom",
+    "LS1": "Uninstalled",
+    "U9": "Uninstalled",
+    "AE1": "Top",
+    "U10": "Bottom",
+    "F1": "Bottom",
+    "J7": "Bottom",
+    "U11": "Bottom",
+    "U12": "Bottom",
+    "J8": "Bottom",
+    "J9": "Bottom",
+    "PWR5": "Bottom",
+    "BB_SDA": "Top",
+    "BB_SCL": "Top",
+    "RETURN": "Bottom"
+  },
+  "installed_updates": {
+    "neck": "step13 stronger neck FITTED per JimNov23",
+    "rotor_ring": "M2 nut rotor and split ring FITTED per JimNov23",
+    "dupont_end_types": "mixture; no per-wire gender assignments provided",
+    "long_use": "220mm only top/bottom deck;117mm other body Dupont leads; mast custom"
+  },
+  "scope": "Complete design electrical graph, not a fully surveyed as-built physical harness. Proposed branch/contact allocations and nominal envelopes remain explicit."
+}

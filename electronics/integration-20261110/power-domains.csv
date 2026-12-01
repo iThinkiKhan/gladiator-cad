@@ -1,0 +1,9 @@
+Domain,Recorded voltage / status,Modules,Connection qualification,Question,Notes
+Battery / 4S,4S inferred in firmware; 15.84V historical snapshot,BT1,Battery -> switch -> INA -> fuse -> distro (Jim Nov10),Q02 answered,Not a current measurement or cell-capacity specification
+Driver supply,VBATT per firmware/project record,U3/U4 B_PLUS,VBATT branches from distribution after reported fuse,Physical contacts unassigned,B_MINUS and logic GND common per record
+Buck converter,Current VBATT-to5V path confirmed,U10,VIN return/output returnGND;5V power domain joined; exact VBATT takeoffTBD,Model/rating/tap still needed,Historical equipment reference; no invented box dimensions
+Mast accessory,5V supply reported Nov6/9,"J6/J1/J3,U7,U8,DS1",5V power domain from buck/distribution confirmed; power feeds only,SDA/SCL explicitly unmeasured,Dedicated accessory feed carries no VBATT or servo PWM
+Servo harnesses,5V supply reported Nov10,M3/M4,Dedicated leads on shared5V power domain; exact plugs unmeasured,Rotor repair pending,Separate harness does not prove separate regulator
+S3 / body IMU,3.3V documented IMU feed; exact S3 input untraced,U1/U6,S3 supply5V reported; internal3V3/IMU record retained pending specific correction,Do not interpret general5V as GPIO level,Header order and fitted IMU strap state not surveyed
+CAM logic / TFT reset,About3.3V CAM reading Nov9,U8/DS1 RES,3V3_CAM recorded; reset not tied to5V,Q07,Working display does not establish breakout input ratings
+Shared I2C,3.3V logic required; actual SDA/SCL idle unmeasured,U1/U5/U6/U7/J1/J4/J5,Jim explicitly confirms SDA/SCL have not been measured;5V refers only to power feeds,Clarification resolved; idle measurement remains unknown,No level-shifter or new pull-ups invented

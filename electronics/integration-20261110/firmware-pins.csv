@@ -1,0 +1,44 @@
+Module,GPIO / resource,Function / net,Scope,Evidence
+U1,GPIO2,LEFT_EN,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO42,LEFT_RPWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO41,LEFT_LPWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO16,RIGHT_REN,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO11,RIGHT_LEN,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO17,RIGHT_RPWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO12,RIGHT_LPWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO8,I2C_SDA,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO9,I2C_SCL,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO4_TX,S3_TO_C6,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO5_RX,C6_TO_S3,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO10,PAN_PWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO13,TILT_PWM,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U1,GPIO7_BENCH,OPEN_BENCH_JUMPER,External logical assignment,"source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+U2,GPIO17_RX,S3_TO_C6,External logical assignment,source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md
+U2,GPIO16_TX,C6_TO_S3,External logical assignment,source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md
+U8,GPIO2_DC,TFT_DC,External logical assignment,source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h
+U8,GPIO13_MOSI,TFT_MOSI,External logical assignment,source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h
+U8,GPIO15_CS,TFT_CS,External logical assignment,source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h
+U8,GPIO14_SCLK,TFT_SCLK,External logical assignment,source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h
+U1,GPIO19,Native USB D-,Reserved USB; not general I2C,BoardConfig.h
+U1,GPIO20,Native USB D+,Reserved USB; not general I2C,BoardConfig.h
+U1,GPIO48,Onboard WS2812,Firmware-configured status LED; physical revision may differ,BoardConfig.h
+U2,GPIO3,RF enable active low,Internal RF switch control,GatewayConfig.h
+U2,GPIO14,RF select external high,Internal RF switch control,GatewayConfig.h
+U8,GPIO4,Spotlight LED,"Onboard PWM, LEDC2; not mast servo",Config.h
+U8,GPIO33,Status LED active low,Onboard indicator,Config.h
+U8,LEDC0 / timer0,Camera XCLK resource,20MHz camera clock in source; not an external harness,camera-pin-excerpt.cpp
+U8,GPIO5,Camera D0,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO18,Camera D1,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO19,Camera D2,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO21,Camera D3,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO36,Camera D4,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO39,Camera D5,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO34,Camera D6,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO35,Camera D7,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO0,Camera XCLK,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO22,Camera PCLK,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO25,Camera VSYNC,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO23,Camera HREF,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO26,Camera SCCB SDA,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO27,Camera SCCB SCL,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp
+U8,GPIO32,Camera PWDN,Internal ribbon/module connection; no factory FPC cavity map assigned,camera-pin-excerpt.cpp

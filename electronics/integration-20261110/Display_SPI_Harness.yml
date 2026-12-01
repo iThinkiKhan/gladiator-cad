@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "CAM to TFT - local SPI",
+    "description": "Functional terminal view; no physical header order, length or wire size assigned."
+  },
+  "connectors": {
+    "A": {
+      "type": "ESP32-CAM",
+      "pins": [
+        "GPIO2",
+        "GPIO13",
+        "GPIO15",
+        "GPIO14"
+      ],
+      "pinlabels": [
+        "DC",
+        "MOSI",
+        "CS",
+        "SCLK"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    },
+    "B": {
+      "type": "ST7789",
+      "pins": [
+        "DC",
+        "SDA_MOSI",
+        "CS",
+        "SCL_SCLK"
+      ],
+      "pinlabels": [
+        "DC",
+        "MOSI",
+        "CS",
+        "SCLK"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    }
+  },
+  "cables": {
+    "W": {
+      "wirecount": 4,
+      "notes": "Purple DC moved from IO12 to IO2, physically verified Nov9. These colours apply to local SPI, not the shared I2C bus.",
+      "colors": [
+        "VT",
+        "GN",
+        "BU",
+        "WH"
+      ]
+    }
+  },
+  "connections": [
+    [
+      {
+        "A": [
+          "GPIO2",
+          "GPIO13",
+          "GPIO15",
+          "GPIO14"
+        ]
+      },
+      {
+        "W": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "B": [
+          "DC",
+          "SDA_MOSI",
+          "CS",
+          "SCL_SCLK"
+        ]
+      }
+    ]
+  ]
+}

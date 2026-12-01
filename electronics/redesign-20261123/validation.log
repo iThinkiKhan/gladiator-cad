@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "qualification": "Logical membership, editable geometry and data persistence verified; physical contacts, clearance and travel require survey.",
+  "preserved_or_updated_source_shapes": 86,
+  "short_lead_observation": {
+    "status": "TOO SHORT",
+    "geometry": "Sweep; insulation and connector envelopes use editable nominal dimensions",
+    "stock": 117.0,
+    "margin": -294.4277699669773,
+    "port": [
+      457.2,
+      33.12,
+      74.0
+    ],
+    "minimum": 411.4277699669773
+  },
+  "stock_design_counts": {
+    "Dupont117": 20,
+    "CustomMast": 24,
+    "Coax": 1,
+    "CustomInternal": 25,
+    "CustomPower": 16,
+    "LogicalBus": 23,
+    "Dupont220": 11
+  },
+  "intentionally_open_terminals": [
+    "U1.GPIO7_BENCH",
+    "SW1.UNUSED_CONTACT_TBD",
+    "LS1.LEAD_A",
+    "LS1.LEAD_B",
+    "U9.SDA_DT",
+    "U9.SCL_CR",
+    "U9.VCC",
+    "U9.GND"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "title": "S3 to C6 - crossed UART",
+    "description": "Functional terminal view; no physical header order, length or wire size assigned."
+  },
+  "connectors": {
+    "A": {
+      "type": "S3 module",
+      "pins": [
+        "GPIO4_TX",
+        "GPIO5_RX",
+        "GND"
+      ],
+      "pinlabels": [
+        "S3 to C6",
+        "C6 to S3",
+        "Common ground"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    },
+    "B": {
+      "type": "C6 module",
+      "pins": [
+        "GPIO17_RX",
+        "GPIO16_TX",
+        "GND"
+      ],
+      "pinlabels": [
+        "S3 to C6",
+        "C6 to S3",
+        "Common ground"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    }
+  },
+  "cables": {
+    "W": {
+      "wirecount": 3,
+      "notes": "Jim Nov11: white/purple UART signal group, exact TX/RX colour allocation untraced. GND grey/brown/black. Gauge/length/contact order unmeasured."
+    }
+  },
+  "connections": [
+    [
+      {
+        "A": [
+          "GPIO4_TX",
+          "GPIO5_RX",
+          "GND"
+        ]
+      },
+      {
+        "W": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "B": [
+          "GPIO17_RX",
+          "GPIO16_TX",
+          "GND"
+        ]
+      }
+    ]
+  ]
+}

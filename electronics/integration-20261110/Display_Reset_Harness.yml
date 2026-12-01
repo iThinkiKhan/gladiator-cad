@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "CAM3V3 to TFT reset",
+    "description": "Functional terminal view; no physical header order, length or wire size assigned."
+  },
+  "connectors": {
+    "A": {
+      "type": "ESP32-CAM",
+      "pins": [
+        "3V3"
+      ],
+      "pinlabels": [
+        "3.3V reset tie"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    },
+    "B": {
+      "type": "ST7789",
+      "pins": [
+        "RES"
+      ],
+      "pinlabels": [
+        "3.3V reset tie"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    }
+  },
+  "cables": {
+    "W": {
+      "wirecount": 1,
+      "notes": "Existing lead colour unknown; RES is recorded on CAM3V3."
+    }
+  },
+  "connections": [
+    [
+      {
+        "A": [
+          "3V3"
+        ]
+      },
+      {
+        "W": [
+          1
+        ]
+      },
+      {
+        "B": [
+          "RES"
+        ]
+      }
+    ]
+  ]
+}

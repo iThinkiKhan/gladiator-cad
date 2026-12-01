@@ -1,0 +1,13 @@
+# Opens the rev6 view for Jim (Claude, 2026-12-01): isometric, fit all, cassette parts selected so they stand out.
+import FreeCAD as App, FreeCADGui as Gui
+d = App.ActiveDocument
+if d is not None:
+    v = Gui.ActiveDocument.ActiveView
+    v.viewIsometric()
+    Gui.SendMsgToActiveView("ViewFit")
+    Gui.Selection.clearSelection()
+    for name in ("Cassette_Tray", "Cassette_Lid_Fin", "Ref_BMS_U11", "Ref_Charger_U12"):
+        o = d.getObject(name)
+        if o is not None:
+            Gui.Selection.addSelection(o)
+    App.Console.PrintMessage("Rev6 opened: charging cassette parts are selected (Cassette_Tray, Cassette_Lid_Fin, Ref_BMS_U11, Ref_Charger_U12).\n")

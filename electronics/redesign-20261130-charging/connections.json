@@ -1,0 +1,1096 @@
+{
+  "schema_version": 2,
+  "revision": 6,
+  "date": "2026-11-30",
+  "scope": "Module-level connectivity reconstruction; no fabrication or electrical safety approval",
+  "frame": "+X right, +Y mast/front, +Z up; rear-left lower-deck origin; mm",
+  "components": [
+    {
+      "ref": "U1",
+      "name": "ESP32-S3 + expander",
+      "cad_object": "Ref_S3Board",
+      "pins": [
+        {
+          "pin": "GPIO2",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO42",
+          "net": "LEFT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO41",
+          "net": "LEFT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO16",
+          "net": "RIGHT_REN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO11",
+          "net": "RIGHT_LEN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO17",
+          "net": "RIGHT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO12",
+          "net": "RIGHT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO8",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO9",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO4_TX",
+          "net": "S3_TO_C6",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO5_RX",
+          "net": "C6_TO_S3",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO10",
+          "net": "PAN_PWM"
+        },
+        {
+          "pin": "GPIO13",
+          "net": "TILT_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "3V3",
+          "net": "3V3_S3"
+        },
+        {
+          "pin": "SUPPLY",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO7_BENCH",
+          "net": "OPEN_BENCH_JUMPER"
+        }
+      ],
+      "status": "Firmware GPIOs retained.5V power feed reported by Jim; internal3.3V rail and logic-level qualifications retained.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U2",
+      "name": "XIAO ESP32-C6 gateway",
+      "cad_object": "C6_Photo_Outline",
+      "pins": [
+        {
+          "pin": "GPIO17_RX",
+          "net": "S3_TO_C6",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GPIO16_TX",
+          "net": "C6_TO_S3",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SUPPLY",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RF_UFL",
+          "net": "RF_C6"
+        }
+      ],
+      "status": "Jim: C6 is the only board with an external antenna.5V power feed and existing crossed UART retained; exact breadboard position awaits photo. November11 photos locate C6 to right of S3, USB toward rear; pose is estimated, not measured.",
+      "source": "source-evidence/GatewayConfig.h; BoardConfig.h; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U3",
+      "name": "BTS7960 LEFT",
+      "cad_object": "Ref_DrvV5_Board_L",
+      "pins": [
+        {
+          "pin": "R_EN",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "L_EN",
+          "net": "LEFT_EN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RPWM",
+          "net": "LEFT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "LPWM",
+          "net": "LEFT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_MINUS",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_PLUS",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "M_PLUS",
+          "net": "LEFT_M_A"
+        },
+        {
+          "pin": "M_MINUS",
+          "net": "LEFT_M_B"
+        }
+      ],
+      "status": "GPIO assignments retained. Jim reports reverse fault repaired; no new wiring change reported.5V logic supply and VBATT motor supply domains recorded; physical header positions unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md",
+      "unused_terminals": [
+        "R_IS (unused in source)",
+        "L_IS (unused in source)"
+      ]
+    },
+    {
+      "ref": "U4",
+      "name": "BTS7960 RIGHT",
+      "cad_object": "Ref_DrvV5_Board_R",
+      "pins": [
+        {
+          "pin": "R_EN",
+          "net": "RIGHT_REN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "L_EN",
+          "net": "RIGHT_LEN",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "RPWM",
+          "net": "RIGHT_RPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "LPWM",
+          "net": "RIGHT_LPWM",
+          "wire_colour": "White or purple (individual signal allocation unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_MINUS",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "B_PLUS",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "M_PLUS",
+          "net": "RIGHT_M_A"
+        },
+        {
+          "pin": "M_MINUS",
+          "net": "RIGHT_M_B"
+        }
+      ],
+      "status": "GPIO assignments retained. Jim reports right-track reverse fault repaired; cause/repair details not supplied.5V logic supply and VBATT motor supply domains recorded.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md",
+      "unused_terminals": [
+        "R_IS (unused in source)",
+        "L_IS (unused in source)"
+      ]
+    },
+    {
+      "ref": "M1",
+      "name": "LEFT track motor",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "LEFT_M_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "LEFT_M_B"
+        }
+      ],
+      "status": "Jim2026-11-23: LEFT motor connection at FRONT (+Y). Exact contact coordinates, polarity and lead dimensions unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "M2",
+      "name": "RIGHT track motor",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "RIGHT_M_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "RIGHT_M_B"
+        }
+      ],
+      "status": "Jim2026-11-23: RIGHT motor leads route to BACK through power bay, via custom extended leads. Length, splice/extension details and contact coordinates unmeasured.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U5",
+      "name": "INA226 R002 monitor",
+      "cad_object": "Ref_INA226_v3_envelope",
+      "pins": [
+        {
+          "pin": "SDA",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SCL",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Brown (appears)",
+          "colour_evidence": "November9 labelled-header photo; appearance only"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange",
+          "colour_evidence": "November9 labelled-header photo; appearance only"
+        },
+        {
+          "pin": "SHUNT_IN",
+          "net": "VBATT_SWITCHED"
+        },
+        {
+          "pin": "SHUNT_OUT",
+          "net": "VBATT_MONITORED"
+        },
+        {
+          "pin": "BUS_SENSE",
+          "net": "VBATT_SENSE_HEADER_TAP_TBD"
+        },
+        {
+          "pin": "SENSE_RETURN",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        }
+      ],
+      "status": "Jim confirms series power into INA then through fuse to distro. Monitoring leads to VBATT header/GND use ferrules adapted to jumper leads. Four screw-contact locations and header tap position remain unassigned.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/components.md; source-evidence/ina-photo-detail.png; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U6",
+      "name": "GY-BNO08X body IMU",
+      "cad_object": "IMU_Photo_Outline",
+      "pins": [
+        {
+          "pin": "SDA",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SCL",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "VCC",
+          "net": "3V3_S3"
+        }
+      ],
+      "status": "Documented 3.3V I2C hookup; current pose intermittent; header order/straps not surveyed November11 photos show GY-BNO08X toward front/outboard of C6, header toward S3; pose estimated.",
+      "source": "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "U7",
+      "name": "SEN0628 matrix LiDAR",
+      "cad_object": "Dual_ToF_Envelope",
+      "pins": [
+        {
+          "pin": "SDA_DT",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "SCL_CR",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VIN",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Jim confirms LiDAR functioning and5V power feeds. Jim explicitly says SDA/SCL are not measured; bus voltage remains unknown.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U8",
+      "name": "ESP32-CAM masthead",
+      "cad_object": "ESP32_CAM_Reference",
+      "pins": [
+        {
+          "pin": "GPIO2_DC",
+          "net": "TFT_DC",
+          "wire_colour": "Purple",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO13_MOSI",
+          "net": "TFT_MOSI",
+          "wire_colour": "Green",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO15_CS",
+          "net": "TFT_CS",
+          "wire_colour": "Blue",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "GPIO14_SCLK",
+          "net": "TFT_SCLK",
+          "wire_colour": "White",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "3V3",
+          "net": "3V3_CAM"
+        },
+        {
+          "pin": "5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        }
+      ],
+      "status": "Display physically verified 2026-11-09; onboard camera/spotlight/LED internal to module Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+      "source": "source-evidence/MASTHEAD_DISPLAY_WIRING.md; Config.h"
+    },
+    {
+      "ref": "DS1",
+      "name": "ST7789 landscape display",
+      "cad_object": "ST7789_Board",
+      "pins": [
+        {
+          "pin": "DC",
+          "net": "TFT_DC",
+          "wire_colour": "Purple",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "SDA_MOSI",
+          "net": "TFT_MOSI",
+          "wire_colour": "Green",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "CS",
+          "net": "TFT_CS",
+          "wire_colour": "Blue",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "SCL_SCLK",
+          "net": "TFT_SCLK",
+          "wire_colour": "White",
+          "colour_evidence": "Physically verified display wiring record November9"
+        },
+        {
+          "pin": "RES",
+          "net": "3V3_CAM"
+        },
+        {
+          "pin": "VCC",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "BLK",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "source-evidence/PHOTO_WIRING_20261111.md; power/GND included in general scheme"
+        }
+      ],
+      "status": "Purple DC GPIO2; green MOSI13; blue CS15; white SCLK14; RES=CAM3V3 Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.",
+      "source": "source-evidence/MASTHEAD_DISPLAY_WIRING.md"
+    },
+    {
+      "ref": "M3",
+      "name": "Pan SG90",
+      "cad_object": "SG90_Pan_Reference",
+      "pins": [
+        {
+          "pin": "PWM",
+          "net": "PAN_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VPLUS",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "M4",
+      "name": "Tilt SG90",
+      "cad_object": "SG90_Tilt_Reference",
+      "pins": [
+        {
+          "pin": "PWM",
+          "net": "TILT_PWM"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "VPLUS",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/V2_MAST_CONTROL_SCHEMA.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J1",
+      "name": "Masthead four-way logical view",
+      "cad_object": "JST_A_Mated_Reference",
+      "pins": [
+        {
+          "pin": "V1",
+          "net": "5V_REGULATED",
+          "wire_colour": "Yellow",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V2",
+          "net": "GND",
+          "wire_colour": "Black",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V3",
+          "net": "I2C_SCL",
+          "wire_colour": "Green",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        },
+        {
+          "pin": "V4",
+          "net": "I2C_SDA",
+          "wire_colour": "Blue",
+          "colour_evidence": "Jim reconfirmed November10: yellow / black / greenSCL / blueSDA, left-to-right response to Q05"
+        }
+      ],
+      "status": "Jim reconfirmed yellow5V/blackGND/greenSCL/blueSDA order. Logical V1-V4 follow that reported sequence; manufacturer cavity numbers and CAD contact locations remain unset. November11: same general colour scheme on mast; local display signals explicitly excluded.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J2",
+      "name": "PDB GND bank B4-F4",
+      "cad_object": "Female_GND",
+      "pins": [
+        {
+          "pin": "B4",
+          "net": "GND"
+        },
+        {
+          "pin": "C4",
+          "net": "GND"
+        },
+        {
+          "pin": "D4",
+          "net": "GND"
+        },
+        {
+          "pin": "E4",
+          "net": "GND"
+        },
+        {
+          "pin": "F4",
+          "net": "GND"
+        }
+      ],
+      "status": "Five sockets commoned by solder wiring, not by plastic strip",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J3",
+      "name": "PDB 5V bank B11-F11",
+      "cad_object": "Female_5V",
+      "pins": [
+        {
+          "pin": "B11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "C11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "D11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "E11",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "F11",
+          "net": "5V_REGULATED"
+        }
+      ],
+      "status": "Five sockets; exact device-to-socket occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J4",
+      "name": "PDB SCL bank N10-Q10",
+      "cad_object": "Female_SCL",
+      "pins": [
+        {
+          "pin": "N10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "O10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "P10",
+          "net": "I2C_SCL"
+        },
+        {
+          "pin": "Q10",
+          "net": "I2C_SCL"
+        }
+      ],
+      "status": "Four sockets; exact occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J5",
+      "name": "PDB SDA bank S8-S11",
+      "cad_object": "Female_SDA",
+      "pins": [
+        {
+          "pin": "S8",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S9",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S10",
+          "net": "I2C_SDA"
+        },
+        {
+          "pin": "S11",
+          "net": "I2C_SDA"
+        }
+      ],
+      "status": "Four sockets; exact occupancy unknown",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09)"
+    },
+    {
+      "ref": "J6",
+      "name": "Main PDB functional boundary",
+      "cad_object": "Ref_BoardReference",
+      "pins": [
+        {
+          "pin": "INPUT",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "DRIVER_FEED",
+          "net": "VBATT_FUSED"
+        },
+        {
+          "pin": "BUCK_FEED_TAP_TBD",
+          "net": "VBATT_BUCK_TAP_TBD"
+        },
+        {
+          "pin": "REGULATED_5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "SERVO_5V",
+          "net": "5V_REGULATED",
+          "wire_colour": "Orange or yellow (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        },
+        {
+          "pin": "GND",
+          "net": "GND",
+          "wire_colour": "Grey, brown or black (individual lead unassigned)",
+          "colour_evidence": "Jim November11 colour groups; group is confirmed, per-wire alternatives are not individual assignments"
+        }
+      ],
+      "status": "Jim confirms distro and motor branches on VBATT, plus buck path to5V. VBATT input and driver domain recorded; exact buck branch takeoff remains unlocated.",
+      "source": "source-evidence/masthead-pdb-wiring.md (Jim 2026-11-06), DEVELOPMENT_CURRENT.md (2026-11-09); source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md; source-evidence/PHOTO_WIRING_20261111.md"
+    },
+    {
+      "ref": "BT1",
+      "name": "4S holder / cells (open holder on top of the lower deck)",
+      "cad_object": "Ref_BatteryBox",
+      "pins": [
+        {
+          "pin": "PLUS",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "TAP_4V2",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "TAP_8V4",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "TAP_12V6",
+          "net": "CELL_TAP_3"
+        }
+      ],
+      "status": "Rev6 2026-11-30: MINUS now goes to the BMS B- (through J8), not to robot GND. The three middle taps are NEW balance leads soldered to the holder cell links (cells in series inside the holder). PLUS still feeds the switch.",
+      "source": "source-evidence/BoardConfig.h (canonical PC, 2026-11-10 snapshot); source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "SW1",
+      "name": "Power slide switch",
+      "cad_object": "Hood_Switch_Holder_v3",
+      "pins": [
+        {
+          "pin": "FUNCTIONAL_IN",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "FUNCTIONAL_OUT",
+          "net": "VBATT_SWITCHED"
+        },
+        {
+          "pin": "UNUSED_CONTACT_TBD",
+          "net": "OPEN_SWITCH_UNUSED_CONTACT"
+        }
+      ],
+      "status": "Jim confirms switch before INA. Functional in/out recorded; actual switch common/throw cavity mapping remains unassigned.",
+      "source": "source-evidence/components.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "LS1",
+      "name": "Speaker / audio assembly",
+      "cad_object": "Hood_Speaker_envelope",
+      "pins": [
+        {
+          "pin": "LEAD_A",
+          "net": "OPEN_AUDIO_A"
+        },
+        {
+          "pin": "LEAD_B",
+          "net": "OPEN_AUDIO_B"
+        }
+      ],
+      "status": "Jim confirms no audio hooked up. Historical speaker envelope retained hidden; no active audio net is connected.",
+      "source": "Round5 native mechanical reference; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U9",
+      "name": "C4001 radar - NOT INSTALLED",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "SDA_DT",
+          "net": "OPEN_RADAR_SDA"
+        },
+        {
+          "pin": "SCL_CR",
+          "net": "OPEN_RADAR_SCL"
+        },
+        {
+          "pin": "VCC",
+          "net": "OPEN_RADAR_VCC"
+        },
+        {
+          "pin": "GND",
+          "net": "OPEN_RADAR_GND"
+        }
+      ],
+      "status": "Radar NEVER INSTALLED per Jim November20 development record. All radar ports intentionally unwired.",
+      "source": "source-evidence/SENSOR_CORE.md; DEVELOPMENT_CURRENT.md"
+    },
+    {
+      "ref": "AE1",
+      "name": "External WiFi antenna / pigtail",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "RF",
+          "net": "RF_C6"
+        }
+      ],
+      "status": "Jim confirms C6 is the only board with an external antenna; RF_C6 ownership resolved. Coax dimensions/route remain unmeasured.",
+      "source": "source-evidence/README-firmware.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U10",
+      "name": "5V buck - model and rating unrecorded",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "VIN_PLUS",
+          "net": "VBATT_BUCK_TAP_TBD"
+        },
+        {
+          "pin": "VIN_RETURN",
+          "net": "GND"
+        },
+        {
+          "pin": "VOUT_5V",
+          "net": "5V_REGULATED"
+        },
+        {
+          "pin": "VOUT_RETURN",
+          "net": "GND"
+        }
+      ],
+      "status": "Jim confirms current VBATT-to5V buck path. Electronics/servo supply distribution represented as5V; converter model, current rating and exact VBATT takeoff remain unknown.",
+      "source": "source-evidence/buck-history-excerpt.md; source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "F1",
+      "name": "Inline fuse - rating/body TBD",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "IN",
+          "net": "VBATT_MONITORED"
+        },
+        {
+          "pin": "OUT",
+          "net": "VBATT_FUSED"
+        }
+      ],
+      "status": "Jim: fuse after INA, before distro. Rating, holder dimensions and actual pin hardware unrecorded.",
+      "source": "source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "J7",
+      "name": "VBATT monitoring header - tap location TBD",
+      "cad_object": null,
+      "pins": [
+        {
+          "pin": "VBATT",
+          "net": "VBATT_SENSE_HEADER_TAP_TBD"
+        },
+        {
+          "pin": "GND",
+          "net": "GND"
+        }
+      ],
+      "status": "Jim: monitoring leads to VBATT header/GND through ferrules and jumper leads. Exact VBATT tap position relative to fuse/shunt unassigned.",
+      "source": "source-evidence/JIM_ANSWERS_20261110.md"
+    },
+    {
+      "ref": "U11",
+      "name": "AITIAO 4S 40A BMS - charging cassette",
+      "cad_object": "Ref_BMS_U11",
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Pad positions on the board and thickness unmeasured.",
+      "pins": [
+        {
+          "pin": "B_MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "P_MINUS",
+          "net": "GND"
+        },
+        {
+          "pin": "B0_0V",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "B1_4V2",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "B2_8V4",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "B3_12V6",
+          "net": "CELL_TAP_3"
+        },
+        {
+          "pin": "B4_16V8",
+          "net": "VBATT_RAW"
+        }
+      ]
+    },
+    {
+      "ref": "U12",
+      "name": "DWEII USB-C 4S charger - charging cassette",
+      "cad_object": "Ref_Charger_U12",
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 design 2026-11-30. Own USB-C port faces forward at the deck front edge (no extension). 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.",
+      "pins": [
+        {
+          "pin": "USB_C_IN",
+          "net": "OPEN_USB_C_EXTERNAL_INPUT"
+        },
+        {
+          "pin": "OUT_PLUS",
+          "net": "VBATT_RAW"
+        },
+        {
+          "pin": "OUT_MINUS",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J8",
+      "name": "XT30 cassette power plug (B- in, P- out)",
+      "cad_object": null,
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 PROPOSED: one XT30 so the cassette unplugs. Pin 1 = cell negative to BMS B-, pin 2 = BMS P- to robot GND. Location above the lead windows proposed.",
+      "pins": [
+        {
+          "pin": "B_MINUS",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "P_MINUS",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J9",
+      "name": "JST-XH 5P balance plug",
+      "cad_object": null,
+      "source": "cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md",
+      "status": "Rev6 PROPOSED: balance leads from the holder links to the BMS, unpluggable. Pin 5 (16.8 V) also carries the 0.56 A charge current.",
+      "pins": [
+        {
+          "pin": "BAL0",
+          "net": "CELL_NEG"
+        },
+        {
+          "pin": "BAL1",
+          "net": "CELL_TAP_1"
+        },
+        {
+          "pin": "BAL2",
+          "net": "CELL_TAP_2"
+        },
+        {
+          "pin": "BAL3",
+          "net": "CELL_TAP_3"
+        },
+        {
+          "pin": "BAL4",
+          "net": "VBATT_RAW"
+        }
+      ]
+    }
+  ],
+  "open_items": [
+    "Buck model/current rating and fuse rating/body size; exact buck VBATT takeoff relative to fuse/shunt.",
+    "INA four screw-contact mapping and exact monitoring VBATT-header tap; functional series/sense paths are now recorded.",
+    "Jim explicitly clarified5V refers to power feeds only. SDA/SCL are unmeasured; retain known CAM3V3/reset and existing logic qualification.",
+    "PDB socket occupancy and body breadboard row/hole IDs remain unanswered; November11 photos now give relative C6/IMU position; exact coordinates/height remain estimated.",
+    "Mostly Dupont connectors reported; exact lengths/gauges/OD, individual connector types and strain relief remain unmeasured.",
+    "Rotor repair remains pending. Proposed M2 nut rotor/split ring are hidden planned parts; current nominal old rotor/ring shown with unmodelled damage.",
+    "Radar physical installation remains unanswered. Audio confirmed disconnected; LiDAR functioning; reverse fault repaired.",
+    "Latest camera holder fitted without clips; v4 tray/cover are registered using identical CAM reference geometry. No plug clips are installed.",
+    "White/purple UART and driver-control colours are a confirmed group; exact whiteTX/purpleRX and individual motor signal allocation remain untraced.",
+    "Rev6 charging: BMS thickness and pad layout; charger LED visibility; XT30/JST placement on the robot; wire gauges (B-/P- carry full robot current)."
+  ],
+  "physical_connector_pin_numbers_assigned": false,
+  "answer_evidence": "source-evidence/JIM_ANSWERS_20261110.md",
+  "photo_evidence": "source-evidence/PHOTO_WIRING_20261111.md",
+  "body_colour_key": [
+    [
+      "White / purple",
+      "C6 TX/RX and motor-driver controls",
+      "Signal group confirmed; individual lead mapping not inferred"
+    ],
+    [
+      "Orange / yellow",
+      "5V power feeds",
+      "Individual feed colour not assigned unless separately known"
+    ],
+    [
+      "Grey / brown / black",
+      "Common GND leads",
+      "Individual lead colour not assigned unless separately known"
+    ],
+    [
+      "Green",
+      "SCL",
+      "Shared I2C on body and mast"
+    ],
+    [
+      "Blue",
+      "SDA",
+      "Shared I2C on body and mast"
+    ],
+    [
+      "Local camera-to-screen signals",
+      "EXCEPTION to general signal colours",
+      "PurpleDC / greenMOSI / blueCS / whiteSCLK per verified November9 record; Jim reconfirmed exception November11"
+    ],
+    [
+      "Camera/screen power and GND",
+      "INCLUDED in general power/GND colours",
+      "Reset tie to CAM3V3 remains separately recorded"
+    ]
+  ],
+  "stock_catalog": {
+    "Dupont117": {
+      "overall_length_mm": 117,
+      "includes_both_connectors": true,
+      "end_genders": "mixture; individual lead end types unrecorded",
+      "use": "body same-deck connections"
+    },
+    "Dupont220": {
+      "overall_length_mm": 220,
+      "includes_both_connectors": true,
+      "end_genders": "mixture; individual lead end types unrecorded",
+      "use": "body top-to-bottom-deck connections ONLY"
+    },
+    "CustomMast": {
+      "overall_length_mm": null,
+      "use": "mast custom leads; individual lengths unrecorded"
+    },
+    "CustomPower": {
+      "overall_length_mm": null,
+      "use": "battery/motor/high-current runs; do not classify as Dupont"
+    },
+    "Coax": {
+      "overall_length_mm": null,
+      "use": "C6 RF; not Dupont"
+    }
+  }
+}

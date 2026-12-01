@@ -1,0 +1,38 @@
+{
+  "mismatches": [],
+  "counts": {
+    "Ref_ArchRail_Left_v4": 6,
+    "Ref_ArchRail_Right_v4": 8,
+    "Ref_UpperDeck": 17,
+    "Ref_ChassisDeck": 9,
+    "Ref_MastBase": 5
+  },
+  "rail_placements": {
+    "Ref_ArchRail_Left_v4": {
+      "base": [
+        -1.73115574281076,
+        -0.155788093013633,
+        0.0
+      ],
+      "q": [
+        0.0,
+        0.0,
+        0.005617711580631492,
+        0.9999842205338026
+      ]
+    },
+    "Ref_ArchRail_Right_v4": {
+      "base": [
+        1.73614201478846,
+        0.731796330896729,
+        0.0
+      ],
+      "q": [
+        0.0,
+        0.0,
+        -0.005617711580631492,
+        0.9999842205338026
+      ]
+    }
+  }
+}

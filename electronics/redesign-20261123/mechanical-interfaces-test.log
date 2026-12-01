@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "lower_deck_access_probes": [
+    {
+      "pilot_xy": [
+        17.8,
+        111
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": [
+        {
+          "object": "Ref_MastBase",
+          "overlap_mm3": 28.018479855105227
+        }
+      ]
+    },
+    {
+      "pilot_xy": [
+        17.8,
+        128
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": []
+    },
+    {
+      "pilot_xy": [
+        61.2,
+        111
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": [
+        {
+          "object": "Ref_MastBase",
+          "overlap_mm3": 28.018479855104317
+        }
+      ]
+    },
+    {
+      "pilot_xy": [
+        61.2,
+        128
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": []
+    }
+  ],
+  "count": 169,
+  "reviewed_count": 58
+}

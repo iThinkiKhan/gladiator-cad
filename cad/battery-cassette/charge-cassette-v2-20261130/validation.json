@@ -1,0 +1,145 @@
+{
+ "inputs": {
+  "motor_gap_Y": [
+   37.5,
+   103.5
+  ],
+  "motor_top_Z": 0.0,
+  "bms_thickness_ASSUMED": 5.0
+ },
+ "size_mm": {
+  "tray": [
+   64.0,
+   96.7,
+   14.2
+  ],
+  "lid_with_fin": [
+   64.0,
+   133.8,
+   22.3
+  ]
+ },
+ "interference_mm3": {
+  "tray_vs_deck": 0.0,
+  "tray_vs_motor_front": 0.0,
+  "tray_vs_motor_rear": 0.0,
+  "tray_vs_skirts": 0.0,
+  "tray_vs_mast_spigot": 0.0,
+  "tray_vs_hex_nuts": 0.0,
+  "tray_vs_rail_nut_and_screw": 0.0,
+  "tray_vs_mast_base_screw_tips": 0.0,
+  "tray_vs_rail_foot_L": 0.0,
+  "lid_vs_deck": 0.0,
+  "lid_vs_motor_front": 0.0,
+  "lid_vs_motor_rear": 0.0,
+  "lid_vs_skirts": 0.0,
+  "lid_vs_mast_spigot": 0.0,
+  "lid_vs_hex_nuts": 0.0,
+  "lid_vs_rail_nut_and_screw": 0.0,
+  "lid_vs_mast_base_screw_tips": 0.0,
+  "lid_vs_rail_foot_L": 0.0,
+  "tray_vs_lid": 0.0,
+  "washerA_vs_deck": 0.0,
+  "washerA_vs_holder": 0.0,
+  "washerA_vs_mast_base_bbox": 0.0,
+  "washerB_vs_deck": 0.0,
+  "washerB_vs_holder": 0.0,
+  "washerB_vs_mast_base_bbox": 0.0
+ },
+ "clearance_mm": {
+  "cassette_to_motor_front": 1.5,
+  "cassette_to_motor_rear": 11.77,
+  "cassette_to_skirts": 3.0,
+  "cassette_to_rail_nut_and_screw": 2.2,
+  "cassette_to_mast_spigot": 1.9,
+  "cassette_to_mast_base_screw_tips": 1.9
+ },
+ "fit": {
+  "bms_vs_tray_lid_mm3": [
+   0.0,
+   0.0
+  ],
+  "charger_vs_tray_lid_mm3": [
+   0.0,
+   0.0
+  ],
+  "usb_c_plug_vs_tray_lid_mm3": [
+   0.0,
+   0.0
+  ],
+  "plug_vs_deck_skirts_motor_mm3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "charger_port_face_Y": 140.8,
+  "charger_play_mm": {
+   "x": 0.4,
+   "z": 0.7,
+   "rear_to_tray_wall": 0.3
+  },
+  "lip_overlap_on_charger_end_mm": {
+   "top": 2.2,
+   "bottom": 2.0
+  },
+  "plug_gap_between_lips_mm": 13.8,
+  "screwA_vs_deck_lid_washer_tray": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "screwB_vs_deck_lid_washer_tray": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "screwC_vs_tray_lid_mm3": [
+   0.0,
+   0.0
+  ],
+  "screwC_tip_below_deck_top_mm": 0.5
+ },
+ "solids_tray": 1,
+ "solids_lid_with_fin": 1,
+ "depth_below_deck_mm": {
+  "bms_box": 12.6,
+  "charger_fin": 22.3
+ },
+ "free_space_left_mm": {
+  "between_rear_motor_and_box_Y": [
+   37.5,
+   49.0
+  ],
+  "under_box_from_Z": -12.6,
+  "front_right_pocket_X_free": [
+   58.300000000000004,
+   74.5
+  ],
+  "front_motor_end_to_fin_X": 3.9,
+  "rear_left_pocket": "only the 4 mm web + C pad (X 12.5-19.5)"
+ },
+ "motor_top_sweep_clear_front_rear_mm": {
+  "0.0": [
+   1.5,
+   11.77
+  ],
+  "-1.0": [
+   1.84,
+   11.93
+  ]
+ },
+ "print_bboxes_mm": {
+  "tray": [
+   64.0,
+   96.7,
+   14.2
+  ],
+  "lid_fin": [
+   64.0,
+   133.8,
+   22.3
+  ]
+ }
+}

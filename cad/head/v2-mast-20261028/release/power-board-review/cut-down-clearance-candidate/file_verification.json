@@ -1,0 +1,55 @@
+{
+  "verified_on": "2026-11-06",
+  "configuration_status": "Candidate only; not physically cut/soldered/fit-tested or accepted",
+  "candidate_counts": {
+    "GND": 5,
+    "5V": 5,
+    "SCL": 4,
+    "SDA": 4
+  },
+  "all_18_nominal_25mm_plug_stacks_clear_static": true,
+  "sampled_tilt_clear_against_pan_level_parts": true,
+  "inlet_body_and_assumed_wire_exit_clear": true,
+  "native_reopened_valid": true,
+  "main_native_has_no_hypothetical_male_plugs": true,
+  "step_checks": {
+    "Masthead_Accessory_PDB_board_only.step": {
+      "valid": true,
+      "solids": 5,
+      "relative_volume_error": 8.156454652177682e-16
+    },
+    "Masthead_Accessory_PDB_in_head.step": {
+      "valid": true,
+      "solids": 120,
+      "relative_volume_error": 5.372399221354305e-07
+    },
+    "Masthead_PDB_JST_Option_A.step": {
+      "valid": true,
+      "solids": 6,
+      "relative_volume_error": 1.7629333265041927e-15
+    },
+    "Masthead_PDB_JST_Option_A_in_head.step": {
+      "valid": true,
+      "solids": 121,
+      "relative_volume_error": 5.395606569457591e-07
+    },
+    "Masthead_PDB_All_Ports_Plug_Envelopes_in_head.step": {
+      "valid": true,
+      "solids": 125,
+      "relative_volume_error": 5.538816333113499e-07
+    }
+  },
+  "relative_step_volume_tolerance": 1e-06,
+  "canonical_context_unchanged": true,
+  "source_assembly_sha256": "70fe2dab08bcf482cf79232ffc8b2425af9b915b8697a908305531f08142c885",
+  "generator_sha256": "229abc8a64767284ee7e949c998b3ae54058e1decb06a2501d19b005fe838b83",
+  "limits": [
+    "Proposed B4-F4/B11-F11/N10-Q10/S8-S11, 5/5/4/4 candidate; not a physical acceptance. Nominal centered lattice and dimensions, measured 1.5 PCB/25 total stack.",
+    "All-ports plug study is optional potential occupancy, NOT actual installed wiring; reported overlap depends on endpoint/grid datum and receiver reference accuracy",
+    "No solder tails, joints, full cables, strain relief or screw heads modelled",
+    "Straight/perpendicular JST-XH confirmed; catalog housing dimensions remain representative; wire exit probe is assumed space, not a measured harness or bend-radius specification",
+    "Sampled clearance only, not a full robot/pan/harness sweep or physical motion validation",
+    "Existing holder unchanged; candidate not cut/soldered/physically fit-tested or accepted.",
+    "This is a reference model, not a printable part or PCB fabrication file"
+  ]
+}

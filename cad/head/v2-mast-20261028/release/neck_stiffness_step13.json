@@ -1,0 +1,79 @@
+{
+ "belt50N": {
+  "before": {
+   "post_u_at_z190_mm": 0.1171,
+   "post_v_at_z190_mm": 0.0007,
+   "pad_u_mm": -3.7197,
+   "pad_tilt_deg": -16.2202,
+   "pulley_u_at_z188_mm": -10.3159,
+   "belt_slack_mm": 10.433
+  },
+  "after": {
+   "post_u_at_z190_mm": 0.1218,
+   "post_v_at_z190_mm": -0.0001,
+   "pad_u_mm": -0.332,
+   "pad_tilt_deg": -1.7481,
+   "pulley_u_at_z188_mm": -1.0429,
+   "belt_slack_mm": 1.1647
+  },
+  "ratio_after_over_before": {
+   "post_u_at_z190_mm": 1.04,
+   "post_v_at_z190_mm": -0.143,
+   "pad_u_mm": 0.089,
+   "pad_tilt_deg": 0.108,
+   "pulley_u_at_z188_mm": 0.101,
+   "belt_slack_mm": 0.112
+  }
+ },
+ "head_u_10N": {
+  "before": {
+   "post_u_at_z190_mm": 0.025,
+   "post_v_at_z190_mm": 0.0,
+   "pad_u_mm": 0.0009,
+   "pad_tilt_deg": 0.0021,
+   "pulley_u_at_z188_mm": 0.0018,
+   "belt_slack_mm": 0.0232
+  },
+  "after": {
+   "post_u_at_z190_mm": 0.0247,
+   "post_v_at_z190_mm": 0.0,
+   "pad_u_mm": 0.0002,
+   "pad_tilt_deg": 0.0004,
+   "pulley_u_at_z188_mm": 0.0004,
+   "belt_slack_mm": 0.0243
+  },
+  "ratio_after_over_before": {
+   "post_u_at_z190_mm": 0.988,
+   "pad_u_mm": 0.222,
+   "pad_tilt_deg": 0.19,
+   "pulley_u_at_z188_mm": 0.222,
+   "belt_slack_mm": 1.047
+  }
+ },
+ "head_v_10N": {
+  "before": {
+   "post_u_at_z190_mm": 0.0,
+   "post_v_at_z190_mm": 0.0245,
+   "pad_u_mm": -0.0001,
+   "pad_tilt_deg": -0.0002,
+   "pulley_u_at_z188_mm": -0.0002,
+   "belt_slack_mm": 0.0002
+  },
+  "after": {
+   "post_u_at_z190_mm": 0.0,
+   "post_v_at_z190_mm": 0.0243,
+   "pad_u_mm": 0.0,
+   "pad_tilt_deg": 0.0,
+   "pulley_u_at_z188_mm": 0.0,
+   "belt_slack_mm": -0.0
+  },
+  "ratio_after_over_before": {
+   "post_v_at_z190_mm": 0.992,
+   "pad_u_mm": -0.0,
+   "pad_tilt_deg": -0.0,
+   "pulley_u_at_z188_mm": -0.0,
+   "belt_slack_mm": -0.0
+  }
+ },
+ "note": "relative only: E 2000 MPa isotropic, tube rigid, 1 mm voxels; belt_slack_mm is the loss of pulley/ring centre distance at 50 N"
+}

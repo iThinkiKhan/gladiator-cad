@@ -1,0 +1,31 @@
+digraph Power {
+ graph [rankdir=LR, bgcolor="white", pad=0.25, label="Gladiator power path - Jim report 2026-11-10", labelloc=t, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fillcolor="#edf1f5", fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans", fontsize=10];
+ battery [label="Battery
+VBATT_RAW"]; sw [label="Switch
+contacts not mapped"]; ina [label="INA226
+series shunt"]; fuse [label="Fuse
+rating / holder TBD"]; distro [label="Distribution
+VBATT_FUSED"]; motors [label="Left / right BTS7960
+VBATT motor feeds"];
+ battery -> sw -> ina -> fuse -> distro -> motors [color="#c33b31", penwidth=2];
+ tap [label="VBATT buck branch
+exact takeoff TBD", fillcolor="#fff1d4"]; buck [label="Buck
+VBATT to 5V
+model / current rating TBD"]; five [label="5V power distribution
+S3 / C6 / INA logic / BTS logic
+mast accessories / servos", fillcolor="#fff0b8"];
+ distro -> tap [style=dashed, label="VBATT domain; do not infer
+exact fuse/shunt coverage", arrowhead=none];
+ tap -> buck [color="#c33b31"]; buck -> five [color="#c99b12", penwidth=2, label="5V_REGULATED"];
+ sense [label="Monitoring VBATT header
+actual tap TBD", fillcolor="#fff1d4"]; bus [label="INA BUS_SENSE / SENSE_RETURN
+ferrules adapted to jumper leads"];
+ sense -> bus [label="VBATT + GND", style=dashed];
+ gnd [label="Common GND", fillcolor="#d8dde2"]; gnd -> bus [color="#454545"];
+ note [shape=note, label="Functional diagram, not terminal pin order.
+Buck tap and sense-header location remain unassigned.
+5V supply answer does not establish I2C logic voltage.
+Known CAM3V3 / TFT reset record retained.", fillcolor="#ffffff"];
+}

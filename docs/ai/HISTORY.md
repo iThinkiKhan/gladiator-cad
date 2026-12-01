@@ -1,3 +1,28 @@
+## Masthead v2 release step 13: stiffer, fully seating neck - 2026-11-13 (Claude)
+
+Jim: "the neck piece broke while trying to replace the rotor. This neck peice is a mess, lets fix it while we have it off. it flexes forward towards the mast too much, the spindle is likely to break off, and it doesnt seat fully on the mast. lets see what we can do to improve it and reprint it before i reassemble the mast".
+Jim then answered: the "Pad arm snapped" and it flexed "towards the mast", i.e. the pad arm bends toward the post (matches my reading: belt tension on the pad/riser/C-plate). Rough FE stress: old peak at the riser base beside the lead slot (u 21, Z 149); new neck 8-10x lower, peak at the lead slot / groove notch (u 26-30, Z 147-148), 12 MPa at 50 N belt pull, 7 MPa for a 20 N prying load (relative only).
+Findings (CAD of the v2 neck): the pad (servo + carriage) hangs from a 22 x 8 mm riser and a 5.5 mm C plate; the post stands on a 1 mm plate (r 6-11.5) that is a 4.2 mm unsupported bridge over the tube bore and bonds only 1.3 mm into the collar rim;
+the 37 mm collar has 0.2 mm radial clearance and a 34 mm key.
+Voxel FE (scripts/neck_stiffness_fe_step13.py, relative only, E 2000 MPa, tube rigid): belt pull 50 N closes the pulley/ring centre distance 10.4 mm in the old neck (pad 3.7 mm toward the post, tipping 16 deg) and 1.2 mm in the new one; the post itself deflects 0.025 mm per 10 N in both, so the post was never the flexible part.
+Step 13 (scripts/build_head_v2_release.py): 2 truss ribs (4 mm, v 8.5-12.5, root Z 119, 50 deg, on under the pad strips to u 66, bottom Z 156.2); collar OD 28 -> 30; post plate gets a 0.6 mm ring out to r 13.0 (top 0.4 mm under the lower bearing face; Jim: the fit round the spindle and rotor is extremely tight, so the seat is untouched); bore 10.3 + 1.0 lead-in; two 12 mm key pads; bolt hole a 5.6 mm tall slot. Post, groove, bearing seats, pad, lead path unchanged (checked).
+Constraint that shaped it: the clamp split (world -Y, Z 112-142) and the bolt head on the -X lug (Z 118-127) sit exactly where a rib wants to root, so each rib touches only the lip on the arm side and is notched round the bolt head; ribs rooted only above the split were 5x less stiff.
+Checks (validation.json 13_stiffer_neck): tube overlap 0, 0.10 closest (key gap), split open, no hit on bolt head / wingnut envelopes, lead route 0.4, carriage side C 38-48 no overlap (SG90 2.5 closest), pan -20..180 no overlap, panels 5.0, rotor 1.0.
+Files: ~/3D-Printer/Incoming/Gladiator_Neck_Stiff_20261113/. NOT printed. Not verified: whether the old neck stopped short because of the bore, the key or the bridged ceiling (all three changed); real stiffness; PLA behaviour of the 1 mm post plate.
+
+## Masthead v2 release step 12 rev 2: M2 nuts in the rotor, split ring, pedestal unchanged - 2026-11-09 (Claude)
+
+Jim rejected the merged ring: "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."
+Step 12 rewritten: pedestal unchanged (xor 0, STL sha256 6fead947 as printed); Pan_Retainer split into 2 identical halves;
+rotor outside unchanged with 2.6 holes to M2 nut side slots below the upper bearing seat; 4 x M2 x 20 pan head. Full release
+build incl. motion sweep passed; no contact at pan -20..180 x C 38..48; walls >= 1.2; ring halves slide out at pan 10..80; screws
+come out through the yoke. M2 heads clear the pulley only at C >= 41.5 (same as the old screws). Files in
+~/3D-Printer/Incoming/Gladiator_PanClamp_M2_20261109/ (M3 batch moved to its superseded_M3_version/). Not printed.
+Jim then asked: "This should provide improved pan servo belt tension. I would like you to look next at how we can better hold that tension in general, its all in the servo/horn connction and on the pan servo carrige. I think we have addressed the issues with constant tension on the pedestal, but we need to mainaint constant tension even will moving over rough terrain."
+Review only (belt_tension_review.png, scripts/render_belt_tension_review.py): belt line 10.8 over the SG90 boss, 21.8 over the
+ears, 27.1 over the tensioner screw; options A-E listed in STATUS. Nothing built.
+Jim then: "servo ears arent flexing - its pulling the larger puller ring toward the smaller one, mostly by the servo horn. Lets put that on hold until we get the new rotor in place - it should go a ways toward fixing too and no other stiffening will matter until this one is stiff." Belt work on hold. (He had emptied Incoming; the pan clamp folder was restored from the trash.)
+
 ## Masthead v2 release step 12: pan rotor to pedestal M3 clamp - 2026-11-09 (Claude)
 
 Jim: "My rotor is not retaining well to the pedestal" (asked for a redesign of the rotor, ring and pedestal connection and a reprint).
@@ -9,6 +34,16 @@ rotor-neck 1.0, flange-carriage 1.5, heads-pulley 1.2, base-pulley 1.0; thinnest
 Bolts at 225/315 sit under the yoke floor: screw the pedestal down before fitting the yoke (a 2.5 key still reaches them).
 Print files: 03_Pan_Raised_Pedestal_M3Clamp, 09_Pan_Rotor_M3Nuts in ~/3D-Printer/Incoming/Gladiator_PanClamp_M3_20261109/.
 Old 03_Pan_Raised_Pedestal.stl moved to release/superseded_step12_m2_pedestal/. Not printed. Render: scripts/render_pan_clamp_step12.py.
+
+## Camera case v4: side-entry plug stop for pre-made wires - 2026-11-08 (Claude)
+
+Jim, verbatim: "the clips dont work for fully assembled duponts"; asked which case, he said "pre made wires". The v4 sleeve
+clip must slide over 13 mm of plug from behind with the wires already attached. New part (cad/head/camera-service-v4-20261031/
+plug-stop-20261108, build_plug_stop.py): the rear comb of that clip (1 mm) plus two 6 mm end walls, a subset of the v4 clip, placed
+from the board-centre side toward the wall after the plugs are on; v4 tray and its 5 floor pads unchanged. Checks pass: no
+contact with board, plugs, wires, tray, cover (0.4 play), pads 0.4 behind, 0.17 mm lane clearance per side on a 1.4 wire, side-entry
+path clear. 3 variants (end walls 20.32 / 20.43 / 20.58) staged in Incoming/Gladiator_CameraPlugStop_20261108. Not printed. It is
+a backstop held by friction on the end plugs and the wires, not a grip. Plug length and real wire diameter unmeasured.
 
 ## Masthead v2 release steps 8-10: servo openings, stronger tilt yoke - 2026-11-04 (Claude)
 
@@ -635,3 +670,12 @@ User requested an outer body to conceal wiring and finish Gladiator, retaining e
 Next: user style feedback and whether wire loops can be rerouted. Actual harness/connector clearance, panel fasteners/registers/removal sweeps, dynamic tracks/head, SMA mounting-land thickness/pigtail reach, ventilation/temperature and print orientation remain open. Source hashes and explicit limits in validation.json. Do not silently treat the proposed dimensions as measurements. Files also copied to Storage/Projects/Gladiator/enclosure-concept-20261013.
 
 - 2026-11-01 (Jim): mast tube made SOLID - rear lay-in slot removed, bottom wire window (Z24-36, +Y) kept, matching top window added (Z90-102, +Y, inside the body under the top panel). cad/head/v2-mast-20261028/solid-tube-20261101/ (build_solid_tube.py, validation.json). Staged as 02_Mast_Tube_v2_Solid.stl in ~/3D-Printer/Incoming/Gladiator_Masthead_v2_20261031; slotted STL moved to superseded_20261101/. Not committed.
+
+## 2026-11-10 — Electrical/mechanical reference integration (Codex)
+Added native V2 assembly electrical metadata/spreadsheet/route guides plus shared-registry KiCad/WireViz package. Native/geometry and netlist checks pass; physical power/contact/cable unknowns retained. See docs/ELECTRICAL_INTEGRATION.md.
+
+## 2026-11-10 — Electrical model refinement and questionnaire (Codex)
+Revision2: 25 module records / 53 nets / 124 logical terminals; 13 unmeasured route guides, four nominal PDB net overlays, seven audit spreadsheets, eight WireViz drawings and13 prioritized questions. Native reload/solid/source-volume checks and exact KiCad netlist comparison pass. ERC0errors / 25intentionally open-terminal warnings. Current source and questions: docs/ELECTRICAL_INTEGRATION.md.
+
+## 2026-11-10 — Applied Jim wiring/build answers (Codex)
+Revision3: 27 module records / 40 nets / 131 logical terminals; 13 unmeasured route guides, four nominal PDB net overlays, seven audit spreadsheets, eight WireViz drawings, power-path drawing and13 questions with Jim's answers. Native reload/solid/source-volume checks and exact KiCad netlist comparison pass. ERC0errors / 8intentionally open-terminal warnings. User evidence and remaining details: docs/ELECTRICAL_INTEGRATION.md.

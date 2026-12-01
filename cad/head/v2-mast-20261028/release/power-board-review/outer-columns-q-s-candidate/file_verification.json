@@ -1,0 +1,331 @@
+{
+  "verified_on": "2026-11-06",
+  "status": "COLLISION STUDY - NOT CLEARED",
+  "native_valid": true,
+  "primary_step_reopened_valid": true,
+  "relative_step_volume_error": 6.103028014348535e-07,
+  "bare_header_collisions": [
+    {
+      "net": "GND",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 88.011
+    },
+    {
+      "net": "5V",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 80.01
+    },
+    {
+      "net": "SDA",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 8.001
+    }
+  ],
+  "potential_full_stack_collisions": [
+    {
+      "net": "GND",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 88.011
+    },
+    {
+      "net": "GND",
+      "part": "GH44_Tilt_Receiver",
+      "volume_mm3": 62.923
+    },
+    {
+      "net": "5V",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 80.01
+    },
+    {
+      "net": "5V",
+      "part": "GH44_Tilt_Receiver",
+      "volume_mm3": 62.923
+    },
+    {
+      "net": "SCL",
+      "part": "GH44_Tilt_Receiver",
+      "volume_mm3": 7.702
+    },
+    {
+      "net": "SDA",
+      "part": "Rear_Display_Frame",
+      "volume_mm3": 8.001
+    }
+  ],
+  "per_socket_flags": [
+    {
+      "net": "GND",
+      "socket": 1,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 27.783
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 2,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 3,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 4,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 5,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 6,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 7,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 8,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 9.896
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 9,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 19.362
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 10,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 5.882
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "socket": 11,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 1,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 27.783
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 2,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 3,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 4,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 5,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 6,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 7,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 8,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 9.896
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 9,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 19.362
+        }
+      ]
+    },
+    {
+      "net": "5V",
+      "socket": 10,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        },
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 5.882
+        }
+      ]
+    },
+    {
+      "net": "SCL",
+      "socket": 1,
+      "hits": [
+        {
+          "part": "GH44_Tilt_Receiver",
+          "volume_mm3": 7.697
+        }
+      ]
+    },
+    {
+      "net": "SDA",
+      "socket": 4,
+      "hits": [
+        {
+          "part": "Rear_Display_Frame",
+          "volume_mm3": 8.001
+        }
+      ]
+    }
+  ],
+  "nominal_power_rail_overlap_mm": 0.7,
+  "source_assembly_sha256": "70fe2dab08bcf482cf79232ffc8b2425af9b915b8697a908305531f08142c885",
+  "limits": [
+    "User-proposed GND3, 5V12, SCL Q8-Q11 and SDA S9-S12 interpreted toward5V; retained 11/10 power counts are not a decision against trimming. Nominal centered grid and body widths; physical fit unconfirmed.",
+    "All-ports plug study is optional potential occupancy, NOT actual installed wiring; reported overlap depends on endpoint/grid datum and receiver reference accuracy",
+    "No solder tails, joints, full cables, strain relief or screw heads modelled",
+    "Straight/perpendicular JST-XH confirmed; catalog housing dimensions remain representative; wire exit probe is assumed space, not a measured harness or bend-radius specification",
+    "Sampled clearance only, not a full robot/pan/harness sweep or physical motion validation",
+    "Existing holder unchanged; this arrangement has known rail/receiver intersections and is NOT cleared for assembly.",
+    "This is a reference model, not a printable part or PCB fabrication file"
+  ]
+}

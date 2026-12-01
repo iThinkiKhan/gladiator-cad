@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Gladiator") (type "KiCad") (uri "${KIPRJMOD}/Gladiator.kicad_sym") (options "") (descr "Logical module ports; no physical footprint pin mapping")))

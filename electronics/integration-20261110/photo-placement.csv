@@ -1,0 +1,3 @@
+Module,Nominal outline mm (X xY),Estimated centre XYZ mm,Orientation from photos,Metric status,Evidence
+C6,17.8 x21 (Seeed catalog),"67.4,25.5,74.0","USB rearward (-Y), top up (+Z)",PHOTO ESTIMATE: position/height not measured; no PCB thickness inferred,20261111_072753/072746; official Seeed page
+GY-BNO08X,15 x26 (Jim prior measurements),"83.6,48.3,74.0","Long axisY; header inward (-X), top up (+Z)",PHOTO ESTIMATE: uses prior9.5mm overhang; current height/row IDs unmeasured,20261111_072753/072746; measurements/components.md

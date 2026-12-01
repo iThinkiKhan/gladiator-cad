@@ -1,14 +1,55 @@
 # Gladiator — Current Status
 
-Last reviewed: 2026-11-04 (Claude)
-Status: Masthead V2 pan stack fitted; tilt yoke broke on servo insertion, stronger yoke + carriage (plate E) ready to print
+Last reviewed: 2026-11-11 (Codex; photos/colour integration)
+Status: Jim reports v2 mast built and pleased with it; physical fit testing continues; accessory PDB mechanical reference in review
 Authority: Project engineering files and Jim's confirmations
+
+## Body v3 concept: wiring tidy + new parts - 2026-11-25 (Claude)
+
+Jim: neaten the wiring, make room for a speaker, amp, ultrasonic drop detection and rotary encoders; deck/rail revision or the existing hard points; "I only needed 1 mount point on each side for the cover, last time I had that on."
+DRAFT concept only (no CAD, firmware or print change): `cad/body-v3/concept-20261125/` (README, top-view now/proposed figure from assembly rev6, annotated 25 Nov photos).
+Proposal: keep rails + deck v4.1; one keyed cable per device and one lift-off connector strip; S3 expander stays the signal hub; a soldered 40x60 sensor hub replaces the C6/IMU breadboard; speaker+amp on the existing left-rail bracket draft; fuse clip on the right rear inserts; cover on one hood point per side. The S3 has 10 free GPIO (1,6,14,15,18,21,38,39,40,47) for 10-11 needed.
+Waiting on Jim: which hood point the cover used, part models (amp, ultrasonic, encoders, speaker), hub vs carrier board, keep deck v4.1 or go to deck v5. The 25 Nov photos and all older photos are in the NAS gallery X:/Projects/Gladiator/Photos/index.html.
+
+Update (same day): concept CAD model built on rev6 (`Gladiator_Body_v3_Concept.FCStd`, renders, labelled views, a self-contained 3D viewer page). The CAD check moved the speaker, amp and fuse off the rail hood inserts into a rear pod behind the chassis (the current hood's wall and bosses fill the rail outer faces); the pod hangs on the rail rear-foot M3s. The hub is 37 x 60 (40 does not fit between the S3 expander and the hood wall). Front drop sensors on a bar ahead of the wheels. All concept blocks clear rev6 and the current shell (log in `concept_build.log`). Still waiting on Jim's 4 questions.
+
+Update 2026-12-01: Gladiator V3 experimental = the body-v3 concept rebuilt on the PRIMARY rev6 (electronics/redesign-20261130-charging: cassette v2, step 13 neck, camera v4), saved as cad/body-v3/concept-20261125/Gladiator_V3_Experimental.FCStd and pushed to GitHub branch gladiator-v3-experimental (Jim asked). One ultrasonic per end kept for now (Jim: "stick with one per side for now"). Pod USB-C port removed (cassette v2 port faces forward; plug path is a keep-out). Encoders: longest that clears is front 3.5 mm (charger fin), rear 15.0 mm. Front sensor bracket M3 fixing still unsolved. README section 10.
+
+Update 2026-11-30: concept CAD revised for Jim's "one ultrasonic at both the front and rear ... angle it to catch the floor in front of both tracks". Modelled: each angled HC-SR04 sees 0% of the floor ahead of either track (beam spot about 2.5 cm, between the tracks); 4 options drawn in `coverage_plan_front.png` (fixed / servo-swept / 8x8 ToF / two per end), Jim to choose. Charging cassette v1 + motors now in the concept model; rear pod refixed (left rail-foot M3 + one new M3 at (57,5.5)); USB-C charge port on the pod; encoder envelopes at the motors' inner ends (rear motor has 7.5 mm to the cassette bay). Encoder model still needed. README section 9.
+
+## Electrical/mechanical redesign - 2026-11-23
+
+Assembly revision6 / electrical registry5: 27 source modules / 40 nets / 131 canonical terminals, 29 proposed distribution contacts, 72 external conductors + 25 internal bridges, 23 logical internal bus equivalences. Component/assembly placement and contact offsets drive native wire recomputation. 117/220mm stock includes connectors;220 only top/bottom deck, mixed genders unassigned; mast custom. Source geometry, logical graph, KiCad netlist, saved-file reopening and component/mast/stock edit tests pass. Added169 native mounting coordinate systems:58 interfaces with documented roles and111 source-CAD bore axes. Six hood inserts use the current installed rail transforms and match the Oct22 bore/access audit. Rail/deck/chassis datums, peg/slot patterns, switch shelf and head bores are now directly reusable. Current-source geometry audit and rail-datum movement checks pass. See MECHANICAL_HARDPOINTS.md in the package. Jim confirms stronger neck and repaired rotor/ring FITTED, left motor front, right custom extensions rear through power bay, rear head opening wires only. See docs/ELECTRICAL_INTEGRATION.md. Proposed physical allocations remain explicit. No robot/printer commands.
+
+## Electrical/mechanical integration — 2026-11-10
+
+Revision4: 27 module records / 40 nets / 131 logical terminals; 13 unmeasured route guides, four nominal PDB net overlays, 9 audit spreadsheets, eight WireViz drawings, power-path drawing and13 questions with Jim's answers. Native reload/solid/source-volume checks and exact KiCad netlist comparison pass. ERC0errors / 8intentionally open-terminal warnings. Updated2026-11-11: body/mast colour scheme confirmed, camera-to-screen signals excepted while power/GND included. C6/IMU photos received; individual outlines have explicitly estimated poses, no measured height/contacts.5V power-only clarification resolved; SDA/SCL unmeasured. See docs/ELECTRICAL_INTEGRATION.md. No live hardware commands.
+
+## Neck reprint - release step 13 - 2026-11-13 (Claude)
+
+Jim: the v2 neck broke during the rotor change; it flexes, the spindle looks likely to break, and it does not seat fully on the mast. Step 13 gives two truss ribs under the pad, collar OD 30, a 0.6 mm ring widening the post plate (clear of the bearing face; spindle and rotor fit untouched), bore 10.3 with a lead-in, two key pads, a slotted bolt hole; all interfaces unchanged.
+Print `01_Neck_Main_Stiff.stl` from `~/3D-Printer/Incoming/Gladiator_Neck_Stiff_20261113/` (replaces 01_Neck_Main_PanLead). CAD checks pass; rough FE says belt-line loss 10.4 -> 1.2 mm at 50 N (relative only). At the November13 report it was not printed/fitted; Jim confirmed the stronger neck and repaired rotor/ring FITTED on November23.
+Jim 2026-11-13, asked where it broke and which way it flexed: "Pad arm snapped", "towards the mast" (the pad arm bends toward the post/tube, as read). Rough FE: old peak stress at the riser base beside the lead slot (u 21, Z 149), about 8-10x lower in the new neck, peak now u 26-30, Z 147-148 at the lead slot/groove notch (12 MPa at a 50 N belt pull, 7 MPa for a 20 N prying load, relative only). Open: whether the new collar drops fully onto the tube and the bolt passes the slot (the tube hole Jim drilled is not measured).
 
 ## Project
 
 DFRobot Black Gladiator robotic platform with
 ESP32-based control, custom CAD, masthead sensors,
 camera, and printed structural components.
+
+## Latest physical-build report — 2026-11-05
+
+Jim: "I have built the v2 mast and am very pleased with it." He is testing fits on the actual build.
+This confirms a new overall assembly report; individual previous fit issues are not marked resolved without their results.
+
+Accessory PDB selection accepted by Jim 2026-11-06: cut-down5/5/4/4 layout.
+GND B4-F4 and5V B11-F11 (five sockets each); SCL N10-Q10; SDA S8-S11; straight XH in right-hand gap.
+Current native CAD: cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_CutDown.FCStd.
+Board-only and optional plugged-stack native views in same folder. Earlier photo/outer-column candidates superseded.
+Jim has done the best loose-part physical fit testing he can; next step is building/soldering the board, then final physical comparison.
+All18 nominal25mm stacks cleared checked CAD/sample tilt; actual finished-board/wire/harness fit NOT yet verified.
+PCB1.5 and total plugged stack25 measured; grid datum/body widths/JST envelope remain nominal. Revised holder holes unprinted.
+Native view labels/grid rings are references, not physical cuts. No printed head geometry, G-code or electrical pin order changed.
 
 ## Current Design
 
@@ -117,7 +158,8 @@ camera, and printed structural components.
 - Finish assembling and fit-testing Masthead V2; record physical results (pedestal seat, collar on tube,
   belt tension at C 38-48, wingnut clamp, wire feed through the solid tube).
 - After drilling the head-lock hole: report how the collar clamps and whether the head sits square.
-- Reprint the rotor: now release step 12 (M3 screws into captured nuts, ring merged into the pedestal); print and fit (see the step 12 section below).
+- Reprint the rotor + split ring: release step 12 rev 2 (M2 nuts in the rotor, pedestal unchanged); print and fit. Belt tension work on hold until the rotor is in (Jim 2026-11-09).
+- Print the step 13 neck (`01_Neck_Main_Stiff`), dry-fit it on the tube (it should drop fully home with the key pads on the flat), report where the old one broke and whether the pad still flexes.
 - Optional, for the CAD: how far the hub recess had to be sanded out along the arms.
 - Print plate E (carriage + stronger yoke) and report the servo fit in both and whether the yoke holds.
 - Next head revision (release step 11 or later, not started): hub recess tapered out along the arms (roof and
@@ -151,12 +193,29 @@ Consult engineering documentation for technical details.
 Verify live hardware state before claiming operation.
 Update this file after meaningful project changes.
 
+## Masthead wiring - current user report, 2026-11-06
 
-## Pan rotor to pedestal clamp - release step 12 (Claude, 2026-11-09)
+Jim reports masthead board finished, primary PDB masthead JST hookup finished, and top-deck SDA/SCL buses assembled. Cable completion/tests not reported. Actual selected JST order: with connector facing down, LEFT->RIGHT5V/GND/SCL/SDA.5V yellow; red reserved VBATT; SCL green; SDA blue. GND black remains prior plan, not explicitly reconfirmed. This supersedes earlier proposed order/colours; orientation not mapped to CAD or a particular mating face. Breadboard buffer is ONE empty row because C6 blocks another. See docs/masthead-pdb-wiring.md. Screen/laser supplies5V confirmed; actual SDA/SCL levels still unmeasured. No physical CAD or firmware change.
 
-Jim: "My rotor is not retaining well to the pedestal." Step 12 replaces the 4 M2 self-tap screws with 4 M3 x 10 socket heads into
-captured M3 nuts in a flanged rotor; the Pan_Retainer ring is merged into a 6 mm pedestal base (heads counterbored flush, the
-drive pulley is 1 mm above). Re-use list change: Pan_Rotor and Pan_Retainer are no longer re-used; print 09_Pan_Rotor_M3Nuts and
-03_Pan_Raised_Pedestal_M3Clamp from ~/3D-Printer/Incoming/Gladiator_PanClamp_M3_20261109/ (START_HERE + picture there).
-Full release build passed (motion sweep included). NOT printed; nut slot fit and clamp feel untested. Waiting on Jim: print, fit,
-report.
+
+## Pan rotor to pedestal clamp - release step 12 rev 2 (Claude, 2026-11-09)
+
+Jim: "My rotor is not retaining well to the pedestal." On the first (M3, merged ring) version: "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."
+Now: pedestal unchanged; ring = Pan_Retainer split in 2 halves; rotor (outside unchanged) with M2 nut side slots; 4 x M2 x 20.
+Print 09_Pan_Rotor_M2Nuts and 10_Pan_Retainer_Half_print2 (x2) from ~/3D-Printer/Incoming/Gladiator_PanClamp_M2_20261109/.
+Full release build passed. NOT printed; nut fit, clamp feel and the M2 head height against the 1.0 mm pulley gap untested.
+
+Belt tension (Jim: "This should provide improved pan servo belt tension. I would like you to look next at how we can better hold that tension in general, its all in the servo/horn connction and on the pan servo carrige. I think we have addressed the issues with constant tension on the pedestal, but we need to mainaint constant tension even will moving over rough terrain.")
+Review only, nothing built (belt_tension_review.png). Losses: unlocked tensioner screw; its tip on bare PLA; servo ears flex on
+self-tap screws in a 3 mm plate; pulley cantilevered 10.8 mm over the SG90 boss; carriage held by friction only. Options:
+A jam nut + steel washer (no reprint); B spring in the tensioner lug for constant force, screw = preload + anti-jump stop
+(carriage reprint); C M2 heat-sets for the servo ears; D bearing over the pulley on a carriage bridge; E MG90S servo.
+ON HOLD (Jim 2026-11-09): "servo ears arent flexing - its pulling the larger puller ring toward the smaller one, mostly by the servo horn. Lets put that on hold until we get the new rotor in place - it should go a ways toward fixing too and no other stiffening will matter until this one is stiff."
+So: what Jim sees is the 60T servo pulley pulled toward the 40T pedestal ring, mostly flexing at the servo horn; the ear-flex item (3) is wrong. No belt work until the rev 2 rotor is printed and fitted.
+Jim 2026-11-09, asked whether to keep the split ring or go back to one piece: "Keep it split".
+Jim 2026-11-09 (printing the rev 2 rotor, photo of the belt): "What if we incorporated a third gear into the space between them, as show in the photo? That would let that gear take the belt tension force and let the servo horn turn it?"
+Claude (CAD, C 44): gap between the 40T ring (OD r 12.48) and the 60T pulley (r 18.84) at belt height is 12.7 mm; anything inside the loop leaves the belt pull on the servo pulley. Same idea that fits: the pulley on its own axle from a bridge over its top, horn drives it through pins with play. Pedestal top plate + yoke sweep r <= 34.2 from the pan axis, pulley centre at 44, so a column of about r 8 over the pulley centre is clear; camera parts reach r 74 from Z ~216 at tilt 0 (tilt sweep not checked). Pulley top Z 195.1, pedestal plate bottom 196.5. Nothing modelled.
+Jim 2026-11-15: "ive just added the rotor and the new neck. I just need to wire it up. I still think we need a solution here - what is the best engineering move considering my resources?"
+Claude recommendation (nothing modelled): take the belt pull off the SG90 entirely. Reprint the 60T pulley with a bearing (or greased bushing) seat in the top of its cup, and add a removable bridge that rides on the two existing carriage clamp screws (x +-11 beside the servo, outboard of the ears), rises beside the servo and reaches over the pulley to a fixed spigot in that seat. The horn then only turns the pulley; no carriage or neck reprint. CAD clearances (pan -20..180, tilt -38..34): over the pulley the bridge must stay above Z 195.5 and below about Z 203 (tilting parts reach Z 204), and out of r < 35.5 from the pan axis above Z 196.5 (pedestal top plate and yoke). Leg spots at the clamp screws: tilting parts no lower than Z ~220. Waiting on Jim: which spare bearing he has (608 / 625 / 6804?) or a printed bushing.
+Waiting on Jim: print/fit step 12 rev 2.
+

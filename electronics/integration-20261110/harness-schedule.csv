@@ -1,0 +1,14 @@
+Harness,Nets,Endpoints,Cut length,Gauge / OD,Connector / cavity map,Strain relief / slack,Qualification
+UART,"S3_TO_C6, C6_TO_S3, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+MotorLeft,"LEFT_EN, LEFT_RPWM, LEFT_LPWM, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+MotorRight,"RIGHT_REN, RIGHT_LEN, RIGHT_RPWM, RIGHT_LPWM, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+I2CBody,"I2C_SDA, I2C_SCL, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+AccessoryPower,"5V_REGULATED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+MastI2C,"I2C_SDA, I2C_SCL",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+Lidar,"5V_REGULATED, GND, I2C_SDA, I2C_SCL",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+CameraPower,"5V_REGULATED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+DisplayPower,"5V_REGULATED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+DisplaySPI,"TFT_DC, TFT_MOSI, TFT_CS, TFT_SCLK, 3V3_CAM",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+PanServo,"PAN_PWM, 5V_REGULATED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+TiltServo,"TILT_PWM, 5V_REGULATED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result
+DriverPower,"VBATT_FUSED, GND",See linked module properties,UNMEASURED,UNKNOWN,Mostly Dupont per Jim; exact exceptions TBD,UNKNOWN,Concept only; not a cut length or motion/clearance result

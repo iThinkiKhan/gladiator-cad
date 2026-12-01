@@ -1,0 +1,146 @@
+{
+ "under": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v1-20261130/_r_under.png",
+  "pts": {
+   "A (screw from the top)": [
+    632,
+    380
+   ],
+   "B (screw from the top)": [
+    842,
+    255
+   ],
+   "C (screw from below)": [
+    915,
+    620
+   ],
+   "front motor (mast end)": [
+    609,
+    254
+   ],
+   "rear motor": [
+    1057,
+    473
+   ],
+   "USB cable out": [
+    969,
+    680
+   ],
+   "rail screw tip": [
+    907,
+    714
+   ],
+   "rail nut (4 from edge)": [
+    874,
+    741
+   ],
+   "hex nut": [
+    734,
+    564
+   ]
+  },
+  "size": [
+   1654,
+   867
+  ]
+ },
+ "side": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v1-20261130/_r_side.png",
+  "pts": {
+   "rear motor": [
+    570,
+    433
+   ],
+   "front motor": [
+    1084,
+    410
+   ],
+   "cassette": [
+    827,
+    453
+   ],
+   "deck": [
+    828,
+    520
+   ]
+  },
+  "size": [
+   1654,
+   867
+  ]
+ },
+ "inside": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v1-20261130/_r_inside.png",
+  "pts": {
+   "BMS 60x45": [
+    747,
+    493
+   ],
+   "charger on edge": [
+    933,
+    467
+   ],
+   "90-deg USB-C plug": [
+    781,
+    390
+   ],
+   "cable to the rear": [
+    890,
+    243
+   ],
+   "C column + peg": [
+    848,
+    279
+   ],
+   "A insert": [
+    490,
+    587
+   ],
+   "B insert": [
+    787,
+    727
+   ]
+  },
+  "size": [
+   1654,
+   867
+  ]
+ },
+ "exploded": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v1-20261130/_r_exploded.png",
+  "pts": {
+   "M2x10 (A)": [
+    645,
+    645
+   ],
+   "M2x10 (B)": [
+    838,
+    717
+   ],
+   "key washers": [
+    838,
+    658
+   ],
+   "deck": [
+    1095,
+    449
+   ],
+   "lid": [
+    701,
+    376
+   ],
+   "tray": [
+    728,
+    246
+   ],
+   "M2x8 self-tap up into the deck pilot (C)": [
+    885,
+    105
+   ]
+  },
+  "size": [
+   1654,
+   867
+  ]
+ }
+}

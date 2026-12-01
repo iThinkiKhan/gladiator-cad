@@ -1,0 +1,47 @@
+{
+ "variants": {
+  "A_tight": {
+   "inner_len": 20.32,
+   "bbox": [
+    3.8,
+    21.98,
+    7.0
+   ],
+   "rows_identical": true
+  },
+  "B_as_v4": {
+   "inner_len": 20.43,
+   "bbox": [
+    3.8,
+    21.98,
+    7.0
+   ],
+   "rows_identical": true
+  },
+  "C_loose": {
+   "inner_len": 20.58,
+   "bbox": [
+    3.8,
+    21.98,
+    7.0
+   ],
+   "rows_identical": true
+  }
+ },
+ "notes": "inner_len = clear length between the two end walls; plug block is 8 x 2.54 = 20.32",
+ "volume_mm3_each": 84.8,
+ "subset_of_v4_clip_mm3_missing": [
+  0.798,
+  0.798
+ ],
+ "vs_board_mm3": 0.0,
+ "vs_plugs_mm3": 0.0,
+ "vs_wires_mm3": 0.0,
+ "vs_pads_mm3": 0.0,
+ "rear_to_pads_mm": 0.4,
+ "to_tray_min_mm": 0.4,
+ "to_cover_min_mm": 0.875,
+ "vs_tray_cover_with_0.4_play_mm3": 0.0,
+ "lane_clear_each_side_of_1.4_wire_mm": 0.17,
+ "side_entry_path_hits_mm3": 0.0
+}

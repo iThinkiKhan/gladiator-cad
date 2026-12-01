@@ -1,18 +1,18 @@
 [
  {
-  "file": "01_Neck_Main_PanLead.stl",
+  "file": "01_Neck_Main_Stiff.stl",
   "part": "Neck_Main",
-  "orientation": "collar on the bed; supports ON (painted) under the servo-pad frame, flange and arm",
+  "orientation": "collar on the bed; supports ON (painted) under the servo-pad frame, the two ribs, flange and arm",
   "size_mm": [
    81.44,
    92.44,
    64.1
   ],
-  "grams_solid_pla": 32.2,
+  "grams_solid_pla": 40.03,
   "bed_chamfers": 0,
   "mesh_closed": true,
   "fits_220x220x250": true,
-  "sha256": "d653de97bf9afeff5404eac18240bdd1308d0047df004487f2a0a6dbe40e2a87"
+  "sha256": "d59a4cad440c02dfdb44d65874dff15190352741338f7ed0a74a57db11f4b4b6"
  },
  {
   "file": "02_Mast_Tube_v2_Solid.stl",
@@ -30,19 +30,25 @@
   "sha256": "1522b0e4903184323c83c7a4de0955e234aac8fdd252896be226b4f44f5ca706"
  },
  {
-  "file": "03_Pan_Raised_Pedestal_M3Clamp.stl",
+  "file": "03_Pan_Raised_Pedestal.stl",
   "part": "Pan_Raised_Pedestal",
-  "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub or in the 4 counterbores",
+  "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub",
   "size_mm": [
    54.0,
-   51.0,
-   26.5
+   43.0,
+   23.5
   ],
-  "grams_solid_pla": 27.28,
+  "grams_solid_pla": 20.38,
   "bed_chamfers": 6,
   "mesh_closed": true,
   "fits_220x220x250": true,
-  "sha256": "10d486604044db9c0512349e693a2fa2c14a7df4fc850967dc927821aa9b3337"
+  "sha256": "6fead9472365d8bc5046e976795a4a5722805e5210e82dd6de7286637db80dcd",
+  "vs_v2_stl": {
+   "volume_diff_mm3": 0.0,
+   "bed_chamfers_v2": 6,
+   "bed_chamfers_now": 6,
+   "same_size": true
+  }
  },
  {
   "file": "04_Tilt_Yoke_Strong_WideBody.stl",
@@ -126,18 +132,33 @@
   "sha256": "92d10b18111287a1cfd3a4c8adb09c1df6fa86d6b2d5df9e09fec8dead8c796f"
  },
  {
-  "file": "09_Pan_Rotor_M3Nuts.stl",
+  "file": "09_Pan_Rotor_M2Nuts.stl",
   "part": "Pan_Rotor",
-  "orientation": "lower bearing seat on the bed (flange up); no support",
+  "orientation": "lower bearing seat on the bed; no support",
   "size_mm": [
-   49.0,
-   49.0,
+   43.0,
+   42.99,
    23.0
   ],
-  "grams_solid_pla": 23.38,
+  "grams_solid_pla": 18.58,
   "bed_chamfers": 2,
   "mesh_closed": true,
   "fits_220x220x250": true,
-  "sha256": "ab12466a4c30a2d9a9fd93da2cb5f48ae2b085cb6198641dd06b815fbd0d843f"
+  "sha256": "10fa09d08c4f232314c3a4bacd7d910755924b4ba702bb65149b11407502611b"
+ },
+ {
+  "file": "10_Pan_Retainer_Half_print2.stl",
+  "part": "Pan_Retainer_Half_A",
+  "orientation": "flat on the bed; print 2, the halves are identical; no support",
+  "size_mm": [
+   43.0,
+   21.35,
+   3.0
+  ],
+  "grams_solid_pla": 1.42,
+  "bed_chamfers": 2,
+  "mesh_closed": true,
+  "fits_220x220x250": true,
+  "sha256": "c5fd1afe79933239487f38e590e379429307633f3c33114a01da63ecea3836d3"
  }
 ]

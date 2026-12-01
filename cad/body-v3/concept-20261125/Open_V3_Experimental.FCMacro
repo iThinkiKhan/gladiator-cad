@@ -1,0 +1,10 @@
+# Opens the Gladiator V3 experimental view for Jim (Claude, 2026-12-01): isometric, fit all.
+import FreeCAD as App, FreeCADGui as Gui
+d = App.ActiveDocument
+if d is not None:
+    v = Gui.ActiveDocument.ActiveView
+    v.viewIsometric()
+    Gui.SendMsgToActiveView("ViewFit")
+    Gui.Selection.clearSelection()
+    App.Console.PrintMessage("Gladiator V3 experimental opened. New parts are in the part BodyV3_Concept (last in the tree) "
+                             "(coloured); everything else is assembly rev6. DRAFT concept, not measured, not for print.\n")

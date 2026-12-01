@@ -124,3 +124,57 @@ declined for now. Plate ORCA-D v4 (1 h 40 m, 18.9 g, no supports) in ~/3D-Printe
 - The yoke floor covers the 225/315 screw heads (not 45/135); a 2.5 key passes through the yoke's old r18.8 hole / opening.
 - `shape.common(cylinder.cut(cylinder))` band slices segfaulted cad-lab FreeCAD late in the release build (after many booleans);
   the same call in a fresh probe works. Keep such reports in separate probe scripts.
+
+- Step 12 rev 2 (2026-11-09): Jim wants the pedestal (yoke bolted to it) never replaced for rotor/ring work. The post is hollow
+  (r 6) and the head wires run up it, so rotor and one-piece ring encircle them; the ring is split so it can leave sideways.
+- The M2 heads at r 18.8 on the pedestal base sit in the 1.0 mm gap under the drive pulley horn plate (r 20.34): any head over
+  1.0 mm tall hits it below C 41.5. This was true of the original screws too; nobody had modelled them.
+- Above the drive pulley nothing moving was found within 60 mm by a quick probe (pan -20..180, tilt 0); not trusted yet (the
+  pedestal top plate should have shown): re-check before designing option D.
+
+
+
+## Neck reprint, release step 13 (2026-11-13)
+
+- The neck's collar is split (2 mm, world -Y, Z 112-142) and has a bolt head on the -X lug (Z 118-127), wingnut on +X: any rib or boss that roots on the collar below Z 142 must not bridge the split (touch one lip only) or hit the bolt head. The arm direction (225 deg) puts the two ribs right on those two zones; the notches are in step 13.
+- Rib depth at the collar is what buys stiffness: root at Z 119 gave 1.2 mm belt loss at 50 N, root at Z 131 gave 5.3 mm, old neck 10.4 mm (voxel FE, rigid tube).
+- A distance check between the neck and the tube is 0 by design (the tube top touches the 1 mm ceiling plate at Z 150): measure it on the part below Z 149.9 (key gap 0.10 is the closest approach).
+- Quoting shell: write long Python/FreeCAD patches to a local file and scp them; single quotes inside an ssh '...' heredoc break.
+- The post root (1 mm bridged plate over the bore, bearing seat at Z 151 above it, tube top at Z 150 below it) cannot be thickened without moving the stack or shortening the tube: say so instead of promising a stronger spindle.
+- Quick build (`--quick`) takes about 5 min up to step 13; the full build adds the motion sweep.
+
+- 2026-11-14 Jim: "Change the rule to allow painting supports, and paint them. It gives us more control, and you are more precise than I". Rule changed in global CLAUDE.md and docs/safety/PRINTER.md (painted supports allowed in an agent 3MF; it must still carry only his presets and pass the guard).
+  Delivered ~/3D-Printer/Incoming/Gladiator_Neck_Stiff_20261113/01_Neck_Main_Stiff_PAINTED_SUPPORTS.3mf; scripts/neck13_painted/ has the recipe.
+- Lessons: (1) the flattened CLI presets from 1 Nov were stale (brim 5 vs his 15, elefant foot 0.3/3/85% vs his 0/1/100%): diff the test slice's config block against his own GUI G-code before delivering a 3MF.
+  (2) Blocker PAINT alone did not stop tree(auto) supports from filling a collar bore when the per-object settings were lost; a support_blocker PART (cylinder) did. Use both.
+  (3) Jim's own neckv2.gcode showed the cause of his blob: auto tree supports 37 mm tall inside the collar bore (Do not support bridges is off in his preset).
+  (4) A 3MF with a second part needs distinct object ids (inner id 2, outer 3) or Orca's CLI segfaults silently.
+- 2026-11-14 (later): Jim's neck slices kept pulling up. The only settings difference from the neck that printed fine (plateA.2.gcode, Nov 1, neck + pedestal) was first layer: elephant foot 0.3 / 3 layers / 85% and brim gap 0.2 (print) versus 0 / 1 / 100% and 0.1 (slices that pulled up). I had changed them to the latter while matching his GUI slice: wrong target. Always diff against the G-code of the print that WORKED, and tell him to open the 3MF as a project so the values travel. Cause of the lifting is not proven.
+
+## Body v3 concept - 2026-11-25
+
+- `cad/body-v3/concept-20261125/`: the figures are built from `cad_rev6_bboxes.json`, read out of the rev6 FCStd by `read_cad_bboxes.FCMacro.py` (freecadcmd; about 1 min to open the 9 MB file). Hard points come from `electronics/redesign-20261123/mechanical-interfaces.json`.
+- Telling sides apart in Jim's photos: in the CAD the S3 expander is at X -2..45 (LEFT, rear) and the C6/IMU breadboard at X 46..82 (RIGHT, rear). The left motor connection is at the front, so the grey sprocket shows at the front on the left side.
+- Free legacy antenna-pylon deck inserts: (60,10) and (76,10). D10 deck wire holes: (23,44) and (56,44).
+- NAS photo gallery: `X:/Projects/Gladiator/Photos/` (copies; the old photo folders are untouched; manifest.json lists sources and SHA-256).
+
+- Body v3 concept CAD (2026-11-25): `build_body_v3_concept.py` runs under `xvfb-run -a -s "-screen 0 2200x1600x24" freecad`.
+  Rev6 shell parts (Rear_Hood etc.) are HIDDEN inside hidden App::Parts: unhiding the parents also shows the rev6
+  wire group, so the script renders ghost copies instead. FreeCAD `getPointOnScreen` has its origin bottom-left.
+  `ImportGui.export(...glb)` wrote local placements in metres (unusable); `mesh_export.py` tessellates global
+  shapes instead (pass `tessellate(tol, True)` or cached fine meshes are reused). Rev6 front wheels end at Y164,
+  the rear-hood inner wall is at X85.6 / Y-29.6, the rail hood-insert faces are covered by the hood's bosses.
+
+- Body v3 concept rev 2026-11-30: the cassette FCStd (charge-cassette-v1) uses the same frame as rev6 (X0-79, Y0-140,
+  chassis underside Z0), so its shapes copy straight in. Motors: front-left X4.5-44.5 Y103.5-136.5, rear-right
+  X34.5-74.5 Y4.5-37.5, cans Z-33..0. Floor for drop-sensor geometry: Z-36 (rev6 track bottom). Bash heredocs turned
+  "\\n" inside Python strings into real newlines twice; use the Write/Edit tools for Python with escapes.
+
+2026-11-30 - Claude: charging cassette v2 (cad/battery-cassette/charge-cassette-v2-20261130; Incoming/Gladiator_Charge_Cassette_v2) and ECAD rev6 electronics/redesign-20261130-charging (U11 BMS, U12 USB-C charger, J8 XT30, J9 balance; BT1 minus -> CELL_NEG, robot GND = BMS P-). redesign-20261123 left unchanged. BMS thickness assumed 5 mm.
+
+2026-12-01 - Claude: Gladiator V3 experimental. Concept build now opens redesign-20261130-charging (rev6 primary) and skips
+  rev6's own cassette copies (labels "Charging cassette v2", "BMS envelope", "USB-C charger 39x18"). GitHub branch
+  gladiator-v3-experimental was made from a TEMPORARY index (GIT_INDEX_FILE) over the main checkout's working tree, so the
+  masthead-v2 checkout, its index and other agents' edits were not touched. 8 phone photos (reference/masthead-power-board,
+  electronics/integration source-evidence photos) carry home GPS in EXIF: the branch has APP1-stripped copies; the files
+  on disk still have GPS. Open in Jim's RDP: DISPLAY=:10 (xrdp); FreeCAD on :100 is xpra.

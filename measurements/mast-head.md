@@ -546,3 +546,44 @@ assumption is now a measurement and no geometry changes. It had set the servo he
 alignment. `head-config.json` still lists ARM_T under "assumed" because it is written by the generator
 (`scripts/build_head_v04.py` / `build_head_v05.py`); the next rebuild can move it to "settled".
 The boss-to-horn gap (0.25) and the radar PCB thickness (1.6) are still assumptions.
+
+
+## 2026-11-06 - Masthead accessory power/I2C board fit-test state (Jim)
+
+- Board on screen frame; revised 54.5 x 36 mounting-hole holder not yet printed.
+- Sockets inward through the frame opening. GND5 and 5V5 BOTH HORIZONTAL, latest correction supersedes vertical wording;
+  SDA3/SCL3 vertical near screen. JST-XH four-pin input tied to dual two-pin; position undecided.
+- Header pitch/body size, actual row offsets, inserted-plug projection, board thickness and hole diameter not remeasured.
+- CAD-only datum from current release: side-rail opening world Z 235.5..259.5 (24 mm); board-local v 8..32.
+  Interior side-rail label faces world X 5.5, Y 86.5..140.5, Z 226..235.5 / 259.5..269 (54 x 9.5 mm each).
+  These are model dimensions, not new physical measurements.
+- Reference at release/power-board-review; power rows are proposed inside opening, not a recorded physical layout.
+
+
+### 2026-11-06 - Jim's measured plugged stack and service plan
+
+Jim clarified PCB thickness **1.5 mm**; PCB + female header + inserted Dupont header **25 mm total INCLUDING PCB**.
+Derived inward projection from PCB inner face = 23.5 mm. Jim physically fit-tested the actual plugs and reports some room.
+Individual socket/plug height split, exact lateral dimensions and row positions not measured. Do not infer full-motion physical testing.
+Jim will unmount the PCB to connect plugs, then remount it. JST-XH input position under review; actual variant not yet confirmed.
+CAD uses proposed rows and a measured-depth envelope; SDA proposal shifts 2.54 screenward to clear receiver. No change to actual build is inferred.
+
+2026-11-06 — Jim confirmed straight/perpendicular JST-XH four-pin inlet. Catalog envelope orientation now matches his selected type; actual housing dimensions and accepted board position remain unmeasured/unselected.
+
+
+### 2026-11-06 - Final photo counts and net ordering (Jim)
+
+GND11 (longer lower/carrier strip), 5V10 (upper/carrier strip), SCL4 nearer power, SDA4 nearer edge; short strips spaced/staggered.
+Latest selected image: reference/masthead-power-board-20261106/final-selected-configuration.png. Supersedes earlier 5/5/3/3 plan.
+Provisional PHOTO READ ONLY, awaiting confirmation: GND A4-K4, 5V A11-J11, SCL N7-N10, SDA S8-S11 on A-T/01-14 grid.
+Nominal centered 60x40/2.54 lattice gives first center (u5.87,v3.49); not a caliper datum. Selected JST center approximated
+(u43.97,v12.08), long axis along board length. Housing dimensions remain catalog reference. No exact pin registration inferred from raised socket faces.
+
+
+### 2026-11-06 - Horn interference and active rearrangement
+
+Jim observes tilt-horn collisions at prior5V andSCL positions. He confirms board orientation GND nearer ground, JST right.
+Latest proposed coordinates: GNDcol3,5Vcol12,SCLrowQ,SDArowS offset one up; model interprets SCL Q8-Q11 / SDA S9-S12.
+CAD nominal2.54 body width at col3/12 crosses unchanged frame rail by0.70mm; some full plugs retain receiver contact.
+Cut-down alternative B4-F4/B11-F11 (five per rail),N10-Q10 SCL,S8-S11 SDA clears18 nominal25mm stacks in checked CAD;
+not yet physically accepted. No holder reliefs or print geometry changed. Both variants and limitations under release/power-board-review.

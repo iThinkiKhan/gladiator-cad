@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": {
+    "exact_netlist_membership": true,
+    "no_erc_errors": true,
+    "only_documented_open_terminal_warnings": true,
+    "all_open_nets_stay_isolated": true,
+    "left_enables_tied": true,
+    "right_enables_separate": true,
+    "display_reset_is_cam_3v3": true,
+    "display_dc_corrected_gpio2": true,
+    "uart_crossed": true,
+    "no_battery_voltage_on_masthead": true,
+    "radar_remains_unverified": true,
+    "battery_switch_series": true,
+    "switch_ina_series": true,
+    "ina_fuse_series": true,
+    "fuse_before_distro_and_drivers": true,
+    "buck5v_supplies_joined": true,
+    "sense_tap_not_guessed": true,
+    "buck_tap_not_guessed": true
+  },
+  "modules": 27,
+  "terminals": 131,
+  "nets": 40,
+  "erc_errors": 0,
+  "erc_warnings": 8,
+  "erc_warning_types": {
+    "isolated_pin_label": 8
+  },
+  "qualification": "8 isolated-label warnings are retained for unresolved terminals. Passing logical connectivity checks is not electrical/physical acceptance."
+}

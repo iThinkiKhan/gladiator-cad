@@ -1,0 +1,1262 @@
+{
+ "shots": {
+  "now_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/now_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     760,
+     574
+    ],
+    "pod": [
+     705,
+     561
+    ],
+    "amp": [
+     751,
+     520
+    ],
+    "fuse": [
+     765,
+     461
+    ],
+    "dropR": [
+     718,
+     477
+    ],
+    "dropF": [
+     966,
+     181
+    ],
+    "dropFL": [
+     1289,
+     312
+    ],
+    "enc": [
+     646,
+     343
+    ],
+    "encL": [
+     1156,
+     235
+    ],
+    "strip": [
+     766,
+     521
+    ],
+    "harn": [
+     1044,
+     538
+    ],
+    "cover": [
+     789,
+     445
+    ],
+    "coverL": [
+     957,
+     513
+    ],
+    "spare": [
+     724,
+     475
+    ]
+   },
+   "probe": [
+    [
+     896,
+     920
+    ],
+    [
+     896,
+     228
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "now"
+  },
+  "now_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/now_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1074,
+     587
+    ],
+    "pod": [
+     1129,
+     351
+    ],
+    "amp": [
+     1083,
+     357
+    ],
+    "fuse": [
+     1069,
+     293
+    ],
+    "dropR": [
+     1116,
+     283
+    ],
+    "dropF": [
+     868,
+     590
+    ],
+    "dropFL": [
+     545,
+     460
+    ],
+    "enc": [
+     1188,
+     264
+    ],
+    "encL": [
+     678,
+     372
+    ],
+    "strip": [
+     1068,
+     415
+    ],
+    "harn": [
+     790,
+     533
+    ],
+    "cover": [
+     1045,
+     520
+    ],
+    "coverL": [
+     877,
+     452
+    ],
+    "spare": [
+     1110,
+     479
+    ]
+   },
+   "probe": [
+    [
+     938,
+     954
+    ],
+    [
+     938,
+     262
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "now"
+  },
+  "now_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/now_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1044,
+     576
+    ],
+    "pod": [
+     928,
+     359
+    ],
+    "amp": [
+     927,
+     427
+    ],
+    "fuse": [
+     913,
+     434
+    ],
+    "dropR": [
+     930,
+     381
+    ],
+    "dropF": [
+     1168,
+     1033
+    ],
+    "dropFL": [
+     741,
+     1033
+    ],
+    "enc": [
+     1066,
+     427
+    ],
+    "encL": [
+     834,
+     937
+    ],
+    "strip": [
+     956,
+     484
+    ],
+    "harn": [
+     817,
+     748
+    ],
+    "cover": [
+     1066,
+     645
+    ],
+    "coverL": [
+     844,
+     645
+    ],
+    "spare": [
+     1066,
+     545
+    ]
+   },
+   "probe": [
+    [
+     956,
+     682
+    ],
+    [
+     956,
+     682
+    ]
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "mode": "now"
+  },
+  "concept_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     735,
+     766
+    ],
+    "pod": [
+     670,
+     750
+    ],
+    "amp": [
+     724,
+     701
+    ],
+    "fuse": [
+     742,
+     630
+    ],
+    "dropR": [
+     685,
+     649
+    ],
+    "dropF": [
+     981,
+     296
+    ],
+    "dropFL": [
+     1366,
+     452
+    ],
+    "enc": [
+     599,
+     490
+    ],
+    "encL": [
+     1208,
+     360
+    ],
+    "strip": [
+     742,
+     702
+    ],
+    "harn": [
+     1075,
+     722
+    ],
+    "cover": [
+     770,
+     612
+    ],
+    "coverL": [
+     970,
+     692
+    ],
+    "spare": [
+     691,
+     647
+    ]
+   },
+   "probe": [
+    [
+     897,
+     1179
+    ],
+    [
+     897,
+     353
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1099,
+     723
+    ],
+    "pod": [
+     1164,
+     441
+    ],
+    "amp": [
+     1110,
+     448
+    ],
+    "fuse": [
+     1092,
+     372
+    ],
+    "dropR": [
+     1149,
+     360
+    ],
+    "dropF": [
+     853,
+     727
+    ],
+    "dropFL": [
+     468,
+     571
+    ],
+    "enc": [
+     1235,
+     337
+    ],
+    "encL": [
+     626,
+     467
+    ],
+    "strip": [
+     1092,
+     517
+    ],
+    "harn": [
+     759,
+     658
+    ],
+    "cover": [
+     1064,
+     642
+    ],
+    "coverL": [
+     864,
+     561
+    ],
+    "spare": [
+     1143,
+     593
+    ]
+   },
+   "probe": [
+    [
+     937,
+     1161
+    ],
+    [
+     937,
+     334
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_rear_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     896,
+     658
+    ],
+    "pod": [
+     622,
+     460
+    ],
+    "amp": [
+     674,
+     468
+    ],
+    "fuse": [
+     667,
+     402
+    ],
+    "dropR": [
+     640,
+     378
+    ],
+    "dropF": [
+     1366,
+     571
+    ],
+    "dropFL": [
+     981,
+     727
+    ],
+    "enc": [
+     799,
+     257
+    ],
+    "encL": [
+     990,
+     555
+    ],
+    "strip": [
+     745,
+     516
+    ],
+    "harn": [
+     827,
+     758
+    ],
+    "cover": [
+     970,
+     561
+    ],
+    "coverL": [
+     770,
+     642
+    ],
+    "spare": [
+     891,
+     512
+    ]
+   },
+   "probe": [
+    [
+     900,
+     1159
+    ],
+    [
+     900,
+     333
+    ]
+   ],
+   "dir": [
+    -1,
+    1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_front_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_front_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     938,
+     831
+    ],
+    "pod": [
+     1212,
+     731
+    ],
+    "amp": [
+     1160,
+     681
+    ],
+    "fuse": [
+     1167,
+     600
+    ],
+    "dropR": [
+     1194,
+     631
+    ],
+    "dropF": [
+     468,
+     452
+    ],
+    "dropFL": [
+     853,
+     296
+    ],
+    "enc": [
+     1035,
+     570
+    ],
+    "encL": [
+     844,
+     272
+    ],
+    "strip": [
+     1089,
+     703
+    ],
+    "harn": [
+     1007,
+     622
+    ],
+    "cover": [
+     864,
+     692
+    ],
+    "coverL": [
+     1064,
+     612
+    ],
+    "spare": [
+     943,
+     728
+    ]
+   },
+   "probe": [
+    [
+     934,
+     1180
+    ],
+    [
+     934,
+     354
+    ]
+   ],
+   "dir": [
+    1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1024,
+     515
+    ],
+    "pod": [
+     885,
+     256
+    ],
+    "amp": [
+     883,
+     337
+    ],
+    "fuse": [
+     868,
+     345
+    ],
+    "dropR": [
+     887,
+     282
+    ],
+    "dropF": [
+     1172,
+     1060
+    ],
+    "dropFL": [
+     662,
+     1060
+    ],
+    "enc": [
+     1049,
+     337
+    ],
+    "encL": [
+     773,
+     946
+    ],
+    "strip": [
+     919,
+     404
+    ],
+    "harn": [
+     753,
+     720
+    ],
+    "cover": [
+     1049,
+     597
+    ],
+    "coverL": [
+     785,
+     597
+    ],
+    "spare": [
+     1049,
+     478
+    ]
+   },
+   "probe": [
+    [
+     919,
+     641
+    ],
+    [
+     919,
+     641
+    ]
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "mode": "concept"
+  },
+  "concept_under_front": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_under_front.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     741,
+     720
+    ],
+    "pod": [
+     706,
+     447
+    ],
+    "amp": [
+     754,
+     452
+    ],
+    "fuse": [
+     772,
+     375
+    ],
+    "dropR": [
+     719,
+     362
+    ],
+    "dropF": [
+     933,
+     699
+    ],
+    "dropFL": [
+     1350,
+     578
+    ],
+    "enc": [
+     618,
+     325
+    ],
+    "encL": [
+     1194,
+     465
+    ],
+    "strip": [
+     763,
+     519
+    ],
+    "harn": [
+     1081,
+     669
+    ],
+    "cover": [
+     767,
+     633
+    ],
+    "coverL": [
+     984,
+     570
+    ],
+    "spare": [
+     699,
+     585
+    ]
+   },
+   "probe": [
+    [
+     900,
+     1176
+    ],
+    [
+     900,
+     325
+    ]
+   ],
+   "dir": [
+    -0.7,
+    -1.0,
+    0.55
+   ],
+   "mode": "concept"
+  },
+  "concept_side_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_side_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1071,
+     759
+    ],
+    "pod": [
+     1330,
+     584
+    ],
+    "amp": [
+     1249,
+     561
+    ],
+    "fuse": [
+     1241,
+     477
+    ],
+    "dropR": [
+     1304,
+     482
+    ],
+    "dropF": [
+     526,
+     504
+    ],
+    "dropFL": [
+     526,
+     479
+    ],
+    "enc": [
+     1249,
+     387
+    ],
+    "encL": [
+     640,
+     374
+    ],
+    "strip": [
+     1182,
+     602
+    ],
+    "harn": [
+     866,
+     684
+    ],
+    "cover": [
+     989,
+     628
+    ],
+    "coverL": [
+     989,
+     615
+    ],
+    "spare": [
+     1108,
+     620
+    ]
+   },
+   "probe": [
+    [
+     945,
+     1234
+    ],
+    [
+     945,
+     302
+    ]
+   ],
+   "dir": [
+    1,
+    0,
+    -0.05
+   ],
+   "mode": "concept"
+  },
+  "concept_side_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_side_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     763,
+     749
+    ],
+    "pod": [
+     504,
+     588
+    ],
+    "amp": [
+     585,
+     564
+    ],
+    "fuse": [
+     593,
+     482
+    ],
+    "dropR": [
+     530,
+     485
+    ],
+    "dropF": [
+     1308,
+     479
+    ],
+    "dropFL": [
+     1308,
+     504
+    ],
+    "enc": [
+     585,
+     374
+    ],
+    "encL": [
+     1194,
+     388
+    ],
+    "strip": [
+     652,
+     602
+    ],
+    "harn": [
+     968,
+     701
+    ],
+    "cover": [
+     845,
+     615
+    ],
+    "coverL": [
+     845,
+     628
+    ],
+    "spare": [
+     726,
+     607
+    ]
+   },
+   "probe": [
+    [
+     889,
+     1234
+    ],
+    [
+     889,
+     302
+    ]
+   ],
+   "dir": [
+    -1,
+    0,
+    -0.05
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_low": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_rear_low.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1069,
+     726
+    ],
+    "pod": [
+     1024,
+     496
+    ],
+    "amp": [
+     995,
+     491
+    ],
+    "fuse": [
+     977,
+     410
+    ],
+    "dropR": [
+     1017,
+     402
+    ],
+    "dropF": [
+     1028,
+     600
+    ],
+    "dropFL": [
+     547,
+     561
+    ],
+    "enc": [
+     1152,
+     326
+    ],
+    "encL": [
+     689,
+     437
+    ],
+    "strip": [
+     1006,
+     546
+    ],
+    "harn": [
+     745,
+     691
+    ],
+    "cover": [
+     1066,
+     617
+    ],
+    "coverL": [
+     816,
+     597
+    ],
+    "spare": [
+     1105,
+     584
+    ]
+   },
+   "probe": [
+    [
+     928,
+     1213
+    ],
+    [
+     928,
+     305
+    ]
+   ],
+   "dir": [
+    0.35,
+    1,
+    -0.25
+   ],
+   "mode": "concept"
+  },
+  "concept_shell_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_shell_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     748,
+     759
+    ],
+    "pod": [
+     684,
+     743
+    ],
+    "amp": [
+     738,
+     695
+    ],
+    "fuse": [
+     755,
+     625
+    ],
+    "dropR": [
+     699,
+     644
+    ],
+    "dropF": [
+     991,
+     297
+    ],
+    "dropFL": [
+     1370,
+     450
+    ],
+    "enc": [
+     614,
+     487
+    ],
+    "encL": [
+     1213,
+     360
+    ],
+    "strip": [
+     755,
+     696
+    ],
+    "harn": [
+     1082,
+     716
+    ],
+    "cover": [
+     783,
+     607
+    ],
+    "coverL": [
+     980,
+     687
+    ],
+    "spare": [
+     705,
+     642
+    ]
+   },
+   "probe": [
+    [
+     908,
+     1165
+    ],
+    [
+     908,
+     352
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  },
+  "concept_shell_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_shell_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1086,
+     727
+    ],
+    "pod": [
+     1150,
+     450
+    ],
+    "amp": [
+     1096,
+     457
+    ],
+    "fuse": [
+     1079,
+     382
+    ],
+    "dropR": [
+     1135,
+     370
+    ],
+    "dropF": [
+     843,
+     731
+    ],
+    "dropFL": [
+     464,
+     578
+    ],
+    "enc": [
+     1220,
+     348
+    ],
+    "encL": [
+     621,
+     475
+    ],
+    "strip": [
+     1079,
+     525
+    ],
+    "harn": [
+     752,
+     664
+    ],
+    "cover": [
+     1051,
+     648
+    ],
+    "coverL": [
+     854,
+     569
+    ],
+    "spare": [
+     1129,
+     600
+    ]
+   },
+   "probe": [
+    [
+     926,
+     1158
+    ],
+    [
+     926,
+     345
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  },
+  "concept_shell_rear_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/renders/concept_shell_rear_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     907,
+     663
+    ],
+    "pod": [
+     637,
+     469
+    ],
+    "amp": [
+     688,
+     477
+    ],
+    "fuse": [
+     681,
+     412
+    ],
+    "dropR": [
+     655,
+     388
+    ],
+    "dropF": [
+     1370,
+     578
+    ],
+    "dropFL": [
+     991,
+     731
+    ],
+    "enc": [
+     811,
+     268
+    ],
+    "encL": [
+     999,
+     562
+    ],
+    "strip": [
+     758,
+     524
+    ],
+    "harn": [
+     839,
+     762
+    ],
+    "cover": [
+     980,
+     569
+    ],
+    "coverL": [
+     783,
+     648
+    ],
+    "spare": [
+     902,
+     520
+    ]
+   },
+   "probe": [
+    [
+     911,
+     1157
+    ],
+    [
+     911,
+     344
+    ]
+   ],
+   "dir": [
+    -1,
+    1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  }
+ },
+ "callouts": {
+  "hub": "Sensor hub 40x60: C6 + BNO08x soldered, replaces the breadboard",
+  "pod": "Rear pod: speaker, amp, fuse, rear drop sensor (one print)",
+  "amp": "Amp board (MAX98357A size assumed)",
+  "fuse": "Inline fuse holder, off the outside of the body",
+  "dropR": "Rear drop sensor, faces down",
+  "dropF": "Front drop sensors on a bar ahead of the wheels",
+  "dropFL": "",
+  "enc": "Encoders at the motors (type and place TBD)",
+  "encL": "",
+  "strip": "Lift-off connector strip: unplug here, lift the upper unit",
+  "harn": "One keyed cable per device (routes schematic)",
+  "cover": "Cover screw: one insert per side (middle assumed)",
+  "coverL": "",
+  "spare": "Rear hood inserts: spare"
+ },
+ "hub_x": 46.5,
+ "collisions": {
+  "Hub_Board_37x60": [],
+  "Hub_XIAO_C6": [],
+  "Hub_BNO08x": [],
+  "Hub_JST_XH_row": [],
+  "Hub_Caps": [],
+  "Pod_Tray_Wall": [],
+  "Pod_Nuts_on_rail_foot_M3": [],
+  "Speaker_28x31x15": [],
+  "Amp_board_assumed_MAX98357A_size": [],
+  "Fuse_holder_inline": [],
+  "Drop_Rear_PCB": [],
+  "Drop_Rear_Cans": [],
+  "Drop_Front_Bar": [],
+  "Drop_Front_L_PCB": [],
+  "Drop_Front_L_Cans": [],
+  "Drop_Front_R_PCB": [],
+  "Drop_Front_R_Cans": [],
+  "Cover_Screws_Middle_pair": [],
+  "Spare_Hood_Inserts_marker": [],
+  "Encoder_Left_front_marker": [],
+  "Encoder_Right_rear_marker": [],
+  "Liftoff_Strip_Board": [],
+  "Liftoff_JST_row": []
+ },
+ "shell_overlaps": []
+}

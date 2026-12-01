@@ -1,0 +1,33 @@
+{
+  "source": "Jim's direct messages and question replies in this chat; transcribed 2026-11-23",
+  "dupont_stock": {
+    "short_overall_mm": 117,
+    "long_overall_mm": 220,
+    "length_includes_connectors": true,
+    "end_genders": "A mixture; per-lead genders not yet supplied",
+    "long_use": "Only used where connections stretch between the top and bottom decks",
+    "mast": "Custom wires; individual measured lengths not supplied"
+  },
+  "mechanical_state": "Repaired rotor/ring and stronger replacement neck both fitted",
+  "motor_routes": {
+    "left": "Connection at the front",
+    "right": "Leads route to the back through the power bay, via custom extended leads",
+    "coordinates_lengths_gauges": null
+  },
+  "rear_head_opening": {
+    "location": "Behind the camera/display assembly, rear mounting plate",
+    "passes": "Wires only",
+    "boards_or_connector_bodies_pass": false,
+    "measured_center_and_aperture": null
+  },
+  "colour_scheme": {
+    "white_purple": "C6 TX/RX and motor-driver communications/control; individual allocations unrecorded",
+    "orange_yellow": "5V power feeds",
+    "grey_brown_black": "Ground",
+    "green": "SCL",
+    "blue": "SDA",
+    "scope": "Body and mast, except camera-to-screen signal wires; their power and GND still follow the scheme"
+  },
+  "signal_voltage": "5V answer refers to power feeds only; SDA/SCL not measured",
+  "not_reconfirmed": ["Individual physical header/cavity assignments", "Wire outside diameters", "Connector insertion/length spans", "Custom wire lengths", "Power takeoff locations and ratings", "Current physical servo angles/cable-safe travel"]
+}

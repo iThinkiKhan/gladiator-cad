@@ -1,0 +1,8 @@
+{
+  "assembly_revision": 6,
+  "electrical_registry_revision": 5,
+  "date": "2026-11-23",
+  "mechanical_datums": 169,
+  "reviewed_role_interfaces": 58,
+  "change": "Exposed current mechanical interfaces and verified source freshness; electrical topology unchanged"
+}

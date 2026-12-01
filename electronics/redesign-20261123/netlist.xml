@@ -1,0 +1,1428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/Gladiator_Connections.kicad_sch</source>
+    <date>2026-11-23T09:19:30</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>Gladiator_Connections.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="AE1">
+      <value>External WiFi antenna / pigtail</value>
+      <fields>
+        <field name="Evidence">Jim confirms C6 is the only board with an external antenna; RF_C6 ownership resolved. Coax dimensions/route remain unmeasured.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="AE1_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms C6 is the only board with an external antenna; RF_C6 ownership resolved. Coax dimensions/route remain unmeasured."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dff5c816-01a1-465f-ba9f-b3e70b0e1153</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="RF"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="BT1">
+      <value>4S holder / battery</value>
+      <fields>
+        <field name="Evidence">Jim confirms battery path through switch, INA, fuse and distribution; battery cell count remains firmware-derived.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="BT1_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms battery path through switch, INA, fuse and distribution; battery cell count remains firmware-derived."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>751ad9ba-7aea-41f2-84f0-9078493e34be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="PLUS"/>
+            <pin num="MINUS"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="DS1">
+      <value>ST7789 landscape display</value>
+      <fields>
+        <field name="Evidence">Purple DC GPIO2; green MOSI13; blue CS15; white SCLK14; RES=CAM3V3 Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="DS1_Logical" description=""/>
+      <property name="Evidence" value="Purple DC GPIO2; green MOSI13; blue CS15; white SCLK14; RES=CAM3V3 Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c80f2530-9f40-4688-837f-f549f02e1e55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="DC"/>
+            <pin num="SDA_MOSI"/>
+            <pin num="CS"/>
+            <pin num="SCL_SCLK"/>
+            <pin num="RES"/>
+            <pin num="VCC"/>
+            <pin num="BLK"/>
+            <pin num="GND"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>Inline fuse - rating/body TBD</value>
+      <fields>
+        <field name="Evidence">Jim: fuse after INA, before distro. Rating, holder dimensions and actual pin hardware unrecorded.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="F1_Logical" description=""/>
+      <property name="Evidence" value="Jim: fuse after INA, before distro. Rating, holder dimensions and actual pin hardware unrecorded."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>829387da-0016-4c8a-9c5f-ca2d8cccca0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="IN"/>
+            <pin num="OUT"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Masthead four-way logical view</value>
+      <fields>
+        <field name="Evidence">Jim reconfirmed yellow5V/blackGND/greenSCL/blueSDA order. Logical V1-V4 follow that reported sequence; manufacturer cavity numbers and CAD contact locations remain unset. November11: same general colour scheme on mast; local display signals explicitly excluded.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J1_Logical" description=""/>
+      <property name="Evidence" value="Jim reconfirmed yellow5V/blackGND/greenSCL/blueSDA order. Logical V1-V4 follow that reported sequence; manufacturer cavity numbers and CAD contact locations remain unset. November11: same general colour scheme on mast; local display signals explicitly excluded."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e5d586d-a29e-4204-bbe9-527439ca514a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="V1"/>
+            <pin num="V2"/>
+            <pin num="V3"/>
+            <pin num="V4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>PDB GND bank B4-F4</value>
+      <fields>
+        <field name="Evidence">Five sockets commoned by solder wiring, not by plastic strip</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J2_Logical" description=""/>
+      <property name="Evidence" value="Five sockets commoned by solder wiring, not by plastic strip"/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ae105b8-f593-4801-a4b0-21d554c645e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="B4"/>
+            <pin num="C4"/>
+            <pin num="D4"/>
+            <pin num="E4"/>
+            <pin num="F4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>PDB 5V bank B11-F11</value>
+      <fields>
+        <field name="Evidence">Five sockets; exact device-to-socket occupancy unknown</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J3_Logical" description=""/>
+      <property name="Evidence" value="Five sockets; exact device-to-socket occupancy unknown"/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7dbad5f9-9aa3-4486-8a01-09cb990b081c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="B11"/>
+            <pin num="C11"/>
+            <pin num="D11"/>
+            <pin num="E11"/>
+            <pin num="F11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>PDB SCL bank N10-Q10</value>
+      <fields>
+        <field name="Evidence">Four sockets; exact occupancy unknown</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J4_Logical" description=""/>
+      <property name="Evidence" value="Four sockets; exact occupancy unknown"/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>511aea16-09a4-447f-9bdc-2f4cae5a9866</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="N10"/>
+            <pin num="O10"/>
+            <pin num="P10"/>
+            <pin num="Q10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>PDB SDA bank S8-S11</value>
+      <fields>
+        <field name="Evidence">Four sockets; exact occupancy unknown</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J5_Logical" description=""/>
+      <property name="Evidence" value="Four sockets; exact occupancy unknown"/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f013bb1d-3c54-4389-b92b-bac2a5e5ad44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S8"/>
+            <pin num="S9"/>
+            <pin num="S10"/>
+            <pin num="S11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>Main PDB functional boundary</value>
+      <fields>
+        <field name="Evidence">Jim confirms distro and motor branches on VBATT, plus buck path to5V. VBATT input and driver domain recorded; exact buck branch takeoff remains unlocated.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J6_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms distro and motor branches on VBATT, plus buck path to5V. VBATT input and driver domain recorded; exact buck branch takeoff remains unlocated."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>968e111c-72d9-468c-afae-49af7f3c67b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="INPUT"/>
+            <pin num="DRIVER_FEED"/>
+            <pin num="BUCK_FEED_TAP_TBD"/>
+            <pin num="REGULATED_5V"/>
+            <pin num="SERVO_5V"/>
+            <pin num="GND"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>VBATT monitoring header - tap location TBD</value>
+      <fields>
+        <field name="Evidence">Jim: monitoring leads to VBATT header/GND through ferrules and jumper leads. Exact VBATT tap position relative to fuse/shunt unassigned.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="J7_Logical" description=""/>
+      <property name="Evidence" value="Jim: monitoring leads to VBATT header/GND through ferrules and jumper leads. Exact VBATT tap position relative to fuse/shunt unassigned."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2f92b0f1-90e0-4ed4-8d81-0d0d6fd88520</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="VBATT"/>
+            <pin num="GND"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LS1">
+      <value>Speaker / audio assembly</value>
+      <fields>
+        <field name="Evidence">Jim confirms no audio hooked up. Historical speaker envelope retained hidden; no active audio net is connected.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="LS1_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms no audio hooked up. Historical speaker envelope retained hidden; no active audio net is connected."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d176e79d-50d6-467f-ad99-734906ad853f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="LEAD_A"/>
+            <pin num="LEAD_B"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M1">
+      <value>LEFT track motor</value>
+      <fields>
+        <field name="Evidence">Jim2026-11-23: LEFT motor connection at FRONT (+Y). Exact contact coordinates, polarity and lead dimensions unmeasured.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="M1_Logical" description=""/>
+      <property name="Evidence" value="Jim2026-11-23: LEFT motor connection at FRONT (+Y). Exact contact coordinates, polarity and lead dimensions unmeasured."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46ae4588-8931-45ca-974b-119308b43a29</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="LEAD_A"/>
+            <pin num="LEAD_B"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M2">
+      <value>RIGHT track motor</value>
+      <fields>
+        <field name="Evidence">Jim2026-11-23: RIGHT motor leads route to BACK through power bay, via custom extended leads. Length, splice/extension details and contact coordinates unmeasured.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="M2_Logical" description=""/>
+      <property name="Evidence" value="Jim2026-11-23: RIGHT motor leads route to BACK through power bay, via custom extended leads. Length, splice/extension details and contact coordinates unmeasured."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28c55a3b-20e3-4678-b5ab-585ff69253b9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="LEAD_A"/>
+            <pin num="LEAD_B"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M3">
+      <value>Pan SG90</value>
+      <fields>
+        <field name="Evidence">Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="M3_Logical" description=""/>
+      <property name="Evidence" value="Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a134566-035a-4bf3-9f09-50e8c50f9077</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="PWM"/>
+            <pin num="GND"/>
+            <pin num="VPLUS"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="M4">
+      <value>Tilt SG90</value>
+      <fields>
+        <field name="Evidence">Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="M4_Logical" description=""/>
+      <property name="Evidence" value="Repaired rotor/ring and stronger neck FITTED per Jim November23. Current saved mast contract revision14; no motion permission implied."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6975c933-9ebb-4c69-8bc9-1fece09d200f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="PWM"/>
+            <pin num="GND"/>
+            <pin num="VPLUS"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>Power slide switch</value>
+      <fields>
+        <field name="Evidence">Jim confirms switch before INA. Functional in/out recorded; actual switch common/throw cavity mapping remains unassigned.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="SW1_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms switch before INA. Functional in/out recorded; actual switch common/throw cavity mapping remains unassigned."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb65226d-c00d-4f48-b305-dc0615b4d89d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="FUNCTIONAL_IN"/>
+            <pin num="FUNCTIONAL_OUT"/>
+            <pin num="UNUSED_CONTACT_TBD"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-S3 + expander</value>
+      <fields>
+        <field name="Evidence">Firmware GPIOs retained.5V power feed reported by Jim; internal3.3V rail and logic-level qualifications retained.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U1_Logical" description=""/>
+      <property name="Evidence" value="Firmware GPIOs retained.5V power feed reported by Jim; internal3.3V rail and logic-level qualifications retained."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4bfbfd3-aa2d-441f-885b-86dd801768a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="GPIO2"/>
+            <pin num="GPIO42"/>
+            <pin num="GPIO41"/>
+            <pin num="GPIO16"/>
+            <pin num="GPIO11"/>
+            <pin num="GPIO17"/>
+            <pin num="GPIO12"/>
+            <pin num="GPIO8"/>
+            <pin num="GPIO9"/>
+            <pin num="GPIO4_TX"/>
+            <pin num="GPIO5_RX"/>
+            <pin num="GPIO10"/>
+            <pin num="GPIO13"/>
+            <pin num="GND"/>
+            <pin num="3V3"/>
+            <pin num="SUPPLY"/>
+            <pin num="GPIO7_BENCH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>XIAO ESP32-C6 gateway</value>
+      <fields>
+        <field name="Evidence">Jim: C6 is the only board with an external antenna.5V power feed and existing crossed UART retained; exact breadboard position awaits photo. November11 photos locate C6 to right of S3, USB toward rear; pose is estimated, not measured.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U2_Logical" description=""/>
+      <property name="Evidence" value="Jim: C6 is the only board with an external antenna.5V power feed and existing crossed UART retained; exact breadboard position awaits photo. November11 photos locate C6 to right of S3, USB toward rear; pose is estimated, not measured."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66900a6a-7de1-4efd-adf9-f831980c1781</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="GPIO17_RX"/>
+            <pin num="GPIO16_TX"/>
+            <pin num="GND"/>
+            <pin num="SUPPLY"/>
+            <pin num="RF_UFL"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>BTS7960 LEFT</value>
+      <fields>
+        <field name="Evidence">GPIO assignments retained. Jim reports reverse fault repaired; no new wiring change reported.5V logic supply and VBATT motor supply domains recorded; physical header positions unmeasured.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U3_Logical" description=""/>
+      <property name="Evidence" value="GPIO assignments retained. Jim reports reverse fault repaired; no new wiring change reported.5V logic supply and VBATT motor supply domains recorded; physical header positions unmeasured."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f746d128-a6c8-411e-9f05-e53b3222ab3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="R_EN"/>
+            <pin num="L_EN"/>
+            <pin num="RPWM"/>
+            <pin num="LPWM"/>
+            <pin num="GND"/>
+            <pin num="B_MINUS"/>
+            <pin num="B_PLUS"/>
+            <pin num="VCC"/>
+            <pin num="M_PLUS"/>
+            <pin num="M_MINUS"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>BTS7960 RIGHT</value>
+      <fields>
+        <field name="Evidence">GPIO assignments retained. Jim reports right-track reverse fault repaired; cause/repair details not supplied.5V logic supply and VBATT motor supply domains recorded.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U4_Logical" description=""/>
+      <property name="Evidence" value="GPIO assignments retained. Jim reports right-track reverse fault repaired; cause/repair details not supplied.5V logic supply and VBATT motor supply domains recorded."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ede017c7-2718-4ba2-975c-3d05a96fc0b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="R_EN"/>
+            <pin num="L_EN"/>
+            <pin num="RPWM"/>
+            <pin num="LPWM"/>
+            <pin num="GND"/>
+            <pin num="B_MINUS"/>
+            <pin num="B_PLUS"/>
+            <pin num="VCC"/>
+            <pin num="M_PLUS"/>
+            <pin num="M_MINUS"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>INA226 R002 monitor</value>
+      <fields>
+        <field name="Evidence">Jim confirms series power into INA then through fuse to distro. Monitoring leads to VBATT header/GND use ferrules adapted to jumper leads. Four screw-contact locations and header tap position remain unassigned.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U5_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms series power into INA then through fuse to distro. Monitoring leads to VBATT header/GND use ferrules adapted to jumper leads. Four screw-contact locations and header tap position remain unassigned."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df53e453-9d60-452b-9e2a-0fecc9200614</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SDA"/>
+            <pin num="SCL"/>
+            <pin num="GND"/>
+            <pin num="VCC"/>
+            <pin num="SHUNT_IN"/>
+            <pin num="SHUNT_OUT"/>
+            <pin num="BUS_SENSE"/>
+            <pin num="SENSE_RETURN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>GY-BNO08X body IMU</value>
+      <fields>
+        <field name="Evidence">Documented 3.3V I2C hookup; current pose intermittent; header order/straps not surveyed November11 photos show GY-BNO08X toward front/outboard of C6, header toward S3; pose estimated.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U6_Logical" description=""/>
+      <property name="Evidence" value="Documented 3.3V I2C hookup; current pose intermittent; header order/straps not surveyed November11 photos show GY-BNO08X toward front/outboard of C6, header toward S3; pose estimated."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b94bd72-58de-4580-9360-e4754067e760</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SDA"/>
+            <pin num="SCL"/>
+            <pin num="GND"/>
+            <pin num="VCC"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>SEN0628 matrix LiDAR</value>
+      <fields>
+        <field name="Evidence">Jim confirms LiDAR functioning and5V power feeds. Jim explicitly says SDA/SCL are not measured; bus voltage remains unknown.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U7_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms LiDAR functioning and5V power feeds. Jim explicitly says SDA/SCL are not measured; bus voltage remains unknown."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab533687-d265-4165-beea-5514fcd3d490</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SDA_DT"/>
+            <pin num="SCL_CR"/>
+            <pin num="GND"/>
+            <pin num="VIN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>ESP32-CAM masthead</value>
+      <fields>
+        <field name="Evidence">Display physically verified 2026-11-09; onboard camera/spotlight/LED internal to module Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U8_Logical" description=""/>
+      <property name="Evidence" value="Display physically verified 2026-11-09; onboard camera/spotlight/LED internal to module Jim November11 explicitly excludes camera-to-screen SIGNAL leads from the general colour scheme; verified November9 local SPI colours retained. Power/GND follow general scheme."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34e9b99a-4474-4835-8da9-521899cb595d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="GPIO2_DC"/>
+            <pin num="GPIO13_MOSI"/>
+            <pin num="GPIO15_CS"/>
+            <pin num="GPIO14_SCLK"/>
+            <pin num="3V3"/>
+            <pin num="5V"/>
+            <pin num="GND"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U9">
+      <value>C4001 radar - NOT INSTALLED</value>
+      <fields>
+        <field name="Evidence">Radar NEVER INSTALLED per Jim November20 development record. All radar ports intentionally unwired.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U9_Logical" description=""/>
+      <property name="Evidence" value="Radar NEVER INSTALLED per Jim November20 development record. All radar ports intentionally unwired."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d64f8fd2-4521-4318-aade-b4558840d376</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SDA_DT"/>
+            <pin num="SCL_CR"/>
+            <pin num="VCC"/>
+            <pin num="GND"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U10">
+      <value>5V buck - model and rating unrecorded</value>
+      <fields>
+        <field name="Evidence">Jim confirms current VBATT-to5V buck path. Electronics/servo supply distribution represented as5V; converter model, current rating and exact VBATT takeoff remain unknown.</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gladiator" part="U10_Logical" description=""/>
+      <property name="Evidence" value="Jim confirms current VBATT-to5V buck path. Electronics/servo supply distribution represented as5V; converter model, current rating and exact VBATT takeoff remain unknown."/>
+      <property name="Sheetname" value="Gladiator_Connections"/>
+      <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9193b85-008f-4e71-8fa8-965eca480306</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="VIN_PLUS"/>
+            <pin num="VIN_RETURN"/>
+            <pin num="VOUT_5V"/>
+            <pin num="VOUT_RETURN"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Gladiator" part="AE1_Logical">
+      <fields>
+        <field name="Reference">AE1</field>
+        <field name="Value">External WiFi antenna / pigtail</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="RF" name="RF" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="BT1_Logical">
+      <fields>
+        <field name="Reference">BT1</field>
+        <field name="Value">4S holder / battery</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="MINUS" name="MINUS" type="passive"/>
+        <pin num="PLUS" name="PLUS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="DS1_Logical">
+      <fields>
+        <field name="Reference">DS1</field>
+        <field name="Value">ST7789 landscape display</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BLK" name="BLK" type="passive"/>
+        <pin num="CS" name="CS" type="passive"/>
+        <pin num="DC" name="DC" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="RES" name="RES" type="passive"/>
+        <pin num="SCL_SCLK" name="SCL_SCLK" type="passive"/>
+        <pin num="SDA_MOSI" name="SDA_MOSI" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="F1_Logical">
+      <fields>
+        <field name="Reference">F1</field>
+        <field name="Value">Inline fuse - rating/body TBD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="IN" name="IN" type="passive"/>
+        <pin num="OUT" name="OUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J1_Logical">
+      <fields>
+        <field name="Reference">J1</field>
+        <field name="Value">Masthead four-way logical view</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="V1" name="V1" type="passive"/>
+        <pin num="V2" name="V2" type="passive"/>
+        <pin num="V3" name="V3" type="passive"/>
+        <pin num="V4" name="V4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J2_Logical">
+      <fields>
+        <field name="Reference">J2</field>
+        <field name="Value">PDB GND bank B4-F4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="B4" name="B4" type="passive"/>
+        <pin num="C4" name="C4" type="passive"/>
+        <pin num="D4" name="D4" type="passive"/>
+        <pin num="E4" name="E4" type="passive"/>
+        <pin num="F4" name="F4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J3_Logical">
+      <fields>
+        <field name="Reference">J3</field>
+        <field name="Value">PDB 5V bank B11-F11</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="B11" name="B11" type="passive"/>
+        <pin num="C11" name="C11" type="passive"/>
+        <pin num="D11" name="D11" type="passive"/>
+        <pin num="E11" name="E11" type="passive"/>
+        <pin num="F11" name="F11" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J4_Logical">
+      <fields>
+        <field name="Reference">J4</field>
+        <field name="Value">PDB SCL bank N10-Q10</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="N10" name="N10" type="passive"/>
+        <pin num="O10" name="O10" type="passive"/>
+        <pin num="P10" name="P10" type="passive"/>
+        <pin num="Q10" name="Q10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J5_Logical">
+      <fields>
+        <field name="Reference">J5</field>
+        <field name="Value">PDB SDA bank S8-S11</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="S8" name="S8" type="passive"/>
+        <pin num="S9" name="S9" type="passive"/>
+        <pin num="S10" name="S10" type="passive"/>
+        <pin num="S11" name="S11" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J6_Logical">
+      <fields>
+        <field name="Reference">J6</field>
+        <field name="Value">Main PDB functional boundary</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BUCK_FEED_TAP_TBD" name="BUCK_FEED_TAP_TBD" type="passive"/>
+        <pin num="DRIVER_FEED" name="DRIVER_FEED" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="INPUT" name="INPUT" type="passive"/>
+        <pin num="REGULATED_5V" name="REGULATED_5V" type="passive"/>
+        <pin num="SERVO_5V" name="SERVO_5V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="J7_Logical">
+      <fields>
+        <field name="Reference">J7</field>
+        <field name="Value">VBATT monitoring header - tap location TBD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="VBATT" name="VBATT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="LS1_Logical">
+      <fields>
+        <field name="Reference">LS1</field>
+        <field name="Value">Speaker / audio assembly</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="LEAD_A" name="LEAD_A" type="passive"/>
+        <pin num="LEAD_B" name="LEAD_B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="M1_Logical">
+      <fields>
+        <field name="Reference">M1</field>
+        <field name="Value">LEFT track motor</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="LEAD_A" name="LEAD_A" type="passive"/>
+        <pin num="LEAD_B" name="LEAD_B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="M2_Logical">
+      <fields>
+        <field name="Reference">M2</field>
+        <field name="Value">RIGHT track motor</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="LEAD_A" name="LEAD_A" type="passive"/>
+        <pin num="LEAD_B" name="LEAD_B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="M3_Logical">
+      <fields>
+        <field name="Reference">M3</field>
+        <field name="Value">Pan SG90</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PWM" name="PWM" type="passive"/>
+        <pin num="VPLUS" name="VPLUS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="M4_Logical">
+      <fields>
+        <field name="Reference">M4</field>
+        <field name="Value">Tilt SG90</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PWM" name="PWM" type="passive"/>
+        <pin num="VPLUS" name="VPLUS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="SW1_Logical">
+      <fields>
+        <field name="Reference">SW1</field>
+        <field name="Value">Power slide switch</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="FUNCTIONAL_IN" name="FUNCTIONAL_IN" type="passive"/>
+        <pin num="FUNCTIONAL_OUT" name="FUNCTIONAL_OUT" type="passive"/>
+        <pin num="UNUSED_CONTACT_TBD" name="UNUSED_CONTACT_TBD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U10_Logical">
+      <fields>
+        <field name="Reference">U10</field>
+        <field name="Value">5V buck - model and rating unrecorded</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="VIN_PLUS" name="VIN_PLUS" type="passive"/>
+        <pin num="VIN_RETURN" name="VIN_RETURN" type="passive"/>
+        <pin num="VOUT_5V" name="VOUT_5V" type="passive"/>
+        <pin num="VOUT_RETURN" name="VOUT_RETURN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U1_Logical">
+      <fields>
+        <field name="Reference">U1</field>
+        <field name="Value">ESP32-S3 + expander</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="3V3" name="3V3" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="GPIO2" name="GPIO2" type="passive"/>
+        <pin num="GPIO4_TX" name="GPIO4_TX" type="passive"/>
+        <pin num="GPIO5_RX" name="GPIO5_RX" type="passive"/>
+        <pin num="GPIO7_BENCH" name="GPIO7_BENCH" type="passive"/>
+        <pin num="GPIO8" name="GPIO8" type="passive"/>
+        <pin num="GPIO9" name="GPIO9" type="passive"/>
+        <pin num="GPIO10" name="GPIO10" type="passive"/>
+        <pin num="GPIO11" name="GPIO11" type="passive"/>
+        <pin num="GPIO12" name="GPIO12" type="passive"/>
+        <pin num="GPIO13" name="GPIO13" type="passive"/>
+        <pin num="GPIO16" name="GPIO16" type="passive"/>
+        <pin num="GPIO17" name="GPIO17" type="passive"/>
+        <pin num="GPIO41" name="GPIO41" type="passive"/>
+        <pin num="GPIO42" name="GPIO42" type="passive"/>
+        <pin num="SUPPLY" name="SUPPLY" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U2_Logical">
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">XIAO ESP32-C6 gateway</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="GPIO16_TX" name="GPIO16_TX" type="passive"/>
+        <pin num="GPIO17_RX" name="GPIO17_RX" type="passive"/>
+        <pin num="RF_UFL" name="RF_UFL" type="passive"/>
+        <pin num="SUPPLY" name="SUPPLY" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U3_Logical">
+      <fields>
+        <field name="Reference">U3</field>
+        <field name="Value">BTS7960 LEFT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="B_MINUS" name="B_MINUS" type="passive"/>
+        <pin num="B_PLUS" name="B_PLUS" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="LPWM" name="LPWM" type="passive"/>
+        <pin num="L_EN" name="L_EN" type="passive"/>
+        <pin num="M_MINUS" name="M_MINUS" type="passive"/>
+        <pin num="M_PLUS" name="M_PLUS" type="passive"/>
+        <pin num="RPWM" name="RPWM" type="passive"/>
+        <pin num="R_EN" name="R_EN" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U4_Logical">
+      <fields>
+        <field name="Reference">U4</field>
+        <field name="Value">BTS7960 RIGHT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="B_MINUS" name="B_MINUS" type="passive"/>
+        <pin num="B_PLUS" name="B_PLUS" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="LPWM" name="LPWM" type="passive"/>
+        <pin num="L_EN" name="L_EN" type="passive"/>
+        <pin num="M_MINUS" name="M_MINUS" type="passive"/>
+        <pin num="M_PLUS" name="M_PLUS" type="passive"/>
+        <pin num="RPWM" name="RPWM" type="passive"/>
+        <pin num="R_EN" name="R_EN" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U5_Logical">
+      <fields>
+        <field name="Reference">U5</field>
+        <field name="Value">INA226 R002 monitor</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BUS_SENSE" name="BUS_SENSE" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SCL" name="SCL" type="passive"/>
+        <pin num="SDA" name="SDA" type="passive"/>
+        <pin num="SENSE_RETURN" name="SENSE_RETURN" type="passive"/>
+        <pin num="SHUNT_IN" name="SHUNT_IN" type="passive"/>
+        <pin num="SHUNT_OUT" name="SHUNT_OUT" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U6_Logical">
+      <fields>
+        <field name="Reference">U6</field>
+        <field name="Value">GY-BNO08X body IMU</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SCL" name="SCL" type="passive"/>
+        <pin num="SDA" name="SDA" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U7_Logical">
+      <fields>
+        <field name="Reference">U7</field>
+        <field name="Value">SEN0628 matrix LiDAR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SCL_CR" name="SCL_CR" type="passive"/>
+        <pin num="SDA_DT" name="SDA_DT" type="passive"/>
+        <pin num="VIN" name="VIN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U8_Logical">
+      <fields>
+        <field name="Reference">U8</field>
+        <field name="Value">ESP32-CAM masthead</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="3V3" name="3V3" type="passive"/>
+        <pin num="5V" name="5V" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="GPIO2_DC" name="GPIO2_DC" type="passive"/>
+        <pin num="GPIO13_MOSI" name="GPIO13_MOSI" type="passive"/>
+        <pin num="GPIO14_SCLK" name="GPIO14_SCLK" type="passive"/>
+        <pin num="GPIO15_CS" name="GPIO15_CS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gladiator" part="U9_Logical">
+      <fields>
+        <field name="Reference">U9</field>
+        <field name="Value">C4001 radar - NOT INSTALLED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SCL_CR" name="SCL_CR" type="passive"/>
+        <pin num="SDA_DT" name="SDA_DT" type="passive"/>
+        <pin num="VCC" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Gladiator">
+      <uri>${KIPRJMOD}/Gladiator.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_CAM" class="Default">
+      <node ref="DS1" pin="RES" pinfunction="RES_RES" pintype="passive"/>
+      <node ref="U8" pin="3V3" pinfunction="3V3_3V3" pintype="passive"/>
+    </net>
+    <net code="2" name="/3V3_S3" class="Default">
+      <node ref="U1" pin="3V3" pinfunction="3V3_3V3" pintype="passive"/>
+      <node ref="U6" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+    </net>
+    <net code="3" name="/5V_REGULATED" class="Default">
+      <node ref="DS1" pin="BLK" pinfunction="BLK_BLK" pintype="passive"/>
+      <node ref="DS1" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+      <node ref="J1" pin="V1" pinfunction="V1_V1" pintype="passive"/>
+      <node ref="J3" pin="B11" pinfunction="B11_B11" pintype="passive"/>
+      <node ref="J3" pin="C11" pinfunction="C11_C11" pintype="passive"/>
+      <node ref="J3" pin="D11" pinfunction="D11_D11" pintype="passive"/>
+      <node ref="J3" pin="E11" pinfunction="E11_E11" pintype="passive"/>
+      <node ref="J3" pin="F11" pinfunction="F11_F11" pintype="passive"/>
+      <node ref="J6" pin="REGULATED_5V" pinfunction="REGULATED_5V_REGULATED_5V" pintype="passive"/>
+      <node ref="J6" pin="SERVO_5V" pinfunction="SERVO_5V_SERVO_5V" pintype="passive"/>
+      <node ref="M3" pin="VPLUS" pinfunction="VPLUS_VPLUS" pintype="passive"/>
+      <node ref="M4" pin="VPLUS" pinfunction="VPLUS_VPLUS" pintype="passive"/>
+      <node ref="U1" pin="SUPPLY" pinfunction="SUPPLY_SUPPLY" pintype="passive"/>
+      <node ref="U10" pin="VOUT_5V" pinfunction="VOUT_5V_VOUT_5V" pintype="passive"/>
+      <node ref="U2" pin="SUPPLY" pinfunction="SUPPLY_SUPPLY" pintype="passive"/>
+      <node ref="U3" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+      <node ref="U4" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+      <node ref="U5" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+      <node ref="U7" pin="VIN" pinfunction="VIN_VIN" pintype="passive"/>
+      <node ref="U8" pin="5V" pinfunction="5V_5V" pintype="passive"/>
+    </net>
+    <net code="4" name="/C6_TO_S3" class="Default">
+      <node ref="U1" pin="GPIO5_RX" pinfunction="GPIO5_RX_GPIO5_RX" pintype="passive"/>
+      <node ref="U2" pin="GPIO16_TX" pinfunction="GPIO16_TX_GPIO16_TX" pintype="passive"/>
+    </net>
+    <net code="5" name="/GND" class="Default">
+      <node ref="BT1" pin="MINUS" pinfunction="MINUS_MINUS" pintype="passive"/>
+      <node ref="DS1" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="J1" pin="V2" pinfunction="V2_V2" pintype="passive"/>
+      <node ref="J2" pin="B4" pinfunction="B4_B4" pintype="passive"/>
+      <node ref="J2" pin="C4" pinfunction="C4_C4" pintype="passive"/>
+      <node ref="J2" pin="D4" pinfunction="D4_D4" pintype="passive"/>
+      <node ref="J2" pin="E4" pinfunction="E4_E4" pintype="passive"/>
+      <node ref="J2" pin="F4" pinfunction="F4_F4" pintype="passive"/>
+      <node ref="J6" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="J7" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="M3" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="M4" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U1" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U10" pin="VIN_RETURN" pinfunction="VIN_RETURN_VIN_RETURN" pintype="passive"/>
+      <node ref="U10" pin="VOUT_RETURN" pinfunction="VOUT_RETURN_VOUT_RETURN" pintype="passive"/>
+      <node ref="U2" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U3" pin="B_MINUS" pinfunction="B_MINUS_B_MINUS" pintype="passive"/>
+      <node ref="U3" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U4" pin="B_MINUS" pinfunction="B_MINUS_B_MINUS" pintype="passive"/>
+      <node ref="U4" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U5" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U5" pin="SENSE_RETURN" pinfunction="SENSE_RETURN_SENSE_RETURN" pintype="passive"/>
+      <node ref="U6" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U7" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U8" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+    </net>
+    <net code="6" name="/I2C_SCL" class="Default">
+      <node ref="J1" pin="V3" pinfunction="V3_V3" pintype="passive"/>
+      <node ref="J4" pin="N10" pinfunction="N10_N10" pintype="passive"/>
+      <node ref="J4" pin="O10" pinfunction="O10_O10" pintype="passive"/>
+      <node ref="J4" pin="P10" pinfunction="P10_P10" pintype="passive"/>
+      <node ref="J4" pin="Q10" pinfunction="Q10_Q10" pintype="passive"/>
+      <node ref="U1" pin="GPIO9" pinfunction="GPIO9_GPIO9" pintype="passive"/>
+      <node ref="U5" pin="SCL" pinfunction="SCL_SCL" pintype="passive"/>
+      <node ref="U6" pin="SCL" pinfunction="SCL_SCL" pintype="passive"/>
+      <node ref="U7" pin="SCL_CR" pinfunction="SCL_CR_SCL_CR" pintype="passive"/>
+    </net>
+    <net code="7" name="/I2C_SDA" class="Default">
+      <node ref="J1" pin="V4" pinfunction="V4_V4" pintype="passive"/>
+      <node ref="J5" pin="S10" pinfunction="S10_S10" pintype="passive"/>
+      <node ref="J5" pin="S11" pinfunction="S11_S11" pintype="passive"/>
+      <node ref="J5" pin="S8" pinfunction="S8_S8" pintype="passive"/>
+      <node ref="J5" pin="S9" pinfunction="S9_S9" pintype="passive"/>
+      <node ref="U1" pin="GPIO8" pinfunction="GPIO8_GPIO8" pintype="passive"/>
+      <node ref="U5" pin="SDA" pinfunction="SDA_SDA" pintype="passive"/>
+      <node ref="U6" pin="SDA" pinfunction="SDA_SDA" pintype="passive"/>
+      <node ref="U7" pin="SDA_DT" pinfunction="SDA_DT_SDA_DT" pintype="passive"/>
+    </net>
+    <net code="8" name="/LEFT_EN" class="Default">
+      <node ref="U1" pin="GPIO2" pinfunction="GPIO2_GPIO2" pintype="passive"/>
+      <node ref="U3" pin="L_EN" pinfunction="L_EN_L_EN" pintype="passive"/>
+      <node ref="U3" pin="R_EN" pinfunction="R_EN_R_EN" pintype="passive"/>
+    </net>
+    <net code="9" name="/LEFT_LPWM" class="Default">
+      <node ref="U1" pin="GPIO41" pinfunction="GPIO41_GPIO41" pintype="passive"/>
+      <node ref="U3" pin="LPWM" pinfunction="LPWM_LPWM" pintype="passive"/>
+    </net>
+    <net code="10" name="/LEFT_M_A" class="Default">
+      <node ref="M1" pin="LEAD_A" pinfunction="LEAD_A_LEAD_A" pintype="passive"/>
+      <node ref="U3" pin="M_PLUS" pinfunction="M_PLUS_M_PLUS" pintype="passive"/>
+    </net>
+    <net code="11" name="/LEFT_M_B" class="Default">
+      <node ref="M1" pin="LEAD_B" pinfunction="LEAD_B_LEAD_B" pintype="passive"/>
+      <node ref="U3" pin="M_MINUS" pinfunction="M_MINUS_M_MINUS" pintype="passive"/>
+    </net>
+    <net code="12" name="/LEFT_RPWM" class="Default">
+      <node ref="U1" pin="GPIO42" pinfunction="GPIO42_GPIO42" pintype="passive"/>
+      <node ref="U3" pin="RPWM" pinfunction="RPWM_RPWM" pintype="passive"/>
+    </net>
+    <net code="13" name="/OPEN_AUDIO_A" class="Default">
+      <node ref="LS1" pin="LEAD_A" pinfunction="LEAD_A_LEAD_A" pintype="passive"/>
+    </net>
+    <net code="14" name="/OPEN_AUDIO_B" class="Default">
+      <node ref="LS1" pin="LEAD_B" pinfunction="LEAD_B_LEAD_B" pintype="passive"/>
+    </net>
+    <net code="15" name="/OPEN_BENCH_JUMPER" class="Default">
+      <node ref="U1" pin="GPIO7_BENCH" pinfunction="GPIO7_BENCH_GPIO7_BENCH" pintype="passive"/>
+    </net>
+    <net code="16" name="/OPEN_RADAR_GND" class="Default">
+      <node ref="U9" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+    </net>
+    <net code="17" name="/OPEN_RADAR_SCL" class="Default">
+      <node ref="U9" pin="SCL_CR" pinfunction="SCL_CR_SCL_CR" pintype="passive"/>
+    </net>
+    <net code="18" name="/OPEN_RADAR_SDA" class="Default">
+      <node ref="U9" pin="SDA_DT" pinfunction="SDA_DT_SDA_DT" pintype="passive"/>
+    </net>
+    <net code="19" name="/OPEN_RADAR_VCC" class="Default">
+      <node ref="U9" pin="VCC" pinfunction="VCC_VCC" pintype="passive"/>
+    </net>
+    <net code="20" name="/OPEN_SWITCH_UNUSED_CONTACT" class="Default">
+      <node ref="SW1" pin="UNUSED_CONTACT_TBD" pinfunction="UNUSED_CONTACT_TBD_UNUSED_CONTACT_TBD" pintype="passive"/>
+    </net>
+    <net code="21" name="/PAN_PWM" class="Default">
+      <node ref="M3" pin="PWM" pinfunction="PWM_PWM" pintype="passive"/>
+      <node ref="U1" pin="GPIO10" pinfunction="GPIO10_GPIO10" pintype="passive"/>
+    </net>
+    <net code="22" name="/RF_C6" class="Default">
+      <node ref="AE1" pin="RF" pinfunction="RF_RF" pintype="passive"/>
+      <node ref="U2" pin="RF_UFL" pinfunction="RF_UFL_RF_UFL" pintype="passive"/>
+    </net>
+    <net code="23" name="/RIGHT_LEN" class="Default">
+      <node ref="U1" pin="GPIO11" pinfunction="GPIO11_GPIO11" pintype="passive"/>
+      <node ref="U4" pin="L_EN" pinfunction="L_EN_L_EN" pintype="passive"/>
+    </net>
+    <net code="24" name="/RIGHT_LPWM" class="Default">
+      <node ref="U1" pin="GPIO12" pinfunction="GPIO12_GPIO12" pintype="passive"/>
+      <node ref="U4" pin="LPWM" pinfunction="LPWM_LPWM" pintype="passive"/>
+    </net>
+    <net code="25" name="/RIGHT_M_A" class="Default">
+      <node ref="M2" pin="LEAD_A" pinfunction="LEAD_A_LEAD_A" pintype="passive"/>
+      <node ref="U4" pin="M_PLUS" pinfunction="M_PLUS_M_PLUS" pintype="passive"/>
+    </net>
+    <net code="26" name="/RIGHT_M_B" class="Default">
+      <node ref="M2" pin="LEAD_B" pinfunction="LEAD_B_LEAD_B" pintype="passive"/>
+      <node ref="U4" pin="M_MINUS" pinfunction="M_MINUS_M_MINUS" pintype="passive"/>
+    </net>
+    <net code="27" name="/RIGHT_REN" class="Default">
+      <node ref="U1" pin="GPIO16" pinfunction="GPIO16_GPIO16" pintype="passive"/>
+      <node ref="U4" pin="R_EN" pinfunction="R_EN_R_EN" pintype="passive"/>
+    </net>
+    <net code="28" name="/RIGHT_RPWM" class="Default">
+      <node ref="U1" pin="GPIO17" pinfunction="GPIO17_GPIO17" pintype="passive"/>
+      <node ref="U4" pin="RPWM" pinfunction="RPWM_RPWM" pintype="passive"/>
+    </net>
+    <net code="29" name="/S3_TO_C6" class="Default">
+      <node ref="U1" pin="GPIO4_TX" pinfunction="GPIO4_TX_GPIO4_TX" pintype="passive"/>
+      <node ref="U2" pin="GPIO17_RX" pinfunction="GPIO17_RX_GPIO17_RX" pintype="passive"/>
+    </net>
+    <net code="30" name="/TFT_CS" class="Default">
+      <node ref="DS1" pin="CS" pinfunction="CS_CS" pintype="passive"/>
+      <node ref="U8" pin="GPIO15_CS" pinfunction="GPIO15_CS_GPIO15_CS" pintype="passive"/>
+    </net>
+    <net code="31" name="/TFT_DC" class="Default">
+      <node ref="DS1" pin="DC" pinfunction="DC_DC" pintype="passive"/>
+      <node ref="U8" pin="GPIO2_DC" pinfunction="GPIO2_DC_GPIO2_DC" pintype="passive"/>
+    </net>
+    <net code="32" name="/TFT_MOSI" class="Default">
+      <node ref="DS1" pin="SDA_MOSI" pinfunction="SDA_MOSI_SDA_MOSI" pintype="passive"/>
+      <node ref="U8" pin="GPIO13_MOSI" pinfunction="GPIO13_MOSI_GPIO13_MOSI" pintype="passive"/>
+    </net>
+    <net code="33" name="/TFT_SCLK" class="Default">
+      <node ref="DS1" pin="SCL_SCLK" pinfunction="SCL_SCLK_SCL_SCLK" pintype="passive"/>
+      <node ref="U8" pin="GPIO14_SCLK" pinfunction="GPIO14_SCLK_GPIO14_SCLK" pintype="passive"/>
+    </net>
+    <net code="34" name="/TILT_PWM" class="Default">
+      <node ref="M4" pin="PWM" pinfunction="PWM_PWM" pintype="passive"/>
+      <node ref="U1" pin="GPIO13" pinfunction="GPIO13_GPIO13" pintype="passive"/>
+    </net>
+    <net code="35" name="/VBATT_BUCK_TAP_TBD" class="Default">
+      <node ref="J6" pin="BUCK_FEED_TAP_TBD" pinfunction="BUCK_FEED_TAP_TBD_BUCK_FEED_TAP_TBD" pintype="passive"/>
+      <node ref="U10" pin="VIN_PLUS" pinfunction="VIN_PLUS_VIN_PLUS" pintype="passive"/>
+    </net>
+    <net code="36" name="/VBATT_FUSED" class="Default">
+      <node ref="F1" pin="OUT" pinfunction="OUT_OUT" pintype="passive"/>
+      <node ref="J6" pin="DRIVER_FEED" pinfunction="DRIVER_FEED_DRIVER_FEED" pintype="passive"/>
+      <node ref="J6" pin="INPUT" pinfunction="INPUT_INPUT" pintype="passive"/>
+      <node ref="U3" pin="B_PLUS" pinfunction="B_PLUS_B_PLUS" pintype="passive"/>
+      <node ref="U4" pin="B_PLUS" pinfunction="B_PLUS_B_PLUS" pintype="passive"/>
+    </net>
+    <net code="37" name="/VBATT_MONITORED" class="Default">
+      <node ref="F1" pin="IN" pinfunction="IN_IN" pintype="passive"/>
+      <node ref="U5" pin="SHUNT_OUT" pinfunction="SHUNT_OUT_SHUNT_OUT" pintype="passive"/>
+    </net>
+    <net code="38" name="/VBATT_RAW" class="Default">
+      <node ref="BT1" pin="PLUS" pinfunction="PLUS_PLUS" pintype="passive"/>
+      <node ref="SW1" pin="FUNCTIONAL_IN" pinfunction="FUNCTIONAL_IN_FUNCTIONAL_IN" pintype="passive"/>
+    </net>
+    <net code="39" name="/VBATT_SENSE_HEADER_TAP_TBD" class="Default">
+      <node ref="J7" pin="VBATT" pinfunction="VBATT_VBATT" pintype="passive"/>
+      <node ref="U5" pin="BUS_SENSE" pinfunction="BUS_SENSE_BUS_SENSE" pintype="passive"/>
+    </net>
+    <net code="40" name="/VBATT_SWITCHED" class="Default">
+      <node ref="SW1" pin="FUNCTIONAL_OUT" pinfunction="FUNCTIONAL_OUT_FUNCTIONAL_OUT" pintype="passive"/>
+      <node ref="U5" pin="SHUNT_IN" pinfunction="SHUNT_IN_SHUNT_IN" pintype="passive"/>
+    </net>
+  </nets>
+</export>

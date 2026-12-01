@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Gladiator V2 - logical masthead harness",
+    "description": "VIEW LABELS ONLY. No physical cavity map, length, gauge or bend radius. Black GND colour retained from plan; verify."
+  },
+  "connectors": {
+    "J_HEAD": {
+      "type": "Jim view: connector down, LEFT to RIGHT",
+      "pins": [
+        "V1",
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "pinlabels": [
+        "5V",
+        "GND",
+        "SCL",
+        "SDA"
+      ],
+      "notes": "Not manufacturer pin numbering; map mated contacts by continuity."
+    },
+    "BODY_NETS": {
+      "type": "Functional destinations, NOT one physical connector",
+      "pins": [
+        "5V",
+        "GND",
+        "SCL",
+        "SDA"
+      ],
+      "pinlabels": [
+        "Main PDB masthead 5V",
+        "Common ground",
+        "Upper-deck SCL bus",
+        "Upper-deck SDA bus"
+      ],
+      "notes": "Power: lower mast window. Signals: upper window. Exact lower connector polarity/holes unassigned."
+    }
+  },
+  "cables": {
+    "W_MAST": {
+      "wirecount": 4,
+      "colors": [
+        "YE",
+        "BK",
+        "GN",
+        "BU"
+      ],
+      "notes": "Route through yoke/mast before lower terminations. No cut length or wire size assigned; movement/service slack unmeasured."
+    }
+  },
+  "connections": [
+    [
+      {
+        "J_HEAD": [
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ]
+      },
+      {
+        "W_MAST": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "BODY_NETS": [
+          "5V",
+          "GND",
+          "SCL",
+          "SDA"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-23",
+  "sources": [
+    {
+      "source": "C:\\PlatformIO\\Gladiator\\src\\BoardConfig.h",
+      "snapshot": "BoardConfig.h",
+      "sha256": "4eb3cbb45f66ffc251694bfe0af92690ded9e69ef8efc0787361129a3fa1bdb3",
+      "matches": true
+    },
+    {
+      "source": "C:\\PlatformIO\\Gladiator\\docs\\v2-mast-control.json",
+      "snapshot": "v2-mast-control.json",
+      "sha256": "6d4e0e48dff9f3489f4fc4cf1ed8818318205e3b565a1a68c0862b289b2e5c0e",
+      "matches": true
+    },
+    {
+      "source": "C:\\PlatformIO\\Gladiator\\docs\\V2_MAST_CONTROL_SCHEMA.md",
+      "snapshot": "V2_MAST_CONTROL_SCHEMA.md",
+      "sha256": "4b23d95303d1972c5e0a1d31bd53fe6aad81c37d69f450ed04cdca9f903476cd",
+      "matches": true
+    },
+    {
+      "source": "C:\\PlatformIO\\Gladiator\\docs\\DEVELOPMENT_CURRENT.md",
+      "snapshot": "DEVELOPMENT_CURRENT_20261123.md",
+      "sha256": "8a0b5f8233a3cd8b67015beb7d6f400688b32f86a1505f54695bc0d8efc185bd",
+      "matches": true
+    }
+  ],
+  "passed": true
+}

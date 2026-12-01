@@ -1,0 +1,18 @@
+"""Run in a separate virtual-display FreeCAD process, never the active desktop."""
+import json,traceback
+from pathlib import Path
+import FreeCAD as App,FreeCADGui as Gui
+from PySide2 import QtCore
+out=Path('/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/workbench-validation.json')
+report={'passed':False,'checks':{}}
+try:
+ report['checks']['registered']='GladiatorHarnessWorkbench' in Gui.listWorkbenches()
+ Gui.activateWorkbench('GladiatorHarnessWorkbench')
+ report['checks']['activated']=Gui.activeWorkbench().name()=='GladiatorHarnessWorkbench'
+ commands=set(Gui.listCommands())
+ report['checks']['commands_available']=all(c in commands for c in ['Gladiator_Recompute','Gladiator_Issues','Gladiator_Export','Gladiator_Restore'])
+ report['passed']=all(report['checks'].values())
+except Exception:report['error']=traceback.format_exc()
+finally:
+ out.write_text(json.dumps(report,indent=2)+'\n')
+ QtCore.QTimer.singleShot(0,Gui.getMainWindow().close)

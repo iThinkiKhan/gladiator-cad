@@ -1,0 +1,199 @@
+Installed persistent harness runtime: /home/buralien/.local/share/FreeCAD/Mod/GladiatorHarness
+Plan: 180 ports including virtual junctions; 136 connections; 24 logical bus equivalences
+31 modules, 151 logical terminals
+Found 9 violations
+Saved ERC Report to erc.json
+{
+  "passed": true,
+  "checks": {
+    "exact_netlist_membership": true,
+    "no_erc_errors": true,
+    "only_documented_open_terminal_warnings": true,
+    "all_open_nets_stay_isolated": true,
+    "left_enables_tied": true,
+    "right_enables_separate": true,
+    "display_reset_is_cam_3v3": true,
+    "display_dc_corrected_gpio2": true,
+    "uart_crossed": true,
+    "no_battery_voltage_on_masthead": true,
+    "radar_intentionally_uninstalled": true,
+    "battery_switch_series": true,
+    "rev6_charger_on_pack_side_of_switch": true,
+    "rev6_cell_negative_only_to_bms": true,
+    "rev6_robot_gnd_is_bms_p_minus": true,
+    "switch_ina_series": true,
+    "ina_fuse_series": true,
+    "fuse_before_distro_and_drivers": true,
+    "buck5v_supplies_joined": true,
+    "sense_tap_not_guessed": true,
+    "buck_tap_not_guessed": true
+  },
+  "modules": 31,
+  "terminals": 151,
+  "nets": 45,
+  "erc_errors": 0,
+  "erc_warnings": 9,
+  "erc_warning_types": {
+    "isolated_pin_label": 9
+  },
+  "qualification": "9 isolated-label warnings are retained for unresolved terminals. Passing logical connectivity checks is not electrical/physical acceptance."
+}
+{
+  "passed": true,
+  "checks": {
+    "source_files_unchanged": true,
+    "all_geometry_valid": true,
+    "no_geometry_errors": true,
+    "wire_nets_match_ports": true,
+    "stock_lengths_include_connectors": true
+  },
+  "sources": {
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261130-charging/source-evidence/BASELINE_20261111.FCStd": "8ba589c205a71bb8b9d5cb3842317ecde16cfeaf81bec8e46be7c0d7d5d7e803",
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261130-charging/source-evidence/FITTED_HEAD_RELEASE_20261123.FCStd": "e0ab03868ab0799ea309f04fe279ad3dd84b025a3177d95b2982e98f1040af9c",
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261130-charging/source-evidence/CHARGE_CASSETTE_V2_20261130.FCStd": "a549f11ef407328641e2d2bdef80b58290e7ba376dee2dbbbf113efab9572df7"
+  },
+  "notes": [
+    "Design geometry uses study OD/connector dimensions and planning anchor coordinates where physical surveys are absent.",
+    "Source-recorded electrical endpoints and proposed branch/contact allocations remain separate evidence."
+  ],
+  "mechanical_interface_count": 169,
+  "reviewed_interface_count": 58,
+  "module_count": 35,
+  "canonical_port_count": 151,
+  "total_port_count": 180,
+  "connection_count": 136,
+  "conductor_count": 112,
+  "logical_equivalence_count": 24,
+  "geometry_fallbacks": [],
+  "native_sha256": "8aaad92eb6539ebd41615e5ddb4b253ab8d98f81f1d799a09015aa4e089ae151"
+}
+{
+  "passed": true,
+  "lower_deck_access_probes": [
+    {
+      "pilot_xy": [
+        17.8,
+        111
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": [
+        {
+          "object": "Ref_MastBase",
+          "overlap_mm3": 28.018479855105227
+        }
+      ]
+    },
+    {
+      "pilot_xy": [
+        17.8,
+        128
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": []
+    },
+    {
+      "pilot_xy": [
+        61.2,
+        111
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": [
+        {
+          "object": "Ref_MastBase",
+          "overlap_mm3": 28.018479855104317
+        }
+      ]
+    },
+    {
+      "pilot_xy": [
+        61.2,
+        128
+      ],
+      "probe": "D4 vertical column Z2.01..10.01; limited saved-solid check, not full tool access",
+      "hits": []
+    }
+  ],
+  "count": 169,
+  "reviewed_count": 58
+}
+{
+  "mismatches": [],
+  "counts": {
+    "Ref_ArchRail_Left_v4": 6,
+    "Ref_ArchRail_Right_v4": 8,
+    "Ref_UpperDeck": 17,
+    "Ref_ChassisDeck": 9,
+    "Ref_MastBase": 5
+  },
+  "rail_placements": {
+    "Ref_ArchRail_Left_v4": {
+      "base": [
+        -1.73115574281076,
+        -0.155788093013633,
+        0.0
+      ],
+      "q": [
+        0.0,
+        0.0,
+        0.005617711580631492,
+        0.9999842205338026
+      ]
+    },
+    "Ref_ArchRail_Right_v4": {
+      "base": [
+        1.73614201478846,
+        0.731796330896729,
+        0.0
+      ],
+      "q": [
+        0.0,
+        0.0,
+        -0.005617711580631492,
+        0.9999842205338026
+      ]
+    }
+  }
+}
+{
+  "passed": true,
+  "qualification": "Logical membership, editable geometry and data persistence verified; physical contacts, clearance and travel require survey.",
+  "preserved_or_updated_source_shapes": 90,
+  "short_lead_observation": {
+    "status": "TOO SHORT",
+    "geometry": "Sweep; insulation and connector envelopes use editable nominal dimensions",
+    "stock": 117.0,
+    "margin": -294.4277699669773,
+    "port": [
+      457.2,
+      33.12,
+      74.0
+    ],
+    "minimum": 411.4277699669773
+  },
+  "stock_design_counts": {
+    "Dupont117": 20,
+    "CustomMast": 24,
+    "Coax": 1,
+    "CustomInternal": 25,
+    "CustomPower": 31,
+    "LogicalBus": 24,
+    "Dupont220": 11
+  },
+  "intentionally_open_terminals": [
+    "U1.GPIO7_BENCH",
+    "SW1.UNUSED_CONTACT_TBD",
+    "LS1.LEAD_A",
+    "LS1.LEAD_B",
+    "U9.SDA_DT",
+    "U9.SCL_CR",
+    "U9.VCC",
+    "U9.GND",
+    "U12.USB_C_IN"
+  ]
+}
+FreeCAD 1.0.0, Libs: 1.0.0R
+(C) 2001-2024 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+Migrating Start Workbench to Start command... done.
+Build, exact-netlist validation, fresh-process reopen and edit tests passed.

@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "title": "Right BTS7960 control",
+    "description": "Functional terminal view; no physical header order, length or wire size assigned."
+  },
+  "connectors": {
+    "A": {
+      "type": "S3 logical terminals",
+      "pins": [
+        "GPIO16",
+        "GPIO11",
+        "GPIO17",
+        "GPIO12",
+        "GND"
+      ],
+      "pinlabels": [
+        "R_EN",
+        "L_EN",
+        "RPWM",
+        "LPWM",
+        "Common ground"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    },
+    "B": {
+      "type": "Right BTS7960",
+      "pins": [
+        "R_EN",
+        "L_EN",
+        "RPWM",
+        "LPWM",
+        "GND"
+      ],
+      "pinlabels": [
+        "R_EN",
+        "L_EN",
+        "RPWM",
+        "LPWM",
+        "Common ground"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    }
+  },
+  "cables": {
+    "W": {
+      "wirecount": 5,
+      "notes": "Jim Nov11: white/purple driver-control group; individual signal colours untraced. GND grey/brown/black. Left enables SAME GPIO2 net; right enables separate.5V logic source recorded; IS unused."
+    }
+  },
+  "connections": [
+    [
+      {
+        "A": [
+          "GPIO16",
+          "GPIO11",
+          "GPIO17",
+          "GPIO12",
+          "GND"
+        ]
+      },
+      {
+        "W": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "B": [
+          "R_EN",
+          "L_EN",
+          "RPWM",
+          "LPWM",
+          "GND"
+        ]
+      }
+    ]
+  ]
+}

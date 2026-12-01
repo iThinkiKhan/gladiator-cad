@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "title": "Dedicated Pan SG90 harness",
+    "description": "Functional terminal view; no physical header order, length or wire size assigned."
+  },
+  "connectors": {
+    "A": {
+      "type": "Functional body endpoints, NOT one connector",
+      "pins": [
+        "GPIO10",
+        "GND",
+        "5V_REGULATED"
+      ],
+      "pinlabels": [
+        "PWM",
+        "Common ground",
+        "5V regulated"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    },
+    "B": {
+      "type": "Pan SG90",
+      "pins": [
+        "PWM",
+        "GND",
+        "VPLUS"
+      ],
+      "pinlabels": [
+        "PWM",
+        "Common ground",
+        "5V regulated"
+      ],
+      "notes": "Logical terminals only; diagram order is NOT physical contact order."
+    }
+  },
+  "cables": {
+    "W": {
+      "wirecount": 3,
+      "notes": "Jim confirms buck-to5V path and5V feeds. MostlyDupont; no physical three-pin order assigned. Rotor repair still pending."
+    }
+  },
+  "connections": [
+    [
+      {
+        "A": [
+          "GPIO10",
+          "GND",
+          "5V_REGULATED"
+        ]
+      },
+      {
+        "W": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "B": [
+          "PWM",
+          "GND",
+          "VPLUS"
+        ]
+      }
+    ]
+  ]
+}

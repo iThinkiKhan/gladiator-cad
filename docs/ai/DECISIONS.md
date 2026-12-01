@@ -195,6 +195,48 @@ Asked which spacing; Jim: "Along the 60 mm length". Each pocket moves 0.75 mm to
 08_Screen_Frame_v06_Pockets_54.5x36.stl (replaces ..._40x60). Implies the board holes are about 2.75 mm in from its short edges.
 
 
+## 2026-11-06 - Masthead accessory PDB connector orientation and input
+
+Jim: female sockets face inward through the screen frame opening. Latest correction: "both horizontal, sorry" —
+GND5 bottom/carrier and 5V5 top/carrier; this supersedes previous vertical 5V wording. SDA3 and SCL3 stay vertical
+near the screen. Input selected as JST-XH 4-pin tied to two 2-pin connections, with position not yet chosen.
+Exact connector variant, pin order and split location are not established. Jim proposes recessed labels on the next
+holder's interior faces. The revised hole holder has not yet been printed; no mounting-fit success is inferred.
+
+
+## 2026-11-06 - Masthead PDB plug-in service method
+
+Jim plans to unmount the PCB from the screen holder to plug in its connections, then remount.
+Input placement need not provide mounted insertion/finger access. This does not waive installed plug or wire clearance,
+service slack, electrical connection verification or motion testing. JST input location remains undecided.
+
+
+## 2026-11-06 - Masthead PDB input entry direction
+
+Jim confirmed the four-pin JST-XH connector is straight, mating perpendicular to the PCB. Existing straight reference orientation matches. This does not select a final board location or establish exact supplied housing dimensions.
+
+
+## 2026-11-06 - Final photographed masthead PDB configuration
+
+Jim: "this is the config ill use" (latest clipboard image). GND is the longer 11-socket strip; upper 5V strip has 10.
+SCL four-socket strip is closer to power outputs, SDA four-socket strip closer to board edge, with buffer space.
+Straight JST-XH placement/orientation follows this final image, which supersedes earlier comparison photographs and 5/5/3/3 counts.
+Exact pin-hole rows/columns and connector center have not been confirmed as measurements. See reference/masthead-power-board-20261106.
+
+
+## 2026-11-06 - Cut-down PDB selected for board build
+
+Jim: "the cut down layout is our best bet" and "Ill follow the cutout plan". Select GND B4-F4 (5),5V B11-F11 (5),SCL N10-Q10 (4),SDA S8-S11 (4), with straight JST-XH in right-hand gap. This supersedes the earlier full-length/outer-column placement experiments. He has tested loose parts as far as practical and will build the board next; do not infer that soldered-board or full-wire motion fit has passed.
+
+## 2026-11-06 - Working screen/laser supplies and second-deck bus grouping
+
+Jim confirms no four-pin cable has been made, and both the installed ST7789 screen module and SEN0628 receive5V. This records existing hardware, not verified SDA/SCL logic levels. His Extend SDA SCL Rows chat specifies four rows each for SDA/SCL with two empty rows between on the same breadboard half. Actual row numbering/occupancy is not supplied; proposed loom colours and contact labels remain a plan.
+
+## 2026-11-06 - Actual JST order, colours and one-row bus buffer
+
+Jim: "with the connector facing down, left to right, is 5v, gnd, scl, sda".5V yellow, red VBATT, SCL green, SDA blue. This supersedes the earlier proposed order/colours. Do not map this handling view onto a CAD axis or manufacturer numbering without evidence. Top-deck buses assembled with one buffer row because C6 blocks access to another. Masthead board and primary PDB hookup reported finished; cable completion/electrical tests unreported.
+
+
 ## 2026-11-09 - Pan stack clamp: M3 screws into captured nuts, ring merged into the pedestal (release step 12)
 
 Jim: "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust
@@ -207,3 +249,17 @@ and reprint them". Design (Claude, under the 2026-11-03 fastener rule), not yet 
   cannot take a 3 mm head. The old ring must not be fitted with the new parts.
 - Rotor growth is limited by the neck arm (r 22.5, Z 151-163) and the servo pad / carriage (r 25.5 / 26.0 to Z 168): the flange
   only exists above Z 163.3 (45 deg cone), max r 24.5.
+
+
+## 2026-11-09 - Pan stack clamp rev 2: ring stays its own piece, pedestal unchanged (supersedes the entry above)
+
+Jim, on the M3 version (ring merged into a new pedestal): "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."
+Claude's reading: the pedestal (with the yoke bolted to it) must not need replacing, and the rotor and ring are the parts to
+reprint. Design (Claude), not yet printed:
+- Pedestal unchanged; its r 18.8 holes re-used. Ring = the Pan_Retainer shape split into 2 identical halves (0.3 gap), so it
+  slides out sideways with the head on the post (rotor and ring both encircle the wires that run up the post).
+- 4 x M2 x 20 pan head into M2 nuts in side slots in the rotor (4.5 AF x 3.0, Z 162.8-165.8, below the upper bearing seat where the
+  wall is 6.5 mm), through 2.6 holes. Rotor outside unchanged. The M3 version (commit 211a6c3) is withdrawn.
+- Known limit, unchanged from before: M2 heads (1.6 tall) sit in the 1.0 mm gap under the drive pulley and clear it only at
+  C >= 41.5.
+- Jim 2026-11-09, asked whether to keep the split ring or go back to one piece: "Keep it split".

@@ -1,0 +1,908 @@
+[
+  {
+    "terminal": "U1.GPIO2",
+    "net": "LEFT_EN",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO42",
+    "net": "LEFT_RPWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO41",
+    "net": "LEFT_LPWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO16",
+    "net": "RIGHT_REN",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO11",
+    "net": "RIGHT_LEN",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO17",
+    "net": "RIGHT_RPWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO12",
+    "net": "RIGHT_LPWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO8",
+    "net": "I2C_SDA",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO9",
+    "net": "I2C_SCL",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO4_TX",
+    "net": "S3_TO_C6",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO5_RX",
+    "net": "C6_TO_S3",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO10",
+    "net": "PAN_PWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO13",
+    "net": "TILT_PWM",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GND",
+    "net": "GND",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.3V3",
+    "net": "3V3_S3",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.SUPPLY",
+    "net": "5V_REGULATED",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U1.GPIO7_BENCH",
+    "net": "OPEN_BENCH_JUMPER",
+    "coordinate_status": "SYMBOLIC fan-out anchor beside S3 envelope, NOT surveyed GPIO contact position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U2.GPIO17_RX",
+    "net": "S3_TO_C6",
+    "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U2.GPIO16_TX",
+    "net": "C6_TO_S3",
+    "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U2.GND",
+    "net": "GND",
+    "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U2.SUPPLY",
+    "net": "5V_REGULATED",
+    "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U2.RF_UFL",
+    "net": "RF_C6",
+    "coordinate_status": "C6 photo-estimated pose; layout anchor, not factory pin number/position",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.R_EN",
+    "net": "LEFT_EN",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.L_EN",
+    "net": "LEFT_EN",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.RPWM",
+    "net": "LEFT_RPWM",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.LPWM",
+    "net": "LEFT_LPWM",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.GND",
+    "net": "GND",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.B_MINUS",
+    "net": "GND",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.B_PLUS",
+    "net": "VBATT_FUSED",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.VCC",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.M_PLUS",
+    "net": "LEFT_M_A",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U3.M_MINUS",
+    "net": "LEFT_M_B",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.R_EN",
+    "net": "RIGHT_REN",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.L_EN",
+    "net": "RIGHT_LEN",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.RPWM",
+    "net": "RIGHT_RPWM",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.LPWM",
+    "net": "RIGHT_LPWM",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.GND",
+    "net": "GND",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.B_MINUS",
+    "net": "GND",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.B_PLUS",
+    "net": "VBATT_FUSED",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.VCC",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.M_PLUS",
+    "net": "RIGHT_M_A",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U4.M_MINUS",
+    "net": "RIGHT_M_B",
+    "coordinate_status": "Driver-side symbolic fan-out; factory contacts not surveyed",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M1.LEAD_A",
+    "net": "LEFT_M_A",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M1.LEAD_B",
+    "net": "LEFT_M_B",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M2.LEAD_A",
+    "net": "RIGHT_M_A",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M2.LEAD_B",
+    "net": "RIGHT_M_B",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.SDA",
+    "net": "I2C_SDA",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.SCL",
+    "net": "I2C_SCL",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.VCC",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.SHUNT_IN",
+    "net": "VBATT_SWITCHED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.SHUNT_OUT",
+    "net": "VBATT_MONITORED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.BUS_SENSE",
+    "net": "VBATT_SENSE_HEADER_TAP_TBD",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U5.SENSE_RETURN",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U6.SDA",
+    "net": "I2C_SDA",
+    "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U6.SCL",
+    "net": "I2C_SCL",
+    "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U6.GND",
+    "net": "GND",
+    "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U6.VCC",
+    "net": "3V3_S3",
+    "coordinate_status": "IMU photo-estimated pose; header-side planning anchors, not surveyed contacts",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U7.SDA_DT",
+    "net": "I2C_SDA",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U7.SCL_CR",
+    "net": "I2C_SCL",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U7.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U7.VIN",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.GPIO2_DC",
+    "net": "TFT_DC",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.GPIO13_MOSI",
+    "net": "TFT_MOSI",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.GPIO15_CS",
+    "net": "TFT_CS",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.GPIO14_SCLK",
+    "net": "TFT_SCLK",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.3V3",
+    "net": "3V3_CAM",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.5V",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U8.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.DC",
+    "net": "TFT_DC",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.SDA_MOSI",
+    "net": "TFT_MOSI",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.CS",
+    "net": "TFT_CS",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.SCL_SCLK",
+    "net": "TFT_SCLK",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.RES",
+    "net": "3V3_CAM",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.VCC",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.BLK",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "DS1.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M3.PWM",
+    "net": "PAN_PWM",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M3.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M3.VPLUS",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M4.PWM",
+    "net": "TILT_PWM",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M4.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "M4.VPLUS",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J1.V1",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J1.V2",
+    "net": "GND",
+    "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J1.V3",
+    "net": "I2C_SCL",
+    "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J1.V4",
+    "net": "I2C_SDA",
+    "coordinate_status": "Logical V1-V4 view labels; offsets only design anchors, NOT factory cavity mapping",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J2.B4",
+    "net": "GND",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J2.C4",
+    "net": "GND",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J2.D4",
+    "net": "GND",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J2.E4",
+    "net": "GND",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J2.F4",
+    "net": "GND",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J3.B11",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J3.C11",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J3.D11",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J3.E11",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J3.F11",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J4.N10",
+    "net": "I2C_SCL",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J4.O10",
+    "net": "I2C_SCL",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J4.P10",
+    "net": "I2C_SCL",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J4.Q10",
+    "net": "I2C_SCL",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J5.S8",
+    "net": "I2C_SDA",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J5.S9",
+    "net": "I2C_SDA",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J5.S10",
+    "net": "I2C_SDA",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J5.S11",
+    "net": "I2C_SDA",
+    "coordinate_status": "Selected nominal PDB grid; tip plane and mating insertion unmeasured",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.INPUT",
+    "net": "VBATT_FUSED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.DRIVER_FEED",
+    "net": "VBATT_FUSED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.BUCK_FEED_TAP_TBD",
+    "net": "VBATT_BUCK_TAP_TBD",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.REGULATED_5V",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.SERVO_5V",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J6.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "BT1.PLUS",
+    "net": "VBATT_RAW",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "BT1.MINUS",
+    "net": "CELL_NEG",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "BT1.TAP_4V2",
+    "net": "CELL_TAP_1",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "BT1.TAP_8V4",
+    "net": "CELL_TAP_2",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "BT1.TAP_12V6",
+    "net": "CELL_TAP_3",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "SW1.FUNCTIONAL_IN",
+    "net": "VBATT_RAW",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "SW1.FUNCTIONAL_OUT",
+    "net": "VBATT_SWITCHED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "SW1.UNUSED_CONTACT_TBD",
+    "net": "OPEN_SWITCH_UNUSED_CONTACT",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "LS1.LEAD_A",
+    "net": "OPEN_AUDIO_A",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "LS1.LEAD_B",
+    "net": "OPEN_AUDIO_B",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U9.SDA_DT",
+    "net": "OPEN_RADAR_SDA",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U9.SCL_CR",
+    "net": "OPEN_RADAR_SCL",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U9.VCC",
+    "net": "OPEN_RADAR_VCC",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U9.GND",
+    "net": "OPEN_RADAR_GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "AE1.RF",
+    "net": "RF_C6",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U10.VIN_PLUS",
+    "net": "VBATT_BUCK_TAP_TBD",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U10.VIN_RETURN",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U10.VOUT_5V",
+    "net": "5V_REGULATED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U10.VOUT_RETURN",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "F1.IN",
+    "net": "VBATT_MONITORED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "F1.OUT",
+    "net": "VBATT_FUSED",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J7.VBATT",
+    "net": "VBATT_SENSE_HEADER_TAP_TBD",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J7.GND",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B_MINUS",
+    "net": "CELL_NEG",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.P_MINUS",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B0_0V",
+    "net": "CELL_NEG",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B1_4V2",
+    "net": "CELL_TAP_1",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B2_8V4",
+    "net": "CELL_TAP_2",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B3_12V6",
+    "net": "CELL_TAP_3",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U11.B4_16V8",
+    "net": "VBATT_RAW",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U12.USB_C_IN",
+    "net": "OPEN_USB_C_EXTERNAL_INPUT",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U12.OUT_PLUS",
+    "net": "VBATT_RAW",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "U12.OUT_MINUS",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J8.B_MINUS",
+    "net": "CELL_NEG",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J8.P_MINUS",
+    "net": "GND",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J9.BAL0",
+    "net": "CELL_NEG",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J9.BAL1",
+    "net": "CELL_TAP_1",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J9.BAL2",
+    "net": "CELL_TAP_2",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J9.BAL3",
+    "net": "CELL_TAP_3",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  },
+  {
+    "terminal": "J9.BAL4",
+    "net": "VBATT_RAW",
+    "coordinate_status": "Unsurveyed functional port layout anchor",
+    "factory_cavity": null
+  }
+]

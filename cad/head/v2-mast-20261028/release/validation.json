@@ -1,7 +1,7 @@
 {
  "base": "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd",
  "base_sha256": "36f3f52e8e4d4324a097d45638e80f47f8c3f27467cdf7da35e7922503c626a3",
- "script_sha256": "039d7d1b414a6bfc784606cbb090d8f05cc6b729fe1bb2ed7c94df341b786dde",
+ "script_sha256": "0516d464ed11f362a8980d222b2b4da91146e9e6ab3ded9dbf9c86a1f9d87654",
  "steps": {
   "1_balance_tensioner": {
    "matches_balance_folder_xor_mm3_max": 0.0,
@@ -317,108 +317,291 @@
     1.5
    ]
   },
-  "12_pan_stack_m3_clamp": {
-   "jim": "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them",
-   "before": "4 x M2 self-tap (2.35 pilots, r 18.8, about 1.5 mm walls) through pedestal base 3 + Pan_Retainer 3 into the rotor",
-   "now": "4 x M3 x 10 socket head from above, counterbored flush in a 6 mm pedestal base, into M3 nuts in side slots in the rotor flange",
-   "ring": "Pan_Retainer merged into the pedestal base (same 14.5 bore on the bearing outer race, same r13 pocket); no separate ring",
-   "bolt_circle_r_mm": 20.75,
-   "angles_deg": [
-    45.0,
-    135.0,
-    225.0,
-    315.0
+  "12_pan_stack_m2_nuts": {
+   "jim": [
+    "My rotor is not retaining well to the pedestal. We need to redesign the rotor, ring, pedestal connection to be more robust and reprint them",
+    "No, lets retain the ring as its own piece. It is easier to print replacements. Id also like to be able to replace this rotor and ring independently, without dissabmpling the pedestal and mast head."
    ],
-   "rotor": "r 21.5 to Z 163.3 (unchanged), 45 deg cone to r 24.5, flange to the top; bearing seats unchanged 32.35",
-   "nut_slot": "6.0 AF x 2.6 tall, Z 167.6-170.2, open to the flange face",
-   "pedestal_base": "Z 174-180, r 25.5; counterbores 6.2 x 3.2",
-   "top_plate_access_holes": "r 3.5, moved from r 18.8 to r 20.75; old holes filled",
+   "supersedes": "step 12 first version (M3 nuts, ring merged into a new pedestal; commit 211a6c3, not printed)",
+   "before": "4 x M2 self-tap (2.35 pilots 7 deep, r 18.8, about 1.5 mm walls) through pedestal base 3 + Pan_Retainer 3 into the rotor",
+   "now": "4 x M2 pan head from above through the unchanged pedestal and a split ring into M2 nuts in side slots in the rotor",
+   "pedestal": "unchanged (xor 0 against the v2 part); its r 18.8 holes and top-plate access holes are re-used",
+   "ring": "Pan_Retainer shape, split at 0/180 deg into 2 identical halves, 0.3 gap",
+   "rotor": "outside unchanged; 2.6 holes Z 159.0-174, nut slots 4.5 AF x 3.0, Z 162.8-165.8, open to the face",
+   "screws": "M2 x 17 to x 20 pan head (modelled x 20, head 4.0 x 1.6)",
    "walls_mm": {
-    "nut_slot_corner_to_upper_bearing_seat_mm": 1.11,
-    "bolt_hole_to_upper_bearing_seat_mm": 2.77,
-    "bolt_hole_to_flange_face_mm": 1.95,
-    "bolt_hole_bottom_to_cone_mm": 1.65,
-    "rotor_above_nut_slot_mm": 3.8,
-    "counterbore_to_base_edge_mm": 1.65,
-    "plate_under_head_mm": 2.8,
-    "head_top_below_base_top_mm": 0.2,
-    "bolt_tip_past_nut_mm": 1.0,
-    "bolt_tip_above_hole_bottom_mm": 0.8
+    "nut_slot_corner_to_rotor_bore_mm": 1.2,
+    "nut_slot_roof_to_upper_bearing_seat_mm": 1.2,
+    "hole_to_upper_bearing_seat_mm": 1.32,
+    "hole_to_rotor_face_mm": 1.4,
+    "hole_bottom_above_lower_seat_top_mm": 1.0,
+    "rotor_wall_above_nut_mm": 8.2,
+    "screw_tip_past_plain_nut_mm": 4.2,
+    "screw_tip_past_nylon_nut_2.8_mm": 3.0,
+    "screw_tip_above_hole_bottom_mm": 1.0
    },
    "closest_mm": {
-    "Pan_Rotor_to_Neck_Main": 1.0,
-    "Pan_Rotor_to_Pan_Servo_Carriage": 1.5,
-    "Pan_Rotor_to_SG90_Pan_Reference": 2.7,
-    "Pan_Rotor_to_Pan_Drive_Pulley": 7.0,
-    "Pan_Raised_Pedestal_to_Neck_Main": 1.9,
-    "Pan_Raised_Pedestal_to_Pan_Servo_Carriage": 6.32,
-    "Pan_Raised_Pedestal_to_SG90_Pan_Reference": 4.16,
-    "Pan_Raised_Pedestal_to_Pan_Drive_Pulley": 1.0,
-    "Pan_M3x10_Bolts_to_Neck_Main": 3.87,
-    "Pan_M3x10_Bolts_to_Pan_Servo_Carriage": 3.75,
-    "Pan_M3x10_Bolts_to_SG90_Pan_Reference": 4.95,
-    "Pan_M3x10_Bolts_to_Pan_Drive_Pulley": 1.2
+    "Pan_Rotor_to_Neck_Main_C38": 1.0,
+    "Pan_Rotor_to_Pan_Servo_Carriage_C38": 4.5,
+    "Pan_Rotor_to_SG90_Pan_Reference_C38": 5.7,
+    "Pan_Rotor_to_Pan_Drive_Pulley_C38": 7.0,
+    "Pan_Retainer_Half_A_to_Neck_Main_C38": 4.48,
+    "Pan_Retainer_Half_A_to_Pan_Servo_Carriage_C38": 12.62,
+    "Pan_Retainer_Half_A_to_SG90_Pan_Reference_C38": 15.73,
+    "Pan_Retainer_Half_A_to_Pan_Drive_Pulley_C38": 8.24,
+    "Pan_M2x20_Screws_to_Neck_Main_C38": 2.7,
+    "Pan_M2x20_Screws_to_Pan_Servo_Carriage_C38": 6.2,
+    "Pan_M2x20_Screws_to_SG90_Pan_Reference_C38": 7.4,
+    "Pan_M2x20_Screws_to_Pan_Drive_Pulley_C38": 0.0,
+    "Pan_Rotor_to_Neck_Main_C44": 1.0,
+    "Pan_Rotor_to_Pan_Servo_Carriage_C44": 10.5,
+    "Pan_Rotor_to_SG90_Pan_Reference_C44": 11.7,
+    "Pan_Rotor_to_Pan_Drive_Pulley_C44": 7.32,
+    "Pan_Retainer_Half_A_to_Neck_Main_C44": 4.48,
+    "Pan_Retainer_Half_A_to_Pan_Servo_Carriage_C44": 18.06,
+    "Pan_Retainer_Half_A_to_SG90_Pan_Reference_C44": 20.71,
+    "Pan_Retainer_Half_A_to_Pan_Drive_Pulley_C44": 12.99,
+    "Pan_M2x20_Screws_to_Neck_Main_C44": 2.7,
+    "Pan_M2x20_Screws_to_Pan_Servo_Carriage_C44": 12.2,
+    "Pan_M2x20_Screws_to_SG90_Pan_Reference_C44": 13.4,
+    "Pan_M2x20_Screws_to_Pan_Drive_Pulley_C44": 2.86
    },
-   "service_path": {
-    "bolt_45_under_yoke_floor": false,
-    "bolt_135_under_yoke_floor": false,
-    "bolt_225_under_yoke_floor": true,
-    "bolt_315_under_yoke_floor": true,
-    "all_four_clear_of_pulley_C38_pan_deg": [
-     35,
-     40,
-     45,
-     50,
-     55,
-     125,
-     130,
-     135,
-     140,
-     145
-    ],
-    "all_four_clear_of_pulley_C44_pan_deg": [
+   "screw_heads_under_pulley_pan_deg": {
+    "C38": [
      -20,
-     -15,
      -10,
+     0,
      10,
-     15,
      20,
-     25,
-     30,
-     35,
-     40,
-     45,
-     50,
-     55,
-     60,
-     65,
      70,
-     75,
      80,
+     90,
      100,
-     105,
      110,
-     115,
-     120,
-     125,
-     130,
-     135,
-     140,
-     145,
-     150,
-     155,
      160,
-     165,
-     170
+     170,
+     180
+    ],
+    "C40": [
+     -10,
+     0,
+     10,
+     80,
+     90,
+     100,
+     170,
+     180
+    ],
+    "C41": [
+     0,
+     90,
+     180
+    ],
+    "C41.5": [],
+    "C42": [],
+    "C44": [],
+    "C48": []
+   },
+   "ring_half_slide_out": {
+    "Pan_Retainer_Half_A_C38_clear_pan_deg": [
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80
+    ],
+    "Pan_Retainer_Half_B_C38_clear_pan_deg": [
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180
+    ],
+    "Pan_Retainer_Half_A_C44_clear_pan_deg": [
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     180
+    ],
+    "Pan_Retainer_Half_B_C44_clear_pan_deg": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180
+    ],
+    "Pan_Retainer_Half_A_C48_clear_pan_deg": [
+     -20,
+     -10,
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     180
+    ],
+    "Pan_Retainer_Half_B_C48_clear_pan_deg": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120,
+     130,
+     140,
+     150,
+     160,
+     170,
+     180
     ]
+   },
+   "screw_lift": {
+    "screw_45": {
+     "ring_free_lift_blocked_by": [],
+     "comes_right_out_through_yoke": true
+    },
+    "screw_135": {
+     "ring_free_lift_blocked_by": [],
+     "comes_right_out_through_yoke": true
+    },
+    "screw_225": {
+     "ring_free_lift_blocked_by": [],
+     "comes_right_out_through_yoke": true
+    },
+    "screw_315": {
+     "ring_free_lift_blocked_by": [],
+     "comes_right_out_through_yoke": true
+    }
    },
    "volumes_mm3": {
     "rotor_before": 15398.8,
-    "rotor_now": 18882.6,
-    "pedestal_plus_ring_before": 18778.8,
-    "pedestal_now": 22035.8
+    "rotor_now": 15016.5,
+    "ring_half": 1149.4
    },
-   "sweep": "pan -20..180 by 10 at C 38/41/44/48 against neck, tube, lead route, bearings, carriage, SG90, pulley, horn: no overlap"
+   "sweep": "pan -20..180 by 10 at C 38/40/41/41.5/42/44/48 against neck, tube, lead route, bearings, spacer, circlip, carriage, SG90, pulley, horn: no overlap (screw heads vs pulley reported separately)"
+  },
+  "13_stiffer_neck": {
+   "jim": "the neck piece broke while trying to replace the rotor. This neck peice is a mess, lets fix it while we have it off. it flexes forward towards the mast too much, the spindle is likely to break off, and it doesnt seat fully on the mast. lets see what we can do to improve it and reprint it before i reassemble the mast",
+   "changes": [
+    "2 truss ribs under the pad (4 mm, v 8.5-12.5, root Z 119 at 50 deg, on under the pad strips to u 66)",
+    "collar OD 28 -> 30",
+    "post plate: 0.6 mm ring out to r 13.0, top 0.4 under the bearing face, seat unchanged",
+    "bore 10.2 -> 10.3, 1.0 x 45 mouth chamfer",
+    "key 34 long -> two 12 mm pads",
+    "bolt hole -> 5.6 tall slot (+-1.0)"
+   ],
+   "checks": {
+    "volume_before_mm3": 25966.2,
+    "volume_now_mm3": 32285.6,
+    "added_g_pla": 7.84,
+    "added_material_zmin": 113.0,
+    "removed_material_mm3": 370.4,
+    "tube_overlap_mm3": 0.0,
+    "tube_closest_mm": 0.1,
+    "tube_closest_old_mm": 0.1,
+    "clamp_split_material_mm3": 0.0,
+    "bolt_head_and_wingnut_overlap_mm3": 0.0,
+    "lead_route_overlap_mm3": 0.0,
+    "lead_route_closest_mm": 0.4,
+    "carriage_side_overlaps": [],
+    "added_material_closest_mm": {
+     "Pan_Servo_Carriage_C38": 4.23,
+     "SG90_Pan_Reference_C38": 2.5,
+     "Pan_Drive_Pulley_C38": 20.5,
+     "Pan_Horn_Reference_C38": 19.39,
+     "Tensioner_M3x20_Envelope_C38": 14.44,
+     "Tensioner_Nut_Envelope_C38": 16.27,
+     "Pan_Servo_Carriage_C44": 4.5,
+     "SG90_Pan_Reference_C44": 2.5,
+     "Pan_Drive_Pulley_C44": 20.53,
+     "Pan_Horn_Reference_C44": 19.39,
+     "Tensioner_M3x20_Envelope_C44": 14.44,
+     "Tensioner_Nut_Envelope_C44": 22.0,
+     "Pan_Servo_Carriage_C48": 4.5,
+     "SG90_Pan_Reference_C48": 2.5,
+     "Pan_Drive_Pulley_C48": 20.8,
+     "Pan_Horn_Reference_C48": 19.39,
+     "Tensioner_M3x20_Envelope_C48": 14.44,
+     "Tensioner_Nut_Envelope_C48": 25.88
+    },
+    "pan_sweep_parts": [
+     "Pan_M2_Nuts",
+     "Pan_M2x20_Screws",
+     "Pan_Raised_Pedestal",
+     "Pan_Retainer_Half_A",
+     "Pan_Retainer_Half_B",
+     "Pan_Rotor",
+     "SG90_Tilt_Reference",
+     "Tilt_Pivot_Bolt",
+     "Tilt_Yoke"
+    ],
+    "pan_sweep_overlaps": [],
+    "Front_Left_closest_mm": 5.0,
+    "Front_Right_closest_mm": 5.0,
+    "rotor_closest_mm": 1.0,
+    "Pan_Bearing_Lower_overlap_change_mm3": 0.0,
+    "Pan_Bearing_Upper_overlap_change_mm3": 0.0,
+    "Pan_Inner_Spacer_overlap_change_mm3": 0.0,
+    "Pan_Circlip_Envelope_overlap_change_mm3": 0.0,
+    "new_material_to_lower_bearing_mm": 0.4,
+    "new_material_to_upper_bearing_mm": 11.211,
+    "seat_plate_unchanged_mm3": 0.0,
+    "post_zone_change_mm3": 0.0
+   }
   }
  },
  "checks": {
@@ -445,19 +628,19 @@
  },
  "print_parts": [
   {
-   "file": "01_Neck_Main_PanLead.stl",
+   "file": "01_Neck_Main_Stiff.stl",
    "part": "Neck_Main",
-   "orientation": "collar on the bed; supports ON (painted) under the servo-pad frame, flange and arm",
+   "orientation": "collar on the bed; supports ON (painted) under the servo-pad frame, the two ribs, flange and arm",
    "size_mm": [
     81.44,
     92.44,
     64.1
    ],
-   "grams_solid_pla": 32.2,
+   "grams_solid_pla": 40.03,
    "bed_chamfers": 0,
    "mesh_closed": true,
    "fits_220x220x250": true,
-   "sha256": "d653de97bf9afeff5404eac18240bdd1308d0047df004487f2a0a6dbe40e2a87"
+   "sha256": "d59a4cad440c02dfdb44d65874dff15190352741338f7ed0a74a57db11f4b4b6"
   },
   {
    "file": "02_Mast_Tube_v2_Solid.stl",
@@ -475,19 +658,25 @@
    "sha256": "1522b0e4903184323c83c7a4de0955e234aac8fdd252896be226b4f44f5ca706"
   },
   {
-   "file": "03_Pan_Raised_Pedestal_M3Clamp.stl",
+   "file": "03_Pan_Raised_Pedestal.stl",
    "part": "Pan_Raised_Pedestal",
-   "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub or in the 4 counterbores",
+   "orientation": "base plate on the bed; supports ON under the top plate, none within 17 mm of the hub",
    "size_mm": [
     54.0,
-    51.0,
-    26.5
+    43.0,
+    23.5
    ],
-   "grams_solid_pla": 27.28,
+   "grams_solid_pla": 20.38,
    "bed_chamfers": 6,
    "mesh_closed": true,
    "fits_220x220x250": true,
-   "sha256": "10d486604044db9c0512349e693a2fa2c14a7df4fc850967dc927821aa9b3337"
+   "sha256": "6fead9472365d8bc5046e976795a4a5722805e5210e82dd6de7286637db80dcd",
+   "vs_v2_stl": {
+    "volume_diff_mm3": 0.0,
+    "bed_chamfers_v2": 6,
+    "bed_chamfers_now": 6,
+    "same_size": true
+   }
   },
   {
    "file": "04_Tilt_Yoke_Strong_WideBody.stl",
@@ -571,19 +760,34 @@
    "sha256": "92d10b18111287a1cfd3a4c8adb09c1df6fa86d6b2d5df9e09fec8dead8c796f"
   },
   {
-   "file": "09_Pan_Rotor_M3Nuts.stl",
+   "file": "09_Pan_Rotor_M2Nuts.stl",
    "part": "Pan_Rotor",
-   "orientation": "lower bearing seat on the bed (flange up); no support",
+   "orientation": "lower bearing seat on the bed; no support",
    "size_mm": [
-    49.0,
-    49.0,
+    43.0,
+    42.99,
     23.0
    ],
-   "grams_solid_pla": 23.38,
+   "grams_solid_pla": 18.58,
    "bed_chamfers": 2,
    "mesh_closed": true,
    "fits_220x220x250": true,
-   "sha256": "ab12466a4c30a2d9a9fd93da2cb5f48ae2b085cb6198641dd06b815fbd0d843f"
+   "sha256": "10fa09d08c4f232314c3a4bacd7d910755924b4ba702bb65149b11407502611b"
+  },
+  {
+   "file": "10_Pan_Retainer_Half_print2.stl",
+   "part": "Pan_Retainer_Half_A",
+   "orientation": "flat on the bed; print 2, the halves are identical; no support",
+   "size_mm": [
+    43.0,
+    21.35,
+    3.0
+   ],
+   "grams_solid_pla": 1.42,
+   "bed_chamfers": 2,
+   "mesh_closed": true,
+   "fits_220x220x250": true,
+   "sha256": "c5fd1afe79933239487f38e590e379429307633f3c33114a01da63ecea3836d3"
   }
  ]
 }

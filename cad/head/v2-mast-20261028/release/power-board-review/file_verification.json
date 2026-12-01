@@ -1,0 +1,119 @@
+{
+  "verified_on": "2026-11-06",
+  "native_reopened_valid": true,
+  "confirmed_socket_counts": {
+    "GND": 11,
+    "5V": 10,
+    "SCL": 4,
+    "SDA": 4
+  },
+  "main_native_excludes_hypothetical_male_plugs": true,
+  "selected_JST_configuration": "Latest selected photo / A",
+  "precise_pin_grid_confirmed": false,
+  "pcb_thickness_mm": 1.5,
+  "potential_plugged_stack_including_pcb_mm": 25.0,
+  "step_checks": {
+    "Masthead_Accessory_PDB_board_only.step": {
+      "valid": true,
+      "solids": 5,
+      "relative_volume_error": 3.2758386028703555e-15
+    },
+    "Masthead_Accessory_PDB_in_head.step": {
+      "valid": true,
+      "solids": 120,
+      "relative_volume_error": 6.053265979301191e-07
+    },
+    "Masthead_PDB_JST_Option_A.step": {
+      "valid": true,
+      "solids": 6,
+      "relative_volume_error": 2.3949996401161406e-15
+    },
+    "Masthead_PDB_JST_Option_A_in_head.step": {
+      "valid": true,
+      "solids": 121,
+      "relative_volume_error": 6.069874718793004e-07
+    },
+    "Masthead_PDB_All_Ports_Plug_Envelopes_in_head.step": {
+      "valid": true,
+      "solids": 125,
+      "relative_volume_error": 6.125783589782486e-07
+    }
+  },
+  "relative_step_volume_tolerance": 1e-06,
+  "canonical_context_geometry_unchanged": true,
+  "bare_header_bodies_clear_at_estimated_positions": true,
+  "selected_JST_body_and_assumed_exit_clear": true,
+  "all_ports_optional_study_flagged_socket_count": 13,
+  "all_ports_optional_study_flags": [
+    {
+      "net": "GND",
+      "socket": 1
+    },
+    {
+      "net": "GND",
+      "socket": 7
+    },
+    {
+      "net": "GND",
+      "socket": 8
+    },
+    {
+      "net": "GND",
+      "socket": 9
+    },
+    {
+      "net": "GND",
+      "socket": 10
+    },
+    {
+      "net": "5V",
+      "socket": 1
+    },
+    {
+      "net": "5V",
+      "socket": 7
+    },
+    {
+      "net": "5V",
+      "socket": 8
+    },
+    {
+      "net": "5V",
+      "socket": 9
+    },
+    {
+      "net": "5V",
+      "socket": 10
+    },
+    {
+      "net": "SCL",
+      "socket": 1
+    },
+    {
+      "net": "SCL",
+      "socket": 2
+    },
+    {
+      "net": "SCL",
+      "socket": 3
+    }
+  ],
+  "new_envelopes_pan_level_sample_clear": true,
+  "source_assembly_sha256": "70fe2dab08bcf482cf79232ffc8b2425af9b915b8697a908305531f08142c885",
+  "generator_sha256": "30ee1ce23a3fb2b82b75c0b4c3aa6821fa6928958dc4ffc2c8b92b9e8b2f19cc",
+  "limits": [
+    "Counts, net ordering and final configuration confirmed; exact grid pin positions read provisionally from photo. Widths and individual socket height nominal; total plugged stack and PCB thickness measured",
+    "All-ports plug study is optional potential occupancy, NOT actual installed wiring; reported overlap depends on unconfirmed pin positions and receiver reference accuracy",
+    "No solder tails, joints, full cables, strain relief or screw heads modelled",
+    "Straight/perpendicular JST-XH confirmed; catalog housing dimensions remain representative; wire exit probe is assumed space, not a measured harness or bend-radius specification",
+    "Sampled clearance only, not a full robot/pan/harness sweep or physical motion validation",
+    "Revised hole holder not yet printed; selected input configuration matches photo, exact location remains estimated",
+    "This is a reference model, not a printable part or PCB fabrication file"
+  ],
+  "status": "SUPERSEDED PHOTO REFERENCE - see active variant file_verification records",
+  "active_studies": [
+    "cut-down-clearance-candidate",
+    "outer-columns-q-s-candidate"
+  ],
+  "record_scope": "Earlier photo-layout QA preserved as history; do not use to approve latest rearrangements."
+}

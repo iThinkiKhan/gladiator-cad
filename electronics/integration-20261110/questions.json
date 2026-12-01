@@ -1,0 +1,145 @@
+[
+  {
+    "id": "Q01",
+    "priority": "First",
+    "topic": "Current hardware",
+    "question": "What has changed since the November 9 assembly photos: rotor/split ring fitted, camera case, radar, audio, wiring or shell?",
+    "answer_format": "List changes; otherwise say photos still current.",
+    "why": "Establishes what is installed versus a proposed/replacement part.",
+    "answer": "Nothing changed since November9 photos.",
+    "status": "Answered",
+    "remaining": ""
+  },
+  {
+    "id": "Q02",
+    "priority": "First",
+    "topic": "Battery power path",
+    "question": "In order, where does battery + go through the switch, INA226, distribution board and motor-driver branches? Where are any fuse, protection board, charging connector or disconnect in that path?",
+    "answer_format": "Battery+ -> ...; branch to left/right drivers at ...; fuse/protection/charge connection = ... or absent.",
+    "why": "Closes the high-current topology without guessing or omitting protection/charging hardware.",
+    "answer": "Switch -> INA -> fuse -> distro; motor branches on VBATT; additional buck path to5V.",
+    "status": "Answered - topology",
+    "remaining": "Exact buck takeoff/fuse coverage and fuse rating still needed."
+  },
+  {
+    "id": "Q03",
+    "priority": "First",
+    "topic": "Buck and supply feeds",
+    "question": "What is the buck/regulator model, set voltage and marked rating, and which output feeds each device today? Is it part of the main PDB or separate?",
+    "answer_format": "Buck model/output/rating; S3=...; C6=...; INA VCC=...; BTS logic VCC=...; pan=...; tilt=...; mast 5V=... . Same output is a valid answer.",
+    "why": "Tests the October23 report that one 5V buck powered electronics and servos; keeps separate harnesses distinct from separate regulators.",
+    "answer": "Buck path to5V confirmed; Jim refers to Q02.",
+    "status": "Partial",
+    "remaining": "Converter model/current rating and exact tap location were not supplied."
+  },
+  {
+    "id": "Q04",
+    "priority": "First",
+    "topic": "INA terminals",
+    "question": "What is printed beside each of the four INA226 screw terminals, and where does each attached wire go? Where is the orange VCC lead sourced?",
+    "answer_format": "Component side facing you, header LEFT: orange upper/lower -> ...; green upper/lower -> ...; VCC orange -> ... .",
+    "why": "Maps the actual four screw contacts; logical shunt input/output alone cannot identify factory contacts.",
+    "answer": "Power in on VBATT, out through fuse to distro. Monitoring leads to VBATT header and GND, ferrules adapted to jumper leads.",
+    "status": "Partial",
+    "remaining": "Need only physical four-terminal mapping and location of that VBATT header tap."
+  },
+  {
+    "id": "Q05",
+    "priority": "First",
+    "topic": "Mast connector view",
+    "question": "For the 4-way mast plug, which face/view did connector facing down mean? With the PCB/header mating face toward you and latch/key UP, what is left-to-right? What is the mating cable face order in the same defined view?",
+    "answer_format": "PCB mating face, key UP: ...; cable mating face, key UP: ...; black really is GND: yes/no.",
+    "why": "Converts the known handling-view 5V/GND/SCL/SDA into an unambiguous mating-face map without a mirrored pinout.",
+    "answer": "Yellow / black / green / blue; greenSCL, blueSDA.",
+    "status": "Answered - reported order",
+    "remaining": "Factory cavity numbers/physical CAD contact map remain a photo/survey detail."
+  },
+  {
+    "id": "Q06",
+    "priority": "Next",
+    "topic": "Occupied sockets and body bus",
+    "question": "Which mast PDB sockets feed CAM, TFT VCC/BLK/GND and LiDAR? Which numbered breadboard rows/holes carry SDA and SCL, and where do S3, INA and IMU join?",
+    "answer_format": "Use B4-F4 / B11-F11 / N10-Q10 / S8-S11 socket IDs where possible; actual breadboard row/hole IDs. Unknown is fine.",
+    "why": "Keeps the confirmed one-empty-row spacing; removes arbitrary socket assignment and defines service disconnects.",
+    "answer": "No socket occupancy or breadboard row answer yet.",
+    "status": "Unanswered",
+    "remaining": "Optional top-down/board-face photos can supply much of this."
+  },
+  {
+    "id": "Q07",
+    "priority": "Next",
+    "topic": "Measured rails",
+    "question": "Do you have measured 5V at mast/CAM/servos, 3.3V at CAM, and idle SDA/SCL voltage relative to GND? Identify the location and power condition for each reading.",
+    "answer_format": "Location / voltage / battery or USB / stationary or moving / date. Existing readings are enough.",
+    "why": "Checks logic-level compatibility and supply drop without treating successful communication as a voltage measurement.",
+    "answer": "Jim clarified:5V power feeds; SDA/SCL not measured.",
+    "status": "Clarification answered; signal measurement unknown",
+    "remaining": "No wording clarification remains. Future SDA/SCL measurement can refine the electrical record; known CAM3V3/reset unchanged."
+  },
+  {
+    "id": "Q08",
+    "priority": "Next",
+    "topic": "Cable dimensions",
+    "question": "What are the wire gauges or measured insulation diameters, connector types, approximate end-to-end lengths and secured/service-loop locations for mast trunk, servo leads, motor power and UART?",
+    "answer_format": "Harness -> gauge or OD / length / connectors / anchored locations. Mark estimates.",
+    "why": "Replaces zero-thickness route guides with sized cable envelopes and useful service lengths.",
+    "answer": "Almost all connectors are Dupont. November11: white/purple UART+driver controls; orange/yellow5V; grey/brown/blackGND; greenSCL/blueSDA. Body+mast; camera/display signals excepted, power/GND included.",
+    "status": "Partial",
+    "remaining": "Lengths/gauges/OD, exact white/purple per-signal mapping and specific connector exceptions remain unrecorded."
+  },
+  {
+    "id": "Q09",
+    "priority": "Next",
+    "topic": "Mast reference and cable travel",
+    "question": "After fitting the rotor/ring, what physical camera direction corresponds to saved pan neutral1500 and tilt1450, and what pan/tilt travel leaves the harness relaxed? Does it pull anywhere?",
+    "answer_format": "Describe/photos of neutral and comfortable limits; mark measured versus estimated. No new movement test is required to answer.",
+    "why": "Relates the CAD construction pose to the physical reference while preserving the saved pulse limits and unmeasured angle status.",
+    "answer": "Rotor has not yet been repaired.",
+    "status": "Deferred until repair",
+    "remaining": "No new motion measurements requested now."
+  },
+  {
+    "id": "Q10",
+    "priority": "Detail",
+    "topic": "C6 and IMU position",
+    "question": "Can you give C6 and IMU positions/orientations relative to the upper deck or the numbered breadboard rows? Include underside/edge height only if known.",
+    "answer_format": "Photo/hole IDs, or X/Y offsets from rear-left upper deck; Z from deck top.",
+    "why": "Separates their individual models from the current shared breadboard envelope without guessing placement.",
+    "answer": "Two close-up upper-deck photographs show C6 adjacent to S3, USB rearward; GY-BNO08X forward and outboard with header inward.",
+    "status": "Photos received November11",
+    "remaining": "Relative placement resolved. XYZ/height are explicitly estimated until a dimensional datum or row/hole IDs are available."
+  },
+  {
+    "id": "Q11",
+    "priority": "Detail",
+    "topic": "Radar, audio and motor state",
+    "question": "Are radar and speaker/audio electronics physically fitted and connected now? If so, what module/pins/supply? Has the November9 right-track reverse fault been repaired, and did any motor wires change?",
+    "answer_format": "Radar=absent/disconnected/connected+details; audio=...; right reverse=...; wiring changes=... .",
+    "why": "Avoids treating an offline device as physically absent, a speaker envelope as installed audio, or an old drive pin map as repaired hardware.",
+    "answer": "Reverse fault repaired; no audio connected; LiDAR functioning.",
+    "status": "Mostly answered",
+    "remaining": "Only radar installation/connection remains unanswered; LiDAR and radar are separate entries."
+  },
+  {
+    "id": "Q12",
+    "priority": "Detail",
+    "topic": "Antenna endpoints",
+    "question": "How many external antennas are installed, which board owns each, and what is each coax/pigtail connector and route?",
+    "answer_format": "S3 antenna=...; C6 antenna=...; coax length/type if known.",
+    "why": "C6 external RF is documented, but photos do not prove ownership of every visible gold RF fitting.",
+    "answer": "C6 is the only board with an external antenna.",
+    "status": "Answered",
+    "remaining": "Coax length/connector dimensions can be refined later; ownership no longer open."
+  },
+  {
+    "id": "Q13",
+    "priority": "Detail",
+    "topic": "Camera case and mechanical changes",
+    "question": "Which camera case/cover/clip or plug-stop version is physically fitted, and do any printed parts differ from the latest V2 release? Is the shell currently mounted or intentionally off?",
+    "answer_format": "Known file/version, or describe the case openings/clip; modified part -> change; shell on/off.",
+    "why": "Resolves candidate/release/as-built geometry and the latest photographed shell-off configuration.",
+    "answer": "Latest camera holder fitted without any clips.",
+    "status": "Answered",
+    "remaining": "No clip or plug-stop added to installed geometry; retain separately proposed repairs hidden."
+  }
+]

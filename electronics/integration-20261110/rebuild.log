@@ -1,0 +1,162 @@
+Running: /usr/bin/python3 source/build_electrical.py
+27 modules, 131 logical terminals
+Running: /home/buralien/bin/kicad-cli sch erc --format json -o erc.json Gladiator_Connections.kicad_sch
+Found 8 violations
+Saved ERC Report to erc.json
+Running: /home/buralien/bin/kicad-cli sch export netlist --format kicadxml -o netlist.xml Gladiator_Connections.kicad_sch
+Running: /usr/bin/python3 source/validate_and_harness.py
+{
+  "passed": true,
+  "checks": {
+    "exact_netlist_membership": true,
+    "no_erc_errors": true,
+    "only_documented_open_terminal_warnings": true,
+    "all_open_nets_stay_isolated": true,
+    "left_enables_tied": true,
+    "right_enables_separate": true,
+    "display_reset_is_cam_3v3": true,
+    "display_dc_corrected_gpio2": true,
+    "uart_crossed": true,
+    "no_battery_voltage_on_masthead": true,
+    "radar_remains_unverified": true,
+    "battery_switch_series": true,
+    "switch_ina_series": true,
+    "ina_fuse_series": true,
+    "fuse_before_distro_and_drivers": true,
+    "buck5v_supplies_joined": true,
+    "sense_tap_not_guessed": true,
+    "buck_tap_not_guessed": true
+  },
+  "modules": 27,
+  "terminals": 131,
+  "nets": 40,
+  "erc_errors": 0,
+  "erc_warnings": 8,
+  "erc_warning_types": {
+    "isolated_pin_label": 8
+  },
+  "qualification": "8 isolated-label warnings are retained for unresolved terminals. Passing logical connectivity checks is not electrical/physical acceptance."
+}
+Running: /usr/bin/python3 source/build_audit.py
+Audit tables: 9 questions: 13 extra harness drawings:7
+Running: /usr/bin/python3 source/power_path.py
+Running: /home/buralien/bin/wireviz -f hps -o harness Display_Reset_Harness.yml
+
+WireViz 0.4.1
+Input file:   Display_Reset_Harness.yml
+Output file:  harness/Display_Reset_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Display_SPI_Harness.yml
+
+WireViz 0.4.1
+Input file:   Display_SPI_Harness.yml
+Output file:  harness/Display_SPI_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Left_Driver_Harness.yml
+
+WireViz 0.4.1
+Input file:   Left_Driver_Harness.yml
+Output file:  harness/Left_Driver_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Masthead_Harness.yml
+
+WireViz 0.4.1
+Input file:   Masthead_Harness.yml
+Output file:  harness/Masthead_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Pan_Servo_Harness.yml
+
+WireViz 0.4.1
+Input file:   Pan_Servo_Harness.yml
+Output file:  harness/Pan_Servo_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Right_Driver_Harness.yml
+
+WireViz 0.4.1
+Input file:   Right_Driver_Harness.yml
+Output file:  harness/Right_Driver_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness Tilt_Servo_Harness.yml
+
+WireViz 0.4.1
+Input file:   Tilt_Servo_Harness.yml
+Output file:  harness/Tilt_Servo_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/wireviz -f hps -o harness UART_Harness.yml
+
+WireViz 0.4.1
+Input file:   UART_Harness.yml
+Output file:  harness/UART_Harness.[html|png|svg]
+
+Running: /home/buralien/bin/kicad-cli sch export svg -o schematic-svg/ Gladiator_Connections.kicad_sch
+Plotted to '/home/buralien/projects/gladiator-cad/electronics/integration-20261110/schematic-svg/Gladiator_Connections.svg'.
+Done.
+Running: xvfb-run -a /usr/bin/python3 source/render_schematic.py
+Running: xvfb-run -a /usr/bin/python3 source/build_freecad.py
+{
+  "scope": "Module-level connectivity reconstruction; no fabrication or electrical safety approval",
+  "checks": {
+    "camera_v4_registration": true,
+    "native_reopens": true,
+    "all_copied_solids_valid": true,
+    "all_logical_terminals_present": true,
+    "all_modules_have_metadata": true,
+    "source_files_unchanged": true,
+    "no_legacy_head_or_placeholder": true,
+    "saved_sources_match_volumes": true,
+    "guide_paths_valid": true,
+    "audit_sheets_reopen": true,
+    "question_count": true,
+    "embedded_registry_preserved": true,
+    "proposed_repairs_hidden": true,
+    "no_camera_clips_installed": true,
+    "photo_modules_link_to_individual_outlines": true,
+    "photo_outlines_not_fabrication_solids": true
+  },
+  "source_files": {
+    "cad/head/v2-mast-20261028/release/Gladiator_Head_v2_RELEASE.FCStd": "61a1a78465c280f2800a404b83dea38f0abb5887e2b181e453c7c603d186473b",
+    "cad/head/v2-mast-20261028/Gladiator_Head_v2_Mast.FCStd": "36f3f52e8e4d4324a097d45638e80f47f8c3f27467cdf7da35e7922503c626a3",
+    "cad/head/camera-service-v4-20261031/Gladiator_Camera_Service_v4_REVIEW.FCStd": "a3e15021bdfb415b543d4bd5afbd9d26132bdc9d1dd592c70c62ac8f6e211706",
+    "cad/v2/enclosure/round5-calibrated-28-20261022/mount-checked-release/DELIVERY/CAD/Gladiator_Round5_Print.FCStd": "c8de2fe9b0dfb436746b8ce243103cfc60f7a28640f48503b77e2890381a0d32",
+    "cad/head/v2-mast-20261028/release/power-board-selected/Gladiator_Masthead_PDB_BoardOnly.FCStd": "96c51a6f8dc7ce6326a0b9b91f31256f4bbc41e2eb45a85be5207d8c5303402d",
+    "cad/v2/upper-deck/v4-20261016/Gladiator_UpperDeck_v4.FCStd": "d9f83a4510ecc41fb6c024f846092b7487c9d39508df0519e86e89fe71fc55ae"
+  },
+  "camera_v4_transform": {
+    "rotation_deg": 180,
+    "rotation_axis": [
+      0,
+      0,
+      1
+    ],
+    "rotation_origin": [
+      39.5,
+      113,
+      0
+    ],
+    "translation_mm": [
+      -2.842170943040401e-14,
+      28.499999999999993,
+      31.0
+    ],
+    "verification": "All rounded0.0001mm reference vertices and volume match existing107-solid CAM reference"
+  },
+  "photo_references": {
+    "C6": "Catalog17.8x21, estimated centre67.4/25.5/74",
+    "IMU": "Measured15x26, estimated centre83.6/48.3/74",
+    "qualifications": "Zero-thickness outlines; estimates not cleared for fit; previous combined envelope retained hidden"
+  },
+  "module_count": 27,
+  "terminal_count": 131,
+  "net_count": 40,
+  "freecad_version": [
+    "1",
+    "0",
+    "0",
+    "",
+    "https://code.launchpad.net/~vcs-imports/freecad/trunk",
+    "2026/08/25 11:49:11"
+  ],
+  "native_sha256": "8ba589c205a71bb8b9d5cb3842317ecde16cfeaf81bec8e46be7c0d7d5d7e803",
+  "passed": true
+}
+Native and electrical rebuild passed

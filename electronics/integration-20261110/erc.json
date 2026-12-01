@@ -1,0 +1,157 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-11T07:34:38",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ccb3aca2-6fad-4901-98ab-cfe733bd1ce3",
+            "violations": [
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_BENCH_JUMPER'",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 83.82
+                            },
+                            "uuid": "ad905958-9ab1-4331-8729-579d908deb27"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_SWITCH_UNUSED_CONTACT'",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 320.04
+                            },
+                            "uuid": "c2196463-8782-48bf-a414-f0d80eaf8975"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_AUDIO_A'",
+                            "pos": {
+                                "x": 152.4,
+                                "y": 316.23
+                            },
+                            "uuid": "beb1868a-cf2b-461d-b86e-48d3b2cf9655"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_AUDIO_B'",
+                            "pos": {
+                                "x": 152.4,
+                                "y": 318.77
+                            },
+                            "uuid": "c34969d3-c3ec-47d5-96b8-0f7d65820576"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_RADAR_SDA'",
+                            "pos": {
+                                "x": 254.0,
+                                "y": 313.69
+                            },
+                            "uuid": "f2b996f3-ba79-4dd6-85f6-daf88fa32713"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_RADAR_SCL'",
+                            "pos": {
+                                "x": 254.0,
+                                "y": 316.23
+                            },
+                            "uuid": "c73cf192-77c1-4109-8e17-c879269135d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_RADAR_VCC'",
+                            "pos": {
+                                "x": 254.0,
+                                "y": 318.77
+                            },
+                            "uuid": "5f5a5c18-3027-4801-82d2-5ded8e67e805"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'OPEN_RADAR_GND'",
+                            "pos": {
+                                "x": 254.0,
+                                "y": 321.31
+                            },
+                            "uuid": "29680497-a969-4aef-b989-49033ac9d223"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        }
+    ],
+    "source": "Gladiator_Connections.kicad_sch"
+}

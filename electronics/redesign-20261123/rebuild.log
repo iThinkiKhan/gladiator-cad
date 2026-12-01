@@ -1,0 +1,100 @@
+Installed persistent harness runtime: /home/buralien/.local/share/FreeCAD/Mod/GladiatorHarness
+Plan: 160 ports including virtual junctions; 120 connections; 23 logical bus equivalences
+27 modules, 131 logical terminals
+Found 8 violations
+Saved ERC Report to erc.json
+{
+  "passed": true,
+  "checks": {
+    "exact_netlist_membership": true,
+    "no_erc_errors": true,
+    "only_documented_open_terminal_warnings": true,
+    "all_open_nets_stay_isolated": true,
+    "left_enables_tied": true,
+    "right_enables_separate": true,
+    "display_reset_is_cam_3v3": true,
+    "display_dc_corrected_gpio2": true,
+    "uart_crossed": true,
+    "no_battery_voltage_on_masthead": true,
+    "radar_intentionally_uninstalled": true,
+    "battery_switch_series": true,
+    "switch_ina_series": true,
+    "ina_fuse_series": true,
+    "fuse_before_distro_and_drivers": true,
+    "buck5v_supplies_joined": true,
+    "sense_tap_not_guessed": true,
+    "buck_tap_not_guessed": true
+  },
+  "modules": 27,
+  "terminals": 131,
+  "nets": 40,
+  "erc_errors": 0,
+  "erc_warnings": 8,
+  "erc_warning_types": {
+    "isolated_pin_label": 8
+  },
+  "qualification": "8 isolated-label warnings are retained for unresolved terminals. Passing logical connectivity checks is not electrical/physical acceptance."
+}
+{
+  "passed": true,
+  "checks": {
+    "source_files_unchanged": true,
+    "all_geometry_valid": true,
+    "no_geometry_errors": true,
+    "wire_nets_match_ports": true,
+    "stock_lengths_include_connectors": true
+  },
+  "sources": {
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/source-evidence/BASELINE_20261111.FCStd": "8ba589c205a71bb8b9d5cb3842317ecde16cfeaf81bec8e46be7c0d7d5d7e803",
+    "/home/buralien/projects/gladiator-cad/electronics/redesign-20261123/source-evidence/FITTED_HEAD_RELEASE_20261123.FCStd": "e0ab03868ab0799ea309f04fe279ad3dd84b025a3177d95b2982e98f1040af9c"
+  },
+  "notes": [
+    "Design geometry uses study OD/connector dimensions and planning anchor coordinates where physical surveys are absent.",
+    "Source-recorded electrical endpoints and proposed branch/contact allocations remain separate evidence."
+  ],
+  "module_count": 31,
+  "canonical_port_count": 131,
+  "total_port_count": 160,
+  "connection_count": 120,
+  "conductor_count": 97,
+  "logical_equivalence_count": 23,
+  "geometry_fallbacks": [],
+  "native_sha256": "9db14c06f652471ef9173fd93d2ef57633c9d63150a8b3abd54571b8ab684066"
+}
+{
+  "passed": true,
+  "qualification": "Logical membership, editable geometry and data persistence verified; physical contacts, clearance and travel require survey.",
+  "preserved_or_updated_source_shapes": 86,
+  "short_lead_observation": {
+    "status": "TOO SHORT",
+    "geometry": "Sweep; insulation and connector envelopes use editable nominal dimensions",
+    "stock": 117.0,
+    "margin": -294.4277699669773,
+    "port": [
+      457.2,
+      33.12,
+      74.0
+    ],
+    "minimum": 411.4277699669773
+  },
+  "stock_design_counts": {
+    "Dupont117": 20,
+    "CustomMast": 24,
+    "Coax": 1,
+    "CustomInternal": 25,
+    "CustomPower": 16,
+    "LogicalBus": 23,
+    "Dupont220": 11
+  },
+  "intentionally_open_terminals": [
+    "U1.GPIO7_BENCH",
+    "SW1.UNUSED_CONTACT_TBD",
+    "LS1.LEAD_A",
+    "LS1.LEAD_B",
+    "U9.SDA_DT",
+    "U9.SCL_CR",
+    "U9.VCC",
+    "U9.GND"
+  ]
+}
+Build, exact-netlist validation, fresh-process reopen and edit tests passed.
