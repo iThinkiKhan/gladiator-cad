@@ -1,0 +1,231 @@
+{
+ "shots": {
+  "topdeck_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/topdeck_sensor_sketch_20261204/topdeck_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     1073,
+     600
+    ],
+    "bracket": [
+     1050,
+     637
+    ],
+    "pivot": [
+     998,
+     596
+    ],
+    "newspot": [
+     1191,
+     259
+    ],
+    "newspot_edge": [
+     1129,
+     234
+    ],
+    "oldspot": [
+     1161,
+     275
+    ],
+    "needR": [
+     961,
+     236
+    ],
+    "needL": [
+     1273,
+     362
+    ],
+    "deck": [
+     898,
+     641
+    ],
+    "face": [
+     1070,
+     583
+    ]
+   }
+  },
+  "topdeck_close_up": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/topdeck_sensor_sketch_20261204/topdeck_close_up.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     944,
+     821
+    ],
+    "bracket": [
+     927,
+     884
+    ],
+    "pivot": [
+     800,
+     825
+    ],
+    "newspot": [
+     1118,
+     186
+    ],
+    "newspot_edge": [
+     991,
+     152
+    ],
+    "oldspot": [
+     1074,
+     216
+    ],
+    "needR": [
+     691,
+     176
+    ],
+    "needL": [
+     1327,
+     347
+    ],
+    "deck": [
+     646,
+     914
+    ],
+    "face": [
+     940,
+     790
+    ]
+   }
+  },
+  "topdeck_side_section": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/topdeck_sensor_sketch_20261204/topdeck_side_section.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     905,
+     942
+    ],
+    "bracket": [
+     766,
+     940
+    ],
+    "pivot": [
+     862,
+     966
+    ],
+    "newspot": [
+     1234,
+     372
+    ],
+    "newspot_edge": [
+     1234,
+     372
+    ],
+    "oldspot": [
+     1151,
+     372
+    ],
+    "needR": [
+     1028,
+     372
+    ],
+    "needL": [
+     1028,
+     372
+    ],
+    "deck": [
+     626,
+     977
+    ],
+    "face": [
+     897,
+     905
+    ]
+   }
+  },
+  "topdeck_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/topdeck_sensor_sketch_20261204/topdeck_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     915,
+     600
+    ],
+    "bracket": [
+     868,
+     503
+    ],
+    "pivot": [
+     1014,
+     570
+    ],
+    "newspot": [
+     915,
+     829
+    ],
+    "newspot_edge": [
+     1019,
+     829
+    ],
+    "oldspot": [
+     915,
+     771
+    ],
+    "needR": [
+     1176,
+     685
+    ],
+    "needL": [
+     653,
+     685
+    ],
+    "deck": [
+     1039,
+     405
+    ],
+    "face": [
+     915,
+     594
+    ]
+   }
+  }
+ },
+ "result": {
+  "face": [
+   39.5,
+   156.5,
+   55.6
+  ],
+  "height_above_floor": 91.6,
+  "tilt": 30,
+  "spot_w": 57.4,
+  "spot_l": 67.3,
+  "spot_x": [
+   10.8,
+   68.2
+  ],
+  "spot_y": [
+   180.8,
+   248.1
+  ],
+  "old_spot": [
+   26.0,
+   30.5
+  ],
+  "track_zone_seen": {
+   "Need_Front_L": 0.0,
+   "Need_Front_R": 0.0
+  },
+  "hits_sensor": [],
+  "hits_bracket": [],
+  "bracket_vs_deck": [],
+  "hits_beam": []
+ }
+}

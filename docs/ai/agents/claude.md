@@ -178,3 +178,19 @@ declined for now. Plate ORCA-D v4 (1 h 40 m, 18.9 g, no supports) in ~/3D-Printe
   masthead-v2 checkout, its index and other agents' edits were not touched. 8 phone photos (reference/masthead-power-board,
   electronics/integration source-evidence photos) carry home GPS in EXIF: the branch has APP1-stripped copies; the files
   on disk still have GPS. Open in Jim's RDP: DISPLAY=:10 (xrdp); FreeCAD on :100 is xpra.
+
+## Parts received; measurement sheet - 2026-12-04 (Claude)
+
+Jim: "Ive recieved all of the parts I ordered - bms, charger board and rotary encoders."
+Open measurements are collected in `measurements/outstanding-20261204.md` (cassette v2 first, then AS5600 encoders).
+Two AS5600 share the fixed address 0x36, and it is not yet known whether the motors have a rear shaft.
+On the PC, 12 unsafe 3MFs were renamed *.BLOCKED_UNSAFE.
+Unsafe print files BLOCKED 2026-12-04 with Jim's OK ("Yes, block both"): *.BLOCKED_UNSAFE added, contents unchanged, nothing deleted.
+NAS X:/Projects/Gladiator 180, this repo 203, gladiator-context-v2 113, ~/scratch_claude 222; each folder has UNSAFE_BLOCKED_20261204.txt.
+Re-scans show no E-34 left in those folders. The renames are not committed; Git history and GitHub still hold the old names.
+Some old slicing scripts still refer to the former names.
+
+
+2026-12-04 - Claude: unified V3 concept = build_body_v3_concept.py section 3b (third deck). Sketch folders from the
+  same day are exploration only. Footprint widths from freecadcmd BoundBox are loose on curved shapes; trust GUI-run or
+  analytic numbers.

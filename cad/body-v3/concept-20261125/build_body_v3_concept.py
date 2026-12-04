@@ -1,4 +1,5 @@
 # Gladiator V3 experimental model (DRAFT; body v3 concept 2026-11-25, rev 2026-11-30, rev 2026-12-01, Claude).
+# Rev 2026-12-04: unified V3 concept - third deck on the driver-board standoffs (neck anti-twist), front ultrasonic on it.
 # Run on cad-lab:  xvfb-run -a -s "-screen 0 2200x1600x24" freecad build_body_v3_concept.py
 # Opens the PRIMARY assembly rev6 (electronics/redesign-20261130-charging: cassette v2, step 13 neck, camera v4)
 # READ-ONLY, adds the concept solids, renders views, saves Gladiator_V3_Experimental.FCStd.
@@ -231,7 +232,13 @@ try:
         return pcb, cans, beam, foot, face, axis
 
     COVER = {}
-    for tag, center, tilt in (("Front", (39.5, 168, 16), 30), ("Rear", (32, -41, 8), -30)):
+    # rev 2026-12-04: the FRONT sensor moves up onto the THIRD DECK's front edge (section 3b): face 156 mm above the
+    # floor, tilted 12 deg (Jim: "that sensor range can be acceptable"). The rear stays on the pod.
+    F_TILT = 12
+    F_FACE = V(39.5, 152.0, 120.0)
+    _fc = F_FACE + App.Rotation(V(1, 0, 0), F_TILT).multVec(V(0, 0, 12))
+    F_CEN = (_fc.x, _fc.y, _fc.z)
+    for tag, center, tilt in (("Front", F_CEN, F_TILT), ("Rear", (32, -41, 8), -30)):
         pcb, cans, beam, foot, face, axis = sensor(center, tilt)
         add(f"Ultrasonic_{tag}_PCB", pcb, (0.10, 0.30, 0.65), "drop")
         add(f"Ultrasonic_{tag}_Cans", cans, (0.80, 0.82, 0.85), "drop")
@@ -254,15 +261,37 @@ try:
                 seen[k] = round(ft.common(big).Volume / 0.5 / (sh.BoundBox.XLength * sh.BoundBox.YLength) * 100, 1)
         COVER[tag]["percent_of_track_zone_seen"] = seen
     P("single-ultrasonic coverage:", json.dumps(COVER))
-    # front bracket: under-chassis pad on the RIGHT outer front slit (65.5, Y109/115), arm forward right of the front
-    # motor's encoder end, cross piece ahead of the shell, two cheeks holding the tilted sensor
-    # rev 2026-12-01: arm moved to X59-65 to clear cassette v2's charger fin (X48.4-58.3); the cross piece passes
-    # above the charging plug's path (keep-out) at Z-4..0.
-    fbk = [box(60, 106, -4, 71, 118, 0), box(59, 106, -4, 65, 160, 0), box(15, 154, -4, 65, 160, 0),
-           box(15, 154, -4, 17, 177, 24), box(63, 154, -4, 65, 177, 24)]
-    add("Ultrasonic_Front_bracket", Part.makeCompound(fbk), (0.10, 0.60, 0.75), "drop")
-    add("Ultrasonic_Front_bracket_M3", Part.makeCompound([cyl(2.7, 2.0, (65.5, 109, 2)), cyl(2.7, 2.0, (65.5, 115, 2))]),
-        (0.75, 0.75, 0.75), "drop")
+    # (the 1 Dec lower-deck front bracket under the chassis is gone: the front sensor now rides on the third deck)
+
+    # 3b. THIRD DECK (Jim 2026-12-04). A plate just above the driver-board tops (Z110) and below where the neck column
+    #     starts flaring out, held OVER THE TOP of each driver board by that board's top standoff pair: a new 10 mm
+    #     M3 male-female standoff threads onto the existing standoff's male end through the board, so the board stays
+    #     clamped as now ("going over the top of the driver boards with the mounts, rather than between the board and
+    #     the standoff"). Seat bosses sit square to the 45 deg standoff axes, so weight goes ALONG the standoffs (the
+    #     plate ties left and right together, like an A-frame). The plate is cut round the neck column and its foot lug,
+    #     so it keys the neck (fixed to the mast, Jim) against twisting. Carries the front ultrasonic; free area for parts.
+    neck_s = [l["s"] for l in leaves if l["o"].Name == "Neck_Main"][0]
+    mast_s = [l["s"] for l in leaves if l["o"].Name == "Mast_Tube_v2"][0]
+    TD_B, TD_T = 114.0, 118.0
+    plate = box(-12, 86, TD_B, 91, 146, TD_T)
+    plate = plate.cut(box(-60, 98.3, TD_B - 1, -4.0, 131.3, TD_T + 1)).cut(box(83.0, 98.3, TD_B - 1, 140, 131.3, TD_T + 1))
+    plate = plate.cut(neck_s).cut(mast_s)
+    td_parts = [box(13.5, 146, TD_B, 65.5, 150, TD_T),                                   # nose for the sensor
+                box(13.5, 140, TD_T, 16.5, 158, F_CEN[2] + 7), box(62.5, 140, TD_T, 65.5, 158, F_CEN[2] + 7)]  # cheeks
+    so = []
+    for sx in (1, -1):                      # +1 = left board (top edge X4.5), -1 = right board (top edge X74.5)
+        top = V(4.5 if sx == 1 else 74.5, 0, 110.0)
+        u = V(-0.7071 * sx, 0, -0.7071)     # down the board slope, away from its top edge
+        nrm = V(-0.7071 * sx, 0, 0.7071)    # board outward normal = standoff axis
+        for y in (93.5, 136.0):             # top holes assumed 3.5 mm in from the top edge and the Y ends
+            p = top + u * 3.5 + V(0, y, 0) + nrm * 3.2
+            so.append(Part.makeCylinder(2.75, 10, p, nrm))
+            td_parts.append(Part.makeCylinder(4.5, 6, p + nrm * 10, nrm))           # seat boss, square to the axis
+    deck3 = plate.fuse(td_parts).removeSplitter()
+    add("ThirdDeck_Plate", deck3, (0.16, 0.54, 0.65), "deck3")
+    add("ThirdDeck_Standoffs_M3x10_over_board", Part.makeCompound(so), (0.93, 0.90, 0.80), "deck3")
+    add("ThirdDeck_Sensor_Pivot_M3", cyl(1.5, 56, (11.5, F_CEN[1], F_CEN[2]), (1, 0, 0)), (0.30, 0.30, 0.32), "deck3")
+    P("third deck: plate area (top face) cm2 =", round(max(f.Area for f in deck3.Faces if abs(f.normalAt(0, 0).z) > 0.99) / 100, 1))
 
     # 4. hood inserts: cover on the MIDDLE pair (assumed, question 1); rear pairs shown as spare rings
     cov = [cyl(2.8, 3, (7.1, 58.9, 45), (-1, 0, 0)), cyl(1.5, 10, (7.1, 58.9, 45), (-1, 0, 0)),
@@ -311,8 +340,8 @@ try:
         "Harness_Strip_to_S3": ([(30, 15, 44), (30, 30, 48), (56, 44, 50), (56, 44, 66)], (0.85, 0.20, 0.60)),
         "Harness_Hub_to_S3": ([(hx + 6, 12, hz + 8), (hx + 2, 22, hz + 10), (40, 26, hz + 12)], (0.93, 0.55, 0.13)),
         "Harness_Pod_audio": ([(31, -7, 30), (31, -2, 36), (31, 6, 38)], (0.30, 0.20, 0.60)),
-        "Harness_Ultrasonic_front": ([(39.5, 160, 10), (61, 157, -2), (61, 120, -2), (66, 112, 2), (70, 100, 30),
-                                      (66, 40, 44), (50, 15, 42)], (0.10, 0.60, 0.75)),
+        "Harness_Ultrasonic_front": ([(39.5, 141, 121), (62, 128, 121), (78, 88, 121), (82, 82, 90), (81, 76, 66),
+                                      (70, 60, 70)], (0.10, 0.60, 0.75)),
         "Harness_Ultrasonic_rear": ([(32, -36, 12), (50, -26, 12), (52, -6, 12), (50, 2, 30), (50, 8, 38)], (0.10, 0.60, 0.75)),
         # front encoder lead passes UNDER the charger fin (fin bottom Z-22.3) to the right outer slit
         "Harness_Encoder_front": ([(44.5 + ENC["Front"]["max_length_mm"], 120, -25), (60, 122, -25), (62, 112, -3),
@@ -340,6 +369,8 @@ try:
             ign = ("Ref_ChassisDeck", "Motor_", "Track_", "Wheel_")
         if n["o"].Name.startswith("Liftoff"):
             ign = ("Ref_UpperDeck",)
+        if n["o"].Name.startswith("ThirdDeck_Standoffs"):
+            ign = ("Ref_DrvV5_Board",)
         h = hits(n["o"].Shape, ign)
         rep[n["o"].Name] = h
         P("collide", n["o"].Name, h if h else "clear")
@@ -429,8 +460,9 @@ try:
         "amp": ("Amp", V(31, -7, 30)),
         "fuse": ("Fuse", V(27, -5, 9)),
         "dropR": ("Rear ultrasonic", V(32, -41, 10)),
-        "dropF": ("Front ultrasonic", V(39.5, 168, 18)),
-        "beamF": ("Front beam footprint", V(39.5, 196, -36)),
+        "dropF": ("Front ultrasonic", V(39.5, 152, F_CEN[2] + 6)),
+        "beamF": ("Front beam footprint", V(39.5, (COVER["Front"]["footprint_y"][0] + COVER["Front"]["footprint_y"][1]) / 2, -36)),
+        "deck3": ("Third deck", V(84, 140, TD_T)),
         "beamR": ("Rear beam footprint", V(32, -62, -36)),
         "needF": ("Floor to see", V(104, 179, -36)),
         "needFL": ("", V(-25, 179, -36)),

@@ -13,17 +13,17 @@ P3 = {"hub": (HX + 20, 38, HZ + 12), "pod": (31.5, -27.5, 36), "amp": (31, -7, 3
       "needF": (104, 179, -36), "needFL": (-25, 179, -36), "needR": (104, -39, -36), "needRL": (-25, -39, -36),
       "enc": (30, 21, -16.5), "encF": (48, 120, -16.5), "strip": (40, 10, 40), "harn": (-2, 90, 63),
       "cover": (73, 58.9, 45), "coverL": (6, 58.9, 45), "spare": (73, 28.6, 43), "spareL": (6.3, 28.6, 43),
-      "cass": (40, 75, -12), "usb": (53.4, 150, -11.4)}
+      "cass": (40, 75, -12), "usb": (53.4, 150, -11.4), "deck3": (84, 140, 118)}
 P3.update({k: tuple(v) for k, v in J.get("p3", {}).items() if k in P3 and k != "cass"})
 NUM = {"hub": 1, "pod": 2, "amp": 3, "fuse": 4, "dropR": 5, "dropF": 6, "enc": 7, "encF": 7, "strip": 8, "harn": 9,
        "cover": 10, "coverL": 10, "spare": 11, "spareL": 11, "cass": 12, "usb": 13, "beamF": 14, "beamR": 14,
-       "needF": 15, "needFL": 15, "needR": 15, "needRL": 15}
+       "needF": 15, "needFL": 15, "needR": 15, "needRL": 15, "deck3": 16}
 LEG = {1: "Sensor hub: C6 + BNO08x soldered on a 37 x 60 board (replaces the breadboard)",
        2: "Rear pod (one print): speaker, amp, fuse, rear ultrasonic",
        3: "Amp board (MAX98357A size assumed) on the pod wall",
        4: "Inline fuse holder (after the cassette's XT30), off the outside of the body",
        5: "Rear ultrasonic: ONE, tilted 30 deg back (HC-SR04 size)",
-       6: "Front ultrasonic: ONE, tilted 30 deg forward, on a bracket ahead of the shell",
+       6: "Front ultrasonic: ONE, on the third deck front edge, 156 mm up, tilted 12 deg",
        7: "Encoders: longest that fits at each motor's inner end (front %.1f mm, rear %.1f mm; model needed)" % (J["encoders"]["Front"]["max_length_mm"], J["encoders"]["Rear"]["max_length_mm"]),
        8: "Lift-off strip: unplug here, lift the upper unit off",
        9: "One keyed cable per device (routes are schematic)",
@@ -32,10 +32,11 @@ LEG = {1: "Sensor hub: C6 + BNO08x soldered on a 37 x 60 board (replaces the bre
        12: "Charging cassette v2: BMS tray + lid with the charger fin, between the motors",
        13: "USB-C charge port: the charger's own port, facing forward at the deck front (orange = keep the plug path clear)",
        14: "Blue = floor the ultrasonic sees (beam +-15 deg)",
-       15: "Red = floor ahead of each track it would need to see"}
+       15: "Red = floor ahead of each track it would need to see",
+       16: "THIRD DECK: on the driver-board top standoffs (over the boards), keys the neck against twisting; space for parts"}
 COL = {1: (237, 140, 33), 2: (125, 90, 200), 3: (25, 115, 64), 4: (40, 40, 40), 5: (26, 77, 166), 6: (26, 153, 191),
        7: (217, 38, 38), 8: (217, 51, 153), 9: (90, 90, 90), 10: (38, 179, 64), 11: (220, 170, 20),
-       12: (60, 140, 120), 13: (60, 60, 60), 14: (13, 120, 180), 15: (200, 40, 40)}
+       12: (60, 140, 120), 13: (60, 60, 60), 14: (13, 120, 180), 15: (200, 40, 40), 16: (41, 138, 166)}
 
 
 def font(sz, bold=False):
@@ -123,18 +124,18 @@ OFFS = {
     "concept_under_rear": {"cass": (70, -50), "encF": (60, 50)},
     "concept_bottom": {"usb": (70, -20), "encF": (70, 30), "enc": (-70, 30)},
 }
-SUB = "DRAFT concept on assembly rev6 + charging cassette v2. New parts in colour, existing parts grey. Not measured, not for print."
+SUB = "DRAFT unified V3 concept on assembly rev6 + charging cassette v2 + third deck. New parts in colour, existing parts grey. Not measured, not for print."
 views = {
-    "concept_rear_left": (["hub", "pod", "strip", "spareL", "coverL", "dropR", "beamR", "needRL"],
-                          "Gladiator V3 experimental (1 Dec) - from the rear left"),
-    "concept_rear_low": (["hub", "pod", "dropR", "beamR", "needR", "needRL", "strip"], "Gladiator V3 experimental (1 Dec) - from behind"),
-    "concept_front_right": (["hub", "dropF", "beamF", "needF", "needFL", "cover", "usb"], "Gladiator V3 experimental (1 Dec) - from the front right"),
-    "concept_top": (["hub", "pod", "dropF", "beamF", "needF", "needFL", "beamR", "needR", "cover", "coverL"],
-                    "Gladiator V3 experimental (1 Dec) - top view (front at the top)"),
-    "concept_shell_rear_right": (["pod", "hub", "dropF", "dropR", "beamR"], "Gladiator V3 experimental (1 Dec) - with the current shell (ghosted)"),
-    "concept_side_left": (["pod", "dropR", "dropF", "beamF", "beamR", "encF", "cass", "strip"], "Gladiator V3 experimental (1 Dec) - left side"),
+    "concept_rear_left": (["hub", "pod", "deck3", "strip", "spareL", "coverL", "dropR", "beamR", "needRL"],
+                          "Gladiator V3 concept (4 Dec) - from the rear left"),
+    "concept_rear_low": (["hub", "pod", "dropR", "beamR", "needR", "needRL", "strip"], "Gladiator V3 concept (4 Dec) - from behind"),
+    "concept_front_right": (["hub", "deck3", "dropF", "beamF", "needF", "needFL", "cover", "usb"], "Gladiator V3 concept (4 Dec) - from the front right"),
+    "concept_top": (["hub", "pod", "deck3", "dropF", "beamF", "needF", "needFL", "beamR", "needR", "cover", "coverL"],
+                    "Gladiator V3 concept (4 Dec) - top view (front at the top)"),
+    "concept_shell_rear_right": (["pod", "hub", "deck3", "dropF", "dropR", "beamR"], "Gladiator V3 concept (4 Dec) - with the current shell (ghosted)"),
+    "concept_side_left": (["pod", "deck3", "dropR", "dropF", "beamF", "beamR", "encF", "cass", "strip"], "Gladiator V3 concept (4 Dec) - left side"),
     "concept_bottom": (["cass", "enc", "encF", "usb", "dropF", "beamF", "dropR", "beamR", "pod", "needF", "needR"],
-                       "Gladiator V3 experimental (1 Dec) - from underneath (front at top, sides mirrored)"),
+                       "Gladiator V3 concept (4 Dec) - from underneath (front at top, sides mirrored)"),
 }
 if __name__ == "__main__":
     only = sys.argv[3:] or list(views)

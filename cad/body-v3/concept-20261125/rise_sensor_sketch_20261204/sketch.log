@@ -1,0 +1,12 @@
+near the raised sensor (X0-80, Y115-170, Z90-140):
+  Neck_Main                        X -26.9..  54.5 Y  46.6.. 139.0 Z 113.0.. 177.1
+  Mast_Tube_v2                     X  29.5..  49.5 Y 103.0.. 123.0 Z   6.0.. 150.0
+  Ref_DrvV5_Wedge_L                X -18.8..  28.3 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_DrvV5_Wedge_R                X  50.7..  97.8 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_DrvV5_Board_L                X -33.9..   4.5 Y  90.0.. 139.5 Z  74.0.. 112.3
+  Ref_DrvV5_Board_R                X  74.5.. 112.9 Y  90.0.. 139.5 Z  74.0.. 112.3
+RESULT {"face": [39.5, 150.0, 108.0], "height_above_floor": 144.0, "tilt": 16, "spot_w": 80.5, "spot_l": 84.0, "spot_x": [-0.8, 79.7], "spot_y": [152.5, 236.5], "old_spot": [26.0, 30.5], "track_zone_seen": {"Need_Front_L": 0.2, "Need_Front_R": 0.2}, "hits_sensor": [], "hits_bracket": [], "bracket_vs_deck": [], "hits_beam": [["Cassette_USB_C_plug_forward", 925.0]]}
+shot rise_close_up
+shot rise_side_section
+shot rise_top
+saved sketch FCStd

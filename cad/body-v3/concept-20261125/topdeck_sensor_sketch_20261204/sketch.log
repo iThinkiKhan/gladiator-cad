@@ -1,0 +1,15 @@
+near the top-deck front edge (X10-70, Y115-165, Z55-90):
+  Mast_Tube_v2                     X  29.5..  49.5 Y 103.0.. 123.0 Z   6.0.. 150.0
+  Ref_UpperDeck                    X  -3.0..  82.0 Y   0.0.. 140.0 Z  54.5..  68.5
+  Ref_DrvV5_Base_L                 X   0.0..  23.0 Y  89.0.. 140.5 Z  58.5..  86.5
+  Ref_DrvV5_Base_R                 X  56.0..  79.0 Y  89.0.. 140.5 Z  58.5..  86.5
+  Ref_DrvV5_Wedge_L                X -18.8..  28.3 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_DrvV5_Wedge_R                X  50.7..  97.8 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_ArchRail_Left_v4             X   2.8..  16.2 Y   1.9.. 135.0 Z   2.0..  58.2
+  Ref_ArchRail_Right_v4            X  62.5..  78.9 Y -22.1.. 135.0 Z   2.0..  58.2
+RESULT {"face": [39.5, 156.5, 55.6], "height_above_floor": 91.6, "tilt": 30, "spot_w": 57.4, "spot_l": 67.3, "spot_x": [10.8, 68.2], "spot_y": [180.8, 248.1], "old_spot": [26.0, 30.5], "track_zone_seen": {"Need_Front_L": 0.0, "Need_Front_R": 0.0}, "hits_sensor": [], "hits_bracket": [], "bracket_vs_deck": [], "hits_beam": []}
+shot topdeck_front_right
+shot topdeck_close_up
+shot topdeck_side_section
+shot topdeck_top
+saved sketch FCStd

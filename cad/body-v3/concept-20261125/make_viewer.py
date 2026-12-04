@@ -35,7 +35,8 @@ LEGEND = [
     ("Hub_", "#ed8c21", "Sensor hub: C6 + BNO08x soldered (replaces the breadboard)"),
     ("Pod_|Speaker|Amp_|Fuse_", "#7d5ac8", "Rear pod: speaker, amp, fuse, rear ultrasonic"),
     ("Cassette_", "#5c9e8c", "Charging cassette v2: BMS tray + charger fin, USB-C port forward"),
-    ("Ultrasonic_", "#1a99bf", "ONE ultrasonic per end, tilted 30°"),
+    ("ThirdDeck_", "#298aa6", "THIRD DECK on the driver-board top standoffs; keys the neck against twisting"),
+    ("Ultrasonic_", "#1a99bf", "ONE ultrasonic per end: front on the third deck (12°), rear on the pod (30°)"),
     ("Beam_", "#33bfe6", "Ultrasonic beam (±15°) and the floor spot it sees"),
     ("Need_", "#e04040", "Floor ahead of each track it would need to see"),
     ("Keepout_", "#f29a1a", "Keep clear: USB-C charging plug path"),
@@ -62,7 +63,7 @@ html,body{margin:0;height:100%;font:14px/1.4 system-ui,"Segoe UI",sans-serif;bac
 #msg{position:fixed;right:12px;bottom:10px;color:#777;font-size:12px}
 </style></head><body><canvas id="c"></canvas>
 <div id="p"><h1>Gladiator V3 experimental</h1>
-<p>DRAFT on assembly rev6 (charging cassette v2, step 13 neck, camera v4), 1 Dec 2026. Coloured = new, grey = existing. Positions are concept, not measured; not for print.
+<p>DRAFT on assembly rev6 (charging cassette v2, step 13 neck, camera v4), 4 Dec 2026 (unified V3 concept: third deck). Coloured = new, grey = existing. Positions are concept, not measured; not for print.
 Drag to orbit, right-drag to pan, wheel to zoom, hover for part names.</p>
 """ + rows + r"""<hr>
 <label><input type="checkbox" id="sh"><i style="background:#c83a3a"></i>Show the current shell (see-through)</label>
@@ -91,7 +92,7 @@ addEventListener("resize",size);size();
 const W=(x,y,z)=>new THREE.Vector3(x,z,-y);
 const NEWC=[[/^Hub_Board/,0xed8c21],[/^Hub_XIAO/,0x2a2a2e],[/^Hub_BNO/,0x8c1f8c],[/^Hub_JST/,0xf2f2ea],[/^Hub_Caps/,0x2640bf],
  [/^Pod_Tray/,0xa08ae6],[/^Pod_Nuts/,0xbfbfbf],[/^Speaker/,0x4d3399],[/^Amp_/,0x1a7340],[/^Fuse_/,0x1f1f1f],
- [/^Pod_Fix/,0xbfbfbf],[/^Keepout_/,0xf29a1a],
+ [/^Pod_Fix/,0xbfbfbf],[/^Keepout_/,0xf29a1a],[/^ThirdDeck_Plate/,0x298aa6],[/^ThirdDeck_Stand/,0xede5cc],[/^ThirdDeck_/,0x4d4d4d],
  [/^Ultrasonic_.*bracket_M3/,0xbfbfbf],[/^Ultrasonic_.*bracket/,0x1a99bf],[/^Ultrasonic_.*PCB/,0x1a4da6],[/^Ultrasonic_.*Cans/,0xd0d2d6],
  [/^Beam_.*cone/,0x33bfe6],[/^Beam_.*footprint/,0x0d78b4],[/^Need_/,0xe04040],
  [/^Cassette_Tray/,0x5c9e8c],[/^Cassette_Lid/,0x8cc0b0],[/^Cassette_Washer/,0x5c9e8c],[/^Cassette_BMS/,0x2659b3],

@@ -1,0 +1,187 @@
+{
+ "shots": {
+  "rise_close_up": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/rise_sensor_sketch_20261204/rise_close_up.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     924,
+     962
+    ],
+    "bracket": [
+     766,
+     862
+    ],
+    "pivot": [
+     818,
+     930
+    ],
+    "newspot": [
+     1024,
+     251
+    ],
+    "newspot_edge": [
+     883,
+     213
+    ],
+    "oldspot": [
+     1038,
+     242
+    ],
+    "needR": [
+     743,
+     210
+    ],
+    "needL": [
+     1231,
+     342
+    ],
+    "deck": [
+     709,
+     776
+    ],
+    "face": [
+     919,
+     903
+    ]
+   }
+  },
+  "rise_side_section": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/rise_sensor_sketch_20261204/rise_side_section.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     881,
+     997
+    ],
+    "bracket": [
+     801,
+     888
+    ],
+    "pivot": [
+     858,
+     979
+    ],
+    "newspot": [
+     1071,
+     285
+    ],
+    "newspot_edge": [
+     1071,
+     285
+    ],
+    "oldspot": [
+     1096,
+     285
+    ],
+    "needR": [
+     1002,
+     285
+    ],
+    "needL": [
+     1002,
+     285
+    ],
+    "deck": [
+     694,
+     749
+    ],
+    "face": [
+     872,
+     928
+    ]
+   }
+  },
+  "rise_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/rise_sensor_sketch_20261204/rise_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "sensor": [
+     915,
+     576
+    ],
+    "bracket": [
+     1039,
+     503
+    ],
+    "pivot": [
+     1014,
+     554
+    ],
+    "newspot": [
+     915,
+     748
+    ],
+    "newspot_edge": [
+     1066,
+     748
+    ],
+    "oldspot": [
+     915,
+     771
+    ],
+    "needR": [
+     1176,
+     685
+    ],
+    "needL": [
+     653,
+     685
+    ],
+    "deck": [
+     1039,
+     405
+    ],
+    "face": [
+     915,
+     568
+    ]
+   }
+  }
+ },
+ "result": {
+  "face": [
+   39.5,
+   150.0,
+   108.0
+  ],
+  "height_above_floor": 144.0,
+  "tilt": 16,
+  "spot_w": 80.5,
+  "spot_l": 84.0,
+  "spot_x": [
+   -0.8,
+   79.7
+  ],
+  "spot_y": [
+   152.5,
+   236.5
+  ],
+  "old_spot": [
+   26.0,
+   30.5
+  ],
+  "track_zone_seen": {
+   "Need_Front_L": 0.2,
+   "Need_Front_R": 0.2
+  },
+  "hits_sensor": [],
+  "hits_bracket": [],
+  "bracket_vs_deck": [],
+  "hits_beam": [
+   [
+    "Cassette_USB_C_plug_forward",
+    925.0
+   ]
+  ]
+ }
+}

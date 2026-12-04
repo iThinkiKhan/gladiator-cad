@@ -4,6 +4,17 @@ Last reviewed: 2026-11-11 (Codex; photos/colour integration)
 Status: Jim reports v2 mast built and pleased with it; physical fit testing continues; accessory PDB mechanical reference in review
 Authority: Project engineering files and Jim's confirmations
 
+## Parts received; measurement sheet - 2026-12-04 (Claude)
+
+Jim: "Ive recieved all of the parts I ordered - bms, charger board and rotary encoders."
+Open measurements are collected in `measurements/outstanding-20261204.md` (cassette v2 first, then AS5600 encoders).
+Two AS5600 share the fixed address 0x36, and it is not yet known whether the motors have a rear shaft.
+On the PC, 12 unsafe 3MFs were renamed *.BLOCKED_UNSAFE.
+Unsafe print files BLOCKED 2026-12-04 with Jim's OK ("Yes, block both"): *.BLOCKED_UNSAFE added, contents unchanged, nothing deleted.
+NAS X:/Projects/Gladiator 180, this repo 203, gladiator-context-v2 113, ~/scratch_claude 222; each folder has UNSAFE_BLOCKED_20261204.txt.
+Re-scans show no E-34 left in those folders. The renames are not committed; Git history and GitHub still hold the old names.
+Some old slicing scripts still refer to the former names.
+
 ## Body v3 concept: wiring tidy + new parts - 2026-11-25 (Claude)
 
 Jim: neaten the wiring, make room for a speaker, amp, ultrasonic drop detection and rotary encoders; deck/rail revision or the existing hard points; "I only needed 1 mount point on each side for the cover, last time I had that on."
@@ -12,6 +23,8 @@ Proposal: keep rails + deck v4.1; one keyed cable per device and one lift-off co
 Waiting on Jim: which hood point the cover used, part models (amp, ultrasonic, encoders, speaker), hub vs carrier board, keep deck v4.1 or go to deck v5. The 25 Nov photos and all older photos are in the NAS gallery X:/Projects/Gladiator/Photos/index.html.
 
 Update (same day): concept CAD model built on rev6 (`Gladiator_Body_v3_Concept.FCStd`, renders, labelled views, a self-contained 3D viewer page). The CAD check moved the speaker, amp and fuse off the rail hood inserts into a rear pod behind the chassis (the current hood's wall and bosses fill the rail outer faces); the pod hangs on the rail rear-foot M3s. The hub is 37 x 60 (40 does not fit between the S3 expander and the hood wall). Front drop sensors on a bar ahead of the wheels. All concept blocks clear rev6 and the current shell (log in `concept_build.log`). Still waiting on Jim's 4 questions.
+
+Update 2026-12-04: unified V3 concept (Jim asked to unify the experiments). Gladiator_V3_Experimental.FCStd now has a THIRD DECK on the driver-board top standoffs (over the boards), cut round the neck lug as the neck anti-twist (neck fixed to mast, Jim), and the front ultrasonic on its front edge (156 mm, 12 deg, 3.7 % of each track zone; Jim: range acceptable). Lower-deck front bracket removed. README section 11; 1 Dec outputs in superseded_20261201/. Not committed.
 
 Update 2026-12-01: Gladiator V3 experimental = the body-v3 concept rebuilt on the PRIMARY rev6 (electronics/redesign-20261130-charging: cassette v2, step 13 neck, camera v4), saved as cad/body-v3/concept-20261125/Gladiator_V3_Experimental.FCStd and pushed to GitHub branch gladiator-v3-experimental (Jim asked). One ultrasonic per end kept for now (Jim: "stick with one per side for now"). Pod USB-C port removed (cassette v2 port faces forward; plug path is a keep-out). Encoders: longest that clears is front 3.5 mm (charger fin), rear 15.0 mm. Front sensor bracket M3 fixing still unsolved. README section 10.
 

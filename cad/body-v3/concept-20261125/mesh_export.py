@@ -3,7 +3,7 @@ import FreeCAD as App, json, struct, os
 HERE = "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/"
 doc = App.openDocument(HERE + "Gladiator_V3_Experimental.FCStd")
 SHELL = ("Rear_Hood", "Front_Left", "Front_Right", "Lens_Plate", "Tablet_", "Letters_", "Scutum_", "Aquila_")
-NEW = ("Hub_", "Pod_", "Speaker", "Amp_", "Fuse_", "USB_", "Ultrasonic_", "Beam_", "Need_", "Cassette_", "Keepout_", "Encoder_", "Liftoff_", "Harness_", "Cover_", "Spare_")
+NEW = ("Hub_", "Pod_", "Speaker", "Amp_", "Fuse_", "USB_", "Ultrasonic_", "Beam_", "Need_", "Cassette_", "Keepout_", "ThirdDeck_", "Encoder_", "Liftoff_", "Harness_", "Cover_", "Spare_")
 
 
 def desc(o, acc):

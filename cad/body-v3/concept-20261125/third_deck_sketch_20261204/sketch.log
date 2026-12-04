@@ -1,0 +1,15 @@
+near the raised sensor (X0-80, Y115-170, Z90-140):
+  Neck_Main                        X -26.9..  54.5 Y  46.6.. 139.0 Z 113.0.. 177.1
+  Mast_Tube_v2                     X  29.5..  49.5 Y 103.0.. 123.0 Z   6.0.. 150.0
+  Ref_DrvV5_Wedge_L                X -18.8..  28.3 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_DrvV5_Wedge_R                X  50.7..  97.8 Y  89.0.. 140.5 Z  50.1..  95.0
+  Ref_DrvV5_Board_L                X -33.9..   4.5 Y  90.0.. 139.5 Z  74.0.. 112.3
+  Ref_DrvV5_Board_R                X  74.5.. 112.9 Y  90.0.. 139.5 Z  74.0.. 112.3
+neck section at Z116: faces ['Cylinder', 'Plane'] bbox [24.5, 98.0, 54.5, 128.0] area 369.6
+standoff tips [[-6.4, 115.9], [-6.4, 115.9], [77.3, 115.9], [77.3, 115.9]]
+RESULT {"face": [39.5, 152.0, 120.0], "height_above_floor": 156.0, "tilt": 12, "spot_w": 85.6, "spot_l": 87.6, "spot_x": [-3.3, 82.3], "spot_y": [143.8, 231.4], "old_spot": [26.0, 30.5], "track_zone_seen": {"Need_Front_L": 3.6, "Need_Front_R": 3.6}, "hits_sensor": [], "hits_bracket": [], "hits_standoffs": [], "bracket_vs_deck": [], "hits_beam": [["Cassette_USB_C_plug_forward", 1567.9]]}
+shot td_close_up
+shot td_deck_detail
+shot td_side_section
+shot td_top
+saved sketch FCStd

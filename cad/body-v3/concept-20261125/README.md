@@ -247,3 +247,35 @@ the newest features. Push it to github as Gladiator V3 experiemental"
 
 Outputs: `Gladiator_V3_Experimental.FCStd`, `Gladiator_V3_Experimental_new_parts.step`,
 `Gladiator_V3_Experimental_3D_viewer.html`, `Open_V3_Experimental.FCMacro`, `renders/` + `renders/labelled/`.
+
+## 11. Revision 2026-12-04: unified V3 concept (third deck)
+
+Jim, 4 Dec, after three quick sketches (`topdeck_sensor_sketch_20261204/`, `rise_sensor_sketch_20261204/`,
+`third_deck_sketch_20261204/`): "I think that sensor range can be acceptable ... The neck is fixed to the mast. Lets plan
+on going over the top of the driver boards with the mounts, rather than between the board and the standoff ... Lets try
+to take a wholistic approach here, and begin to unify all of our experimental concepts into one v3 concept."
+
+What changed in `Gladiator_V3_Experimental.FCStd` (the 1 Dec outputs are in `superseded_20261201/`):
+- **Third deck** (`ThirdDeck_Plate`): plate Z114-118, about 52 cm2 of top face, just above the driver-board tops (Z110),
+  notched round the driver fins. It is held OVER THE TOP of each driver board by that board's top standoff pair: a new
+  10 mm M3 male-female standoff threads onto the existing standoff's male end through the board
+  (`ThirdDeck_Standoffs_M3x10_over_board`). The board hole positions (3.5 mm in from the top edge and the ends) are
+  ASSUMED. Seat bosses sit square to the 45 deg standoff axes.
+- **Neck anti-twist:** the plate is cut round the neck column and its foot lug, so the lug keys the neck (fixed to the
+  mast) to both driver mounts. This replaces the mast-base bolt Jim could not use.
+- **Front ultrasonic** moved from the lower-deck bracket to the third deck's front edge: face 156 mm above the floor,
+  tilted 12 deg, on an M3 pivot. Spot X -3 to 82: 3.7 % of each track zone (0 % before). The lower-deck bracket and its
+  unsolved M3 fixing are gone. Its lead runs back over the plate and down the right side to the hub.
+- Rear: unchanged (pod, 30 deg, 0 % of the track zones). The rear pod is still on hold (Jim to the cassette session).
+- Clash check: every new part clear; no shell overlap.
+
+Load path (why the standoffs are not taking it all as bending):
+- Weight (plate + sensor + parts, tens of grams): each seat is square to its 45 deg standoff, and the plate ties the
+  left and right pairs together, so vertical load goes along the standoffs (compression) like an A-frame. The plate
+  must be stiff across X for this to hold.
+- Pan twist: reacted by the neck lug into the plate and out to four standoffs about 50 mm from the neck: a few newtons
+  each, as side load. Nylon is weakest here; brass standoffs in these four places would be stiffer.
+- Bumps and tip-overs are the real peaks, not the static weight.
+
+Not checked: neck/camera at other pan/tilt angles, the driver board hole positions, standoff lengths on the real robot,
+rear end, shell changes needed for the third deck, wiring of parts placed on the deck.

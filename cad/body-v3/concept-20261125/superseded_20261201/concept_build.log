@@ -1,0 +1,50 @@
+visible leaf solids: 196 {'body': 67, 'shell': 16, 'wire': 112, 'bb': 1}
+  replaced by hub: Breadboard_Base_Measured [46.1, 15.0, 81.6, 61.3]
+  hub trial 42.0 [('Ref_S3Board', 2769.0)]
+  hub trial 46.0 []
+hub board X 46.5 .. 83.5
+rev6 cassette copies skipped (coloured copies from cassette v2 used): ['Charging cassette v2 tray - Claude 2026-11-30', 'Charging cassette v2 lid + charger fin', 'BMS envelope 60x45x5 (thickness assumed)', 'USB-C charger 39x18x6.3, port forward']
+cassette parts copied: ['Tray', 'Lid_Fin', 'WasherA', 'WasherB', 'Ref_Deck', 'Ref_MotorFront', 'Ref_MotorRear', 'Ref_BMS', 'Ref_Charger', 'Ref_USB_Plug']
+single-ultrasonic coverage: {"Front": {"face": [39.5, 174.0, 5.6], "height_above_floor": 41.6, "tilt_deg": 30, "footprint_x": [26.5, 52.5], "footprint_y": [185.0, 215.5], "percent_of_track_zone_seen": {"Need_Front_L": 0.0, "Need_Front_R": 0.0}}, "Rear": {"face": [32.0, -47.0, -2.4], "height_above_floor": 33.6, "tilt_deg": -30, "footprint_x": [21.5, 42.5], "footprint_y": [-80.5, -55.9], "percent_of_track_zone_seen": {"Need_Rear_L": 0.0, "Need_Rear_R": 0.0}}}
+encoder Front: longest envelope that clears = 3.5 mm; next step hits [('Cassette_Lid_Fin001', 21.9)]
+encoder Rear: longest envelope that clears = 15.0 mm; next step hits [('Cassette_Tray001', 45.1)]
+collide Hub_Board_37x60 clear
+collide Hub_XIAO_C6 clear
+collide Hub_BNO08x clear
+collide Hub_JST_XH_row clear
+collide Hub_Caps clear
+collide Pod_Tray_Wall clear
+collide Pod_Fixings_M3 clear
+collide Speaker_28x31x15 clear
+collide Amp_board_assumed_MAX98357A_size clear
+collide Fuse_holder_inline clear
+collide Ultrasonic_Front_PCB clear
+collide Ultrasonic_Front_Cans clear
+collide Ultrasonic_Rear_PCB clear
+collide Ultrasonic_Rear_Cans clear
+collide Ultrasonic_Front_bracket clear
+collide Ultrasonic_Front_bracket_M3 [('Ref_MastBase', 0.8), ('Ref_ArchRail_Right_v4', 3.2)]
+collide Cover_Screws_Middle_pair clear
+collide Spare_Hood_Inserts_marker clear
+collide Liftoff_Strip_Board clear
+collide Liftoff_JST_row clear
+shell overlaps: []
+view size 1834 1338
+shot now_front_right
+shot now_rear_left
+shot now_top
+shot concept_front_right
+shot concept_rear_left
+shot concept_rear_right
+shot concept_front_left
+shot concept_top
+shot concept_under_front
+shot concept_side_left
+shot concept_side_right
+shot concept_rear_low
+shot concept_under_rear
+shot concept_bottom
+shot concept_shell_front_right
+shot concept_shell_rear_left
+shot concept_shell_rear_right
+saved concept FCStd
