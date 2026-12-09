@@ -1,0 +1,24 @@
+GLADIATOR V3 CASSETTE - R2 DECK FIT COUPON (2026-12-08)
+
+Print: Gladiator_V3_Deck_Fit_Coupon_R2.stl, as model geometry with your own
+EnderNeo SAFE presets. Flat plate, already on the bed. Nothing special.
+Picture: Coupon_R2_vs_R1.png (red = R2, blue dashes = R1).
+R0 and R1 are in _superseded_coupons/.
+
+WHAT CHANGED FROM R1 (same outline, same placement)
+1. Thinner: 1.05 mm (was 1.6). That is your 0.25 first layer + 4 layers.
+2. Centre bolts: the two middle nut cut-outs are now 7.2 mm wide U-notches
+   (were 10 mm round, which let the plate slide about 2 mm). Same centres
+   as your measured M1/M2. They should now locate the plate on the nuts.
+3. Lower tab hole: removed. A 7.2 mm nut slot now sits about 12 mm to the
+   left, at the bolt at the bottom of the long slot by the motor leads. It
+   opens through the motor-side edge of the tab. Its position was estimated
+   from your two photos (about +-2 mm), so it is a slot to catch the nut.
+   The upper tab hole, the one that lined up, is unchanged.
+
+CHECK
+- Push the plate onto both centre nuts. It should sit snug, not rock.
+- With it seated, does the upper tab hole still line up?
+- Where does the lower nut sit in the new slot (top, middle or bottom end,
+  left or right)? Give distance and direction and the next coupon puts a
+  snug hole there.

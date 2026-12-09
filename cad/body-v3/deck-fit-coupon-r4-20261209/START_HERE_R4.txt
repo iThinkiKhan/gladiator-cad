@@ -1,0 +1,32 @@
+GLADIATOR V3 CASSETTE - R4 DECK FIT COUPON (2026-12-09)
+
+Print: Gladiator_V3_Deck_Fit_Coupon_R4.stl, as model geometry with your own
+EnderNeo SAFE presets. Flat plate, 1.05 mm thick (coupon only; the real
+mount will be thicker). Nothing special.
+Picture: Coupon_R4_vs_R3.png (red = R4, blue dashes = R3, numbered changes).
+R0-R3 are in _superseded_coupons/.
+
+CHANGES FROM R3 (your notes on the R3 fit)
+1. Rear corner bolt (top of your first photo): now a closed 3.4 mm hole
+   round the bolt for mounting. Was an open notch. Position estimated from
+   the photo, about +-1 mm.
+2. Left edge straightened: the whole left side is now flush with where the
+   ear stuck out (1.5 mm further out than R3's edge, no bump).
+3. Left centre bolt hole moved 0.7 mm left.
+4. Upper tab hole (the one above the bottom-left bolt) moved 1 mm toward
+   the bottom-left of your second photo.
+5. Bottom-left bolt: the slot is now a closed 3.4 mm hole at the slot's
+   centre, with a small ring that sticks 1.5 mm past the tab edge on the
+   motor side.
+6. New U-shaped cutout in the tab's track-side edge for the nut hidden
+   under the protruding tensioner bolt. 7.2 mm wide and a little long
+   front-to-back, because its position is a photo estimate.
+Right centre bolt hole: unchanged.
+
+CHECK
+- All four bolts through (rear corner, both centre, bottom-left) with the
+  plate flat?
+- Does the straightened left edge clear the side wall all the way along?
+- Does the small ring at the bottom-left bolt clear the motor end?
+- Does the U-cutout clear the nut under the tensioner bolt?
+- With a nut off, how far does a bolt stick out below the aluminium?

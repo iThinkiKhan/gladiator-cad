@@ -1,0 +1,18 @@
+{
+ "thickness_mm": 1.05,
+ "bbox_mm": [
+  64.0,
+  137.0,
+  1.05
+ ],
+ "solid_valid": true,
+ "solids": 1,
+ "mesh_closed": true,
+ "mesh_nonmanifold": false,
+ "volume_mm3": 5718.9,
+ "changes_vs_R1": [
+  "thickness 1.6 -> 1.05",
+  "centre nut notches R5.0 round -> 7.2 wide U-notch (R3.6), same centres",
+  "lower tab hole 4.5 at (53.7,125) removed; 7.2-wide nut slot at X41.5 Y126-130 (opens through tab left edge)"
+ ]
+}

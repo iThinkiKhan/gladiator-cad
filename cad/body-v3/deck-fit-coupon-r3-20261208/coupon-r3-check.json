@@ -1,0 +1,18 @@
+{
+ "thickness_mm": 1.05,
+ "bbox_mm": [
+  66.8,
+  137.0,
+  1.05
+ ],
+ "solid_valid": true,
+ "solids": 1,
+ "mesh_closed": true,
+ "mesh_nonmanifold": false,
+ "volume_mm3": 5811.1,
+ "changes_vs_R1": [
+  "thickness 1.6 -> 1.05",
+  "centre cut-outs R5.0 open notch -> closed 3.4 M3 clamp holes in R5 ears, same centres",
+  "lower tab hole 4.5 at (53.7,125) removed; 7.2-wide nut slot at X41.5 Y126-130 (opens through tab left edge)"
+ ]
+}

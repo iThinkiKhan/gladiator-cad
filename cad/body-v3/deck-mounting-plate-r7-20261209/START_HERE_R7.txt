@@ -1,0 +1,19 @@
+GLADIATOR V3 - DECK MOUNTING PLATE R7 (2026-12-09)
+
+This is coupon R6 with one change. You said: "Yes, this is good. Move J .5mm
+to the left, commit and push. this will be our new mounting plate"
+
+Print: Gladiator_V3_Deck_Mounting_Plate_R7.stl, as model geometry with your
+own EnderNeo SAFE presets. Flat plate, nothing special.
+Picture: Mounting_Plate_R7_hole_labels.png. Same letters. Orange = changed,
+blue dashes = R6. Coupons R0-R6 are in _superseded_coupons/.
+
+CHANGE FROM R6
+J  moved 0.5 mm left. Nothing else moved.
+
+THICKNESS: still 1.05 mm, the coupon thickness. I did not thicken it.
+
+Checked in the CAD: J moved exactly 0.5 mm left and nothing else on the
+plate changed. Solid and mesh are clean. Not test-sliced.
+Source: gladiator-cad, branch gladiator-v3-experimental,
+cad/body-v3/deck-mounting-plate-r7-20261209/.

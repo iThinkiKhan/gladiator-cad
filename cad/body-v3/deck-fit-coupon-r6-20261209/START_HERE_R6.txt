@@ -1,0 +1,23 @@
+GLADIATOR V3 CASSETTE - R6 DECK FIT COUPON (2026-12-09)
+
+Print: Gladiator_V3_Deck_Fit_Coupon_R6.stl, as model geometry with your own
+EnderNeo SAFE presets. Flat plate, 1.05 mm thick (coupon only; the real
+mount will be thicker). Nothing special.
+Picture: Coupon_R6_hole_labels.png. Same letters as R5. Orange = changed,
+blue dashes = R5. R0-R5 are in _superseded_coupons/.
+
+YOUR NOTE ON R5
+"okay, c and b can move .2m to the right and .5 mm down. k needs 1mm
+diagonally to the bottom right. L slot can move down 1mm and deepen and
+additional 1mm."
+
+CHANGES FROM R5
+B and C  both moved 0.2 mm right and 0.5 mm down (they keep their spacing).
+K        moved 1 mm at 45 degrees toward the bottom right
+         (0.71 mm right + 0.71 mm down). Its ring moved with it.
+L        slot moved down 1 mm and cut 1 mm deeper into the tab
+         (deepest point now 3.6 mm in from the tab edge, was 2.6).
+A, D, E, F, G, H, J unchanged.
+
+Checked in the CAD: the hole centres moved by exactly these amounts, and
+nothing else on the plate changed. Solid and mesh are clean. Not test-sliced.

@@ -1,0 +1,25 @@
+GLADIATOR V3 CASSETTE - R3 DECK FIT COUPON (2026-12-08)
+
+Print: Gladiator_V3_Deck_Fit_Coupon_R3.stl, as model geometry with your own
+EnderNeo SAFE presets. Flat plate, 1.05 mm thick. Nothing special.
+The 1.05 mm is for this fit coupon only. The real mount will be thicker.
+Picture: Coupon_R3_vs_R2.png (red = R3, blue dashes = R2).
+R0, R1 and R2 are in _superseded_coupons/.
+
+R3 = R2 with the two centre cut-outs turned into CLAMP holes.
+- M1 and M2 (the two middle bolts) are closed 3.4 mm holes (M3 clearance)
+  at your measured centres. Take each nut off, put the plate over the bolt,
+  put the nut back on top of the plate and snug it down.
+- Each hole sits in a small round ear that sticks out 1.5 mm (left) and
+  1.3 mm (right) past the old plate edge, so the hole has a full ring.
+- Everything else is as R2: 1.05 thick, upper tab hole unchanged, lower tab
+  hole replaced by a 7.2 mm nut slot about 12 mm further left (estimated
+  from your photos, about +-2 mm, opens through the motor-side tab edge).
+
+CHECK
+- Do both bolts go through without forcing the plate sideways?
+- With a nut off, how far does that bolt stick out below the aluminium?
+  This sets how thick the real mount can be under the nut.
+- Do the two ears clear whatever is next to them on the chassis?
+- Clamped down, does the upper tab hole still line up?
+- Where does the lower nut sit in its slot (end, and how far left/right)?

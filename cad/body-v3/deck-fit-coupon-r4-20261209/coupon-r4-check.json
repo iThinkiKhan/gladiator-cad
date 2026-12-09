@@ -1,0 +1,39 @@
+{
+ "thickness_mm": 1.05,
+ "bbox_mm": [
+  -1.5,
+  65.3,
+  137.0
+ ],
+ "solid_valid": true,
+ "solids": 1,
+ "mesh_closed": true,
+ "mesh_nonmanifold": false,
+ "holes": {
+  "M2": [
+   2.8,
+   55.7
+  ],
+  "M1": [
+   60.3,
+   55.7
+  ],
+  "REAR": [
+   3.0,
+   7.6
+  ],
+  "FRONT_L": [
+   41.5,
+   128.0
+  ],
+  "UPPER": [
+   53.2,
+   108.85
+  ],
+  "UCUT_X_Y0_Y1": [
+   60.5,
+   125.0,
+   128.0
+  ]
+ }
+}
