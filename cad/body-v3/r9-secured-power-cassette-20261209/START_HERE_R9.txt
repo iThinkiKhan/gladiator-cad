@@ -22,8 +22,15 @@ WHAT CHANGED FROM R8 (your 12-09 notes)
 
 HARDWARE
   Heat-sets: M2, bore 2.8 x 4.0. 4 in the carrier tray posts, 2 in the INA bosses, 2 in the tray buck bosses.
-  Tray to carrier: 4 x M2x6 countersunk.   Buck: 2 x M2x5 pan + 2 nylon washers.   INA: 2 x M2x5 + 2 washers.
+  Tray to carrier: 4 x M2x6 - front two countersunk, rear two pan head (too close to the edge for a countersink;
+                  the cover has small pockets under those two heads).   Buck: 2 x M2x5 pan + 2 nylon washers.   INA: 2 x M2x5 + 2 washers.
   Cover screws as R8.
+
+PRINTABILITY PASS (2026-12-09 evening)
+  Every part scanned for walls under 0.8 mm (r9-thin-scan.json). Carrier and tray: the thin flaps, rings and
+  overhanging taper lips from my first R9 are gone, tray holes recut cleanly, vent-slot bite closed.
+  The outer cover still carries R8's own thin features (0.77 mm INA cap walls, sliver ledges at the post
+  channels) - see the note to Jim; not changed yet.
 
 CHECKED (r9-validation.json)
   No overlap of any part with boards, wire routes, chassis, clamps or screws. Cover drops straight off.
@@ -32,7 +39,6 @@ CHECKED (r9-validation.json)
 NOT VERIFIED / ASSUMPTIONS - please check
   - BMS PCB assumed 1.6 thick; the 4 pads land 1.5 mm onto its corners. Those corners must be bare.
   - Buck PCB assumed 1.3 thick. The screw-head spots on the buck and the INA are assumed free of parts.
-  - Three joints are still R8's thinner posts, because the thicker version would not merge cleanly:
-    the cover joint at the INA end, the cover joint at the USB end, and one charger-port keeper post.
-    The K clamp pad is also left exactly as R8 made it.
+  - Cover posts are R8 size (they run in the cover's post channels) with 45-degree tapered roots; R8 wall 1.05 around the bore.
+  - The K clamp pad is left exactly as R8 made it.
   - Not test-printed, and no slice.

@@ -42,7 +42,7 @@
   "tray_top_to_BMS_back_gap": 0.0,
   "pads_to_BMS_pcb_gap": 0.0,
   "buck_back_to_boss_gap": 0.0,
-  "ina_back_to_boss_gap": 0.3,
+  "ina_back_to_boss_gap": 0.0,
   "buck_low_point_to_cover_gap": 1.15,
   "ina_terminals_to_cover_gap": 0.4
  },
@@ -50,22 +50,22 @@
   "tray_post_0": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.982
+   "wall_1p2_fraction": 0.998
   },
   "tray_post_1": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.982
+   "wall_1p2_fraction": 0.998
   },
   "tray_post_2": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.95
+   "wall_1p2_fraction": 0.967
   },
   "tray_post_3": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.937
+   "wall_1p2_fraction": 0.949
   },
   "buck_boss_0": {
    "bore_clear": true,
@@ -80,32 +80,32 @@
   "ina_boss_0": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.907
+   "wall_1p2_fraction": 0.998
   },
   "ina_boss_1": {
    "bore_clear": true,
    "floor_fraction": 1.0,
-   "wall_1p2_fraction": 0.907
+   "wall_1p2_fraction": 0.998
   },
   "cover_post_8.85_48.5": {
    "bore_clear": true,
    "floor_fraction": 0.0,
-   "wall_1p2_fraction": 0.948
+   "wall_1p2_fraction": 0.842
   },
   "cover_post_68.6_48.5": {
    "bore_clear": true,
    "floor_fraction": 0.0,
-   "wall_1p2_fraction": 0.929
+   "wall_1p2_fraction": 0.842
   },
   "cover_post_10.4_98.65": {
    "bore_clear": true,
    "floor_fraction": 0.0,
-   "wall_1p2_fraction": 0.91
+   "wall_1p2_fraction": 0.842
   },
   "cover_post_68.6_98.65": {
    "bore_clear": true,
    "floor_fraction": 0.0,
-   "wall_1p2_fraction": 0.915
+   "wall_1p2_fraction": 0.842
   },
   "cover_post_71.65_136.9": {
    "bore_clear": true,
@@ -123,8 +123,8 @@
    "ok": true,
    "solids": 1,
    "size_mm": [
-    69.55,
-    139.8,
+    68.75,
+    138.5,
     29.4
    ]
   },
@@ -133,7 +133,7 @@
    "solids": 1,
    "size_mm": [
     63.2,
-    55.05,
+    55.1,
     5.0
    ]
   },

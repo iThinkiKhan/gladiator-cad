@@ -188,8 +188,16 @@ bosses = []
 for x, y in BUCK_AXES:
     bosses += [cyl(x, y, 3.25, BUCK_BACK, TRAY_BOT + 0.01), cone(x, y, 3.25, 4.6, BUCK_BACK + 0.4, TRAY_BOT + 0.01)]
 t = fuse(t, bosses)
+# tray screw holes: the slab copies stacked R8's countersinks into stepped rings; fill and recut them cleanly.
+# Rear two sit 1.8 from the tray edge, too close for a countersink: plain hole + pan head there.
+fills = [cyl(x, y, 2.4, TRAY_BOT, TRAY_TOP).common(box(-10, 90, 46.2, 120, TRAY_BOT - 1, TRAY_TOP + 1)) for x, y in TRAY_POSTS]
+t = fuse(t, fills)
+holes = [cyl(x, y, 1.1, TRAY_BOT - 1, TRAY_TOP + 1) for x, y in TRAY_POSTS]
+holes += [cone(x, y, 2.0, 1.1, TRAY_BOT - 0.001, TRAY_BOT + 0.9) for x, y in TRAY_POSTS if y > 60]
+t = cut(t, holes)
 t = cut(t, [insert_bore(x, y, BUCK_BACK) for x, y in BUCK_AXES])
-t = clear_of(t, [S(n) for n in ("USBInsertion", "I2CPlug", "INATurnedWireRoute", "ServoReturnEnvelope", "ChargerOutputenvelope", "LeadSweepTrial")])
+t = fuse(t, [box(37.0, 40.6, 67.0, 67.8, TRAY_BOT, TRAY_TOP)])       # close R8's 0.37 mm bite in the vent-slot wall
+t = clear_of(t, [S("ChargerOutputenvelope")])                            # the one real wire at the tray's front edge
 tray = t
 log("tray done", tray.isValid(), len(tray.Solids))
 
@@ -213,6 +221,7 @@ for o_ in [term_body] + list(S("I2CPlug").Solids) + list(S("INATurnedWireRoute")
     if not under.isNull() and under.Volume > 1e-4:
         cv = fuse(cv, [under])
     log("cover pocket", [round(v, 2) for v in (hb.XMin, hb.XMax, hb.YMin, hb.YMax, og.ZMin - 0.4)])
+cv = cut(cv, [box(x - 2.3, x + 2.3, 45.7, 50.2, TRAY_BOT - 1.3 - 0.4, TRAY_BOT) for x, y in TRAY_POSTS if y < 60])   # pockets for the rear tray pan heads
 cover = cv
 log("cover done", cover.isValid(), len(cover.Solids))
 
@@ -222,9 +231,9 @@ c = stretch(S("P01"), -27.0, COVER_DROP)
 posts = []   # (x, y, r_old, z_top_of_shaft, z_bottom, r_new, root_extra, keep_slim_above)
 for x, y in TRAY_POSTS:
     posts.append((x, y, 2.4, WEB, TRAY_TOP, 2.9, 2.0, None))
-for x, y in COVER_POSTS:
-    posts.append((x, y, 2.45, WEB, -28.4 - COVER_DROP, 3.3, 2.0, -15.0))
-posts += [(33.2, 43.2, 2.4, WEB, -16.8, 3.1, 2.0, None),           # cover joint at the INA end
+for x, y in COVER_POSTS:        # R8 size (they run in the cover's post channels) + 45-degree tapered root
+    posts.append((x, y, 2.45, WEB, -28.4 - COVER_DROP, 2.45, 2.0, None))
+posts += [(33.2, 43.2, 2.4, WEB, -16.8, 2.4, 2.0, None),           # cover joint at the INA end
           (71.65, 136.9, 2.3, -1.18, -28.4 - COVER_DROP, 3.0, 1.5, None),   # cover joint at the USB end
           (45.1, 139.1, 2.3, -1.18, -11.7, 3.0, 1.5, None), (68.3, 138.3, 2.3, -1.18, -11.7, 3.0, 1.5, None),  # port keeper
           (49.8, 104.1, 2.6, WEB, -5.0, 2.6, 1.5, None), (63.2, 104.1, 2.6, WEB, -5.0, 2.6, 1.5, None),       # charger bosses
@@ -232,9 +241,10 @@ posts += [(33.2, 43.2, 2.4, WEB, -16.8, 3.1, 2.0, None),           # cover joint
           (67.8, 58.7, 4.2, WEB, -5.05, 4.2, 1.5, None), (50.707, 131.707, 4.6, WEB, -4.15, 4.6, 1.5, None)]  # F, K
 voids = [clean(cyl(x, y, r - 0.02, zb - 1, 0.5).cut(c)) for x, y, r, zt, zb, *_ in posts]
 
-removals = [box(46.2, 50.8, 97.0, 101.4, -12, WEB + 0.001), box(61.4, 66.0, 97.0, 101.4, -12, WEB + 0.001),   # unused keeper bosses
+removals = [box(46.2, 50.8, 97.0, 101.65, -12, WEB), box(61.4, 66.0, 97.0, 101.65, -12, WEB),   # unused keeper bosses
             box(32.4, 34.4, 27.9, 31.7, -11.6, -7.95)]                                                        # 0.7 mm INA fin
-zone = box(7.8, 71.2, 46.1, 101.4, TRAY_BOT + 1.5, TRAY_TOP)            # everything that the thicker tray now fills
+zone = box(7.8, 71.2, 46.1, 101.4, TRAY_BOT + 1.5, TRAY_TOP + 0.35)            # everything that the thicker tray now fills
+zone = zone.fuse(box(30.0, 60.0, 45.4, 46.2, TRAY_BOT + 1.5, TRAY_TOP + 0.35))   # R8 rear lip strip that left 0.08 mm slivers at the rear tray posts
 zone = zone.cut(Part.makeCompound([cyl(x, y, 2.6, -40, 1) for x, y in COVER_POSTS]))
 c = cut(c, removals + [zone])
 
@@ -251,6 +261,15 @@ import time
 T0 = time.time()
 log("carrier: adding post material")
 
+# carrier footprint (outer outline of the deck-side plate): nothing added may hang outside it
+outer = []
+for w in c.slice(V(0, 0, 1), -0.5):
+    f_ = Part.Face(w)
+    outer.append(f_)
+outer = [f_ for f_ in outer if not any(g is not f_ and g.Area > f_.Area and g.isInside(f_.CenterOfMass, 1e-3, True) for g in outer)]
+footprint = clean(Part.makeCompound([f_.extrude(V(0, 0, -45)).translated(V(0, 0, 1)) for f_ in outer]))
+log("footprint faces", len(outer), round(footprint.Volume))
+keep_no_tray = [k for k in keep if k is not tray]
 adds = []
 RESUME = os.environ.get("R9_RESUME") == "1"
 for x, y, r_old, zt, zb, r_new, extra, slim_above in ([] if RESUME else posts):
@@ -259,7 +278,9 @@ for x, y, r_old, zt, zb, r_new, extra, slim_above in ([] if RESUME else posts):
         shaft = cyl(x, y, r_new, zb, slim_above - (r_new - r_old)).fuse(cone(x, y, r_new, r_old, slim_above - (r_new - r_old), slim_above))
     root_r = (r_old if slim_above is not None else r_new)
     root = cone(x, y, root_r, root_r + extra, zt - extra, zt + 0.01)
-    adds.append(clear_of(clean(shaft.fuse(root)), keep))
+    kk = keep_no_tray if (x, y) in TRAY_POSTS else keep
+    body_ = root if r_new <= r_old + 1e-9 else shaft.fuse(root)      # same-size posts get only the tapered root
+    adds.append(clear_of(clean(body_).common(footprint), kk))
     log("post", x, y, "done")
 # BMS stops 2.0 thick with tapered roots (ends at X 8.7/70.3, sides at Y 50.2/96.9)
 def stop(x0, x1, y0, y1, thin):
@@ -271,7 +292,7 @@ def stop(x0, x1, y0, y1, thin):
     else:
         r1 = Part.Face(Part.makePolygon([V(x0, y0, WEB + 0.01), V(x0 - w, y0, WEB + 0.01), V(x0, y0, WEB - w), V(x0, y0, WEB + 0.01)])).extrude(V(0, y1 - y0, 0))
         r2 = Part.Face(Part.makePolygon([V(x1, y0, WEB + 0.01), V(x1 + w, y0, WEB + 0.01), V(x1, y0, WEB - w), V(x1, y0, WEB + 0.01)])).extrude(V(0, y1 - y0, 0))
-    return clear_of(clean(s.fuse([r1, r2])), keep)
+    return clear_of(clean(s.fuse([r1, r2])).common(footprint), keep)
 adds += [stop(7.2, 9.2, 65.0, 70.0, "x"), stop(7.2, 9.2, 87.0, 95.0, "x"),
          stop(69.8, 71.8, 65.0, 70.0, "x"), stop(69.8, 71.8, 87.0, 95.0, "x"),
          stop(38.95, 45.45, 48.65, 50.65, "y"), stop(34.05, 43.55, 96.45, 98.45, "y")]
@@ -280,12 +301,12 @@ for x0, x1, y0, y1, d in PADS:
     yo = y0 if d < 0 else y1
     wedge = Part.Face(Part.makePolygon([V(x0, yo, WEB + 0.01), V(x0, yo + d * 3.0, WEB + 0.01), V(x0, yo, PAD_FACE + 0.5), V(x0, yo, WEB + 0.01)])).extrude(V(x1 - x0, 0, 0))
     pad = box(x0, x1, y0, y1, PAD_FACE, WEB + 0.01).fuse(wedge)
-    adds.append(clear_of(clean(pad), [tray, cover] + [doc.getObject(n).Shape for n in chassis_names + clamp_names] + hw))
+    adds.append(clear_of(clean(pad).common(footprint), [tray, cover] + [doc.getObject(n).Shape for n in chassis_names + clamp_names] + hw))
 # INA bosses: the board back sits on them
 ina_keep = [doc.getObject(n).Shape for n in ("INATerminals", "INAHeader", "I2CPlug", "INATurnedWireRoute", "ClampA")]
 for x, y in INA_HOLES:
     b = cyl(x, y, 2.75, INA_BACK, WEB + 0.01).fuse(cone(x, y, 2.75, 4.25, WEB - 1.5, WEB + 0.01))
-    adds.append(clear_of(clean(b), ina_keep))
+    adds.append(clear_of(clean(b).common(footprint), ina_keep))
 if RESUME:
     import glob
     adds = [Part.read(f) for f in sorted(glob.glob(str(OUT / "_cache" / "add_*.brep")))]
@@ -330,19 +351,10 @@ def main_solid(r):
 adds[17] = None
 voids[17] = None
 # cover-joint posts: restore only the screw bore (r 1.6), not R8's foot chamfer ring, which left a knife edge
-for i_ in (4, 5, 6, 7, 8, 9):
+for i_ in (8, 9):
     if voids[i_] is not None:
         x, y = posts[i_][0], posts[i_][1]
         voids[i_] = clean(voids[i_].common(cyl(x, y, 1.6, -45, 5)))
-# cover posts: stop the new skin 0.5 above the foot so it never meets R8's post tangentially (that left a knife edge)
-for i_ in (4, 5, 6, 7):
-    if adds[i_] is not None:
-        x, y = posts[i_][0], posts[i_][1]
-        foot = posts[i_][4]
-        adds[i_] = main_solid(clean(adds[i_].cut(cyl(x, y, 6, foot - 1, foot + 0.5).cut(cyl(x, y, 2.3, foot - 2, foot + 1)))))
-# front-left cover post: the cover lip passes at r 2.95 on removal; trim the new skin there before fusing
-if adds[6] is not None:
-    adds[6] = main_solid(clean(adds[6].cut(box(7.0, 10.0, 94.5, 97.0, -40, -21.0).cut(cyl(10.4, 98.65, 2.95, -41, 0)))))
 log("pre", c.isValid(), len(c.Solids))
 skipped = []
 for i, a_ in enumerate(adds):
@@ -372,7 +384,7 @@ for i_, v_ in enumerate(voids + [insert_bore(x, y, TRAY_TOP) for x, y in TRAY_PO
     c = r_
 log("voids/bores cut", c.isValid(), len(c.Solids))
 ina_cut = []
-for k in [doc.getObject(n).Shape for n in ("INALowSide", "INATerminals", "INAHeader")] + [ina_pcb]:
+for k in [doc.getObject(n).Shape for n in ("INALowSide", "INATerminals", "INAHeader")]:   # not the PCB: the bosses must touch it
     for so in k.Solids:
         b = so.BoundBox
         if b.intersect(c.BoundBox):
@@ -441,8 +453,8 @@ GOLD, STEEL, NYLON = (.91, .66, .27), (.74, .76, .79), (.95, .95, .88)
 for i, (x, y) in enumerate(TRAY_POSTS):
     n = ("rear_left", "rear_right", "front_left", "front_right")[i]
     put(hwg, "I_Tray_" + n, "Tray %s M2 insert" % n.replace("_", " "), brass(x, y, TRAY_TOP, TRAY_TOP + 3), GOLD)
-    s, _ = screw_up(x, y, TRAY_BOT, 6, csk=True)
-    put(hwg, "S_Tray_" + n, "Tray %s M2 x 6 countersunk" % n.replace("_", " "), s, STEEL)
+    s, _ = screw_up(x, y, TRAY_BOT, 6, csk=y > 60)
+    put(hwg, "S_Tray_" + n, "Tray %s M2 x 6 %s" % (n.replace("_", " "), "countersunk" if y > 60 else "pan head"), s, STEEL)
 for i, (x, y) in enumerate(BUCK_AXES, 1):
     put(hwg, "I_Buck_%d" % i, "Buck %d M2 insert" % i, brass(x, y, BUCK_BACK, BUCK_BACK + 3), GOLD)
     s, w = screw_up(x, y, BUCK_BACK - BUCK_PCB_T, 5, washer=True)
