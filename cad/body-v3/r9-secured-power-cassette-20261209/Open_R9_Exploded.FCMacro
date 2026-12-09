@@ -1,0 +1,19 @@
+# Opens the R9 exploded view for Jim (Claude, 2026-12-09). Deck side up; layers drop in assembly order.
+import FreeCAD as App, FreeCADGui as Gui, os
+p = os.path.expanduser("~/projects/gladiator-cad-v3-wt/cad/body-v3/r9-secured-power-cassette-20261209/R9_Exploded.FCStd")
+d = App.openDocument(p)
+COL = {"P01": (.40, .73, .77), "P05": (.40, .73, .77), "P02": (.30, .55, .85), "P06": (.25, .54, .74),
+       "BMSModule": (.21, .62, .36), "BuckPCB": (.15, .35, .75), "BuckParts": (.24, .46, .85), "ChargerBounds": (.21, .62, .36),
+       "INABoard": (.21, .62, .36), "INALowSide": (.21, .62, .36), "INATerminals": (.10, .45, .25), "INAHeader": (.2, .2, .2),
+       "USBPort": (.6, .6, .6)}
+for o in d.Objects:
+    vo = getattr(o, "ViewObject", None)
+    if vo is None or o.TypeId == "App::DocumentObjectGroup": continue
+    if o.Name in COL: vo.ShapeColor = COL[o.Name]
+    elif o.Name.startswith("I_"): vo.ShapeColor = (.91, .66, .27)
+    elif o.Name.startswith(("S_", "W_")): vo.ShapeColor = (.74, .76, .79)
+    elif o.Name.startswith(("INA", "I2C")): vo.ShapeColor = (.21, .62, .36)
+    if o.Name in ("INATurnedWireRoute", "I2CPlug"): vo.Transparency = 60
+Gui.ActiveDocument.ActiveView.viewIsometric()
+Gui.SendMsgToActiveView("ViewFit")
+App.Console.PrintMessage("R9 exploded: 1 carrier, 2 INA, 3 BMS, 4 tray, 5 buck, 6 cover (top to bottom). Groups are in the tree.\n")
