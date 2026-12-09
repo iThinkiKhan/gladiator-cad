@@ -15,8 +15,9 @@ WHAT CHANGED FROM R8 (your 12-09 notes)
          board's corner edges; the tray is 3.75 thick (was 1.6).
   INA:   keeper bar P03 removed. 2 x M2x5 + washers through the INA's own holes (2.0 from the header edge and
          from each side, 18 apart) into heat-set bosses. The INA sits 1.8 lower to fit the 4 mm insert.
-  Joints: tray posts and cover posts thicker with 45-degree tapered roots, BMS stops 2.0 thick with tapered
-         roots, 0.7 mm INA fin removed, unused charger-keeper bosses removed.
+  Joints: tray posts thicker (5.8 mm) with 45-degree tapered roots; cover posts, clamp pads and bosses get
+         45-degree tapered roots; BMS stops 2.0 thick with tapered roots; 0.7 mm INA fin and unused
+         charger-keeper bosses removed.
   Cover: floor 1.0 deeper (outer floor 31 below the deck). Small pockets clear the lowered INA terminals,
          I2C plug and wire turn.
 
