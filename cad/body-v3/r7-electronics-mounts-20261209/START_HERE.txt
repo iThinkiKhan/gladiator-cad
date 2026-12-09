@@ -1,0 +1,47 @@
+GLADIATOR V3 — R7 ELECTRONICS MOUNTS
+
+Open Gladiator_V3_R7_Electronics_Mounts.FCStd. The assembly opens with
+the cover hidden and the board-mount fasteners visible. The four R7
+chassis clamps carry the assembly. The smaller screws hold the boards.
+
+HEAT-SET HARDWARE
+
+The board mounts use eleven nominal M2 × 3 mm OD × 3 mm long inserts.
+Nine are in the deck carrier and two are in the insulated power tray.
+Use the calibrated 2.8 mm bores. Confirm the first insert fits in the
+printed material before installing the rest. Seat them flush with the
+printed boss faces before fitting the boards. Install and cool the inserts
+with the electronics removed.
+
+Use flush M2 flathead screws at the INA226 keeper, charger keepers and
+tray. Use M2 pan-head screws at the two buck clips. The modeled screw
+length is 5 mm at each joint. Check the real screws before tightening,
+especially that they can seat before reaching the blind-hole floors.
+
+ASSEMBLY WITH THE COVER OFF
+
+1. Fit and clamp the empty carrier at A, E, F and K. K sits under the
+   charger. Check the charger-side clearance and insulation above it with
+   the actual nut and screw installed.
+2. Fit the INA226 flat, with its terminal blocks inward and rear header
+   open for the jumper. Engage the keeper's tab, then tighten its M2 screw.
+3. Fit the charger flat with USB-C forward. The current parts secure it
+   with two insert-mounted keepers. Fit dielectric shims on clear PCB
+   margins so the board cannot rock or slide when plugging in USB. Check
+   the real connector and leave the BAT/GND solder areas accessible.
+4. Seat the BMS, fit insulating shims at clear PCB edges, and secure the
+   insulated tray with its four M2 screws. Start from the 0.4 mm modeled
+   tray-side gap. Check the wired board and use a shim that takes up play
+   without bowing the board. The tray retains the BMS when the cover is off.
+5. Seat the buck below the divider. Slide the two clips along their slots
+   until each small lip lands on bare PCB. Each lip reaches about 0.7 mm
+   past the edge. Check from the side for contact with a component, solder
+   pad or wire before tightening. Keep the brass adjustment screw exposed.
+6. Connect and route the harness with the cover off. Check that both motor
+   leads stay naturally in their open crossings. After the connectors and
+   wire bends clear, attach the one-piece cover.
+
+The STLs are model geometry. Parts 01, 02, 07 and 08 are new for this
+revision. Parts 03 through 06 match the earlier R7 cassette. The fit
+study uses nominal board envelopes. Check the wired BMS height and both
+buck clip landing spots on the actual boards before final assembly.

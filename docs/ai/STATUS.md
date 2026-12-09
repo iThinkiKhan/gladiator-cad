@@ -5,6 +5,11 @@ Status: Jim reports v2 mast built and pleased with it; physical fit testing cont
 Authority: Project engineering files and Jim's confirmations
 
 
+
+## V3 R7 heat-set electronics mounts — 2026-12-09 (Codex)
+
+The [hardware fit study](../../cad/body-v3/r7-electronics-mounts-20261209/README.md) secures the INA226 and charger with screw-on keepers, retains the BMS through an insulated tray, and adds two slotted buck clips. The electronics use 11 M2 heat-set inserts. CAD passed 123 clearances and all 11 blind receiver checks. Fit the actual BMS shims and buck clip contact edges with the cover off. The charger is retained by its keepers while dimensions for direct use of its PCB holes are pending.
+
 ## V3 R7 power cassette fit study — 2026-12-09 (Codex)
 
 The accepted R7 bottom-plate pattern now anchors the [lower power cassette](../../cad/body-v3/power-cassette-r7-20261209/README.md). Flat charger and INA226, insulated BMS and buck tray, and one removable outer cover. The first structural trial uses a 3.05 mm web with four A/E/F/K clamp seats. K hardware is below the charger and needs fitting first. The 15 mm lead limit and sampled cover-removal checks pass in CAD. Both provisional encoder envelopes overlap the cassette in the whole-robot review. Physical fit, carrier stiffness, encoder layout and the updated wiring registry remain open. See the [R7 agent note](agents/codex-r7-power-cassette-20261209.md).

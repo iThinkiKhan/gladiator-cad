@@ -1,0 +1,806 @@
+{
+  "source": "Gladiator_V3_R7_Power_Cassette.FCStd",
+  "pilot_diameter_mm": 2.8,
+  "insert_length_mm": 3.0,
+  "carrier_axes": {
+    "INA_02": [
+      7.55,
+      24.8,
+      10.0,
+      11.6
+    ],
+    "Charger_inboard_left": [
+      48.5,
+      99.3,
+      11.7,
+      12.95
+    ],
+    "Charger_inboard_right": [
+      63.7,
+      99.3,
+      11.7,
+      12.95
+    ],
+    "Charger_port_left": [
+      45.1,
+      139.1,
+      11.7,
+      12.95
+    ],
+    "Charger_port_right": [
+      68.3,
+      138.3,
+      11.7,
+      12.95
+    ],
+    "Tray_rear_left": [
+      35.0,
+      48.0,
+      12.4,
+      14.0
+    ],
+    "Tray_rear_right": [
+      54.0,
+      48.0,
+      12.4,
+      14.0
+    ],
+    "Tray_front_left": [
+      23.0,
+      98.55,
+      12.4,
+      14.0
+    ],
+    "Tray_front_right": [
+      58.7,
+      98.55,
+      12.4,
+      14.0
+    ]
+  },
+  "tray_axes": {
+    "Buck_rear": [
+      38.7,
+      69.65,
+      19.7,
+      21.5
+    ],
+    "Buck_front": [
+      41.1,
+      97.6,
+      19.7,
+      21.5
+    ]
+  },
+  "buck_edge_landing_provisional": true,
+  "parts": {
+    "01_R7_Heatset_Carrier": {
+      "valid": true,
+      "size_xyz_mm": [
+        68.75,
+        138.5,
+        28.4
+      ]
+    },
+    "02_Insulated_Heatset_Power_Tray": {
+      "valid": true,
+      "size_xyz_mm": [
+        63.2,
+        55.05,
+        7.3
+      ]
+    },
+    "03_INA_Board_Keeper": {
+      "valid": true,
+      "size_xyz_mm": [
+        28.16,
+        7.729,
+        6.8
+      ]
+    },
+    "04_Charger_Inner_Keeper": {
+      "valid": true,
+      "size_xyz_mm": [
+        20.12,
+        10.95,
+        1.25
+      ]
+    },
+    "05_Charger_Port_Keeper": {
+      "valid": true,
+      "size_xyz_mm": [
+        27.938,
+        5.99,
+        5.35
+      ]
+    },
+    "06_One_Piece_Outer_Cover": {
+      "valid": true,
+      "size_xyz_mm": [
+        69.27,
+        136.25,
+        20.0
+      ]
+    },
+    "07_Buck_Rear_Clip": {
+      "valid": true,
+      "size_xyz_mm": [
+        10.4,
+        6.37,
+        5.6
+      ]
+    },
+    "08_Buck_Front_Clip": {
+      "valid": true,
+      "size_xyz_mm": [
+        10.4,
+        6.62,
+        5.6
+      ]
+    }
+  },
+  "insert_receivers": {
+    "INA_02": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Charger_inboard_left": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Charger_inboard_right": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Charger_port_left": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Charger_port_right": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Tray_rear_left": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Tray_rear_right": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Tray_front_left": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Tray_front_right": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Buck_rear": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    },
+    "Buck_front": {
+      "bore_clear": true,
+      "solid_floor_fraction": 1.0
+    }
+  },
+  "checks": {
+    "01_R7_Heatset_Carrier_vs_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_chassis": {
+      "gap_mm": 0.3,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_lead_trial": {
+      "gap_mm": 0.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_harness": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_clamps": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_chassis": {
+      "gap_mm": 2.366,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_lead_trial": {
+      "gap_mm": 9.7,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_harness": {
+      "gap_mm": 0.1,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_clamps": {
+      "gap_mm": 6.7,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_chassis": {
+      "gap_mm": 0.52,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_lead_trial": {
+      "gap_mm": 2.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_harness": {
+      "gap_mm": 10.072,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_clamps": {
+      "gap_mm": 12.136,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_boards": {
+      "gap_mm": 0.4,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_chassis": {
+      "gap_mm": 1.5,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_lead_trial": {
+      "gap_mm": 3.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_harness": {
+      "gap_mm": 2.526,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_clamps": {
+      "gap_mm": 22.327,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_boards": {
+      "gap_mm": 0.35,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_chassis": {
+      "gap_mm": 0.642,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_lead_trial": {
+      "gap_mm": 2.272,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_harness": {
+      "gap_mm": 0.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_clamps": {
+      "gap_mm": 7.6,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_boards": {
+      "gap_mm": 0.6,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_chassis": {
+      "gap_mm": 0.33,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_lead_trial": {
+      "gap_mm": 0.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_harness": {
+      "gap_mm": 0.381,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_clamps": {
+      "gap_mm": 4.415,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_chassis": {
+      "gap_mm": 29.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_lead_trial": {
+      "gap_mm": 37.518,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_harness": {
+      "gap_mm": 13.664,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_clamps": {
+      "gap_mm": 26.372,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "08_Buck_Front_Clip_vs_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "08_Buck_Front_Clip_vs_chassis": {
+      "gap_mm": 3.804,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "08_Buck_Front_Clip_vs_lead_trial": {
+      "gap_mm": 11.18,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "08_Buck_Front_Clip_vs_harness": {
+      "gap_mm": 11.15,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "08_Buck_Front_Clip_vs_clamps": {
+      "gap_mm": 33.104,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_02_Insulated_Heatset_Power_Tray": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_03_INA_Board_Keeper": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_04_Charger_Inner_Keeper": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_05_Charger_Port_Keeper": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_06_One_Piece_Outer_Cover": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 12.85,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "01_R7_Heatset_Carrier_vs_08_Buck_Front_Clip": {
+      "gap_mm": 4.14,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_03_INA_Board_Keeper": {
+      "gap_mm": 16.426,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_04_Charger_Inner_Keeper": {
+      "gap_mm": 0.11,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_05_Charger_Port_Keeper": {
+      "gap_mm": 35.25,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_06_One_Piece_Outer_Cover": {
+      "gap_mm": 0.18,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "02_Insulated_Heatset_Power_Tray_vs_08_Buck_Front_Clip": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_04_Charger_Inner_Keeper": {
+      "gap_mm": 68.297,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_05_Charger_Port_Keeper": {
+      "gap_mm": 107.268,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_06_One_Piece_Outer_Cover": {
+      "gap_mm": 0.65,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 38.542,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "03_INA_Board_Keeper_vs_08_Buck_Front_Clip": {
+      "gap_mm": 63.831,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_05_Charger_Port_Keeper": {
+      "gap_mm": 27.988,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_06_One_Piece_Outer_Cover": {
+      "gap_mm": 0.6,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 24.051,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "04_Charger_Inner_Keeper_vs_08_Buck_Front_Clip": {
+      "gap_mm": 4.687,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_06_One_Piece_Outer_Cover": {
+      "gap_mm": 0.6,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 63.089,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "05_Charger_Port_Keeper_vs_08_Buck_Front_Clip": {
+      "gap_mm": 37.217,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_07_Buck_Rear_Clip": {
+      "gap_mm": 6.9,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "06_One_Piece_Outer_Cover_vs_08_Buck_Front_Clip": {
+      "gap_mm": 0.7,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "07_Buck_Rear_Clip_vs_08_Buck_Front_Clip": {
+      "gap_mm": 19.66,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "INA_02_screw_vs_electronics": {
+      "gap_mm": 2.15,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "INA_02_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "INA_02_driver_vs_electronics": {
+      "gap_mm": 3.971,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_left_screw_vs_electronics": {
+      "gap_mm": 1.5,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_left_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_left_driver_vs_electronics": {
+      "gap_mm": 1.962,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_right_screw_vs_electronics": {
+      "gap_mm": 1.5,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_right_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_inboard_right_driver_vs_electronics": {
+      "gap_mm": 1.962,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_left_screw_vs_electronics": {
+      "gap_mm": 1.4,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_left_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_left_driver_vs_electronics": {
+      "gap_mm": 1.905,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_right_screw_vs_electronics": {
+      "gap_mm": 1.768,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_right_screw_vs_printed_parts": {
+      "gap_mm": 0.13,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Charger_port_right_driver_vs_electronics": {
+      "gap_mm": 2.152,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_left_screw_vs_electronics": {
+      "gap_mm": 2.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_left_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_left_driver_vs_electronics": {
+      "gap_mm": 2.547,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_right_screw_vs_electronics": {
+      "gap_mm": 2.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_right_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_rear_right_driver_vs_electronics": {
+      "gap_mm": 2.547,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_left_screw_vs_electronics": {
+      "gap_mm": 1.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_left_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_left_driver_vs_electronics": {
+      "gap_mm": 2.281,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_right_screw_vs_electronics": {
+      "gap_mm": 1.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_right_screw_vs_printed_parts": {
+      "gap_mm": 0.156,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Tray_front_right_driver_vs_electronics": {
+      "gap_mm": 2.281,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_rear_screw_vs_electronics": {
+      "gap_mm": 1.45,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_rear_screw_vs_printed_parts": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_rear_driver_vs_electronics": {
+      "gap_mm": 2.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_front_screw_vs_electronics": {
+      "gap_mm": 1.7,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_front_screw_vs_printed_parts": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_front_driver_vs_electronics": {
+      "gap_mm": 2.25,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_rear_clip_shift_-2_vs_tray_and_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_rear_clip_shift_2_vs_tray_and_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_front_clip_shift_-2_vs_tray_and_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Buck_front_clip_shift_2_vs_tray_and_boards": {
+      "gap_mm": 0.0,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "FrontLead_15mm_limit": {
+      "gap_mm": 0.55,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "RearLead_15mm_limit": {
+      "gap_mm": 1.18,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_0.5": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_1": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_2": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_3": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_4": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_5": {
+      "gap_mm": 0.2,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_7": {
+      "gap_mm": 0.24,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_9": {
+      "gap_mm": 0.24,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_12": {
+      "gap_mm": 0.24,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_15": {
+      "gap_mm": 0.283,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_18": {
+      "gap_mm": 0.33,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_21": {
+      "gap_mm": 0.33,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_24": {
+      "gap_mm": 0.33,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_28": {
+      "gap_mm": 0.414,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_33": {
+      "gap_mm": 5.26,
+      "overlap_mm3": 0.0,
+      "hits": []
+    },
+    "Cover_withdrawal_38": {
+      "gap_mm": 10.255,
+      "overlap_mm3": 0.0,
+      "hits": []
+    }
+  },
+  "failed_checks": []
+}

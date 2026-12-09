@@ -14,3 +14,12 @@ subsequent electrical changes.
 Measure the mounted lead routes and check screw ends, plug clearance, hardware
 tool access and board retention before a wired fit. Validate the carrier web
 and recessed M3 seats on an empty assembly.
+
+## Electronics mounting follow-up
+
+The R7 board-mount derivative recorded in
+[cad](../../../cad/body-v3/r7-electronics-mounts-20261209/README.md)
+uses 11 blind M2 insert seats and two adjustable buck-edge capture clips.
+FreeCAD passed 123 modeled clearances, the insert checks and all eight STLs.
+Check the real charger hole centers, BMS assembly height, and clear PCB
+margins for the buck clips before a wired fit.

@@ -1,5 +1,7 @@
 # Gladiator V3 lower power cassette on the R7 mounting pattern
 
+The [heat-set electronics mount fit study](../r7-electronics-mounts-20261209/README.md) adds the board fastening details for assembly and wiring.
+
 The accepted [R7 mounting plate](../deck-mounting-plate-r7-20261209/Gladiator_V3_Deck_Mounting_Plate_R7.FCStd) provides the outline and A/E/F/K clamp axes for this fit study. R7 is the 1.05 mm coupon pattern accepted in commit `c9b499a`. This carrier trial uses a 3.05 mm main web, deeper A/E/F pads and a shallower K nut seat under the charger. The amber coupon reference can be toggled in FreeCAD to inspect the original fit surface beneath the new retention and wiring features. Assembly coordinates add 7.5 mm in X and 3.0 mm in Y to the coupon coordinates.
 
 ## Components and service
