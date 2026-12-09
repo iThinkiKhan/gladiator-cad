@@ -1,0 +1,16 @@
+GLADIATOR V3 — R7 LOWER POWER CASSETTE FIT STUDY
+
+Open Gladiator_V3_R7_Power_Cassette.FCStd to inspect the six parts.
+Open Gladiator_V3_Experimental_R7_Review.FCStd for the whole-robot view.
+The R7 coupon supplies the four clamp axes A, E, F and K. The carrier STL
+uses a trial 3.05 mm web, independent board retention and a single cover.
+
+Fit the empty carrier first. Check the four M3 bolts, the mast-screw
+clearances, and the motor leads. The K fastener is under the charger.
+Mount the carrier and verify K before fitting the charger. Then secure
+the boards and insulated power tray, connect the wiring with the cover off,
+and install the cover last. Keep the motor lead crossings open.
+
+The six numbered STLs are model geometry. The stepped outer cover has raised
+ends. Check support in your slicer and confirm nut and insert fit on the
+prototype. README.md records the dimensions, wiring and fit checks.

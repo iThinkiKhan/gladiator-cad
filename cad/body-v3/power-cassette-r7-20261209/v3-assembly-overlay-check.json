@@ -1,0 +1,18 @@
+{
+  "Ref_ChassisDeck": {},
+  "Motor_Front_Left_ref": {},
+  "Motor_Rear_Right_ref": {},
+  "Encoder_Front_motor_envelope": {
+    "01 R7 Deck Carrier": 194.289,
+    "06 One Piece Outer Cover": 9.295,
+    "ChargerBounds": 75.6
+  },
+  "Encoder_Rear_motor_envelope": {
+    "01 R7 Deck Carrier": 72.751,
+    "03 INA Board Keeper": 43.341,
+    "06 One Piece Outer Cover": 252.199,
+    "INABoard": 34.562,
+    "INALowSide": 427.452,
+    "INAHeader": 33.272
+  }
+}

@@ -1,5 +1,13 @@
 # V3 deck mounting plate - handoff (2026-12-09, Claude)
 
+## Follow-up — R7 lower power cassette (Codex)
+
+The [R7 cassette fit study](../power-cassette-r7-20261209/README.md) answers the board layout question below with the flat front USB-C charger, flat rear INA226, and the central BMS and insulated servo buck stack. The approved plate axes A/E/F/K are the chassis attachment points. The fit-study carrier has a 3.05 mm main web and recessed M3 nuts. Clamp K sits under the charger and should be fitted before the charger. The six-screw outer cover goes on after the boards and harness are secured.
+
+The R7 source solid remains the 1.05 mm fit coupon. The cassette CAD passes its modeled checks. The whole-robot overlay identifies both provisional encoder envelopes as conflicting. Physical fastener projection, wire routing, actual encoder placement and carrier stiffness are open.
+
+## Original plate handoff
+
 Jim is handing this over to another agent. This note is where the work stopped.
 
 ## What is settled

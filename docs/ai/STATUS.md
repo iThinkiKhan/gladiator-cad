@@ -4,6 +4,11 @@ Last reviewed: 2026-11-11 (Codex; photos/colour integration)
 Status: Jim reports v2 mast built and pleased with it; physical fit testing continues; accessory PDB mechanical reference in review
 Authority: Project engineering files and Jim's confirmations
 
+
+## V3 R7 power cassette fit study — 2026-12-09 (Codex)
+
+The accepted R7 bottom-plate pattern now anchors the [lower power cassette](../../cad/body-v3/power-cassette-r7-20261209/README.md). Flat charger and INA226, insulated BMS and buck tray, and one removable outer cover. The first structural trial uses a 3.05 mm web with four A/E/F/K clamp seats. K hardware is below the charger and needs fitting first. The 15 mm lead limit and sampled cover-removal checks pass in CAD. Both provisional encoder envelopes overlap the cassette in the whole-robot review. Physical fit, carrier stiffness, encoder layout and the updated wiring registry remain open. See the [R7 agent note](agents/codex-r7-power-cassette-20261209.md).
+
 ## Parts received; measurement sheet - 2026-12-04 (Claude)
 
 Jim: "Ive recieved all of the parts I ordered - bms, charger board and rotary encoders."
