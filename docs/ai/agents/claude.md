@@ -194,3 +194,7 @@ Some old slicing scripts still refer to the former names.
 2026-12-04 - Claude: unified V3 concept = build_body_v3_concept.py section 3b (third deck). Sketch folders from the
   same day are exploration only. Footprint widths from freecadcmd BoundBox are loose on curved shapes; trust GUI-run or
   analytic numbers.
+
+2026-12-09 - Claude: V3 deck mounting plate R7 (cad/body-v3/deck-mounting-plate-r7-20261209) = fit coupon R6 + J 0.5 mm
+  left; Jim: "this will be our new mounting plate". Still 1.05 mm; real thickness, insert bosses and ribs open, waiting on
+  which boards mount on it. Handed over to another agent: read HANDOFF.md in that folder.
