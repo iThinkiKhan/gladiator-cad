@@ -1,0 +1,466 @@
+{
+ "source": "Gladiator_V3_R8_Measured_Board_Mounts.FCStd",
+ "bms_mm": {
+  "top": -7.0,
+  "back": -10.25,
+  "pcb_assumed": 1.6,
+  "pad_face": -8.65
+ },
+ "buck_mm": {
+  "back": -15.25,
+  "total": 13.0,
+  "holes": [
+   [
+    25.3,
+    75.5
+   ],
+   [
+    56.2,
+    91.7
+   ]
+  ]
+ },
+ "ina_mm": {
+  "back": -5.0,
+  "holes": [
+   [
+    12.0,
+    16.0
+   ],
+   [
+    30.0,
+    16.0
+   ]
+  ]
+ },
+ "cover_drop_mm": 1.0,
+ "insert_bore_mm": [
+  2.8,
+  4.0
+ ],
+ "contacts": {
+  "tray_top_to_BMS_back_gap": 0.0,
+  "pads_to_BMS_pcb_gap": 0.0,
+  "buck_back_to_boss_gap": 0.0,
+  "ina_back_to_boss_gap": 0.3,
+  "buck_low_point_to_cover_gap": 1.15,
+  "ina_terminals_to_cover_gap": 0.4
+ },
+ "receivers": {
+  "tray_post_0": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.982
+  },
+  "tray_post_1": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.982
+  },
+  "tray_post_2": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.95
+  },
+  "tray_post_3": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.937
+  },
+  "buck_boss_0": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.998
+  },
+  "buck_boss_1": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.998
+  },
+  "ina_boss_0": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.907
+  },
+  "ina_boss_1": {
+   "bore_clear": true,
+   "floor_fraction": 1.0,
+   "wall_1p2_fraction": 0.907
+  },
+  "cover_post_8.85_48.5": {
+   "bore_clear": true,
+   "floor_fraction": 0.0,
+   "wall_1p2_fraction": 0.948
+  },
+  "cover_post_68.6_48.5": {
+   "bore_clear": true,
+   "floor_fraction": 0.0,
+   "wall_1p2_fraction": 0.929
+  },
+  "cover_post_10.4_98.65": {
+   "bore_clear": true,
+   "floor_fraction": 0.0,
+   "wall_1p2_fraction": 0.91
+  },
+  "cover_post_68.6_98.65": {
+   "bore_clear": true,
+   "floor_fraction": 0.0,
+   "wall_1p2_fraction": 0.915
+  },
+  "cover_post_71.65_136.9": {
+   "bore_clear": true,
+   "floor_fraction": 0.0,
+   "wall_1p2_fraction": 0.694
+  },
+  "cover_post_ina_end": {
+   "bore_clear": true,
+   "floor_fraction": 0.722,
+   "wall_1p2_fraction": 0.792
+  }
+ },
+ "parts": {
+  "01_R9_Carrier": {
+   "ok": true,
+   "solids": 1,
+   "size_mm": [
+    69.55,
+    139.8,
+    29.4
+   ]
+  },
+  "02_R9_BMS_Buck_Tray": {
+   "ok": true,
+   "solids": 1,
+   "size_mm": [
+    63.2,
+    55.05,
+    5.0
+   ]
+  },
+  "05_Charger_Port_Keeper": {
+   "ok": true,
+   "solids": 1,
+   "size_mm": [
+    27.94,
+    5.99,
+    5.35
+   ]
+  },
+  "06_R9_Outer_Cover": {
+   "ok": true,
+   "solids": 1,
+   "size_mm": [
+    69.27,
+    136.25,
+    21.0
+   ]
+  }
+ },
+ "checks": {
+  "P01_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_routes": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_chassis": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_clamps": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_routes": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_chassis": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_clamps": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P05_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P05_vs_routes": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P05_vs_chassis": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P05_vs_clamps": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_routes": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_chassis": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_clamps": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_P02": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_P05": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_P06": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_P05": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P02_vs_P06": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P05_vs_P06": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Charger_port_left_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Charger_port_left_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Charger_port_right_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Charger_port_right_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_rear_left_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_rear_left_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_rear_right_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_rear_right_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_front_left_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_front_left_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_front_right_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Tray_front_right_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_USB_Direct_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_USB_Direct_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "USB_Washer_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "USB_Washer_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_USB_Direct_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_USB_Direct_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "USB_Washer_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "USB_Washer_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Buck_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Buck_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_Buck_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_Buck_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Buck_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Buck_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_Buck_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_Buck_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_INA_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_INA_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_INA_1_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_INA_1_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_INA_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_INA_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_INA_2_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "W_INA_2_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_rear_left_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_rear_left_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_rear_right_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_rear_right_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_front_left_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_front_left_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_front_right_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_front_right_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_ina_end_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_ina_end_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_usb_end_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "S_Cover_usb_end_vs_parts": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "FrontLead_15mm_depth_limit": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "RearLead_15mm_depth_limit": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_1": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_5": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_15": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_38": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  }
+ },
+ "failed_checks": []
+}
