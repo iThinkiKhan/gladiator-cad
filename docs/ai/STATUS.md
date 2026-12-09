@@ -6,6 +6,11 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+
+## V3 R8 plate and measured electronics mounts — 2026-12-09 (Codex)
+
+[R8](../../cad/body-v3/r8-measured-board-mounts-20261209/README.md) moves A right/down 0.1414 mm each. The R8 carrier includes the measured charger hole pattern, buck registration pins in its diagonal holes and INA tail relief. Heat-set joints use 17 M2 inserts, 11 electronics and six cover. The four chassis clamps remain M3. A is the only modified coupon hole. FreeCAD passed 71 interference checks; the eight meshes, both native models and all 17 blind receivers verified. Physical fit of PCB landings, nut and screw reach, and the wired assembly remains open.
+
 ## V3 R7 heat-set electronics mounts — 2026-12-09 (Codex)
 
 The [hardware fit study](../../cad/body-v3/r7-electronics-mounts-20261209/README.md) secures the INA226 and charger with screw-on keepers, retains the BMS through an insulated tray, and adds two slotted buck clips. The electronics use 11 M2 heat-set inserts. CAD passed 123 clearances and all 11 blind receiver checks. Fit the actual BMS shims and buck clip contact edges with the cover off. The charger is retained by its keepers while dimensions for direct use of its PCB holes are pending.

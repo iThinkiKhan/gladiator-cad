@@ -1,0 +1,33 @@
+GLADIATOR V3 — R8 PLATE AND MEASURED ELECTRONICS MOUNTS
+
+The R8 fit coupon moves hole A right and down by 0.141 mm each in Jim's
+marked view, a total displacement of 0.20 mm. The mounting-plate center
+moves from (3.000, 5.600) to (3.141, 5.741) mm. Use the thin R8 coupon to
+check the chassis fit. The full carrier carries the same bore and nut seat.
+
+Open Gladiator_V3_R8_Measured_Board_Mounts.FCStd to view the electronics
+with the cover off. Use 17 M2 × 3 mm OD × 3 mm long heat-set inserts in
+the printed parts, 11 for the board mounts and six for the cover. The
+pilot diameter is 2.8 mm. Seat the inserts before installing the boards.
+The A/E/F/K chassis clamps use their existing M3 hardware.
+
+1. Fit the empty carrier and clamp it to the deck. Check K before installing
+   the charger. Keep the PCB electrically separated from the K fastener.
+2. Seat the charger on the two bosses and mount through the 2.6 mm PCB
+   holes. Use M2 pan-head screws with small dielectric washers. The model
+   reserves 4 mm diameter washers. Check screw length against the actual
+   board and washer thickness before tightening. The USB-end keeper stays
+   in place to support the port. The old battery-end keeper can be omitted.
+3. Mount the INA226 with its keeper. The carrier has backside space for
+   the 1.6 mm terminal tails and 1 mm logic-pin tails. Keep the I²C jumper
+   rearward and the large terminals facing inward.
+4. Seat the hole-free BMS in the insulated tray and fit its edge shims.
+   Register the buck on the two locating pins in its 3 mm PCB holes, then
+   secure it with the two M2 insert-mounted edge clips. The divider stays
+   solid beneath the buck. Check that the pins slip in and the clips land
+   on bare board edges without covering the trimmer.
+5. Wire and inspect with the cover off. Keep wires in the open motor lead
+   crossings and check the plugs and wire bends before fitting the cover.
+
+The R8 coupon and case STLs are model geometry. Use the measured carrier,
+tray and cover (parts 01, 02 and 06) with the other existing retainers.

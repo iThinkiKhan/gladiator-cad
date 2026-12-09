@@ -1,5 +1,7 @@
 # R7 electronics mounting with M2 heat-set inserts
 
+The [R8 measured mounting revision](../r8-measured-board-mounts-20261209/README.md) uses Jim's PCB measurements and the revised chassis hole A.
+
 This fit study develops the [R7 power cassette](../power-cassette-r7-20261209/README.md) for mechanical assembly and wiring. The [FreeCAD file](Gladiator_V3_R7_Electronics_Mounts.FCStd) opens with the cover hidden and the M2 mounting hardware visible. See [assembly and hardware notes](START_HERE.txt) for the installation order.
 
 | Board | How it mounts | Inserts |

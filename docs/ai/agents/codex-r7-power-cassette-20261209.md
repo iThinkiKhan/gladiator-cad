@@ -23,3 +23,15 @@ uses 11 blind M2 insert seats and two adjustable buck-edge capture clips.
 FreeCAD passed 123 modeled clearances, the insert checks and all eight STLs.
 Check the real charger hole centers, BMS assembly height, and clear PCB
 margins for the buck clips before a wired fit.
+
+## R8 measured-board follow-up
+
+Jim supplied flat bottoms on charger, BMS and buck and no mounting holes on
+the BMS. The INA terminal tails extend 1.6 mm and logic pins 1.0 mm from the
+underside. The charger has two direct M2 mounts, and the buck holes locate it
+on a round pin and a relieved pin. See
+[measured board mounts](../../../cad/body-v3/r8-measured-board-mounts-20261209/README.md).
+The final instruction for hole A was the 0.20 mm diagonal toward bottom-right
+in the labelled view. A moved +0.1414 mm on both plate axes. R8 coupon and
+carrier use the same shift. All 17 screw receivers for printed parts use M2
+heat sets. The R7 mounts remain as design history.
