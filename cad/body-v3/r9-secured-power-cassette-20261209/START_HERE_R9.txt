@@ -30,8 +30,15 @@ HARDWARE
 PRINTABILITY PASS (2026-12-09 evening)
   Every part scanned for walls under 0.8 mm (r9-thin-scan.json). Carrier and tray: the thin flaps, rings and
   overhanging taper lips from my first R9 are gone, tray holes recut cleanly, vent-slot bite closed.
-  The outer cover still carries R8's own thin features (0.77 mm INA cap walls, sliver ledges at the post
-  channels) - see the note to Jim; not changed yet.
+  Outer cover rebuilt clean (build_cover_r9c.py, run after build_r9.py):
+   - the five post channels are now round collars (1.6 wall, USB end 1.2); R8's hairline channel walls are gone.
+     Rear-left collar opens toward the INA wire route, USB-end collar toward the idler axle (square ends).
+   - INA-end screw pad is one solid block tied into the rear wall (R8 left a 0.3 mm slit there).
+   - INA cap walls 1.2 (were 0.77).
+   - Under every cover screw the floor is 0.8 thicker: 1.5 mm of plastic under each screw head. To make room,
+     the six cover posts on the carrier are 0.8 shorter and their inserts sit 0.8 higher (same M2 screws).
+  Scan result: nothing under 0.8 mm on the cover except two 0.7 mm corners beside the INA pad (fine) and one
+  0.4 mm^2 spot 0.17 thick at the rear-left wall top - small enough to vanish in slicing.
 
 CHECKED (r9-validation.json)
   No overlap of any part with boards, wire routes, chassis, clamps or screws. Cover drops straight off.

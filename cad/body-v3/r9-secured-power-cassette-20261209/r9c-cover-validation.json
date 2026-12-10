@@ -1,0 +1,187 @@
+{
+ "failed": [],
+ "mesh_ok": true,
+ "carrier_ok": true,
+ "size_mm": [
+  70.95,
+  136.25,
+  21.0
+ ],
+ "thin_under_0p8": [
+  {
+   "min": 0.7,
+   "area": 0.6,
+   "lo": [
+    30.9,
+    41.2,
+    -16.8
+   ],
+   "hi": [
+    31.2,
+    41.7,
+    -16.8
+   ]
+  },
+  {
+   "min": 0.7,
+   "area": 0.41,
+   "lo": [
+    31.1,
+    44.7,
+    -16.8
+   ],
+   "hi": [
+    31.4,
+    45.2,
+    -16.8
+   ]
+  },
+  {
+   "min": 0.17,
+   "area": 0.39,
+   "lo": [
+    11.0,
+    46.0,
+    -21.2
+   ],
+   "hi": [
+    11.4,
+    46.3,
+    -21.1
+   ]
+  },
+  {
+   "min": 0.8,
+   "area": 18.25,
+   "lo": [
+    17.1,
+    9.1,
+    -11.2
+   ],
+   "hi": [
+    17.1,
+    9.1,
+    -11.2
+   ]
+  },
+  {
+   "min": 0.8,
+   "area": 41.74,
+   "lo": [
+    19.3,
+    7.5,
+    -12.0
+   ],
+   "hi": [
+    19.6,
+    7.7,
+    -11.2
+   ]
+  },
+  {
+   "min": 0.8,
+   "area": 23.49,
+   "lo": [
+    16.6,
+    9.7,
+    -12.0
+   ],
+   "hi": [
+    16.6,
+    9.7,
+    -12.0
+   ]
+  }
+ ],
+ "checks": {
+  "P01_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P01_vs_hardware": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_rear_left": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_rear_right": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_front_left": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_front_right": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_ina_end": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "insert_beyond_knurl_I_Cover_usb_end": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_boards": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_routes": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_chassis": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_clamps": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_P01": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_P02": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_P05": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "P06_vs_screws": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "FrontLead_15mm_depth_limit": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "RearLead_15mm_depth_limit": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_1": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_5": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_15": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  },
+  "cover_drop_38": {
+   "overlap_mm3": 0.0,
+   "hits": []
+  }
+ },
+ "skirts_envelope_overlap_mm3": 54.1373
+}
