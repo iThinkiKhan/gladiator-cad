@@ -1,0 +1,1340 @@
+{
+ "tof": {
+  "L_rear": {
+   "face": [
+    -25.0,
+    -21.0,
+    40.0
+   ],
+   "tilt": 20.3,
+   "spot_Y": [
+    -71.8,
+    -29.8
+   ],
+   "beam_hits": [],
+   "zone_cover_pct": 50.7
+  },
+  "L_front": {
+   "face": [
+    -25.0,
+    161.0,
+    40.0
+   ],
+   "tilt": 20.3,
+   "spot_Y": [
+    169.9,
+    212.0
+   ],
+   "beam_hits": [],
+   "zone_cover_pct": 50.7
+  },
+  "R_rear": {
+   "face": [
+    104.0,
+    -21.0,
+    40.0
+   ],
+   "tilt": 20.3,
+   "spot_Y": [
+    -71.8,
+    -29.8
+   ],
+   "beam_hits": [],
+   "zone_cover_pct": 50.7
+  },
+  "R_front": {
+   "face": [
+    104.0,
+    161.0,
+    40.0
+   ],
+   "tilt": 20.3,
+   "spot_Y": [
+    169.9,
+    212.0
+   ],
+   "beam_hits": [],
+   "zone_cover_pct": 50.7
+  }
+ },
+ "shots": {
+  "r6_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     1031,
+     755
+    ],
+    "hullR": [
+     774,
+     568
+    ],
+    "spL": [
+     1122,
+     660
+    ],
+    "spR": [
+     668,
+     486
+    ],
+    "drvL": [
+     1176,
+     785
+    ],
+    "drvR": [
+     848,
+     659
+    ],
+    "s3": [
+     926,
+     799
+    ],
+    "pwr": [
+     623,
+     649
+    ],
+    "tofLR": [
+     873,
+     745
+    ],
+    "tofRR": [
+     546,
+     619
+    ],
+    "tofLF": [
+     1288,
+     534
+    ],
+    "tofRF": [
+     961,
+     409
+    ],
+    "spotLR": [
+     827,
+     539
+    ],
+    "spotRF": [
+     1014,
+     152
+    ],
+    "spotRR": [
+     499,
+     413
+    ],
+    "mast": [
+     1012,
+     770
+    ],
+    "frameL": [
+     946,
+     617
+    ],
+    "frameR": [
+     756,
+     544
+    ],
+    "tabR": [
+     792,
+     584
+    ],
+    "tabL": [
+     993,
+     661
+    ],
+    "railhs": [
+     797,
+     568
+    ],
+    "foot": [
+     706,
+     517
+    ],
+    "pilot": [
+     736,
+     515
+    ],
+    "toolR": [
+     917,
+     411
+    ],
+    "tophs": [
+     764,
+     621
+    ],
+    "brk": [
+     724,
+     538
+    ],
+    "brkF": [
+     850,
+     524
+    ],
+    "s3boss": [
+     916,
+     646
+    ],
+    "wire": [
+     904,
+     590
+    ],
+    "column": [
+     857,
+     410
+    ],
+    "slot": [
+     930,
+     424
+    ],
+    "tabRin": [
+     704,
+     608
+    ],
+    "colR": [
+     866,
+     457
+    ],
+    "s3hs": [
+     1018,
+     655
+    ]
+   }
+  },
+  "r6_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     803,
+     530
+    ],
+    "hullR": [
+     1060,
+     685
+    ],
+    "spL": [
+     712,
+     476
+    ],
+    "spR": [
+     1166,
+     621
+    ],
+    "drvL": [
+     658,
+     762
+    ],
+    "drvR": [
+     986,
+     866
+    ],
+    "s3": [
+     908,
+     687
+    ],
+    "pwr": [
+     1211,
+     727
+    ],
+    "tofLR": [
+     961,
+     434
+    ],
+    "tofRR": [
+     1288,
+     538
+    ],
+    "tofLF": [
+     546,
+     609
+    ],
+    "tofRF": [
+     873,
+     713
+    ],
+    "spotLR": [
+     1007,
+     176
+    ],
+    "spotRF": [
+     820,
+     497
+    ],
+    "spotRR": [
+     1335,
+     281
+    ],
+    "mast": [
+     822,
+     864
+    ],
+    "frameL": [
+     888,
+     484
+    ],
+    "frameR": [
+     1078,
+     545
+    ],
+    "tabR": [
+     1042,
+     629
+    ],
+    "tabL": [
+     841,
+     566
+    ],
+    "railhs": [
+     1037,
+     609
+    ],
+    "foot": [
+     1128,
+     442
+    ],
+    "pilot": [
+     1098,
+     439
+    ],
+    "toolR": [
+     917,
+     559
+    ],
+    "tophs": [
+     1070,
+     618
+    ],
+    "brk": [
+     1110,
+     727
+    ],
+    "brkF": [
+     984,
+     831
+    ],
+    "s3boss": [
+     918,
+     654
+    ],
+    "wire": [
+     930,
+     666
+    ],
+    "column": [
+     977,
+     712
+    ],
+    "slot": [
+     904,
+     700
+    ],
+    "tabRin": [
+     1130,
+     581
+    ],
+    "colR": [
+     968,
+     754
+    ],
+    "s3hs": [
+     816,
+     590
+    ]
+   }
+  },
+  "r6_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     650,
+     534
+    ],
+    "hullR": [
+     1121,
+     686
+    ],
+    "spL": [
+     616,
+     635
+    ],
+    "spR": [
+     1218,
+     635
+    ],
+    "drvL": [
+     700,
+     814
+    ],
+    "drvR": [
+     1134,
+     814
+    ],
+    "s3": [
+     818,
+     568
+    ],
+    "pwr": [
+     1201,
+     548
+    ],
+    "tofLR": [
+     700,
+     353
+    ],
+    "tofRR": [
+     1134,
+     353
+    ],
+    "tofLF": [
+     700,
+     985
+    ],
+    "tofRF": [
+     1134,
+     985
+    ],
+    "spotLR": [
+     700,
+     282
+    ],
+    "spotRF": [
+     1134,
+     1066
+    ],
+    "spotRR": [
+     1134,
+     282
+    ],
+    "mast": [
+     917,
+     814
+    ],
+    "frameL": [
+     791,
+     568
+    ],
+    "frameR": [
+     1043,
+     568
+    ],
+    "tabR": [
+     1050,
+     632
+    ],
+    "tabL": [
+     784,
+     632
+    ],
+    "railhs": [
+     1043,
+     632
+    ],
+    "foot": [
+     1021,
+     467
+    ],
+    "pilot": [
+     998,
+     487
+    ],
+    "toolR": [
+     1043,
+     814
+    ],
+    "tophs": [
+     1031,
+     568
+    ],
+    "brk": [
+     1216,
+     719
+    ],
+    "brkF": [
+     1216,
+     911
+    ],
+    "s3boss": [
+     924,
+     676
+    ],
+    "wire": [
+     989,
+     733
+    ],
+    "column": [
+     1210,
+     915
+    ],
+    "slot": [
+     1134,
+     938
+    ],
+    "tabRin": [
+     1058,
+     507
+    ],
+    "colR": [
+     1198,
+     915
+    ],
+    "s3hs": [
+     789,
+     676
+    ]
+   }
+  },
+  "r6_side": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_side.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     782,
+     634
+    ],
+    "hullR": [
+     934,
+     624
+    ],
+    "spL": [
+     883,
+     555
+    ],
+    "spR": [
+     883,
+     543
+    ],
+    "drvL": [
+     1062,
+     786
+    ],
+    "drvR": [
+     1062,
+     777
+    ],
+    "s3": [
+     816,
+     746
+    ],
+    "pwr": [
+     796,
+     688
+    ],
+    "tofLR": [
+     601,
+     571
+    ],
+    "tofRR": [
+     601,
+     562
+    ],
+    "tofLF": [
+     1233,
+     571
+    ],
+    "tofRF": [
+     1233,
+     562
+    ],
+    "spotLR": [
+     530,
+     315
+    ],
+    "spotRF": [
+     1314,
+     306
+    ],
+    "spotRR": [
+     530,
+     306
+    ],
+    "mast": [
+     1062,
+     835
+    ],
+    "frameL": [
+     816,
+     535
+    ],
+    "frameR": [
+     816,
+     530
+    ],
+    "tabR": [
+     880,
+     601
+    ],
+    "tabL": [
+     880,
+     606
+    ],
+    "railhs": [
+     880,
+     580
+    ],
+    "foot": [
+     715,
+     456
+    ],
+    "pilot": [
+     735,
+     454
+    ],
+    "toolR": [
+     1062,
+     473
+    ],
+    "tophs": [
+     816,
+     613
+    ],
+    "brk": [
+     967,
+     633
+    ],
+    "brkF": [
+     1159,
+     688
+    ],
+    "s3boss": [
+     924,
+     648
+    ],
+    "wire": [
+     981,
+     627
+    ],
+    "column": [
+     1163,
+     560
+    ],
+    "slot": [
+     1186,
+     562
+    ],
+    "tabRin": [
+     755,
+     584
+    ],
+    "colR": [
+     1163,
+     609
+    ],
+    "s3hs": [
+     924,
+     618
+    ]
+   }
+  },
+  "r6_frame_sponson": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_frame_sponson.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     175,
+     959
+    ],
+    "hullR": [
+     1064,
+     743
+    ],
+    "spL": [
+     237,
+     998
+    ],
+    "spR": [
+     1157,
+     504
+    ],
+    "drvL": [
+     565,
+     1428
+    ],
+    "drvR": [
+     1228,
+     1072
+    ],
+    "s3": [
+     470,
+     1008
+    ],
+    "pwr": [
+     1033,
+     607
+    ],
+    "tofLR": [
+     49,
+     635
+    ],
+    "tofRR": [
+     712,
+     279
+    ],
+    "tofLF": [
+     757,
+     1342
+    ],
+    "tofRF": [
+     1420,
+     986
+    ],
+    "spotLR": [
+     -30,
+     226
+    ],
+    "spotRF": [
+     1511,
+     747
+    ],
+    "spotRR": [
+     633,
+     -130
+    ],
+    "mast": [
+     897,
+     1319
+    ],
+    "frameL": [
+     429,
+     758
+    ],
+    "frameR": [
+     814,
+     551
+    ],
+    "tabR": [
+     896,
+     707
+    ],
+    "tabL": [
+     490,
+     925
+    ],
+    "railhs": [
+     885,
+     687
+    ],
+    "foot": [
+     667,
+     361
+    ],
+    "pilot": [
+     654,
+     397
+    ],
+    "toolR": [
+     1089,
+     751
+    ],
+    "tophs": [
+     796,
+     667
+    ],
+    "brk": [
+     1248,
+     715
+    ],
+    "brkF": [
+     1463,
+     1001
+    ],
+    "s3boss": [
+     753,
+     919
+    ],
+    "wire": [
+     917,
+     903
+    ],
+    "column": [
+     1457,
+     845
+    ],
+    "slot": [
+     1367,
+     933
+    ],
+    "tabRin": [
+     769,
+     540
+    ],
+    "colR": [
+     1439,
+     917
+    ],
+    "s3hs": [
+     547,
+     986
+    ]
+   }
+  },
+  "r6_frame_alone": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/r6-real-model-20261211/r6_frame_alone.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hull": [
+     1049,
+     1171
+    ],
+    "hullR": [
+     681,
+     707
+    ],
+    "spL": [
+     1258,
+     989
+    ],
+    "spR": [
+     470,
+     517
+    ],
+    "drvL": [
+     1439,
+     1238
+    ],
+    "drvR": [
+     872,
+     898
+    ],
+    "s3": [
+     884,
+     1230
+    ],
+    "pwr": [
+     350,
+     851
+    ],
+    "tofLR": [
+     686,
+     1131
+    ],
+    "tofRR": [
+     119,
+     791
+    ],
+    "tofLF": [
+     1720,
+     735
+    ],
+    "tofRF": [
+     1152,
+     395
+    ],
+    "spotLR": [
+     571,
+     706
+    ],
+    "spotRF": [
+     1284,
+     -126
+    ],
+    "spotRR": [
+     3,
+     366
+    ],
+    "mast": [
+     1156,
+     1167
+    ],
+    "frameL": [
+     919,
+     863
+    ],
+    "frameR": [
+     589,
+     666
+    ],
+    "tabR": [
+     684,
+     750
+    ],
+    "tabL": [
+     1032,
+     959
+    ],
+    "railhs": [
+     693,
+     718
+    ],
+    "foot": [
+     454,
+     611
+    ],
+    "pilot": [
+     516,
+     610
+    ],
+    "toolR": [
+     991,
+     407
+    ],
+    "tophs": [
+     605,
+     826
+    ],
+    "brk": [
+     610,
+     629
+    ],
+    "brkF": [
+     924,
+     611
+    ],
+    "s3boss": [
+     922,
+     904
+    ],
+    "wire": [
+     929,
+     781
+    ],
+    "column": [
+     937,
+     379
+    ],
+    "slot": [
+     1075,
+     424
+    ],
+    "tabRin": [
+     470,
+     791
+    ],
+    "colR": [
+     953,
+     478
+    ],
+    "s3hs": [
+     1098,
+     948
+    ]
+   }
+  }
+ },
+ "clashes": {
+  "P1_Frame_V3": [],
+  "F_Mast_crossbolt_M3x25_nut": [],
+  "P8_Sponson_L": [],
+  "P8_Sponson_R": [],
+  "E_VL53L1X_x4_placeholder": [],
+  "E_BTS7960_x2_fins_up": [],
+  "P9_Driver_Brackets_x4": [],
+  "P2_Hull_Top": [],
+  "E_S3_V2_spot": [],
+  "E_PowerBoard_on_hull_right": []
+ },
+ "bed": {
+  "P1_Frame_V3[0]": {
+   "dims": [
+    52.5,
+    75.0,
+    140.0
+   ],
+   "fits": true,
+   "cm3": 126.3
+  },
+  "P8_Sponson_L[0]": {
+   "dims": [
+    40.5,
+    52.0,
+    188.0
+   ],
+   "fits": true,
+   "cm3": 106.2
+  },
+  "P8_Sponson_R[0]": {
+   "dims": [
+    40.5,
+    52.0,
+    188.0
+   ],
+   "fits": true,
+   "cm3": 106.2
+  },
+  "P9_Driver_Brackets_x4[0]": {
+   "dims": [
+    18.0,
+    20.6,
+    50.5
+   ],
+   "fits": true,
+   "cm3": 4.1
+  },
+  "P9_Driver_Brackets_x4[1]": {
+   "dims": [
+    16.0,
+    20.6,
+    50.5
+   ],
+   "fits": true,
+   "cm3": 3.8
+  },
+  "P9_Driver_Brackets_x4[2]": {
+   "dims": [
+    18.0,
+    20.6,
+    50.5
+   ],
+   "fits": true,
+   "cm3": 4.1
+  },
+  "P9_Driver_Brackets_x4[3]": {
+   "dims": [
+    16.0,
+    20.6,
+    50.5
+   ],
+   "fits": true,
+   "cm3": 3.8
+  },
+  "P2_Hull_Top[0]": {
+   "dims": [
+    16.0,
+    152.5,
+    179.0
+   ],
+   "fits": true,
+   "cm3": 105.9
+  }
+ },
+ "inserts": [
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    2.0,
+    21.9,
+    40.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    77.0,
+    21.9,
+    40.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    2.0,
+    58.9,
+    45.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    77.0,
+    58.9,
+    45.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    2.0,
+    100.0,
+    40.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (sponson tab)",
+   [
+    77.0,
+    100.0,
+    40.0
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    5.5,
+    40.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    5.5,
+    80.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    5.5,
+    134.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    73.5,
+    40.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    73.5,
+    80.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P1_Frame",
+   "M2 heat-set (hull top)",
+   [
+    73.5,
+    134.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_L",
+   "M2 heat-set (hull top)",
+   [
+    -44.1,
+    -2.5,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_L",
+   "M2 heat-set (hull top)",
+   [
+    -5.9,
+    -2.5,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_L",
+   "M2 heat-set (hull top)",
+   [
+    -44.1,
+    143.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_L",
+   "M2 heat-set (hull top)",
+   [
+    -5.9,
+    143.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_L",
+   "M2 heat-set (hull top)",
+   [
+    -44.1,
+    70.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_R",
+   "M2 heat-set (hull top)",
+   [
+    84.9,
+    -2.5,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_R",
+   "M2 heat-set (hull top)",
+   [
+    123.1,
+    -2.5,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_R",
+   "M2 heat-set (hull top)",
+   [
+    84.9,
+    143.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_R",
+   "M2 heat-set (hull top)",
+   [
+    123.1,
+    143.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P8_Sponson_R",
+   "M2 heat-set (hull top)",
+   [
+    123.1,
+    70.0,
+    54.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (S3)",
+   [
+    1.5,
+    8.0,
+    64.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (S3)",
+   [
+    41.6,
+    8.0,
+    64.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (S3)",
+   [
+    1.5,
+    72.1,
+    64.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (S3)",
+   [
+    41.6,
+    72.1,
+    64.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (driver bracket)",
+   [
+    -44.1,
+    82.0,
+    58.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (driver bracket)",
+   [
+    -5.9,
+    82.0,
+    58.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (driver bracket)",
+   [
+    84.9,
+    82.0,
+    58.5
+   ],
+   100
+  ],
+  [
+   "P2_Hull_Top",
+   "M2 heat-set (driver bracket)",
+   [
+    123.1,
+    82.0,
+    58.5
+   ],
+   100
+  ]
+ ],
+ "deleted": [
+  "Beam_Front",
+  "Beam_Front_spot",
+  "Beam_Rear",
+  "Beam_Rear_spot",
+  "E_Hub_37x60_on_deck_centre",
+  "E_PowerBoard_on_right_wing",
+  "E_S3_on_left_wing",
+  "E_Ultrasonic_Front",
+  "E_Ultrasonic_Rear",
+  "Need_Rear_L001",
+  "Need_Rear_R001",
+  "P1_Frame",
+  "P2_Main_Deck",
+  "P4_Driver_Cradles_with_pillars",
+  "P5a_Half_Deck_front",
+  "P5b_Half_Deck_rear",
+  "P6_Rear_Sensor_Stalk",
+  "W_Wire_spine"
+ ]
+}

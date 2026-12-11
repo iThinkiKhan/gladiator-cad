@@ -1,0 +1,28 @@
+visible solids kept: 146
+sponson bay (under the hull top) cm3 {'L': 262.6, 'R': 262.6}
+cross-bolt: tool line left/right clear of frame: 0.0 | bolt vs tube (0 = passes the existing hole): 0.0
+clash E_S3_V2_spot clear
+clash E_S3_standoffs clear
+clash P2_Hull_Top_r5 [('R9_Jacket_D01', 29.6), ('R9_Jacket_D02', 29.6), ('R9_Jacket_D03', 29.7), ('R9_Jacket_D04', 29.7), ('R9_Jacket_S04', 13.7), ('R9_Jacket_S05', 13.7)]
+clash P8_Sponson_L [('R9_Jacket_D01', 17.1), ('R9_Jacket_D02', 17.1)]
+clash P8_Sponson_R [('R9_Jacket_D03', 17.5), ('R9_Jacket_D04', 36.9)]
+clash E_VL53L1X_x4 clear
+clash E_BTS7960_x2_fins_up clear
+clash P9_Driver_Bridges clear
+clash P1_Frame_r5_bolt_access [('R9_Route_P01', 11.0), ('R9_Jacket_P01', 11.0), ('R9_Jacket_P02', 24.6), ('R9_Jacket_P04', 88.6), ('R9_Jacket_D01', 49.8), ('R9_Jacket_D02', 190.0), ('R9_Jacket_D03', 49.7), ('R9_Jacket_D04', 112.7), ('R9_Jacket_C01', 48.6), ('R9_Jacket_C02', 13.5), ('R9_Jacket_L03', 23.9), ('R9_Jacket_S02', 86.7)]
+tof L_rear {'face': [-25.0, -21.0, 40.0], 'tilt': 20.3, 'spot_Y': [-71.8, -29.8], 'spot_X': [-46.3, -3.7], 'beam_hits': []}
+tof L_front {'face': [-25.0, 161.0, 40.0], 'tilt': 20.3, 'spot_Y': [169.9, 212.0], 'spot_X': [-46.4, -3.6], 'beam_hits': []}
+tof R_rear {'face': [104.0, -21.0, 40.0], 'tilt': 20.3, 'spot_Y': [-71.8, -29.8], 'spot_X': [82.7, 125.3], 'beam_hits': []}
+tof R_front {'face': [104.0, 161.0, 40.0], 'tilt': 20.3, 'spot_Y': [169.9, 212.0], 'spot_X': [82.6, 125.4], 'beam_hits': []}
+zone cover {'L_rear': 50.7, 'L_front': 50.7, 'R_rear': 50.7, 'R_front': 50.7}
+bed P2_Hull_Top_r5 {'dims': [4.0, 152.5, 179.0], 'fits': True}
+bed P8_Sponson_L {'dims': [40.5, 52.0, 188.0], 'fits': True}
+bed P8_Sponson_R {'dims': [40.5, 52.0, 188.0], 'fits': True}
+bed P9_Driver_Bridges {'dims': [12.0, 20.6, 50.5], 'fits': True}
+bed P1_Frame_r5_bolt_access {'dims': [52.5, 75.0, 140.0], 'fits': True}
+shot r5_front_right
+shot r5_rear_left
+shot r5_top
+shot r5_side
+shot r5_mast_bolt
+saved

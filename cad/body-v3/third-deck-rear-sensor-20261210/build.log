@@ -1,0 +1,22 @@
+visible solids kept: 153
+S3 placed [-2.4, 45.6, 3.0, 77.0, 64.5, 92.8]
+coverage: {"Front": {"Need_Front_L": 3.6, "Need_Front_R": 3.6}, "Front_floor_spot_Y": [143.8, 231.4], "Rear": {"Need_Rear_L": 0.0, "Need_Rear_R": 0.0, "Need_Rear_between": 53.6}, "Rear_floor_spot_Y": [-128.8, -29.9]}
+clash E_S3_V2_spot clear
+clash E_S3_standoffs clear
+clash P2_Main_Deck_r3 [('R9_Jacket_D03', 29.7), ('R9_Jacket_D04', 29.7)]
+clash P5a_Third_Deck_front clear
+clash P5b_Third_Deck_rear clear
+clash P7_Rear_Pillars [('R9_Route_I01', 4.2), ('R9_Jacket_I01', 4.2)]
+clash E_Ultrasonic_Rear_r3 clear
+beam Front hits: [('Cassette_USB_C_plug_forward', 1567.9), ('Keepout_USB_C_plug_path', 3721.0), ('R9_Jacket_S04', 2.3), ('R9_Jacket_S05', 22.4)]
+beam Rear hits: [('R9_Jacket_P03', 186.6), ('R9_Route_I03', 14.7), ('R9_Jacket_I03', 14.7), ('R9_Route_I04', 16.2), ('R9_Jacket_I04', 16.2)]
+bed P2_Main_Deck_r3 {'dims': [4.0, 130.0, 146.0], 'fits': True}
+bed P5a_Third_Deck_front {'dims': [4.0, 49.0, 95.0], 'fits': True}
+bed P5b_Third_Deck_rear {'dims': [16.0, 95.0, 134.1], 'fits': True}
+bed P7_Rear_Pillars {'dims': [7.0, 55.5, 85.0], 'fits': True}
+S3 top Z 92.8 deck underside Z 114 -> gap 21.2
+shot r3_front_right
+shot r3_rear_left
+shot r3_top
+shot r3_side
+saved

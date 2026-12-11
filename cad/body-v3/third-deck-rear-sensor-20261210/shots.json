@@ -1,0 +1,505 @@
+{
+ "shots": {
+  "r3_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/third-deck-rear-sensor-20261210/r3_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "deck": [
+     722,
+     616
+    ],
+    "s3": [
+     987,
+     772
+    ],
+    "win": [
+     934,
+     822
+    ],
+    "hub": [
+     805,
+     644
+    ],
+    "pwr": [
+     696,
+     634
+    ],
+    "tdF": [
+     1052,
+     685
+    ],
+    "tdR": [
+     828,
+     779
+    ],
+    "lap": [
+     1141,
+     774
+    ],
+    "lapR": [
+     931,
+     693
+    ],
+    "pil": [
+     901,
+     813
+    ],
+    "pilR": [
+     712,
+     740
+    ],
+    "usR": [
+     814,
+     830
+    ],
+    "usF": [
+     1119,
+     718
+    ],
+    "spotR": [
+     702,
+     497
+    ],
+    "spotF": [
+     1184,
+     253
+    ],
+    "needR": [
+     600,
+     422
+    ],
+    "mast": [
+     1036,
+     818
+    ],
+    "drv": [
+     1171,
+     722
+    ],
+    "wingoff": [
+     1038,
+     703
+    ],
+    "deckF": [
+     992,
+     662
+    ],
+    "deckT": [
+     924,
+     730
+    ]
+   }
+  },
+  "r3_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/third-deck-rear-sensor-20261210/r3_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "deck": [
+     1112,
+     653
+    ],
+    "s3": [
+     847,
+     689
+    ],
+    "win": [
+     900,
+     776
+    ],
+    "hub": [
+     1029,
+     687
+    ],
+    "pwr": [
+     1138,
+     735
+    ],
+    "tdF": [
+     782,
+     889
+    ],
+    "tdR": [
+     1006,
+     811
+    ],
+    "lap": [
+     693,
+     815
+    ],
+    "lapR": [
+     903,
+     882
+    ],
+    "pil": [
+     933,
+     646
+    ],
+    "pilR": [
+     1122,
+     706
+    ],
+    "usR": [
+     1020,
+     739
+    ],
+    "usF": [
+     715,
+     911
+    ],
+    "spotR": [
+     1132,
+     287
+    ],
+    "spotF": [
+     650,
+     490
+    ],
+    "needR": [
+     1234,
+     350
+    ],
+    "mast": [
+     798,
+     936
+    ],
+    "drv": [
+     663,
+     745
+    ],
+    "wingoff": [
+     796,
+     581
+    ],
+    "deckF": [
+     842,
+     908
+    ],
+    "deckT": [
+     910,
+     852
+    ]
+   }
+  },
+  "r3_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/third-deck-rear-sensor-20261210/r3_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "deck": [
+     1095,
+     577
+    ],
+    "s3": [
+     795,
+     636
+    ],
+    "win": [
+     863,
+     633
+    ],
+    "hub": [
+     1036,
+     636
+    ],
+    "pwr": [
+     1165,
+     618
+    ],
+    "tdF": [
+     977,
+     944
+    ],
+    "tdR": [
+     1007,
+     636
+    ],
+    "lap": [
+     778,
+     850
+    ],
+    "lapR": [
+     1056,
+     850
+    ],
+    "pil": [
+     792,
+     501
+    ],
+    "pilR": [
+     1042,
+     501
+    ],
+    "usR": [
+     917,
+     512
+    ],
+    "usF": [
+     917,
+     976
+    ],
+    "spotR": [
+     917,
+     342
+    ],
+    "spotF": [
+     917,
+     1076
+    ],
+    "needR": [
+     1106,
+     404
+    ],
+    "mast": [
+     917,
+     850
+    ],
+    "drv": [
+     742,
+     856
+    ],
+    "wingoff": [
+     728,
+     636
+    ],
+    "deckF": [
+     1056,
+     944
+    ],
+    "deckT": [
+     1007,
+     782
+    ]
+   }
+  },
+  "r3_side": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/third-deck-rear-sensor-20261210/r3_side.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "deck": [
+     825,
+     630
+    ],
+    "s3": [
+     884,
+     734
+    ],
+    "win": [
+     881,
+     810
+    ],
+    "hub": [
+     884,
+     665
+    ],
+    "pwr": [
+     866,
+     686
+    ],
+    "tdF": [
+     1193,
+     807
+    ],
+    "tdR": [
+     884,
+     807
+    ],
+    "lap": [
+     1098,
+     811
+    ],
+    "lapR": [
+     1098,
+     806
+    ],
+    "pil": [
+     748,
+     729
+    ],
+    "pilR": [
+     748,
+     724
+    ],
+    "usR": [
+     760,
+     791
+    ],
+    "usF": [
+     1225,
+     838
+    ],
+    "spotR": [
+     589,
+     355
+    ],
+    "spotF": [
+     1325,
+     355
+    ],
+    "needR": [
+     651,
+     352
+    ],
+    "mast": [
+     1098,
+     903
+    ],
+    "drv": [
+     1104,
+     744
+    ],
+    "wingoff": [
+     884,
+     637
+    ],
+    "deckF": [
+     1193,
+     806
+    ],
+    "deckT": [
+     1031,
+     807
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "Front": {
+   "Need_Front_L": 3.6,
+   "Need_Front_R": 3.6
+  },
+  "Front_floor_spot_Y": [
+   143.8,
+   231.4
+  ],
+  "Rear": {
+   "Need_Rear_L": 0.0,
+   "Need_Rear_R": 0.0,
+   "Need_Rear_between": 53.6
+  },
+  "Rear_floor_spot_Y": [
+   -128.8,
+   -29.9
+  ],
+  "Front_beam_hits": [
+   [
+    "Cassette_USB_C_plug_forward",
+    1567.9
+   ],
+   [
+    "Keepout_USB_C_plug_path",
+    3721.0
+   ],
+   [
+    "R9_Jacket_S04",
+    2.3
+   ],
+   [
+    "R9_Jacket_S05",
+    22.4
+   ]
+  ],
+  "Rear_beam_hits": [
+   [
+    "R9_Jacket_P03",
+    186.6
+   ],
+   [
+    "R9_Route_I03",
+    14.7
+   ],
+   [
+    "R9_Jacket_I03",
+    14.7
+   ],
+   [
+    "R9_Route_I04",
+    16.2
+   ],
+   [
+    "R9_Jacket_I04",
+    16.2
+   ]
+  ]
+ },
+ "clashes": {
+  "E_S3_V2_spot": [],
+  "E_S3_standoffs": [],
+  "P2_Main_Deck_r3": [
+   [
+    "R9_Jacket_D03",
+    29.7
+   ],
+   [
+    "R9_Jacket_D04",
+    29.7
+   ]
+  ],
+  "P5a_Third_Deck_front": [],
+  "P5b_Third_Deck_rear": [],
+  "P7_Rear_Pillars": [
+   [
+    "R9_Route_I01",
+    4.2
+   ],
+   [
+    "R9_Jacket_I01",
+    4.2
+   ]
+  ],
+  "E_Ultrasonic_Rear_r3": []
+ },
+ "bed": {
+  "P2_Main_Deck_r3": {
+   "dims": [
+    4.0,
+    130.0,
+    146.0
+   ],
+   "fits": true
+  },
+  "P5a_Third_Deck_front": {
+   "dims": [
+    4.0,
+    49.0,
+    95.0
+   ],
+   "fits": true
+  },
+  "P5b_Third_Deck_rear": {
+   "dims": [
+    16.0,
+    95.0,
+    134.1
+   ],
+   "fits": true
+  },
+  "P7_Rear_Pillars": {
+   "dims": [
+    7.0,
+    55.5,
+    85.0
+   ],
+   "fits": true
+  }
+ },
+ "rear_sensor": {
+  "face": [
+   39.5,
+   0.0,
+   108.0
+  ],
+  "tilt": 26.8
+ },
+ "deck_rear_Y": -6.0
+}
