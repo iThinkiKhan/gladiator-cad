@@ -7,6 +7,10 @@ Use dated entries and include the reason or evidence behind the decision.
 
 Do not record brainstorming or unaccepted proposals as decisions.
 
+## 2026-12-11 — Sponson hardware promoted to Experimental master
+
+Jim approved the sponson assembly with keyed deck supports, replaceable ToF carriers and rub blocks, and separate six-way bay disconnects as the Experimental master. The exact reviewed assembly is saved at [Gladiator_Experimental.FCStd](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [design notes](../../cad/body-v3/sponson-hardware-20261211/README.md) record open physical fit checks.
+
 ## 2026-10-15 - deck v3, one insert per rail, real 20 mm driver standoffs
 
 Jim (chat): one heat-set insert on each rail for the deck; build the new deck; re-use the printed motor (driver) mounts and the mast; the driver mounts carry 20 mm standoffs (the CAD wedge model, build_drv_v5.py, uses

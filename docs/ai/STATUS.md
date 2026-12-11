@@ -7,6 +7,14 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## V3 replaceable sponson hardware and bay wiring — 2026-12-11 (Codex)
+
+Jim approved the sponson hardware assembly as the new [Experimental master](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [build notes and checks](../../cad/body-v3/sponson-hardware-20261211/README.md) trace it back to the keyed sponson study. Four M2-fastened ToF carriers, four replaceable rub blocks, and two six-way bay disconnect stations with in-bay tie anchors. Modeled extraction, optical and jacket clearances passed. The 7 mm static track gap carries forward. Connector clip, breakout dimensions and pigtail travel are physical fit items. Review model and four small STL fit parts delivered to cad-lab Incoming.
+
+## V3 sponson deck support and service study — 2026-12-11 (Codex)
+
+[FreeCAD study](../../cad/body-v3/sponson-service-20261211/README.md) after r6 promotion. Two keyed deck seats per sponson supplement the existing rail and deck screws. The left rear bay has a two-screw lid and the outboard nose corners are tapered. FreeCAD passed modified geometry, hatch extraction and ToF interference checks. The static gap to the approximate tracks remains 7 mm. Physical fit, load response and wiring remain open. Review copy in cad-lab Incoming.
+
 ## V3 R8 plate and measured electronics mounts — 2026-12-09 (Codex)
 
 [R8](../../cad/body-v3/r8-measured-board-mounts-20261209/README.md) moves A right/down 0.1414 mm each. The R8 carrier includes the measured charger hole pattern, buck registration pins in its diagonal holes and INA tail relief. Heat-set joints use 17 M2 inserts, 11 electronics and six cover. The four chassis clamps remain M3. A is the only modified coupon hole. FreeCAD passed 71 interference checks; the eight meshes, both native models and all 17 blind receivers verified. Physical fit of PCB landings, nut and screw reach, and the wired assembly remains open.

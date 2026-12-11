@@ -1,0 +1,122 @@
+{
+  "source_sha256": "a44c81352fc39054155e2c2ba1825a87a0c71f2d936fb88d0c921e7d6e496833",
+  "dimensions_xyz_mm": {
+    "P8_Sponson_L": [
+      52.0,
+      188.0,
+      43.9
+    ],
+    "P8_Sponson_R": [
+      52.0,
+      188.0,
+      43.9
+    ],
+    "P2_Hull_Top": [
+      179.0,
+      152.5,
+      16.0
+    ],
+    "P10_Left_Service_Lid": [
+      33.6,
+      48.6,
+      2.2
+    ]
+  },
+  "volumes_cm3": {
+    "P8_Sponson_L": 104.826,
+    "P8_Sponson_R": 104.826,
+    "P2_Hull_Top": 99.178,
+    "P10_Left_Service_Lid": 3.538
+  },
+  "r6_volumes_cm3": {
+    "P8_Sponson_L": 106.219,
+    "P8_Sponson_R": 106.219,
+    "P2_Hull_Top": 105.895
+  },
+  "valid_single_solids": {
+    "P8_Sponson_L": true,
+    "P8_Sponson_R": true,
+    "P2_Hull_Top": true,
+    "P10_Left_Service_Lid": true
+  },
+  "new_geometry_interferences_mm3": {
+    "P8_Sponson_L": {},
+    "P8_Sponson_R": {},
+    "P2_Hull_Top": {},
+    "P10_Left_Service_Lid": {}
+  },
+  "modified_pair_interferences_mm3": {
+    "P8_Sponson_L": {},
+    "P8_Sponson_R": {},
+    "P2_Hull_Top": {},
+    "P10_Left_Service_Lid": {}
+  },
+  "added_geometry_in_tof_beams_mm3": {
+    "P8_Sponson_L": {},
+    "P8_Sponson_R": {},
+    "P2_Hull_Top": {},
+    "P10_Left_Service_Lid": {}
+  },
+  "hatch_lift_sample_interferences_mm3": {
+    "+0 mm": {},
+    "+1 mm": {},
+    "+3 mm": {},
+    "+5 mm": {},
+    "+10 mm": {},
+    "+18 mm": {},
+    "+25 mm": {}
+  },
+  "hatch_driver_interferences_mm3": {
+    "(-25.0, 17.8)": {},
+    "(-25.0, 62.2)": {}
+  },
+  "insert_wall_fraction": {
+    "(-25.0, 17.8)": 1.0,
+    "(-25.0, 62.2)": 1.0
+  },
+  "key_lateral_bearing_sample_offsets_mm": [
+    -0.8,
+    -0.2,
+    0,
+    0.2,
+    0.8
+  ],
+  "key_lateral_bearing_interference_mm3": {
+    "L 34": [
+      14.3145,
+      0.0,
+      0.0,
+      0.0,
+      14.3145
+    ],
+    "L 109": [
+      14.3145,
+      0.0,
+      0.0,
+      0.0,
+      14.3145
+    ],
+    "R 34": [
+      14.3145,
+      0.0,
+      0.0,
+      0.0,
+      14.3145
+    ],
+    "R 109": [
+      14.3145,
+      0.0,
+      0.0,
+      0.0,
+      14.3145
+    ]
+  },
+  "r6_static_track_gap_mm": {
+    "P8_Sponson_L": 7.0,
+    "P8_Sponson_R": 7.0
+  },
+  "candidate_static_track_gap_mm": {
+    "P8_Sponson_L": 7.0,
+    "P8_Sponson_R": 7.0
+  }
+}
