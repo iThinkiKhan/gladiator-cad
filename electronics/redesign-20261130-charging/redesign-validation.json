@@ -141,7 +141,7 @@
     "shape_Pan_M2x20_Screws": true,
     "shape_Pan_M2_Nuts": true,
     "shape_Cassette_Tray": true,
-    "shape_Cassette_Lid_Fin": true,
+    "shape_Cassette_Lid": true,
     "shape_Ref_BMS_U11": true,
     "shape_Ref_Charger_U12": true,
     "moving_component_updates_terminal": true,

@@ -21,14 +21,14 @@ for c in r['components']:
   c['pins']=[{'pin':'PLUS','net':'VBATT_RAW'},{'pin':'MINUS','net':'CELL_NEG'},{'pin':'TAP_4V2','net':'CELL_TAP_1'},
    {'pin':'TAP_8V4','net':'CELL_TAP_2'},{'pin':'TAP_12V6','net':'CELL_TAP_3'}]
   c['status']='Rev6 2026-11-30: MINUS now goes to the BMS B- (through J8), not to robot GND. The three middle taps are NEW balance leads soldered to the holder cell links (cells in series inside the holder). PLUS still feeds the switch.'
-SRC_CAS='cad/battery-cassette/charge-cassette-v2-20261130 (Claude 2026-11-30); parts: cad/battery-cassette/concept-20261130/README.md'
+SRC_CAS='cad/battery-cassette/charge-cassette-v4-20261206 (Claude 2026-12-06); part sizes: measurements/outstanding-20261204.md'
 r['components']+=[
  dict(ref='U11',name='AITIAO 4S 40A BMS - charging cassette',cad_object='Ref_BMS_U11',source=SRC_CAS,
-  status='Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Pad positions on the board and thickness unmeasured.',
+  status='Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Measured 2026-12-05: 60x45, 3.2 total. Pads on both 45 ends (0V, 8.4, 12.6 / 4.2, -, +, 16.8); pad positions estimated from photos. The 0V pad is B-; + is not used.',
   pins=[{'pin':'B_MINUS','net':'CELL_NEG'},{'pin':'P_MINUS','net':'GND'},{'pin':'B0_0V','net':'CELL_NEG'},
    {'pin':'B1_4V2','net':'CELL_TAP_1'},{'pin':'B2_8V4','net':'CELL_TAP_2'},{'pin':'B3_12V6','net':'CELL_TAP_3'},{'pin':'B4_16V8','net':'VBATT_RAW'}]),
  dict(ref='U12',name='DWEII USB-C 4S charger - charging cassette',cad_object='Ref_Charger_U12',source=SRC_CAS,
-  status='Rev6 design 2026-11-30. Own USB-C port faces forward at the deck front edge (no extension). 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.',
+  status='Rev6 design 2026-11-30. Own USB-C port faces forward, 4 mm past the deck front edge; the board lies flat in a pod at the front-right (v4, no fin); the cable plugs in from the front, under the chassis. 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.',
   pins=[{'pin':'USB_C_IN','net':'OPEN_USB_C_EXTERNAL_INPUT'},{'pin':'OUT_PLUS','net':'VBATT_RAW'},{'pin':'OUT_MINUS','net':'GND'}]),
  dict(ref='J8',name='XT30 cassette power plug (B- in, P- out)',cad_object=None,source=SRC_CAS,
   status='Rev6 PROPOSED: one XT30 so the cassette unplugs. Pin 1 = cell negative to BMS B-, pin 2 = BMS P- to robot GND. Location above the lead windows proposed.',
@@ -36,7 +36,7 @@ r['components']+=[
  dict(ref='J9',name='JST-XH 5P balance plug',cad_object=None,source=SRC_CAS,
   status='Rev6 PROPOSED: balance leads from the holder links to the BMS, unpluggable. Pin 5 (16.8 V) also carries the 0.56 A charge current.',
   pins=[{'pin':'BAL0','net':'CELL_NEG'},{'pin':'BAL1','net':'CELL_TAP_1'},{'pin':'BAL2','net':'CELL_TAP_2'},{'pin':'BAL3','net':'CELL_TAP_3'},{'pin':'BAL4','net':'VBATT_RAW'}])]
-r['open_items']+=['Rev6 charging: BMS thickness and pad layout; charger LED visibility; XT30/JST placement on the robot; wire gauges (B-/P- carry full robot current).']
+r['open_items']+=['Rev6 charging: exact BMS pad positions; charger LED visibility; XT30/JST placement on the robot; wire gauges (B-/P- carry full robot current).']
 r['stock_catalog']={
  'Dupont117':{'overall_length_mm':117,'includes_both_connectors':True,'end_genders':'mixture; individual lead end types unrecorded','use':'body same-deck connections'},
  'Dupont220':{'overall_length_mm':220,'includes_both_connectors':True,'end_genders':'mixture; individual lead end types unrecorded','use':'body top-to-bottom-deck connections ONLY'},

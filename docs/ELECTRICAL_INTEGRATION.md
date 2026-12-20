@@ -4,7 +4,7 @@ Current editable native model: `electronics/redesign-20261130-charging/Gladiator
 ECAD/MCAD build on 2026-12-01). Guide: `electronics/redesign-20261130-charging/README.md`.
 
 Revision 6 = the 23 November model plus the under-deck charging cassette v2
-(`cad/battery-cassette/charge-cassette-v2-20261130/`). It adds U11 BMS, U12 USB-C charger (port forward), J8 XT30 and J9
+(`cad/battery-cassette/charge-cassette-v4-20261206/` since 6 December; v3 on 5 December, v2 before that). It adds U11 BMS, U12 USB-C charger (port forward), J8 XT30 and J9
 balance plug. BT1 minus moves to CELL_NEG, and robot GND becomes the BMS P- output. It has 31 modules, 45 nets,
 151 terminals and 112 conductors. KiCad ERC has 0 errors, and all six validation files pass. Wiring picture:
 `electronics/redesign-20261130-charging/Charging_Wiring_rev6.png`.

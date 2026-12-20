@@ -1,0 +1,130 @@
+{
+ "front": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v3-20261205/_r_front.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "USB-C port faces FORWARD": [
+    878,
+    558
+   ],
+   "charger fin": [
+    877,
+    501
+   ],
+   "BMS box, 12.6 deep": [
+    690,
+    478
+   ],
+   "front motor": [
+    1047,
+    496
+   ],
+   "free: right of the fin": [
+    795,
+    520
+   ],
+   "deck front edge": [
+    779,
+    630
+   ]
+  }
+ },
+ "under": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v3-20261205/_r_under.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "A (screw from top)": [
+    694,
+    452
+   ],
+   "B (screw from top)": [
+    879,
+    341
+   ],
+   "C (screw from below)": [
+    946,
+    662
+   ],
+   "rear motor": [
+    1071,
+    502
+   ],
+   "free: rear motor to box": [
+    953,
+    561
+   ],
+   "charger fin": [
+    744,
+    278
+   ]
+  }
+ },
+ "inside": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v3-20261205/_r_inside.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "BMS 60x45, 3.2 thick": [
+    847,
+    286
+   ],
+   "lid with charger fin, lifted": [
+    715,
+    499
+   ],
+   "charger slides into the fin from the back": [
+    834,
+    628
+   ],
+   "notch for the charger wires": [
+    844,
+    418
+   ],
+   "lead windows": [
+    711,
+    619
+   ],
+   "web to C": [
+    810,
+    173
+   ]
+  }
+ },
+ "lid_under": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v3-20261205/_r_lid_under.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "closed cup over each hex nut": [
+    890,
+    380
+   ],
+   "other nut cup": [
+    663,
+    498
+   ],
+   "USB-C port through the front plate": [
+    1059,
+    598
+   ],
+   "open end: charger wires leave here": [
+    889,
+    498
+   ],
+   "LED window (the taller slot)": [
+    921,
+    511
+   ]
+  }
+ }
+}

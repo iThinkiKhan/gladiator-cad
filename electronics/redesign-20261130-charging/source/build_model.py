@@ -36,9 +36,9 @@ try:
   if name.startswith('Proposed_') or name=='Pan_Retainer':del shapes[name]
  for name in fitted:shapes[name]=(src.getObject(name).Shape.copy(),name+' - fitted per Jim2026-11-23')
  A.closeDocument(src.Name)
- cas=O/'source-evidence/CHARGE_CASSETTE_V2_20261130.FCStd';report['sources'][str(cas)]=sha(cas)
+ cas=O/'source-evidence/CHARGE_CASSETTE_V4_20261206.FCStd';report['sources'][str(cas)]=sha(cas)
  cs=A.openDocument(str(cas))
- for sn,name,label in [('Tray','Cassette_Tray','Charging cassette v2 tray - Claude 2026-11-30'),('Lid_Fin','Cassette_Lid_Fin','Charging cassette v2 lid + charger fin'),('Ref_BMS','Ref_BMS_U11','BMS envelope 60x45x5 (thickness assumed)'),('Ref_Charger','Ref_Charger_U12','USB-C charger 39x18x6.3, port forward')]:
+ for sn,name,label in [('Tray','Cassette_Tray','Charging cassette v4 tray + charger pod - Claude 2026-12-06'),('Lid','Cassette_Lid','Charging cassette v4 lid (covers box and pod)'),('Ref_BMS','Ref_BMS_U11','BMS envelope 60x45x3.2 (measured by Jim 2026-12-05)'),('Ref_Charger','Ref_Charger_U12','USB-C charger 38.5x18x4.09, flat in the pod, port forward')]:
   shapes[name]=(cs.getObject(sn).Shape.copy(),label)
  A.closeDocument(cs.Name)
  d=A.newDocument('Gladiator_Redesign');d.Label='Gladiator - editable electrical/mechanical redesign'

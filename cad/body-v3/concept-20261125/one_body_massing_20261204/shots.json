@@ -1,0 +1,542 @@
+{
+ "shots": {
+  "m_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/one_body_massing_20261204/m_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     979,
+     623
+    ],
+    "deck": [
+     1123,
+     698
+    ],
+    "hatch": [
+     898,
+     644
+    ],
+    "cradle": [
+     962,
+     633
+    ],
+    "half": [
+     1165,
+     767
+    ],
+    "tower": [
+     673,
+     824
+    ],
+    "s3": [
+     1007,
+     800
+    ],
+    "pwr": [
+     694,
+     668
+    ],
+    "ina": [
+     773,
+     634
+    ],
+    "hub": [
+     1051,
+     817
+    ],
+    "spk": [
+     761,
+     778
+    ],
+    "sw": [
+     653,
+     714
+    ],
+    "usF": [
+     1096,
+     739
+    ],
+    "usR": [
+     686,
+     947
+    ],
+    "spine": [
+     802,
+     641
+    ],
+    "duct": [
+     904,
+     614
+    ],
+    "riser": [
+     881,
+     645
+    ],
+    "socklo": [
+     959,
+     440
+    ],
+    "spotF": [
+     1165,
+     244
+    ],
+    "spotR": [
+     622,
+     520
+    ],
+    "needF": [
+     991,
+     197
+    ],
+    "needR": [
+     544,
+     424
+    ],
+    "neck": [
+     972,
+     742
+    ],
+    "drv": [
+     1152,
+     743
+    ]
+   }
+  },
+  "m_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/one_body_massing_20261204/m_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     855,
+     543
+    ],
+    "deck": [
+     711,
+     573
+    ],
+    "hatch": [
+     936,
+     626
+    ],
+    "cradle": [
+     872,
+     870
+    ],
+    "half": [
+     669,
+     837
+    ],
+    "tower": [
+     1161,
+     679
+    ],
+    "s3": [
+     827,
+     625
+    ],
+    "pwr": [
+     1140,
+     712
+    ],
+    "ina": [
+     1061,
+     760
+    ],
+    "hub": [
+     783,
+     821
+    ],
+    "spk": [
+     1073,
+     580
+    ],
+    "sw": [
+     1181,
+     621
+    ],
+    "usF": [
+     738,
+     921
+    ],
+    "usR": [
+     1148,
+     713
+    ],
+    "spine": [
+     1032,
+     660
+    ],
+    "duct": [
+     930,
+     687
+    ],
+    "riser": [
+     953,
+     465
+    ],
+    "socklo": [
+     875,
+     569
+    ],
+    "spotF": [
+     669,
+     496
+    ],
+    "spotR": [
+     1212,
+     221
+    ],
+    "needF": [
+     843,
+     543
+    ],
+    "needR": [
+     1290,
+     317
+    ],
+    "neck": [
+     862,
+     861
+    ],
+    "drv": [
+     682,
+     732
+    ]
+   }
+  },
+  "m_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/one_body_massing_20261204/m_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     811,
+     641
+    ],
+    "deck": [
+     669,
+     697
+    ],
+    "hatch": [
+     919,
+     641
+    ],
+    "cradle": [
+     1059,
+     900
+    ],
+    "half": [
+     781,
+     891
+    ],
+    "tower": [
+     994,
+     385
+    ],
+    "s3": [
+     719,
+     579
+    ],
+    "pwr": [
+     1118,
+     560
+    ],
+    "ina": [
+     1118,
+     682
+    ],
+    "hub": [
+     819,
+     760
+    ],
+    "spk": [
+     887,
+     398
+    ],
+    "sw": [
+     1047,
+     416
+    ],
+    "usF": [
+     917,
+     941
+    ],
+    "usR": [
+     917,
+     316
+    ],
+    "spine": [
+     1018,
+     610
+    ],
+    "duct": [
+     981,
+     722
+    ],
+    "riser": [
+     811,
+     491
+    ],
+    "socklo": [
+     981,
+     807
+    ],
+    "spotF": [
+     917,
+     1047
+    ],
+    "spotR": [
+     917,
+     220
+    ],
+    "needF": [
+     1118,
+     1013
+    ],
+    "needR": [
+     1118,
+     332
+    ],
+    "neck": [
+     964,
+     807
+    ],
+    "drv": [
+     731,
+     813
+    ]
+   }
+  },
+  "m_side": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/concept-20261125/one_body_massing_20261204/m_side.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     889,
+     576
+    ],
+    "deck": [
+     945,
+     636
+    ],
+    "hatch": [
+     889,
+     631
+    ],
+    "cradle": [
+     1149,
+     758
+    ],
+    "half": [
+     1139,
+     820
+    ],
+    "tower": [
+     633,
+     759
+    ],
+    "s3": [
+     827,
+     721
+    ],
+    "pwr": [
+     808,
+     688
+    ],
+    "ina": [
+     930,
+     696
+    ],
+    "hub": [
+     1008,
+     838
+    ],
+    "spk": [
+     646,
+     680
+    ],
+    "sw": [
+     664,
+     665
+    ],
+    "usF": [
+     1189,
+     848
+    ],
+    "usR": [
+     564,
+     848
+    ],
+    "spine": [
+     858,
+     646
+    ],
+    "duct": [
+     970,
+     647
+    ],
+    "riser": [
+     739,
+     544
+    ],
+    "socklo": [
+     1055,
+     485
+    ],
+    "spotF": [
+     1295,
+     336
+    ],
+    "spotR": [
+     467,
+     336
+    ],
+    "needF": [
+     1261,
+     332
+    ],
+    "needR": [
+     580,
+     332
+    ],
+    "neck": [
+     1055,
+     816
+    ],
+    "drv": [
+     1061,
+     749
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "Front": {
+   "Need_Front_L": 3.6,
+   "Need_Front_R": 3.6
+  },
+  "Front_beam_hits": [
+   [
+    "Cassette_USB_C_plug_forward",
+    1567.9
+   ],
+   [
+    "Keepout_USB_C_plug_path",
+    3721.0
+   ]
+  ],
+  "Front_beam_hits_new_parts": [],
+  "Rear": {
+   "Need_Rear_L": 1.7,
+   "Need_Rear_R": 1.7
+  },
+  "Rear_beam_hits": [],
+  "Rear_beam_hits_new_parts": []
+ },
+ "clashes": {
+  "P1_Frame": [],
+  "P2_Main_Deck": [
+   [
+    "Ref_DrvV5_Wedge_L",
+    117.4
+   ],
+   [
+    "Ref_DrvV5_Wedge_R",
+    117.4
+   ]
+  ],
+  "P3_Battery_Hatch": [],
+  "P4_Driver_Cradles_with_pillars": [
+   [
+    "Ref_DrvV5_Base_R",
+    16586.8
+   ],
+   [
+    "Ref_DrvV5_Wedge_R",
+    24378.1
+   ]
+  ],
+  "P5a_Half_Deck_front": [],
+  "P5b_Half_Deck_rear": [],
+  "P6_Rear_Tower_pod": [],
+  "E_S3_on_left_wing": [],
+  "E_PowerBoard_on_right_wing": [],
+  "E_INA226_by_power_board": [],
+  "E_Hub_C6_BNO_on_half_deck": [],
+  "E_Speaker_in_tower": [],
+  "E_Amp_in_tower": [],
+  "E_Fuse_in_tower": [],
+  "E_Switch_enclosure_v2": [],
+  "E_Ultrasonic_Front": [],
+  "E_Ultrasonic_Rear": []
+ },
+ "bed": {
+  "P1_Frame": {
+   "dims": [
+    52.5,
+    75.0,
+    140.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P2_Main_Deck": {
+   "dims": [
+    4.0,
+    146.0,
+    175.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P3_Battery_Hatch": {
+   "dims": [
+    4.0,
+    58.2,
+    76.2
+   ],
+   "fits_220x220x250": true
+  },
+  "P4_Driver_Cradles_with_pillars": {
+   "dims": [
+    63.5,
+    63.9,
+    116.6
+   ],
+   "fits_220x220x250": true
+  },
+  "P5a_Half_Deck_front": {
+   "dims": [
+    4.0,
+    37.0,
+    95.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P5b_Half_Deck_rear": {
+   "dims": [
+    4.0,
+    30.0,
+    95.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P6_Rear_Tower_pod": {
+   "dims": [
+    31.0,
+    55.0,
+    78.0
+   ],
+   "fits_220x220x250": true
+  }
+ }
+}

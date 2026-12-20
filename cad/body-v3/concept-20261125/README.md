@@ -279,3 +279,48 @@ Load path (why the standoffs are not taking it all as bending):
 
 Not checked: neck/camera at other pan/tilt angles, the driver board hole positions, standoff lengths on the real robot,
 rear end, shell changes needed for the third deck, wiring of parts placed on the deck.
+
+## 12. 2026-12-04: one-body massing study (new direction)
+
+Jim, after the third-deck concept: "Im not liking this design. Im starting to think maybe we need to design all of our
+pieces as one body, rather than all these seperate pieces. We can think of it like printing the whole thing all at once,
+and then break it down into mating interfaces for easy access and assembly."
+
+His answers to the scoping questions (4 Dec):
+- Absorb into the one body: rails + upper deck, driver mounts + third deck, pod/sensor/hub mounts. "disregard the
+  shell/outer skin for now. Lets try to design our sensor pods and an additional deck or half deck as one unified
+  design. We can pick and choose what we want to keep from V2."
+- Mast: key it in the body (replaces the mast-base bolt).
+- Access: "improving wire organization with an eye towards it from the ground up is a big part of this design and all
+  the ecad work weve been doing. We dont need runners for everything, but we should be smart about where we are placing
+  our components. This redesign gives us a lot freedom. S3 and power board do not need to be removed, just have clear
+  access for their wiring and access for maintainence and alterations. Driver boards should stay in a good position to
+  vent their heat." Battery cells must come out on their own.
+- First step: massing study.
+
+Massing study: `one_body_massing_20261204/` (`massing_v3.py`, `OneBody_Massing.FCStd`, sheet
+`OneBody_Massing_Study.png`). Blocks only:
+1. Frame (replaces both rails + the printed mast base, low mast socket), 2. wide main deck (wings over the tracks carry
+S3 left, power board + INA226 right), 3. battery hatch (nothing on it), 4. driver cradles (v5 wedges kept + 4 pillars),
+5. half deck at Z114 split at the mast (cut round the neck lug = high mast lock; front sensor + hub), 6. rear tower
+(speaker, amp, fuse, switch box, rear sensor on top), 7. wire spine (gutters along the hatch, cross duct behind the
+cradles, drop to the mast window, power riser).
+Checks: every piece fits 220 x 220 x 250; pieces clear the kept parts; both beams clear every new piece (front crosses
+the USB-C plug path only while charging). Coverage: front 3.6 %, rear 1.7 % of each track zone.
+Open: mast low wire window faces forward (turn it?); hub cut-down vs 37 x 60; frame as 1 or 2 prints; joint details;
+rail-foot M3 positions taken from the old rails, not re-measured. The V3 experimental model (section 11) is unchanged.
+
+### 12.1 Massing r2 (same day)
+
+Jim: "Get rid of the hatch, its okay to remove the top to access the cells. Im also not thrilled about the big rear pod,
+lets try to make better use of that space"
+
+`one_body_massing_20261204_r2/` (script `one_body_massing_20261204/massing_v3_r2.py`, sheet `OneBody_Massing_Study_r2.png`):
+- No hatch: the main deck is solid (175 x 160); the whole top (deck + cradles + half deck) lifts off the frame for the
+  cells, with one lift-off connector strip under the deck.
+- No big rear pod: speaker, amp and fuse hang under the deck in the empty bay behind the battery; the speaker fires
+  through a grille in the frame's rear wall. The rear ultrasonic is on a slim stalk + arm (kept out of the beam), and
+  the v2 switch box sits on the frame's rear face.
+- The sensor hub goes back to full 37 x 60 on the deck centre (IMU near the centre of gravity).
+- Checks as before: all pieces fit the bed, clear the kept parts, both beams clear every new piece. Coverage unchanged
+  (front 3.6 %, rear 1.7 %).

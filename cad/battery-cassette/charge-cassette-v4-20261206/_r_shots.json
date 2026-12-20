@@ -1,0 +1,122 @@
+{
+ "front": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v4-20261206/_r_front.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "USB-C port faces FORWARD": [
+    857,
+    575
+   ],
+   "charger pod (charger lies flat)": [
+    820,
+    530
+   ],
+   "BMS box, 12.6 deep": [
+    689,
+    475
+   ],
+   "front motor": [
+    1039,
+    492
+   ],
+   "deck front edge": [
+    777,
+    624
+   ]
+  }
+ },
+ "under": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v4-20261206/_r_under.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "A (screw from top)": [
+    700,
+    457
+   ],
+   "B (screw from top)": [
+    882,
+    348
+   ],
+   "C (screw from below)": [
+    946,
+    664
+   ],
+   "rear motor": [
+    1069,
+    507
+   ],
+   "charger pod, same depth as the box": [
+    788,
+    293
+   ],
+   "free: rear motor to box": [
+    954,
+    565
+   ]
+  }
+ },
+ "inside": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v4-20261206/_r_inside.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "BMS 60x45, 3.2 thick": [
+    1005,
+    374
+   ],
+   "lid, lifted": [
+    585,
+    418
+   ],
+   "charger lies flat in the pod": [
+    976,
+    524
+   ],
+   "notch for the charger wires": [
+    1006,
+    477
+   ],
+   "lead windows": [
+    582,
+    510
+   ],
+   "web to C": [
+    976,
+    287
+   ]
+  }
+ },
+ "lid_under": {
+  "file": "/home/buralien/projects/gladiator-cad/cad/battery-cassette/charge-cassette-v4-20261206/_r_lid_under.png",
+  "size": [
+   1654,
+   867
+  ],
+  "pts": {
+   "closed cup over each hex nut": [
+    868,
+    338
+   ],
+   "other nut cup": [
+    640,
+    455
+   ],
+   "cover over the charger pod": [
+    942,
+    586
+   ],
+   "hole for a mast-base screw tip": [
+    877,
+    560
+   ]
+  }
+ }
+}

@@ -52,8 +52,8 @@ try:
  # Confirm global placement and volumes after rebuilding as movable part hierarchies.
  base=A.openDocument(str(O/'source-evidence/BASELINE_20261111.FCStd'))
  fitted=A.openDocument(str(O/'source-evidence/FITTED_HEAD_RELEASE_20261123.FCStd'))
- cas=A.openDocument(str(O/'source-evidence/CHARGE_CASSETTE_V2_20261130.FCStd'))
- CASMAP={'Cassette_Tray':'Tray','Cassette_Lid_Fin':'Lid_Fin','Ref_BMS_U11':'Ref_BMS','Ref_Charger_U12':'Ref_Charger'}
+ cas=A.openDocument(str(O/'source-evidence/CHARGE_CASSETTE_V4_20261206.FCStd'))
+ CASMAP={'Cassette_Tray':'Tray','Cassette_Lid':'Lid','Ref_BMS_U11':'Ref_BMS','Ref_Charger_U12':'Ref_Charger'}
  repair_names=['Neck_Main','Pan_Rotor','Pan_Retainer_Half_A','Pan_Retainer_Half_B','Pan_M2x20_Screws','Pan_M2_Nuts']
  count=0
  for o in d.Objects:

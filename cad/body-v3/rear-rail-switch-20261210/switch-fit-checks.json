@@ -1,0 +1,91 @@
+{
+  "mount_xyz_mm": [
+    72.619,
+    -10.065,
+    12.0
+  ],
+  "no_second_screw": true,
+  "plain_locator_included": true,
+  "body_nominal_mm": [
+    6.8,
+    12.7,
+    6.37
+  ],
+  "normal_clearance_mm3": {
+    "base_to_frame": {},
+    "keeper_to_frame": {},
+    "cradle_to_switch_pins_leads": 0.0,
+    "keeper_to_switch_pins_leads": 0.0,
+    "rail_driver_to_holder": 0.0,
+    "rail_driver_to_wires": 0.0,
+    "power_leads_to_bracket": 0.0,
+    "power_lead_pair_overlap": 0.0,
+    "keeper_driver_to_wires": 0,
+    "rearward_finger_clearance_to_hood": 0.0,
+    "locator_contact": 0.0
+  },
+  "lift_out_samples_mm3": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "4": 0.0,
+    "8": 0.0,
+    "14": 0,
+    "18": 0
+  },
+  "hood_contact_mm3": 211.644,
+  "hood_contact_bounds_mm": [
+    68.25,
+    -14.2,
+    12.3,
+    77.45,
+    -4.0,
+    15.2
+  ],
+  "wire_port_trials_mm3": {
+    "ExistingRoundHole": {
+      "Ref_ArchRail_Right_v4": 20.15114,
+      "R9_RightMotor": 0.0152
+    },
+    "ExistingRightRearSlot": {
+      "Ref_ArchRail_Right_v4": 10.74932
+    }
+  },
+  "unmachined_deck_passage_witnesses": {
+    "position_1": {
+      "xyz_mm": [
+        55.5,
+        5.5,
+        0.0
+      ],
+      "diameter_mm": 4.0,
+      "blockers_mm3": {}
+    },
+    "position_2": {
+      "xyz_mm": [
+        60.0,
+        5.5,
+        0.0
+      ],
+      "diameter_mm": 4.0,
+      "blockers_mm3": {}
+    }
+  },
+  "nominal_wiring_with_witness_passages_mm3": {},
+  "base_bounds_mm": [
+    64.0,
+    -31.95,
+    10.8,
+    78.0,
+    2.75,
+    46.71
+  ],
+  "keeper_bounds_mm": [
+    64.0,
+    -31.95,
+    45.3,
+    78.0,
+    -19.55,
+    48.38
+  ]
+}

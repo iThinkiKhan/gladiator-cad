@@ -1,0 +1,33 @@
+fixed visible solids: 65
+kept: ['Camera_Cover', 'Camera_Tray', 'Cassette_BMS_4S_40A', 'Cassette_Lid_Fin001', 'Cassette_Tray001', 'Cassette_USB_C_charger', 'Cassette_USB_C_plug_forward', 'Cassette_Washer_A', 'Cassette_Washer_B', 'Dual_ToF_Envelope', 'ESP32_CAM_Reference', 'Female_5V', 'Female_GND', 'Female_SCL', 'Female_SDA', 'GH44_Dual_Carrier', 'GH44_Tilt_Receiver', 'JST_A_Mated_Reference', 'Keepout_USB_C_plug_path', 'Mast_Tube_v2', 'Motor_Front_Left_ref', 'Motor_Rear_Right_ref', 'Neck_Main', 'Pan_Bearing_Lower', 'Pan_Bearing_Upper', 'Pan_Belt_Reference', 'Pan_Circlip_Envelope', 'Pan_Drive_Pulley', 'Pan_Horn_Reference', 'Pan_Inner_Spacer', 'Pan_M2_Nuts', 'Pan_M2x20_Screws', 'Pan_Raised_Pedestal', 'Pan_Retainer_Half_A', 'Pan_Retainer_Half_B', 'Pan_Rotor', 'Pan_Servo_Carriage', 'Perfboard_60x40', 'Rear_Display_Frame', 'Ref_BatteryBox', 'Ref_BatteryCells', 'Ref_ChassisDeck', 'Ref_DrvV5_Base_L', 'Ref_DrvV5_Base_R', 'Ref_DrvV5_Board_L', 'Ref_DrvV5_Board_R', 'Ref_DrvV5_Fins_L', 'Ref_DrvV5_Fins_R', 'Ref_DrvV5_Wedge_L', 'Ref_DrvV5_Wedge_R', 'SG90_Pan_Reference', 'SG90_Tilt_Reference', 'ST7789_Board', 'Tensioner_M3x20_Envelope', 'Tensioner_Nut_Envelope', 'Tilt_Horn_Reference', 'Tilt_Pivot_Bolt', 'Tilt_Yoke', 'ToF_Sensor_Frame', 'Track_Approx', 'Track_Approx001', 'Wheel_Approx', 'Wheel_Approx001', 'Wheel_Approx002', 'Wheel_Approx003']
+ultrasonic coverage: {"Front": {"Need_Front_L": 3.6, "Need_Front_R": 3.6}, "Front_beam_hits": [["Cassette_USB_C_plug_forward", 1567.9], ["Keepout_USB_C_plug_path", 3721.0]], "Front_beam_hits_new_parts": [], "Rear": {"Need_Rear_L": 1.7, "Need_Rear_R": 1.7}, "Rear_beam_hits": [], "Rear_beam_hits_new_parts": []}
+clash P1_Frame clear
+clash P2_Main_Deck [('Ref_DrvV5_Wedge_L', 117.4), ('Ref_DrvV5_Wedge_R', 117.4)]
+clash P4_Driver_Cradles_with_pillars [('Ref_DrvV5_Base_R', 16586.8), ('Ref_DrvV5_Wedge_R', 24378.1)]
+clash P5a_Half_Deck_front clear
+clash P5b_Half_Deck_rear clear
+clash P6_Rear_Sensor_Stalk clear
+clash E_S3_on_left_wing clear
+clash E_PowerBoard_on_right_wing clear
+clash E_INA226_by_power_board clear
+clash E_Hub_37x60_on_deck_centre clear
+clash E_Speaker_rear_bay clear
+clash E_Amp_rear_bay clear
+clash E_Fuse_rear_bay clear
+clash E_Switch_enclosure_v2_on_frame_rear clear
+clash E_Liftoff_strip_under_deck clear
+clash E_Ultrasonic_Front clear
+clash E_Ultrasonic_Rear clear
+pieces overlap P2_Main_Deck P4_Driver_Cradles_with_pillars 234.8
+bed P1_Frame {'dims': [52.5, 75.0, 140.0], 'fits_220x220x250': True}
+bed P2_Main_Deck {'dims': [4.0, 160.0, 175.0], 'fits_220x220x250': True}
+bed P4_Driver_Cradles_with_pillars {'dims': [63.5, 63.9, 116.6], 'fits_220x220x250': True}
+bed P5a_Half_Deck_front {'dims': [4.0, 37.0, 95.0], 'fits_220x220x250': True}
+bed P5b_Half_Deck_rear {'dims': [4.0, 30.0, 95.0], 'fits_220x220x250': True}
+bed P6_Rear_Sensor_Stalk {'dims': [27.0, 45.0, 59.5], 'fits_220x220x250': True}
+shot m_front_right
+shot m_rear_left
+shot m_top
+shot m_side
+shot m_rear_low
+saved

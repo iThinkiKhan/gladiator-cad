@@ -26,6 +26,56 @@ The [hardware fit study](../../cad/body-v3/r7-electronics-mounts-20261209/README
 ## V3 R7 power cassette fit study — 2026-12-09 (Codex)
 
 The accepted R7 bottom-plate pattern now anchors the [lower power cassette](../../cad/body-v3/power-cassette-r7-20261209/README.md). Flat charger and INA226, insulated BMS and buck tray, and one removable outer cover. The first structural trial uses a 3.05 mm web with four A/E/F/K clamp seats. K hardware is below the charger and needs fitting first. The 15 mm lead limit and sampled cover-removal checks pass in CAD. Both provisional encoder envelopes overlap the cassette in the whole-robot review. Physical fit, carrier stiffness, encoder layout and the updated wiring registry remain open. See the [R7 agent note](agents/codex-r7-power-cassette-20261209.md).
+## SAFETY: Ender-3 guard repaired on cad-lab for Orca 2.5.1 - 2026-12-06 (Claude, Jim: "Yes, repair it")
+
+OrcaSlicer 2.5.1 packed its system profiles into `system/*.opc` (2026-11-19) and re-installs them from the flatpak at
+every start (tested in a scratch datadir: a patched pack is overwritten on the next launch). From 19 Nov the heal and the
+3MF auto-fix failed; the stock `MyMarlin 0.4 nozzle` holds E-34.0 again and CANNOT be repaired by file edit.
+Repaired 2026-12-06 (backup of the old scripts: `~/orca_preset_backups/20261206-guard-before-repair/`):
+- `jimflat.py` falls back to the flatpak's shipped JSON profiles for the stock parents: 3MF auto-fix works again
+  (tested end to end on an old unsafe project and a fake E-34 G-code in a test folder, since removed).
+- `gcode_guard.py --heal` no longer tries to write the pack; it logs one WARN per change instead of an ERROR every 15 s:
+  the stock profile holds E-34, and Jim's machine preset `EnderNeo` is NOT safe (it inherits stock). `EnderNeo SAFE` and
+  `EnderNeo SAFE - Normal Z Hop` are safe.
+- Unchanged: `check-ender3-start.py` (hash d6ae7e42...), its limits, G-code blocking, the timer, the PC NAS guard.
+Still open: stock `MyMarlin 0.4 nozzle` and `EnderNeo` stay unsafe if picked in the GUI (G-code is still blocked after).
+Not touched without Jim's OK: his `EnderNeo` preset. The global CLAUDE.md line "restores Orca's stock MyMarlin profile"
+is no longer true on 2.5.x.
+
+## Charging cassette v4 REJECTED - 2026-12-06 (Jim)
+
+Jim: "the charger is not going to fit between the motor and the side wall, scratch that design".
+The flat charger pod at the front-right (X 49-70.6) is dead; v4 is in Incoming/_superseded/ with a REJECTED note.
+The model took the front motor inner end at X 44.5 and the right skirt at X 74.5; the real gap is smaller (asked Jim for
+the measured gap). ECAD rev6 still points at the v4 parts until a new layout is chosen; wiring is unaffected.
+
+## Charging cassette v4 (no fin) - 2026-12-06 (Claude)
+
+Jim: "lets scrap the charger fin idea. Its no problem to plug the cable in underneath the chassie".
+`cad/battery-cassette/charge-cassette-v4-20261206/` (README, validation.json); STLs, pictures and START_HERE in
+`~/3D-Printer/Incoming/Gladiator_Charge_Cassette_v4/`. v3 is in `Incoming/_superseded/`.
+Charger lies flat in a pod (X 49-70.6, Y 101.5-143.6, 12.6 deep) beside the BMS box; port forward 4 mm past the deck
+front edge. Lid is one plate with two holes for the mast-base screw tips. BMS box and wiring unchanged.
+ECAD rev6 rebuilt on v4 (backup before: `~/scratch_claude/cassette_v4/rev6_before_v4.tar.gz`), all validations pass.
+Not printed, not test-sliced, not committed. Still unverified: other hardware under the deck at the front-right,
+plug size (A6), pad and LED positions, hex nuts (A8), C pilot hole (A7). Body-v3 concept still draws cassette v2.
+
+## Charging cassette v3 built - 2026-12-05 (Claude)
+
+Jim: "Yes, rebuild the cassette with the new BMS and charger sizes".
+`cad/battery-cassette/charge-cassette-v3-20261205/` (README, validation.json); STLs, pictures and START_HERE in
+`~/3D-Printer/Incoming/Gladiator_Charge_Cassette_v3/`. v2 is in `Incoming/_superseded/`.
+Fin 7.8 (was 9.9), slot 4.6, front plate round the port, BMS on 1.0 ribs with the 4.2/-/+/16.8 end right, closed cups
+over the hex nuts. No interference in the model. Not printed, not test-sliced, not committed.
+ECAD rev6 rebuilt on the v3 parts, wiring unchanged: all validations pass, ERC 0 errors / 9 warnings
+(backup before: `~/scratch_claude/cassette_v3/rev6_before_v3.tar.gz`). The body-v3 concept still draws cassette v2.
+Still unverified: pad and LED positions (photo), USB-C plug reach (A6), C pilot hole (A7), hex nuts (A8), lead gauges.
+
+## BMS, charger, encoder readings - 2026-12-05 (Claude)
+
+Recorded in `measurements/outstanding-20261204.md` with photos. HOLD the cassette v2 lid/fin: the charger is 4.09 thick,
+not 6.3. BMS pads are on the 45 ends, not the front edge. Motors have no rear shaft, so the AS5600 needs another axle.
+One motor photo shows a suppression capacitor leg hanging free.
 
 ## Parts received; measurement sheet - 2026-12-04 (Claude)
 
@@ -46,6 +96,8 @@ Proposal: keep rails + deck v4.1; one keyed cable per device and one lift-off co
 Waiting on Jim: which hood point the cover used, part models (amp, ultrasonic, encoders, speaker), hub vs carrier board, keep deck v4.1 or go to deck v5. The 25 Nov photos and all older photos are in the NAS gallery X:/Projects/Gladiator/Photos/index.html.
 
 Update (same day): concept CAD model built on rev6 (`Gladiator_Body_v3_Concept.FCStd`, renders, labelled views, a self-contained 3D viewer page). The CAD check moved the speaker, amp and fuse off the rail hood inserts into a rear pod behind the chassis (the current hood's wall and bosses fill the rail outer faces); the pod hangs on the rail rear-foot M3s. The hub is 37 x 60 (40 does not fit between the S3 expander and the hood wall). Front drop sensors on a bar ahead of the wheels. All concept blocks clear rev6 and the current shell (log in `concept_build.log`). Still waiting on Jim's 4 questions.
+
+Update 2026-12-04 (later): Jim does not like the third-deck design; new direction = design the rails/deck, driver mounts + half deck, sensor pods and hub mounts as ONE body, then split into printable pieces with mating joints; wiring planned from the ground up; shell ignored for now; mast keyed in the body. Massing study in cad/body-v3/concept-20261125/one_body_massing_20261204/ (README section 12). Not committed.
 
 Update 2026-12-04: unified V3 concept (Jim asked to unify the experiments). Gladiator_V3_Experimental.FCStd now has a THIRD DECK on the driver-board top standoffs (over the boards), cut round the neck lug as the neck anti-twist (neck fixed to mast, Jim), and the front ultrasonic on its front edge (156 mm, 12 deg, 3.7 % of each track zone; Jim: range acceptable). Lower-deck front bracket removed. README section 11; 1 Dec outputs in superseded_20261201/. Not committed.
 
@@ -255,3 +307,14 @@ Jim 2026-11-15: "ive just added the rotor and the new neck. I just need to wire 
 Claude recommendation (nothing modelled): take the belt pull off the SG90 entirely. Reprint the 60T pulley with a bearing (or greased bushing) seat in the top of its cup, and add a removable bridge that rides on the two existing carriage clamp screws (x +-11 beside the servo, outboard of the ears), rises beside the servo and reaches over the pulley to a fixed spigot in that seat. The horn then only turns the pulley; no carriage or neck reprint. CAD clearances (pan -20..180, tilt -38..34): over the pulley the bridge must stay above Z 195.5 and below about Z 203 (tilting parts reach Z 204), and out of r < 35.5 from the pan axis above Z 196.5 (pedestal top plate and yoke). Leg spots at the clamp screws: tilting parts no lower than Z ~220. Waiting on Jim: which spare bearing he has (608 / 625 / 6804?) or a printed bushing.
 Waiting on Jim: print/fit step 12 rev 2.
 
+
+## FreeCAD master snapshots - 2026-12-10
+
+Jim designated MASTER MODEL/ for current native snapshots. Gladiator_V3.FCStd defines V3 as the
+fitted chassis and step-13 mast with a redesigned power system built around the R9 underbelly
+cassette from the 2026-12-10 print handoff. The shell and trial cassette cover can be toggled in FreeCAD. The 27 R9
+wire trials are retained for routing review. The unversioned Experimental/Gladiator_Experimental.FCStd carries
+the one-body R2 layout with the same R9 geometry. The R2 cradle was rebuilt from the original
+left and right mounts and uprights with its placement and envelope preserved. Both files reopened
+and passed chassis/cassette, pan and tilt movement checks. Experimental geometry and installed R9
+wiring still need physical fit work.

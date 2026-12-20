@@ -34,7 +34,7 @@ def block(x, y, w, h, title, sub, fc):
 ax.add_patch(plt.Rectangle((0, 56), 170, 47, fc="#f3f0e6", ec="none"))
 ax.add_patch(plt.Rectangle((0, 0), 170, 52, fc="#e8eef8", ec="none"))
 ax.text(1, 101, "ON TOP of the lower deck", fontsize=10, color="0.35", fontweight="bold")
-ax.text(1, 49.5, "UNDER the lower deck: charging cassette (tray + lid with charger fin)", fontsize=10, color="#2a4f8f", fontweight="bold")
+ax.text(1, 49.5, "UNDER the lower deck: charging cassette (tray + lid; charger flat in a front-right pod)", fontsize=10, color="#2a4f8f", fontweight="bold")
 ax.plot([0, 170], [54, 54], color="0.6", lw=3)
 ax.text(85, 54.8, "deck: leads pass up through the lid windows and the inner slits, at the strip between battery case and mast base",
         ha="center", fontsize=8, color="0.3")

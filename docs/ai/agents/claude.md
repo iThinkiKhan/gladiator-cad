@@ -198,3 +198,53 @@ Some old slicing scripts still refer to the former names.
 2026-12-09 - Claude: V3 deck mounting plate R7 (cad/body-v3/deck-mounting-plate-r7-20261209) = fit coupon R6 + J 0.5 mm
   left; Jim: "this will be our new mounting plate". Still 1.05 mm; real thickness, insert bosses and ribs open, waiting on
   which boards mount on it. Handed over to another agent: read HANDOFF.md in that folder.
+## BMS, charger, encoder readings - 2026-12-05 (Claude)
+
+Recorded in `measurements/outstanding-20261204.md` with photos. HOLD the cassette v2 lid/fin: the charger is 4.09 thick,
+not 6.3. BMS pads are on the 45 ends, not the front edge. Motors have no rear shaft, so the AS5600 needs another axle.
+One motor photo shows a suppression capacitor leg hanging free.
+
+## Charging cassette v3 built - 2026-12-05 (Claude)
+
+Jim: "Yes, rebuild the cassette with the new BMS and charger sizes".
+`cad/battery-cassette/charge-cassette-v3-20261205/` (README, validation.json); STLs, pictures and START_HERE in
+`~/3D-Printer/Incoming/Gladiator_Charge_Cassette_v3/`. v2 is in `Incoming/_superseded/`.
+Fin 7.8 (was 9.9), slot 4.6, front plate round the port, BMS on 1.0 ribs with the 4.2/-/+/16.8 end right, closed cups
+over the hex nuts. No interference in the model. Not printed, not test-sliced, not committed.
+ECAD rev6 rebuilt on the v3 parts, wiring unchanged: all validations pass, ERC 0 errors / 9 warnings
+(backup before: `~/scratch_claude/cassette_v3/rev6_before_v3.tar.gz`). The body-v3 concept still draws cassette v2.
+Still unverified: pad and LED positions (photo), USB-C plug reach (A6), C pilot hole (A7), hex nuts (A8), lead gauges.
+
+## SAFETY: Ender-3 guard repaired on cad-lab for Orca 2.5.1 - 2026-12-06 (Claude, Jim: "Yes, repair it")
+
+OrcaSlicer 2.5.1 packed its system profiles into `system/*.opc` (2026-11-19) and re-installs them from the flatpak at
+every start (tested in a scratch datadir: a patched pack is overwritten on the next launch). From 19 Nov the heal and the
+3MF auto-fix failed; the stock `MyMarlin 0.4 nozzle` holds E-34.0 again and CANNOT be repaired by file edit.
+Repaired 2026-12-06 (backup of the old scripts: `~/orca_preset_backups/20261206-guard-before-repair/`):
+- `jimflat.py` falls back to the flatpak's shipped JSON profiles for the stock parents: 3MF auto-fix works again
+  (tested end to end on an old unsafe project and a fake E-34 G-code in a test folder, since removed).
+- `gcode_guard.py --heal` no longer tries to write the pack; it logs one WARN per change instead of an ERROR every 15 s:
+  the stock profile holds E-34, and Jim's machine preset `EnderNeo` is NOT safe (it inherits stock). `EnderNeo SAFE` and
+  `EnderNeo SAFE - Normal Z Hop` are safe.
+- Unchanged: `check-ender3-start.py` (hash d6ae7e42...), its limits, G-code blocking, the timer, the PC NAS guard.
+Still open: stock `MyMarlin 0.4 nozzle` and `EnderNeo` stay unsafe if picked in the GUI (G-code is still blocked after).
+Not touched without Jim's OK: his `EnderNeo` preset. The global CLAUDE.md line "restores Orca's stock MyMarlin profile"
+is no longer true on 2.5.x.
+
+## Charging cassette v4 (no fin) - 2026-12-06 (Claude)
+
+Jim: "lets scrap the charger fin idea. Its no problem to plug the cable in underneath the chassie".
+`cad/battery-cassette/charge-cassette-v4-20261206/` (README, validation.json); STLs, pictures and START_HERE in
+`~/3D-Printer/Incoming/Gladiator_Charge_Cassette_v4/`. v3 is in `Incoming/_superseded/`.
+Charger lies flat in a pod (X 49-70.6, Y 101.5-143.6, 12.6 deep) beside the BMS box; port forward 4 mm past the deck
+front edge. Lid is one plate with two holes for the mast-base screw tips. BMS box and wiring unchanged.
+ECAD rev6 rebuilt on v4 (backup before: `~/scratch_claude/cassette_v4/rev6_before_v4.tar.gz`), all validations pass.
+Not printed, not test-sliced, not committed. Still unverified: other hardware under the deck at the front-right,
+plug size (A6), pad and LED positions, hex nuts (A8), C pilot hole (A7). Body-v3 concept still draws cassette v2.
+
+## Charging cassette v4 REJECTED - 2026-12-06 (Jim)
+
+Jim: "the charger is not going to fit between the motor and the side wall, scratch that design".
+The flat charger pod at the front-right (X 49-70.6) is dead; v4 is in Incoming/_superseded/ with a REJECTED note.
+The model took the front motor inner end at X 44.5 and the right skirt at X 74.5; the real gap is smaller (asked Jim for
+the measured gap). ECAD rev6 still points at the v4 parts until a new layout is chosen; wiring is unaffected.

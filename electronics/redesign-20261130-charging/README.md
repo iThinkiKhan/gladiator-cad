@@ -21,8 +21,18 @@ new one is the charger's USB-C input. All six validation files pass.
 - New nets CELL_TAP_1/2/3: balance leads from the holder's cell links.
 - The charger is on VBATT_RAW, before the switch. Checked by `rev6_charger_on_pack_side_of_switch`.
 
+**Update 2026-12-06 (cassette v4):** Jim: "lets scrap the charger fin idea. Its no problem to plug the cable in
+underneath the chassie". The cassette parts now come from `source-evidence/CHARGE_CASSETTE_V4_20261206.FCStd`
+(`cad/battery-cassette/charge-cassette-v4-20261206`): the charger lies flat in a pod beside the BMS box, port forward.
+Wiring is unchanged. The notes below describe v3 (5 December) and v2 (30 November).
+
+**Update 2026-12-05 (cassette v3):** the cassette parts now come from
+`source-evidence/CHARGE_CASSETTE_V3_20261205.FCStd` (`cad/battery-cassette/charge-cassette-v3-20261205`), sized to
+the received BMS (60 x 45 x 3.2, pads on both short ends) and charger (38.5 x 18 x 4.09). Wiring is unchanged.
+The 'v2' geometry and 'Not measured' notes just below describe the 30 November release.
+
 **Geometry:**
-- Cassette v2 parts are in the model as `Cassette_Tray`, `Cassette_Lid_Fin`, `Ref_BMS_U11` and `Ref_Charger_U12`.
+- Cassette v4 parts are in the model as `Cassette_Tray`, `Cassette_Lid`, `Ref_BMS_U11` and `Ref_Charger_U12`.
   Source: `source-evidence/CHARGE_CASSETTE_V2_20261130.FCStd`, a copy of `cad/battery-cassette/charge-cassette-v2-20261130`.
 - J8/J9 sit at proposed datums above the lead windows (Y 98).
 

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/buralien/projects/gladiator-cad/electronics/redesign-20261130-charging/Gladiator_Connections.kicad_sch</source>
-    <date>2026-11-30T14:38:27</date>
+    <date>2026-12-06T12:13:14</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -39,7 +39,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c5f49a7b-fd39-4c77-88dc-b2b398f5db63</tstamps>
+      <tstamps>a8ce7537-d161-4ffe-b1ea-93d4b1ce821b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -63,7 +63,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e529a94-bf28-47d6-a456-e7de9b709e65</tstamps>
+      <tstamps>38bf30c7-39b3-4dc4-abb6-7b6ae0d14cd8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -91,7 +91,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>37953b0c-faf7-48ec-a99e-1afb6964eb7d</tstamps>
+      <tstamps>f8902001-91a6-4412-a99f-61437ebaa554</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -122,7 +122,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0fc93a64-e4f8-47c1-a91b-677491016931</tstamps>
+      <tstamps>48f23487-dc6f-46bd-8d87-fc199cb4c94b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -147,7 +147,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>486a00b9-4110-4ee1-a3fc-143e1cefad41</tstamps>
+      <tstamps>be218832-df23-4103-ac18-e2a0df4f377c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -174,7 +174,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>312c9b4f-6f12-4174-b185-d0163691b1e4</tstamps>
+      <tstamps>9c8f8ebd-342f-4846-9b99-1a03ffe0287c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -202,7 +202,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1b9120e4-475d-48ca-8317-3807344f903c</tstamps>
+      <tstamps>6124f45b-96e1-4fff-ba67-ff80ae13a24b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -230,7 +230,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>001c64c1-831b-48aa-a7e4-e9b88372284b</tstamps>
+      <tstamps>68eb5f58-11fe-4ce7-a4aa-f983f35f657f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -257,7 +257,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c01aff0-1e33-4fa4-a01c-825c1dce166f</tstamps>
+      <tstamps>0d28a533-7ee5-4bbb-bbc6-f0bc3d9f2650</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -284,7 +284,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a0a87cd5-cd75-4834-960a-23075eff3420</tstamps>
+      <tstamps>93573ecc-478b-490a-8c65-8211c57b5d7a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -313,7 +313,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e53acc2e-68d7-4fd3-9887-9c8dde7003e0</tstamps>
+      <tstamps>b59dc2d3-b73f-4dd5-aa37-4e053c288d13</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -338,7 +338,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f93dae92-2304-4674-a01e-e9206c0fd703</tstamps>
+      <tstamps>44e3210b-6367-49dd-b29b-e62b23903f07</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -363,7 +363,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>86765fad-33b1-4572-9a44-12d1b6291f08</tstamps>
+      <tstamps>b6162519-7fc3-418b-a9f1-65781a071350</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -391,7 +391,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>784b7527-8dbf-417c-9ec7-00adbccaf36e</tstamps>
+      <tstamps>945f759b-2961-4155-85d1-a63bf6a6c6e2</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -416,7 +416,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>17ba2d54-d4f8-4bbb-9137-6d0c2873c8ce</tstamps>
+      <tstamps>5b1a9c8d-253d-4022-b45b-6c6c40633d73</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -441,7 +441,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d5dbc7d4-3630-4efd-8a08-5af2c962e7d0</tstamps>
+      <tstamps>b2d7486b-c46e-456a-9476-1328a4550547</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -466,7 +466,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7b360dbf-5c3c-47b4-85b9-70d9786a051d</tstamps>
+      <tstamps>795b7d29-b2c5-4cbe-a0c6-379f8baa2811</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -492,7 +492,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>21d27056-7121-434f-a117-358e656ef448</tstamps>
+      <tstamps>1b0f4ef8-18a7-4560-a5ab-58ca5730f738</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -518,7 +518,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fea852b3-53b0-4608-9f06-de700bf44525</tstamps>
+      <tstamps>2432c4ad-bbd7-4e92-afc2-7ce355c9de2f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -544,7 +544,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c3aff71f-bf02-46e6-8f1c-47e0c6dd359b</tstamps>
+      <tstamps>44f701ce-f522-4da6-b766-66c6a6734373</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -584,7 +584,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cd3f4275-4c2d-400f-8195-b8a57b8769c4</tstamps>
+      <tstamps>ec0d326a-23ea-4e7a-98b2-91faeb662475</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -612,7 +612,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0d8d6674-d8ef-4d43-a759-05cacc83b030</tstamps>
+      <tstamps>deb802f2-81ad-45a9-aa6f-f426caf677d5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -645,7 +645,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e86da5fd-87d8-428e-8f89-0c763e6014bd</tstamps>
+      <tstamps>f8ed87a5-fa33-435e-889e-99d9e536c08f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -678,7 +678,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>25b12ada-0561-4137-b540-bc399933aef1</tstamps>
+      <tstamps>e662ada4-5e79-4656-8fe8-58b712c3ae84</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -709,7 +709,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>357eb6ba-f8ed-4921-ba39-ed7bdd524906</tstamps>
+      <tstamps>b0969c87-c93c-4d61-b4e7-908f31d9765a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -736,7 +736,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d778108b-d572-4e45-a9c1-d25c14a612d2</tstamps>
+      <tstamps>621575f2-0811-4360-a599-1f6d86260f6c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -763,7 +763,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>87bdb142-3b1f-4d71-923b-1a511d99c930</tstamps>
+      <tstamps>fe8d0c27-33d5-499c-a764-9b982a0d2aa6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -793,7 +793,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b3702ede-5c5d-470c-a49f-eeae187a840f</tstamps>
+      <tstamps>f5051d6d-7002-4d06-ad61-f5f44de2c097</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -820,7 +820,7 @@
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3aada1d2-356b-4dc2-a989-68fe9a89d4e8</tstamps>
+      <tstamps>eecc6115-87d6-48d9-a424-090e15f5f6c4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -835,19 +835,19 @@
     <comp ref="U11">
       <value>AITIAO 4S 40A BMS - charging cassette</value>
       <fields>
-        <field name="Evidence">Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Pad positions on the board and thickness unmeasured.</field>
+        <field name="Evidence">Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Measured 2026-12-05: 60x45, 3.2 total. Pads on both 45 ends (0V, 8.4, 12.6 / 4.2, -, +, 16.8); pad positions estimated from photos. The 0V pad is B-; + is not used.</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Gladiator" part="U11_Logical" description=""/>
-      <property name="Evidence" value="Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Pad positions on the board and thickness unmeasured."/>
+      <property name="Evidence" value="Rev6 design 2026-11-30. Pads per listing: B-, P-, balance 0V/4.2/8.4/12.6/16.8. Top-bleed balancing (43 ohm above 4.2 V) only while charging. Measured 2026-12-05: 60x45, 3.2 total. Pads on both 45 ends (0V, 8.4, 12.6 / 4.2, -, +, 16.8); pad positions estimated from photos. The 0V pad is B-; + is not used."/>
       <property name="Sheetname" value="Gladiator_Connections"/>
       <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7bc7d63e-ef32-4551-96e6-a6a9e7fc44e7</tstamps>
+      <tstamps>5813149a-0bb5-4ed0-a989-cbec2ff8ca8d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -865,19 +865,19 @@
     <comp ref="U12">
       <value>DWEII USB-C 4S charger - charging cassette</value>
       <fields>
-        <field name="Evidence">Rev6 design 2026-11-30. Own USB-C port faces forward at the deck front edge (no extension). 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.</field>
+        <field name="Evidence">Rev6 design 2026-11-30. Own USB-C port faces forward, 4 mm past the deck front edge; the board lies flat in a pod at the front-right (v4, no fin); the cable plugs in from the front, under the chassis. 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging.</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Gladiator" part="U12_Logical" description=""/>
-      <property name="Evidence" value="Rev6 design 2026-11-30. Own USB-C port faces forward at the deck front edge (no extension). 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging."/>
+      <property name="Evidence" value="Rev6 design 2026-11-30. Own USB-C port faces forward, 4 mm past the deck front edge; the board lies flat in a pod at the front-right (v4, no fin); the cable plugs in from the front, under the chassis. 16.8 V CC/CV about 0.56 A; no balancing. Robot must be switched OFF while charging."/>
       <property name="Sheetname" value="Gladiator_Connections"/>
       <property name="Sheetfile" value="Gladiator_Connections.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <property name="exclude_from_board"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3b53f8c5-b382-42d1-a653-ce9b69452a40</tstamps>
+      <tstamps>1706c2d5-6dbb-41f8-8ed0-5c23c5f0acc8</tstamps>
       <units>
         <unit name="A">
           <pins>

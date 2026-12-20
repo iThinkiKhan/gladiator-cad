@@ -1,0 +1,32 @@
+fixed visible solids: 66
+ultrasonic coverage: {"Front": {"Need_Front_L": 3.6, "Need_Front_R": 3.6}, "Front_beam_hits": [["Cassette_USB_C_plug_forward", 1567.9], ["Keepout_USB_C_plug_path", 3721.0]], "Front_beam_hits_new_parts": [], "Rear": {"Need_Rear_L": 1.7, "Need_Rear_R": 1.7}, "Rear_beam_hits": [], "Rear_beam_hits_new_parts": []}
+clash P1_Frame clear
+clash P2_Main_Deck [('Ref_DrvV5_Wedge_L', 117.4), ('Ref_DrvV5_Wedge_R', 117.4)]
+clash P3_Battery_Hatch clear
+clash P4_Driver_Cradles_with_pillars [('Ref_DrvV5_Base_R', 16586.8), ('Ref_DrvV5_Wedge_R', 24378.1)]
+clash P5a_Half_Deck_front clear
+clash P5b_Half_Deck_rear clear
+clash P6_Rear_Tower_pod clear
+clash E_S3_on_left_wing clear
+clash E_PowerBoard_on_right_wing clear
+clash E_INA226_by_power_board clear
+clash E_Hub_C6_BNO_on_half_deck clear
+clash E_Speaker_in_tower clear
+clash E_Amp_in_tower clear
+clash E_Fuse_in_tower clear
+clash E_Switch_enclosure_v2 clear
+clash E_Ultrasonic_Front clear
+clash E_Ultrasonic_Rear clear
+pieces overlap P2_Main_Deck P4_Driver_Cradles_with_pillars 234.8
+bed P1_Frame {'dims': [52.5, 75.0, 140.0], 'fits_220x220x250': True}
+bed P2_Main_Deck {'dims': [4.0, 146.0, 175.0], 'fits_220x220x250': True}
+bed P3_Battery_Hatch {'dims': [4.0, 58.2, 76.2], 'fits_220x220x250': True}
+bed P4_Driver_Cradles_with_pillars {'dims': [63.5, 63.9, 116.6], 'fits_220x220x250': True}
+bed P5a_Half_Deck_front {'dims': [4.0, 37.0, 95.0], 'fits_220x220x250': True}
+bed P5b_Half_Deck_rear {'dims': [4.0, 30.0, 95.0], 'fits_220x220x250': True}
+bed P6_Rear_Tower_pod {'dims': [31.0, 55.0, 78.0], 'fits_220x220x250': True}
+shot m_front_right
+shot m_rear_left
+shot m_top
+shot m_side
+saved
