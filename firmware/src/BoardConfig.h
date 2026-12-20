@@ -11,8 +11,12 @@ constexpr uint8_t LEFT_R_EN=LEFT_ENABLE,LEFT_L_EN=LEFT_ENABLE;
 constexpr bool LEFT_SEPARATE_ENABLES=false,RIGHT_SEPARATE_ENABLES=true;
 constexpr uint8_t MAST_PAN=10,MAST_TILT=13;
 constexpr uint8_t I2C_SDA = 8, I2C_SCL = 9;
-constexpr uint32_t I2C_HZ = 400000;
-constexpr uint16_t I2C_TIMEOUT_MS = 10;
+// 2026-11-21 (v19): 100 kHz for noise margin. The IMU lost orientation a fraction of a
+// second after the motors reached full power (motion calibration, cycles 6 and 9).
+// The BNO report load was cut to fit (BNO085Sensor.cpp). A 128-byte IMU transfer now
+// takes about 11.5 ms, so the per-transfer timeout is 25 ms (was 10).
+constexpr uint32_t I2C_HZ = 100000;
+constexpr uint16_t I2C_TIMEOUT_MS = 25;
 constexpr float SHUNT_OHMS = 0.002F;
 constexpr uint32_t POWER_INTERVAL_MS = 50;
 // 0x010F: no hardware averaging, bus 1.1 ms, shunt 204 us, continuous shunt+bus (about a 1.3 ms
@@ -53,8 +57,13 @@ constexpr uint32_t STATUS_LED_MIN_WRITE_MS = 20;
 // uneven carpet it was measured on. Yaw has no equivalent: gravity gives no
 // heading reference, so a yaw mounting offset is not observable this way and
 // is deliberately left at zero.
-constexpr float IMU_MOUNT_ROLL_DEG = -10.65F;
-constexpr float IMU_MOUNT_PITCH_DEG = 4.96F;
+//
+// 2026-12-20: the IMU sits differently in the v2/v3 body. With the old values (-10.65, 4.96)
+// a level robot read roll -14.3 / pitch +4.5 (2026-11-20) and -14.75 / +4.93 (2026-12-20).
+// Solving both for a level chassis gives 3.6 / 0.3 and 4.0 / -0.1. Good to about a degree:
+// the floor was not checked with a level. Refine with tools/drive_calibrate.py level.
+constexpr float IMU_MOUNT_ROLL_DEG = 4.0F;
+constexpr float IMU_MOUNT_PITCH_DEG = -0.1F;
 
 // Pack protection. CELLS is inferred from observed voltage (15.7 V rested with
 // charge remaining, 16.8 V being a full 4S) and is the one number every

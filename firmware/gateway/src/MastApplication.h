@@ -9,6 +9,8 @@ esp_err_t mastHandler(httpd_req_t *req){
   auto sourceAge=cJSON_GetObjectItemCaseSensitive(m,"sourceAgeMs");
   fresh=fresh&&cJSON_IsNumber(age)&&age->valuedouble>=0&&age->valuedouble<250&&
     cJSON_IsNumber(sourceAge)&&sourceAge->valuedouble>=0&&sourceAge->valuedouble<250;
+  auto rateJog=cJSON_GetObjectItemCaseSensitive(m,"rateJogS3Ready");
+  cJSON_AddBoolToObject(m,"leasedRateJog",cJSON_IsTrue(rateJog));
   cJSON_AddBoolToObject(m,"fresh",fresh);return replyJson(req,serialize(m));
 }
 esp_err_t mastCommandHandler(httpd_req_t *req){
@@ -16,10 +18,15 @@ esp_err_t mastCommandHandler(httpd_req_t *req){
   std::string body;if(!readBody(req,body,256))return httpd_resp_send_err(req,HTTPD_400_BAD_REQUEST,"Invalid mast command");
   auto doc=cJSON_ParseWithLength(body.data(),body.size());double token=0,seq=0,op=0,pan=0,tilt=0;
   bool valid=cJSON_IsObject(doc)&&integerValue(doc,"session",1,4294967295.0,token)&&
-    integerValue(doc,"sequence",1,4294967295.0,seq)&&integerValue(doc,"operation",0,8,op)&&
+    integerValue(doc,"sequence",1,4294967295.0,seq)&&integerValue(doc,"operation",0,9,op)&&
     integerValue(doc,"pan",-450,450,pan)&&integerValue(doc,"tilt",-200,200,tilt);
+  if(op==double(mast::Operation::RATE_JOG)&&(pan< -100||pan>100||tilt< -100||tilt>100))valid=false;
   cJSON_Delete(doc);
-  if(!valid)return httpd_resp_send_err(req,HTTPD_400_BAD_REQUEST,"Expected session, sequence, operation 0-8 and valid pan/tilt parameters");
+  if(!valid)return httpd_resp_send_err(req,HTTPD_400_BAD_REQUEST,"Expected session, sequence, operation 0-9 and valid pan/tilt parameters");
+  if(op==double(mast::Operation::SCAN)){
+    httpd_resp_set_status(req,"409 Conflict");
+    return replyJson(req,"{\"error\":\"Manual mast controls are active\"}");
+  }
   mast::Command c;c.session=uint32_t(token);c.sequence=uint32_t(seq);c.operation=mast::Operation(uint8_t(op));c.pan=int16_t(pan);c.tilt=int16_t(tilt);
   return queueRequest(req,Type::MAST_CONTROL,c.encode());
 }

@@ -79,12 +79,19 @@ an unresponsive connection ages out. No transport retries old drive commands.
 
 Control payload: `epoch:u32, client:u32, sequence:u32, observedS3Ms:u32,
 operation:u8, deadman:u8, overdrive:u8, power:u8, left:i8, right:i8` (LE).
-Operations are 0=disarm, 1=explicit neutral arm, 2=drive/keepalive. Arm requires
+Operations are 0=disarm, 1=explicit neutral arm, 2=drive/keepalive and
+3=stopped handoff. Arm requires
 zero outputs and deadman released. Operation 2 cannot arm an expired session.
 
 The S3 requires a current epoch, nonzero client ID, monotonic sequence, a recently
 observed S3 timestamp (at most 300 ms old), valid ranges/flags, and ownership.
-Active movement cannot be stolen by another source. The existing 350 ms command
+Use **Take control** on the phone or the main field page to hand off deliberately.
+Operation 3 requires zero tracks, deadman and overdrive off, and the 25% power
+field. The S3 coasts and disarms the tracks, turns mast PWM off, advances the epoch,
+and reserves the neutral controller for the requesting client for five seconds.
+The next operator arms separately. The C6 reports the handoff in
+`/api/field` under `lastHandoff` so late packets from the old controller cannot
+hide the result. The existing 350 ms command
 watchdog, deadman release, motor ramp/trim, and battery guard still apply.
 Link command queues hold six entries, have a 150 ms age limit, and are tagged
 with transport generation. Transport selection or C6 boot changes revoke the
@@ -122,7 +129,8 @@ available, but does not negotiate an unsafe partially compatible link.
 | PRESENCE | 20 | 2 Hz; presence/target validity, range/speed, sample metadata |
 | DETAIL | 21 | Requested full native snapshot, chunked |
 | SUBSCRIBE | 22 | interval:u32 (100–10000 ms), lease:u32 (0–60000 ms); zero lease stops renewal |
-| CONTROL / CONTROL_RESULT | 32 / 33 | S3-validated input and result |
+| ASSIST | 23 | 10 Hz; active drive mode, heading hold, slope limit and correction |
+| CONTROL / CONTROL_RESULT | 32 / 33 | S3-validated input and result; optional trailing drive-mode byte, sent only when not Manual |
 | WIFI_LEASE | 40 | duration:u32, at most 60 s; zero cancels |
 | SYSTEM | 41 | Requested binary system tree, at most once per 2 s |
 | LOG | 42 | Requested retained S3 log (up to 12,000 bytes), at most once per 5 s |

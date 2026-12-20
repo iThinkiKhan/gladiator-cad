@@ -9,8 +9,13 @@
 // attach, modulo angle, or unbounded rotation. Commissioning pulses are separate.
 namespace mast {
 constexpr uint32_t LEASE_MS=750,MAX_TICK_MS=100;
+constexpr uint32_t JOG_INPUT_MS=325;
+constexpr float JOG_RAMP_MS=180.0F;
+constexpr uint16_t PAN_JOG_MAX_US_PER_SEC=1200;
 constexpr uint32_t REFERENCE_WAIT_MS=10000;
-enum class Operation:uint8_t { STOP, HOLD, MOVE, SCAN, KEEPALIVE, RATE, JOG, ENABLE, ENABLE_POSITIONS };
+// ENABLE with this value in `pan` arms at the last commanded pose instead of neutral.
+constexpr int16_t ENABLE_IN_PLACE=1;
+enum class Operation:uint8_t { STOP, HOLD, MOVE, SCAN, KEEPALIVE, RATE, JOG, ENABLE, ENABLE_POSITIONS, RATE_JOG };
 enum class Reason:uint8_t { BOOT, READY, STOPPED, LEASE, SAFETY, LINK, TIMING, HARDWARE };
 inline const char *name(Reason r){
   switch(r){case Reason::READY:return "ready";case Reason::STOPPED:return "stopped";
@@ -45,6 +50,17 @@ struct Axis {
                          neutralUs+(positive-neutralUs)*p/(shaft?shaftMaxDeciDeg:maxDeciDeg);
     return uint16_t(lroundf(v));
   }
+  // Inverse of pulse(): the commanded position behind a pulse, held inside the limits.
+  float position(uint16_t us)const{
+    const int negative=reversed?highUs:lowUs,positive=reversed?lowUs:highUs;
+    const int offset=int(us)-neutralUs;
+    const bool shaft=shaftMinDeciDeg||shaftMaxDeciDeg;
+    float p=0;
+    if(offset*(negative-neutralUs)>0)p=float(offset)*(shaft?shaftMinDeciDeg:minDeciDeg)/(negative-neutralUs);
+    else if(offset*(positive-neutralUs)>0)p=float(offset)*(shaft?shaftMaxDeciDeg:maxDeciDeg)/(positive-neutralUs);
+    if(shaft)p*=gearRatio;
+    return fmaxf(minDeciDeg,fminf(maxDeciDeg,p));
+  }
 };
 struct Calibration {
   Axis pan,tilt;uint16_t frequencyHz=0,speedDeciDegPerSec=0;
@@ -53,10 +69,24 @@ struct Calibration {
   // Saved-position mode uses signed percent of each recorded neutral-to-end
   // span. These coordinates are NOT degrees or physical position feedback.
   bool pulsePositions=false;
+  // Optional manual pan axis in signed microseconds from the saved neutral.
+  // The angular pan calibration remains available when this mode is off.
+  Axis manualPan;
+  uint16_t panJogUsPerSec=0;
+  bool manualPanEnabled()const{return panJogUsPerSec!=0;}
   bool valid()const{return (pulsePositions?positionAxesValid():modelsVerified&&clearanceVerified)&&
     pan.valid(450)&&tilt.valid(200)&&frequencyHz>=50&&frequencyHz<=100&&
     speedDeciDegPerSec>=1&&speedDeciDegPerSec<=300&&
+    (!manualPanEnabled()||manualPanValid())&&
     ((panPin==10&&tiltPin==13)||(panPin==13&&tiltPin==10));}
+  bool manualPanValid()const{
+    const auto &a=manualPan;
+    const int negativeUs=a.reversed?a.highUs:a.lowUs,positiveUs=a.reversed?a.lowUs:a.highUs;
+    return !pulsePositions&&panJogUsPerSec<=PAN_JOG_MAX_US_PER_SEC&&a.valid(2075)&&
+      a.neutralUs==pan.neutralUs&&a.reversed==pan.reversed&&
+      !a.shaftMinDeciDeg&&!a.shaftMaxDeciDeg&&a.gearRatio==1&&
+      a.minDeciDeg==-std::abs(negativeUs-a.neutralUs)&&a.maxDeciDeg==std::abs(positiveUs-a.neutralUs);
+  }
   bool positionAxesValid()const{
     for(const Axis *a:{&pan,&tilt}){
       const auto neg=a->reversed?a->highUs:a->lowUs,pos=a->reversed?a->lowUs:a->highUs;
@@ -115,55 +145,107 @@ public:
 class Controller {
 public:
   Calibration calibration;
-  bool calibrated=false,enabled=false,referenced=false,scanning=false,awaitingOperator=false;
+  bool calibrated=false,enabled=false,referenced=false,awaitingOperator=false;
   float pan=0,tilt=0;int16_t targetPan=0,targetTilt=0;
   uint32_t session=0,sequence=0;Reason reason=Reason::BOOT;
+  const Axis &panAxis()const{return calibration.manualPanEnabled()?calibration.manualPan:calibration.pan;}
+  uint16_t panPulse()const{return panAxis().pulse(pan);}
+  uint16_t tiltPulse()const{return calibration.tilt.pulse(tilt);}
   bool configure(const Calibration &c){if(enabled||!c.valid())return false;
-    calibration=c;calibrated=true;referenced=false;session=0;return true;}
-  bool reference(uint32_t token,uint32_t now,bool safe){
-    if(enabled||!calibrated||!safe||!token)return false;
-    pan=tilt=0;targetPan=targetTilt=0;session=token;sequence=0;
-    enabled=referenced=awaitingOperator=true;scanning=false;lastTick_=lastCommand_=now;reason=Reason::READY;return true;
+    // A new profile changes the units, not where the servos were last sent.
+    const bool had=calibrated;const uint16_t panUs=had?panPulse():0,tiltUs=had?tiltPulse():0;
+    calibration=c;calibrated=true;referenced=false;session=0;
+    if(had)setPose(panUs,tiltUs);
+    return true;}
+  // Records where the servos were last commanded, for arming in place.
+  bool setPose(uint16_t panUs,uint16_t tiltUs){
+    if(enabled||!calibrated)return false;
+    pan=panAxis().position(panUs);tilt=calibration.tilt.position(tiltUs);
+    targetPan=int16_t(lroundf(pan));targetTilt=int16_t(lroundf(tilt));return true;
   }
-  void stop(Reason why){enabled=referenced=scanning=awaitingOperator=false;session=0;reason=why;}
+  bool reference(uint32_t token,uint32_t now,bool safe,bool inPlace=false){
+    if(enabled||!calibrated||!safe||!token)return false;
+    if(!inPlace)pan=tilt=0;
+    targetPan=int16_t(lroundf(pan));targetTilt=int16_t(lroundf(tilt));session=token;sequence=0;
+    // In place starts as a zero-rate jog, which holds the exact pose without rounding.
+    rateJog_=inPlace;panRate_=tiltRate_=0;panVelocity_=tiltVelocity_=0;lastJog_=now;
+    enabled=referenced=awaitingOperator=true;lastTick_=lastCommand_=now;reason=Reason::READY;return true;
+  }
+  void stop(Reason why){enabled=referenced=awaitingOperator=rateJog_=false;session=0;reason=why;}
   bool command(const Command &c,uint32_t now,bool safe){
     if(!enabled||!referenced||!safe||!c.session||c.session!=session||c.sequence<=sequence||
        uint32_t(now-lastCommand_)>=(awaitingOperator?REFERENCE_WAIT_MS:LEASE_MS)||uint32_t(now-lastTick_)>MAX_TICK_MS)return false;
-    if(uint8_t(c.operation)>uint8_t(Operation::JOG))return false;
+    if(uint8_t(c.operation)>uint8_t(Operation::RATE_JOG)||
+       c.operation==Operation::SCAN||c.operation==Operation::ENABLE||c.operation==Operation::ENABLE_POSITIONS)return false;
     // Saved pulse anchors qualify manual bounded aiming and center only.
-    // Never interpret an angular target or start an automatic scan in this mode.
-    if(calibration.pulsePositions&&(c.operation==Operation::SCAN||
-       (c.operation==Operation::MOVE&&(c.pan||c.tilt))))return false;
+    // Never interpret an angular target in this mode.
+    if(calibration.pulsePositions&&c.operation==Operation::MOVE&&(c.pan||c.tilt))return false;
+    if(calibration.manualPanEnabled()&&c.operation==Operation::MOVE&&c.pan)return false;
     if(c.operation==Operation::MOVE&&(!calibration.pan.contains(c.pan)||!calibration.tilt.contains(c.tilt)))return false;
     if(c.operation==Operation::RATE&&(c.pan<1||c.pan>(calibration.pulsePositions?30:300)))return false;
     if(c.operation==Operation::JOG&&(c.pan< -1||c.pan>1||c.tilt< -1||c.tilt>1))return false;
+    if(c.operation==Operation::RATE_JOG&&
+       (calibration.pulsePositions||c.pan< -100||c.pan>100||c.tilt< -100||c.tilt>100))return false;
     sequence=c.sequence;lastCommand_=now;awaitingOperator=false;
+    if(c.operation!=Operation::RATE_JOG&&c.operation!=Operation::KEEPALIVE&&c.operation!=Operation::RATE)rateJog_=false;
     switch(c.operation){
       case Operation::STOP:stop(Reason::STOPPED);break;
-      case Operation::HOLD:scanning=false;targetPan=int16_t(lroundf(pan));targetTilt=int16_t(lroundf(tilt));break;
-      case Operation::MOVE:scanning=false;targetPan=c.pan;targetTilt=c.tilt;break;
-      case Operation::SCAN:scanning=true;targetPan=calibration.pan.minDeciDeg;targetTilt=0;break;
+      case Operation::HOLD:setJog(0,0,now);break;
+      case Operation::MOVE:targetPan=c.pan;targetTilt=c.tilt;break;
       case Operation::KEEPALIVE:break;
       case Operation::RATE:calibration.speedDeciDegPerSec=c.pan;break;
-      case Operation::JOG:scanning=false;targetPan=c.pan<0?calibration.pan.minDeciDeg:c.pan>0?calibration.pan.maxDeciDeg:int16_t(lroundf(pan));
+      case Operation::JOG:targetPan=c.pan<0?panAxis().minDeciDeg:c.pan>0?panAxis().maxDeciDeg:int16_t(lroundf(pan));
         targetTilt=c.tilt<0?calibration.tilt.minDeciDeg:c.tilt>0?calibration.tilt.maxDeciDeg:int16_t(lroundf(tilt));break;
-      case Operation::ENABLE:case Operation::ENABLE_POSITIONS:return false; // S3 handles deliberate enable.
+      case Operation::RATE_JOG:setJog(c.pan,c.tilt,now);break;
+      case Operation::SCAN:case Operation::ENABLE:case Operation::ENABLE_POSITIONS:return false;
     }return true;
   }
-  void tick(uint32_t now,bool safe,bool linkSame,bool rangeGood,bool nearby){
+  void tick(uint32_t now,bool safe,bool linkSame){
     if(!enabled)return;
     if(!safe){stop(Reason::SAFETY);return;}if(!linkSame){stop(Reason::LINK);return;}
     if(uint32_t(now-lastCommand_)>=(awaitingOperator?REFERENCE_WAIT_MS:LEASE_MS)){stop(Reason::LEASE);return;}
     const uint32_t dt=now-lastTick_;lastTick_=now;
     if(dt>MAX_TICK_MS){stop(Reason::TIMING);return;}
-    (void)rangeGood; // Operator scan is bounded even without range; invalid data is unknown.
-    if(scanning&&nearby){scanning=false;targetPan=int16_t(lroundf(pan));targetTilt=int16_t(lroundf(tilt));}
-    const float step=calibration.speedDeciDegPerSec*(dt>20?20:dt)/1000.0F;
-    pan=approach(pan,targetPan,step);tilt=approach(tilt,targetTilt,step);
-    if(scanning&&pan==targetPan)targetPan=targetPan==calibration.pan.minDeciDeg?calibration.pan.maxDeciDeg:calibration.pan.minDeciDeg;
+    const float elapsed=dt>20?20:dt;
+    const float step=calibration.speedDeciDegPerSec*elapsed/1000.0F;
+    const float panSpeed=calibration.manualPanEnabled()?calibration.panJogUsPerSec:calibration.speedDeciDegPerSec;
+    const float panStep=panSpeed*elapsed/1000.0F;
+    if(rateJog_){
+      // A keepalive maintains ownership only. The stick must refresh motion
+      // separately, and expiry holds the last setpoint without rounding it.
+      if(uint32_t(now-lastJog_)>=JOG_INPUT_MS){panVelocity_=tiltVelocity_=0;return;}
+      const float ramp=elapsed/JOG_RAMP_MS;
+      const float panBrakingSpan=calibration.manualPanEnabled()?panSpeed*JOG_RAMP_MS/1000.0F:0;
+      pan=advanceJog(pan,panRate_,panVelocity_,panStep,ramp,panAxis(),panBrakingSpan);
+      tilt=advanceJog(tilt,tiltRate_,tiltVelocity_,step,ramp,calibration.tilt);
+      return;
+    }
+    pan=approach(pan,targetPan,panStep);tilt=approach(tilt,targetTilt,step);
   }
 private:
   uint32_t lastTick_=0,lastCommand_=0;
+  uint32_t lastJog_=0;
+  bool rateJog_=false;
+  int16_t panRate_=0,tiltRate_=0;
+  float panVelocity_=0,tiltVelocity_=0;
+  void setJog(int16_t pan,int16_t tilt,uint32_t now){
+    if(!rateJog_||uint32_t(now-lastJog_)>=JOG_INPUT_MS)panVelocity_=tiltVelocity_=0;
+    if(!pan)panVelocity_=0;
+    if(!tilt)tiltVelocity_=0;
+    rateJog_=true;panRate_=pan;tiltRate_=tilt;lastJog_=now;
+  }
+  static float advanceJog(float angle,int16_t rate,float &velocity,float step,float ramp,const Axis &a,float brakingSpan=0){
+    const float effort=fabsf(rate/100.0F);
+    float request=effort*(0.35F+0.65F*effort);
+    if(brakingSpan>0){
+      const float remaining=rate<0?angle-a.minDeciDeg:a.maxDeciDeg-angle;
+      request=fminf(request,sqrtf(2*fmaxf(0,remaining)/brakingSpan));
+    }
+    velocity=approach(velocity,copysignf(request,rate),ramp);
+    const float next=angle+step*velocity;
+    if(next<a.minDeciDeg||next>a.maxDeciDeg)velocity=0;
+    return fmaxf(a.minDeciDeg,fminf(a.maxDeciDeg,next));
+  }
   static float approach(float p,float t,float step){return p<t?fminf(p+step,t):fmaxf(p-step,t);}
 };
 }

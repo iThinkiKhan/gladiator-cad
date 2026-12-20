@@ -22,6 +22,14 @@ int main(int argc,char **argv){
  assert(!strcmp(select(f,l,0).code,"READY"));assert(!dashboard(select(f,l,0),0)&&dashboard(select(f,l,9000),9000));
  f.available=false;assert(!strcmp(select(f,l,0).code,"BASIC"));f.available=true;
  l.camera=false;l.cameraError=0x101;assert(!strcmp(select(f,l,0).code,"CAMERA_MEMORY"));l.cameraError=0;assert(!strcmp(select(f,l,0).code,"CAMERA"));l.battery="CRITICAL";assert(!strcmp(select(f,l,0).code,"BATTERY_CRITICAL"));l.battery="OK";
+ l.camera=true;l.battery="CRITICAL";l.busVoltageZero=true;
+ const auto zero=select(f,l,0);assert(zero.level==2&&!strcmp(zero.code,"INA_BUS_ZERO"));
+ assert(dashboard(zero,0));
+ Graphics zeroPanel;statusPanel(zeroPanel,f,l,zero,-38);
+ assert(zeroPanel.body.find("INA online, 0 V sensed")!=std::string::npos);
+ assert(zeroPanel.body.find("Check V+ jumper and V- return.")!=std::string::npos);
+ l.controller=false;assert(!strcmp(select(f,l,0).code,"BRAIN"));l.controller=true;
+ l.busVoltageZero=false;assert(!strcmp(select(f,l,0).code,"BATTERY_CRITICAL"));l.battery="OK";l.camera=false;
  f.power=Health::OFFLINE;assert(!strcmp(select(f,l,0).code,"POWER"));f.power=Health::OK;
  f.imu=Health::NO_POSE;assert(!strcmp(select(f,l,6000).code,"IMU_POSE"));assert(!strcmp(select(f,l,0).code,"CAMERA"));l.camera=true;
  assert(!strcmp(select(f,l,0).code,"IMU_POSE"));f.imu=Health::OK;

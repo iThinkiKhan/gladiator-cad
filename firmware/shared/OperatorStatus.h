@@ -9,12 +9,13 @@ struct Facts {
  bool available=false,restarting=false;Health brain=Health::UNKNOWN,power=Health::UNKNOWN,imu=Health::UNKNOWN,lidar=Health::UNKNOWN,radar=Health::UNKNOWN;
  char mast[12]="UNKNOWN",stop[12]="NONE",link[8]="NONE";uint32_t restarts=0;
 };
-struct Local {bool wifi=false,gateway=false,controller=false,camera=false;bool starting=false;int cameraError=0;const char *battery="UNKNOWN";};
+struct Local {bool wifi=false,gateway=false,controller=false,camera=false;bool starting=false;int cameraError=0;const char *battery="UNKNOWN";bool busVoltageZero=false;};
 struct Message {uint8_t level;const char *code,*title,*action;};
 inline Message remote(const Facts &f,const Local &l){
  if(!l.wifi)return {2,"WIFI","Wi-Fi disconnected","Check robot power and Wi-Fi/router"};
  if(!l.gateway)return l.starting?Message{0,"CONNECTING","Connecting to gateway","Waiting for the communications board"}:Message{2,"GATEWAY","Gateway not responding","Check C6 power and Wi-Fi connection"};
  if(!l.controller)return f.restarting?Message{2,"RESTARTING","S3 keeps restarting","Check power/sensors; see S3 status LED"}:Message{2,"BRAIN","S3 controller offline","Gateway is up; check S3 power and link"};
+ if(l.busVoltageZero)return {2,"INA_BUS_ZERO","INA online, 0 V sensed","Drive off. Check V+ jumper and V- return."};
  if(!strcmp(l.battery,"CRITICAL"))return {2,"BATTERY_CRITICAL","Battery critically low","Switch off and recharge the pack"};
  if(!strcmp(l.battery,"LOCKOUT"))return {2,"BATTERY_LOW","Battery low: motion off","Recharge the 4-cell battery pack"};
  if(f.available&&(f.power==Health::OFFLINE||f.power==Health::STALE))return {2,"POWER","Power monitor offline","Check the INA power/data connector"};

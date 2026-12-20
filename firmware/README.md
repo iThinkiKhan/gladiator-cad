@@ -129,8 +129,17 @@ system, logs and firmware tools. S3 `/service` is recovery-only, with disarm,
 fault evidence, retained logs and S3 firmware upload. Direct fallback driving is
 an explicit recovery link to `/field`. Legacy S3 command APIs remain compatible.
 BLE and web control retain their established ownership and deadman behavior.
-Upload `.pio/build/gladiator_s3/firmware.bin` for S3 firmware maintenance.
+For the web updater on the normal field network, join `Gladiator-Gateway` and open
+`http://192.168.8.1/dev`. In **Communications**, use **Request Wi-Fi bandwidth for
+60 seconds**, then open `http://gladiator-s3.local/service` and upload the S3
+application. The maintenance lease expires automatically. Use
+`.pio/build/gladiator_s3/firmware.bin` for the standard S3 image or
+`.pio/build/gladiator_s3_drive_bench/firmware.bin` for the mast-locked drive bench.
+Keep the mast-locked image in use while the servo supply is on hold. Confirm
+the S3 restarted in the alternate OTA slot and reports it valid.
+
 Both browser and PlatformIO OTA updates immediately coast and disarm the motors.
+The browser updater uses the Arduino firmware writer and Espressif boot validation.
 
 For direct PlatformIO OTA, connect the computer to `Gladiator-Setup`, then run:
 

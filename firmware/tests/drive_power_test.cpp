@@ -15,7 +15,7 @@ int main(){
   }
   for(int sign:{-1,1}){
     int8_t l=sign*25,r=sign*25;orientation::straightTrim(l,r,false);
-    drivepower::cap(l,r,25,false);assert(abs(l)<=25&&abs(r)<=25&&abs(l)==25);
+    drivepower::cap(l,r,25,false);assert(abs(l)<=25&&abs(r)<=25&&(abs(l)==25||abs(r)==25)); // one track keeps the full request
   }
   // A ramp from a formerly high output must obey a newly lowered ceiling now.
   int8_t l=95,r=-70;drivepower::cap(l,r,25,false);assert(l==25&&r==-18);

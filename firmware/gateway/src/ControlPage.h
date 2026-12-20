@@ -6,6 +6,9 @@
 // Additions: layout, live gauges, held-key highlight and keyboard driving that
 // follows the same hold/release path (W A S D or arrows; Space/Esc disarm).
 // Presence (radar, never installed) raises no alert here; it stays in Diagnostics.
+// Poll tolerance (Jim, 2026-11-20 "tolerate one miss"): one failed /api/field or /api/mast
+// poll is ridden through (amber link light, immediate retry); two in a row disarm as before.
+// Commands stay strict: a failed command still ends the session; the S3 deadman is unchanged.
 // shared/FieldPage.h stays as-is for S3 recovery /field and the /dev embed.
 static const char CONTROL_PAGE[]=R"HTML(<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gladiator · Control</title>
 <style>
@@ -28,7 +31,7 @@ kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid currentColor;bord
 h1{margin:0;display:flex;align-items:center;gap:10px;font:italic 800 26px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em}
 .stripes{display:flex;gap:4px}.stripes b{width:7px;height:20px;background:var(--accent);transform:skewX(-20deg)}.stripes b:nth-child(2){opacity:.65}.stripes b:nth-child(3){opacity:.35}
 .chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#07121a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}.chip[data-ok=yes] .dot{background:var(--green);box-shadow:0 0 10px var(--green)}.chip[data-ok=no] .dot{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(2) infinite}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}.chip[data-ok=yes] .dot{background:var(--green);box-shadow:0 0 10px var(--green)}.chip[data-ok=warn] .dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}.chip[data-ok=no] .dot{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 .batt{display:flex;align-items:center;gap:10px;margin-left:auto}.gauge{position:relative;width:54px;height:24px;border:2px solid var(--dim);border-radius:4px;padding:2px}.gauge::after{content:"";position:absolute;right:-6px;top:6px;width:4px;height:8px;background:var(--dim);border-radius:0 2px 2px 0}
 .gauge i{display:block;height:100%;width:0;background:var(--faint);border-radius:2px;transition:width .4s,background .4s}
@@ -93,7 +96,9 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 <section class="col drive"><div class="ph"><span>Drive</span><span id="state">UNKNOWN</span></div>
 <p id="owner">S3 controls motors and safety.</p>
 <button id="arm" class="arm" disabled>ARM</button>
+<button id="takeControl" disabled>Take control</button>
 <div class="speed"><span>Power</span><select id="speed" aria-label="Drive power"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="255">Overdrive</option></select><div class="seg" id="speedSeg"><button data-speed="25" title="Key 1">25</button><button data-speed="50" title="Key 2">50</button><button data-speed="75" title="Key 3">75</button><button data-speed="100" title="Key 4">100</button><button data-speed="255" title="Overdrive: full battery voltage">OD</button></div></div>
+<div class="speed" id="modeRow" hidden><span>Mode</span><div class="seg" id="modeSeg"><button data-mode="0" title="Direct motor control">Manual</button><button data-mode="1" title="Holds heading; smooth starts, stops and turns">Assisted</button><button data-mode="2" title="Slow and fine, at most 40%">Precision</button></div></div><small class="hint" id="assistText" hidden></small>
 <div class="pad"><span></span><button data-drive="f" disabled>▲<small>W</small></button><span></span><button data-drive="l" disabled>◀<small>A</small></button><button data-drive="s" disabled>■<small>COAST</small></button><button data-drive="r" disabled>▶<small>D</small></button><span></span><button data-drive="b" disabled>▼<small>S</small></button></div>
 <output id="reply" aria-live="polite"></output>
 <small class="hint">Hold a direction with the mouse, W A S D or the arrow keys. Release to coast. <b>Space</b> or <b>Esc</b> disarms. After any timeout or reconnect, arm again.</small>
@@ -112,7 +117,7 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 <div id="visualPanel" hidden>
 <div class="face"><label>Screen face<select id="expression" aria-label="Display expression"><option value="auto">Automatic</option><option value="ready">Ready</option><option value="scanning">Scanning</option><option value="active">Active</option><option value="greeting">Greeting</option><option value="alert">Alert</option></select></label><button id="setExpression">Show for 30 s</button></div>
 <output id="visualReply" aria-live="polite"></output>
-<details><summary>Camera image settings</summary><div class="twocol"><label>Resolution<select id="camResolution"><option>QQVGA</option><option selected>QVGA</option><option>VGA</option><option>SVGA</option></select></label><label>Brightness<select id="camBrightness"><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option></select></label><label>Manual exposure (0–1200)<input id="camExposure" type="number" min="0" max="1200" value="300"></label><div><label><input id="camAuto" type="checkbox" checked> Automatic exposure</label><label><input id="camFlip" type="checkbox"> Flip vertically</label><label><input id="camMirror" type="checkbox"> Mirror horizontally</label></div></div><div class="row"><button id="readCamera">Read current settings</button><button id="applyCamera">Apply image settings</button></div><output id="cameraReply"></output></details>
+<details><summary>Camera image settings</summary><div class="twocol"><label>Resolution<select id="camResolution"><option>QQVGA</option><option>QVGA</option><option>VGA</option><option>SVGA</option><option>XGA</option><option>HD</option><option>SXGA</option><option selected>UXGA</option></select></label><label>Brightness<select id="camBrightness"><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option></select></label><label>Manual exposure (0–1200)<input id="camExposure" type="number" min="0" max="1200" value="300"></label><div><label><input id="camAuto" type="checkbox" checked> Automatic exposure</label><label><input id="camFlip" type="checkbox"> Flip vertically</label><label><input id="camMirror" type="checkbox"> Mirror horizontally</label></div></div><div class="row"><button id="readCamera">Read current settings</button><button id="applyCamera">Apply image settings</button></div><output id="cameraReply"></output></details>
 <details><summary>Camera network setup (maintenance key)</summary><p>Camera IPv4 address on the C6 network. Reserve this address in DHCP.</p><div class="row"><input id="cameraIp" maxlength="15" placeholder="192.168.8.2" aria-label="Camera IPv4 address"><button id="saveCamera" style="flex:none">Save camera address</button></div></details>
 </div>
 </section>
@@ -121,7 +126,7 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 <label class="confirm"><input id="enableConfirm" type="checkbox"> Area clear; deliberately move to saved neutral</label><button id="mastEnable" disabled>Enable at neutral</button>
 <div class="pad aimpad"><span></span><button data-aim="up" disabled>▲</button><span></span><button data-aim="left" disabled>◀</button><button id="mastCenter" disabled>◎</button><button data-aim="right" disabled>▶</button><span></span><button data-aim="down" disabled>▼</button></div><p style="font-size:12px">Hold an arrow to aim; release to hold. Angles are head degrees. Pan gearing: 60T / 40T = 1.5.</p>
 <label>Movement speed (°/s)<input id="mastSpeed" type="range" min="1" max="30" step="1" value="5"></label><output id="mastSpeedLabel">5°/s</output>
-<div class="row"><button id="mastScan" disabled>Scan within limits</button><button id="mastHold" disabled>Hold / stop scan</button></div><div class="row" style="margin-top:8px"><button id="mastStop" class="mastoff">Mast OFF</button></div>
+<div class="row"><button id="mastHold" disabled>Hold position</button><button id="mastStop" class="mastoff">Mast OFF</button></div>
 <div id="lightBox"><div class="ph" style="margin-bottom:4px"><span>Spotlight</span><span id="lightStatus">Off</span></div><label>Brightness <output id="lightLabel" style="display:inline;margin:0">0%</output><input id="lightLevel" type="range" min="0" max="100" step="10" value="0" aria-label="Spotlight brightness"></label><div class="row"><button id="lightFull">Full</button><button id="lightOff">Light off</button></div><small>Camera flash LED; it points where the camera points and does not need the mast enabled. It turns off when this page is hidden, and the camera turns it off 2 minutes after the last page update.</small></div>
 <details><summary>Move to angle</summary><div class="row"><label>Pan °<input id="mastPan" type="number" value="0" step="0.1"></label><label>Tilt °<input id="mastTilt" type="number" value="0" step="0.1"></label></div><button id="mastMove" disabled>Move smoothly</button></details><output id="mastReply" aria-live="polite"></output>
 <details id="commission" hidden><summary>Installed servo testing &amp; saved calibration</summary><p>Disarm drive before commissioning. Outputs stay off until you start a test. SG90 has no position feedback: the first pulse can move an unknown position. Watch the installed mechanism and cables. Test one output at a time in a small pulse window; stop before changing outputs.</p><div class="row"><label>Test GPIO<select id="testPin"><option>10</option><option>13</option></select></label><label>Frequency Hz<input id="testHz" type="number" value="50" min="50" max="100"></label></div><label>First pulse µs<input id="testFirst" type="number" placeholder="Choose deliberately" min="500" max="2575"></label><div class="row"><label>Window low µs<input id="testMin" type="number" min="500" max="2575"></label><label>Window high µs<input id="testMax" type="number" min="500" max="2575"></label></div><button id="startTest">Start single output test</button><label>Target pulse µs<input id="testTarget" type="number" min="500" max="2575"></label><button id="jogTest">Move to test pulse</button><button id="stopTest" class="stop">Outputs OFF</button><p>Test expires after 10 seconds without a target command. Later changes slew at 100 µs/s. Record which GPIO controls each axis, neutral, measured shaft angles and cable-safe HEAD limits. Pulse endpoints are measured servo points, not assumed SG90 specifications. Pan head angle = shaft angle × 1.5.</p><div id="calAxes"></div><label><input id="calVerified" type="checkbox"> Positional SG90s, pulse map, direction and installed clearance checked</label><button id="saveMast">Save calibration (outputs off)</button><button id="loadMast">Load saved values into form</button></details>
@@ -133,33 +138,43 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 </footer>
 <p><a href="/help"><strong>Troubleshoot</strong></a> · <a href="/booth/">Booth routines</a> · <a href="/hardware-test">Hardware setup & servo tests</a> · <a id="dev" href="/dev">Development & diagnostics</a></p>
 <script>
-const $=id=>document.getElementById(id);let snapshot=null,held=null,armed=false,arming=false,busy=false,stopPending=false,seq=0,epoch=0,updated=0,lastRejected=0;
+const $=id=>document.getElementById(id);let snapshot=null,held=null,armed=false,arming=false,busy=false,stopPending=false,takePending=false,handoffSeq=0,seq=0,epoch=0,updated=0,lastRejected=0,fieldMisses=0,driveMode=0;
 const random=new Uint32Array(1);crypto.getRandomValues(random);const client=random[0]||1;
 function reset(message){held=null;armed=false;arming=false;$('speed').value='25';render();if(message)$('reply').textContent=message;}
-function render(){document.querySelectorAll('[data-drive]').forEach(b=>b.disabled=!armed);$('speed').disabled=false;$('arm').disabled=armed||arming||snapshot?.controller?.armed||!snapshot?.connected||!['SAFE','ARMED','DRIVE'].includes(snapshot?.controller?.state)||snapshot?.controller?.batteryLockout;}
+function render(){document.querySelectorAll('[data-drive]').forEach(b=>b.disabled=!armed);$('speed').disabled=false;$('arm').disabled=armed||arming||takePending||!!handoffSeq||snapshot?.controller?.armed||!snapshot?.connected||!['SAFE','ARMED','DRIVE'].includes(snapshot?.controller?.state)||snapshot?.controller?.batteryLockout;$('takeControl').disabled=!snapshot?.connected||takePending||!!handoffSeq||armed||arming;}
 async function command(operation){
-  if(busy){if(operation===0){stopPending=true;reset('DISARM queued after current request.');}return;}
-  if(!snapshot?.controller||performance.now()-updated>250){reset('State is stale. Reconnect and arm again.');return;}
+  if(busy){if(operation===0){stopPending=true;takePending=false;reset('DISARM queued after current request.');}else if(operation===3){takePending=true;render();}return;}
+  if(!snapshot?.controller||performance.now()-updated>(fieldMisses?700:250)){reset('State is stale. Reconnect and arm again.');return;}
   busy=true;let l=0,r=0,p=Number($('speed').value);if(held==='f')l=r=p;if(held==='b')l=r=-p;if(held==='l'){l=-p;r=p;}if(held==='r'){l=p;r=-p;}if(held==='test'){l=Number($('testLeft').value);r=Number($('testRight').value);}const overdrive=p===255?1:0;if(overdrive){p=100;l=Math.max(-100,Math.min(100,l));r=Math.max(-100,Math.min(100,r));}
   const body={epoch,client,sequence:++seq,observedMs:snapshot.controller.s3Ms,operation,deadman:operation===2&&held!==null?1:0,overdrive,power:p,left:operation===2?l:0,right:operation===2?r:0};
-  try{const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json','X-Gladiator-Key':$('key').value.trim()},body:JSON.stringify(body),signal:AbortSignal.timeout(250)});const text=await response.text();if(!response.ok)throw Error('HTTP '+response.status+': '+text.slice(0,160));const result=JSON.parse(text);if(result.result&&result.result!==0)throw Error('S3 rejected command');}
-  catch(e){reset('Control interrupted: '+e.message+'. Release, then arm again.');}finally{busy=false;if(stopPending){stopPending=false;command(0);}}
+  if(driveMode&&operation&&snapshot.sensors?.assist)body.mode=driveMode;
+  if(operation===3){body.power=25;body.overdrive=0;delete body.mode;handoffSeq=body.sequence;render();}
+  try{const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json','X-Gladiator-Key':$('key').value.trim()},body:JSON.stringify(body),signal:AbortSignal.timeout(250)});const text=await response.text();if(!response.ok)throw Error('HTTP '+response.status+': '+text.slice(0,160));const result=JSON.parse(text);if(result.result&&result.result!==0)throw Error('S3 rejected command');
+    if(operation===3&&snapshot?.interface==='s3-recovery'){handoffSeq=0;reset('Handoff stopped the robot. Arm to drive.');}
+  }
+  catch(e){if(operation===3)handoffSeq=0;reset('Control interrupted: '+e.message+'. Release, then arm again.');}finally{busy=false;if(stopPending){stopPending=false;command(0);}else if(takePending){takePending=false;command(3);}}
 }
 async function refresh(){
- try{const response=await fetch('/api/field',{cache:'no-store',signal:AbortSignal.timeout(400)});if(!response.ok)throw Error();const s=await response.json(),c=s.controller;
+ try{const response=await fetch('/api/field',{cache:'no-store',signal:AbortSignal.timeout(400)});if(!response.ok)throw Error();const s=await response.json(),c=s.controller;fieldMisses=0;
    if(!s.connected||!c){snapshot=s;reset('S3 unavailable.');$('state').textContent='UNKNOWN';}
    else{if(epoch!==c.epoch){reset(epoch?'Session ended. Arm again.':'');epoch=c.epoch;}snapshot=s;updated=performance.now();
      const ours=c.armed&&c.client===client;if(arming&&ours){armed=true;arming=false;$('reply').textContent='Armed. Hold a direction.';}
      if(armed&&!ours)reset('Control ownership ended. Arm again.');
+     const transfer=s.lastHandoff||s.lastResult;
+     if(handoffSeq&&transfer?.client===client&&transfer.sequence===handoffSeq){
+       if(transfer.result){lastRejected=handoffSeq;handoffSeq=0;reset('Handoff rejected. Verify S3 firmware and retry.');}
+       else if(c.epoch===transfer.epoch&&!c.armed&&c.owner===0&&c.leftPercent===0&&c.rightPercent===0){handoffSeq=0;reset('Handoff stopped the robot. Arm to drive.');}
+     }
      if(s.lastResult?.client===client&&s.lastResult.result&&s.lastResult.sequence>lastRejected){lastRejected=s.lastResult.sequence;reset('S3 rejected control: '+(['accepted','session expired','another controller owns motion','invalid or inhibited command','duplicate command','stale command','link offline'][s.lastResult.result]||'unknown result'));}
      $('state').textContent=c.state||'UNKNOWN';$('owner').textContent=ours?'Your field session':c.armed?'Another controller owns the robot':'Ready to arm';
      if(c.batteryLockout)$('owner').textContent='Battery lockout · motors inhibited';
      $('power').textContent=s.powerValid&&Number.isFinite(s.volts)?(c.benchPower?'BENCH · ':'')+Number(s.volts).toFixed(2)+' V':'Power unavailable';
    }
    const recovery=s.interface==='s3-recovery';$('keyBox').hidden=!s.requiresKey;$('commission').hidden=!recovery;$('dev').href=recovery?'/service':'/dev';$('dev').textContent=recovery?'Open recovery service':'Open development interface';$('link').textContent=recovery?'Recovery field connection':'Field connection · mast is front';drawField(s);hud(s);render();
- }catch(e){snapshot=null;reset('Connection lost. Arm again after recovery.');$('state').textContent='UNKNOWN';drawField(null);hud(null);}setTimeout(refresh,100);
+ }catch(e){if(snapshot?.controller&&++fieldMisses<2){$('linkChip').dataset.ok='warn';setTimeout(refresh,0);return;}fieldMisses=0;snapshot=null;reset('Connection lost. Arm again after recovery.');$('state').textContent='UNKNOWN';drawField(null);hud(null);}setTimeout(refresh,100);
 }
 $('arm').onclick=()=>{if(!snapshot?.connected)return;held=null;epoch=snapshot.controller.epoch;arming=true;render();command(1);setTimeout(()=>{if(arming)reset('No arm confirmation. Try again.');},600);};
+$('takeControl').onclick=()=>{if(document.hidden||$('takeControl').disabled)return;reset('Requesting stopped handoff…');command(3);setTimeout(()=>{if(handoffSeq||takePending){handoffSeq=0;takePending=false;reset('No stopped handoff confirmation.');}},1000);};
 $('stop').onclick=()=>{held=null;command(0);mastOff();reset('DISARM requested. Waiting for S3 state.');};
 function release(){held=null;if(armed)command(2);}
 document.querySelectorAll('[data-drive]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(!armed)return;b.setPointerCapture(e.pointerId);held=b.dataset.drive;command(2);};b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;});
@@ -185,7 +200,7 @@ if(embedded){$('trackTest').hidden=false;$('dev').hidden=true;document.querySele
 window.addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='interface-key')$('key').value=e.data.key;if(e.data?.type==='interface-stop'){held=null;command(0);reset('Paused. Arm again.');}});
 if(embedded)parent.postMessage({type:'interface-ready'},location.origin);
 // Display and video controls never enter the robot's motion command path.
-let streamUrl='',videoOn=false,cameraAddress='',cameraStatusAt=0,cameraPollAt=0,cameraStatusBusy=false;
+let streamUrl='',videoOn=false,videoTimer=0,videoRetry=400,cameraAddress='',cameraStatusAt=0,cameraPollAt=0,cameraStatusBusy=false;
 const cameraStatusRow=document.createElement('p');cameraStatusRow.id='cameraStatus';cameraStatusRow.setAttribute('role','status');cameraStatusRow.setAttribute('aria-live','polite');$('videoStatus').before(cameraStatusRow);
 function cameraStatus(text,health='unknown'){cameraStatusRow.textContent='● Camera: '+text;cameraStatusRow.dataset.health=health;cameraStatusRow.style.color={ok:'#8cdbac',warn:'#ffce7b',bad:'#ff949b',unknown:'#a6b8c4'}[health];}
 cameraStatus('Checking…');
@@ -200,23 +215,35 @@ async function refreshCameraStatus(){
  }catch(e){if(address===cameraAddress){cameraStatusAt=0;cameraStatus('Not reachable · '+address+' · check power, Wi-Fi and saved address','bad');}}
  finally{cameraStatusBusy=false;}
 }
-function stopVideo(){videoOn=false;$('cameraFeed').removeAttribute('src');$('cameraFeed').hidden=true;$('videoToggle').textContent='Start video';}
-$('videoToggle').onclick=()=>{if(videoOn){stopVideo();return;}if(!streamUrl)return;videoOn=true;$('cameraFeed').hidden=false;$('cameraFeed').src=streamUrl;$('videoToggle').textContent='Stop video';};
-$('cameraFeed').onerror=()=>{stopVideo();$('videoStatus').textContent='Camera unavailable. Check power and Wi-Fi, then start again.';};
+function stopVideo(){videoOn=false;clearTimeout(videoTimer);videoTimer=0;videoRetry=400;$('cameraFeed').removeAttribute('src');$('cameraFeed').hidden=true;$('videoToggle').textContent='Start video';}
+function connectVideo(){if(!videoOn||document.hidden||!streamUrl)return;$('cameraFeed').hidden=false;$('cameraFeed').src=streamUrl;}
+$('videoToggle').onclick=()=>{if(videoOn){stopVideo();return;}if(!streamUrl)return;videoOn=true;connectVideo();$('videoToggle').textContent='Stop video';};
+$('cameraFeed').onload=()=>{videoRetry=400;};
+$('cameraFeed').onerror=()=>{
+ if(!videoOn||document.hidden||videoTimer)return;
+ $('cameraFeed').removeAttribute('src');$('cameraFeed').hidden=true;$('videoStatus').textContent='Video interrupted · retrying';
+ videoTimer=setTimeout(()=>{videoTimer=0;connectVideo();},videoRetry);videoRetry=Math.min(3000,videoRetry*2);
+};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVideo();});
 async function visualPost(path,body){try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Gladiator-Key':$('key').value.trim()},body:JSON.stringify(body),signal:AbortSignal.timeout(1000)});if(!r.ok)throw Error(await r.text());$('visualReply').textContent='Saved. Display changes require fresh S3 state.';}catch(e){$('visualReply').textContent=e.message;}}
 $('setExpression').onclick=()=>visualPost('/api/visual',{mode:$('expression').value,leaseMs:30000});
 $('saveCamera').onclick=()=>visualPost('/api/visual/config',{cameraIp:$('cameraIp').value.trim()});
-async function refreshVisual(){try{const r=await fetch('/api/visual',{cache:'no-store',signal:AbortSignal.timeout(600)});if(r.status===404)return;if(!r.ok)throw Error();const v=await r.json();if(v.schema!==1)throw Error();$('visualPanel').hidden=false;$('visualMode').textContent=v.mode+(v.override?' · temporary':'');const next=v.streamUrl||'';if(next!==streamUrl){stopVideo();streamUrl=next;}$('videoToggle').disabled=!streamUrl;if(document.activeElement!==$('cameraIp'))$('cameraIp').value=v.cameraIp||'';const address=v.cameraIp||'';if(address!==cameraAddress){cameraAddress=address;cameraStatusAt=cameraPollAt=0;cameraStatus(address?'Checking… · '+address:'Not configured · set the camera address');}if(address)refreshCameraStatus();$('videoStatus').textContent=streamUrl?'One video viewer at a time.':'Set the camera address to enable video.';}catch(e){$('visualMode').textContent='Gateway unavailable';cameraAddress='';cameraStatusAt=cameraPollAt=0;cameraStatus('Unknown · gateway unavailable','warn');}setTimeout(refreshVisual,1000);}
+async function refreshVisual(){try{const r=await fetch('/api/visual',{cache:'no-store',signal:AbortSignal.timeout(600)});if(r.status===404)return;if(!r.ok)throw Error();const v=await r.json();if(v.schema!==1)throw Error();$('visualPanel').hidden=false;$('visualMode').textContent=v.mode+(v.override?' · temporary':'');const next=v.streamUrl||'';if(next!==streamUrl){clearTimeout(videoTimer);videoTimer=0;streamUrl=next;if(!streamUrl)stopVideo();else connectVideo();}$('videoToggle').disabled=!streamUrl;if(document.activeElement!==$('cameraIp'))$('cameraIp').value=v.cameraIp||'';const address=v.cameraIp||'';if(address!==cameraAddress){cameraAddress=address;cameraStatusAt=cameraPollAt=0;cameraStatus(address?'Checking… · '+address:'Not configured · set the camera address');}if(address)refreshCameraStatus();if(!videoTimer)$('videoStatus').textContent=streamUrl?'One video viewer at a time.':'Set the camera address to enable video.';}catch(e){$('visualMode').textContent='Gateway unavailable';cameraAddress='';cameraStatusAt=cameraPollAt=0;cameraStatus('Unknown · gateway unavailable','warn');}setTimeout(refreshVisual,1000);}
 // Only this page's deliberately enabled session may renew mast motion.
-let mastState=null,mastSeq=0,mastToken=0,mastBusy=false,mastActive=false,mastPending=null,mastEnabling=false,mastArmTimer=0;
-const aimControls=['mastMove','mastScan','mastHold','mastCenter','mastSpeed'];
+let mastMisses=0,mastState=null,mastSeq=0,mastToken=0,mastBusy=false,mastActive=false,mastPending=null,mastEnabling=false,mastArmTimer=0;
+const aimControls=['mastMove','mastHold','mastCenter','mastSpeed'];
+let openMastOnLoad=location.hash==='#mastPanel';
 function mastPositions(){return mastState?.controlMode==='saved-positions';}
 function mastRate(){return Math.round(number('mastSpeed')*(mastPositions()?1:10));}
-function mastRender(){const own=!!(mastActive&&mastState?.fresh&&mastState.enabled&&mastState.owner===client&&mastState.safe);for(const id of aimControls)$(id).disabled=!own;document.querySelectorAll('[data-aim]').forEach(b=>b.disabled=!own);$('mastScan').disabled=!own||mastPositions();$('mastEnable').disabled=mastEnabling||!mastState?.fresh||!(mastState.calibrated||mastState.positionsReady)||mastState.enabled||mastState.testActive||!mastState.safe||!$('enableConfirm').checked;
+function mastRender(){const own=!!(mastActive&&mastState?.fresh&&mastState.enabled&&mastState.owner===client&&mastState.safe);for(const id of aimControls)$(id).disabled=!own;document.querySelectorAll('[data-aim]').forEach(b=>b.disabled=!own);$('mastEnable').disabled=mastEnabling||!mastState?.fresh||!(mastState.calibrated||mastState.positionsReady)||mastState.enabled||mastState.testActive||!mastState.safe||!$('enableConfirm').checked;
+ if(openMastOnLoad&&!$('mastPanel').hidden){openMastOnLoad=false;$('mastPanel').scrollIntoView({block:'start'});}
  $('mastEnable').textContent=mastEnabling?'Arming…':'Arm mast at saved neutral';$('mastStop').textContent='Disarm mast';
- const positions=mastPositions();$('mastMove').closest('details').hidden=positions;$('mastSpeed').closest('label').firstChild.textContent=positions?'Movement speed (% of saved span/s)':'Movement speed (°/s)';$('mastSpeedLabel').textContent=$('mastSpeed').value+(positions?'% of saved span/s':'°/s');
- const usage=$('mastPanel').querySelector('.pad').nextElementSibling;usage.textContent=positions?'Hold an arrow to aim within your saved limits; release to hold. Center returns to recorded neutral. Pulse commands are shown above; actual mast angle is not measured. Scan and angle targets require a separate measured angle profile.':'Hold an arrow to aim; release to hold. Angles are head degrees. Pan gearing: 60T / 40T = 1.5.';
+ const positions=mastPositions();
+ const speed=$('mastSpeed');
+ speed.min=speed.step=positions?'1':'0.1';
+ if(!positions&&!own&&mastState?.fresh&&Number.isFinite(mastState.speedDegPerSec))speed.value=mastState.speedDegPerSec;
+ $('mastMove').closest('details').hidden=positions;speed.closest('label').firstChild.textContent=positions?'Movement speed (% of saved span/s)':'Movement speed (°/s)';$('mastSpeedLabel').textContent=speed.value+(positions?'% of saved span/s':'°/s');
+ const usage=$('mastPanel').querySelector('.pad').nextElementSibling;usage.textContent=positions?'Hold an arrow to aim within your saved limits; release to hold. Center returns to recorded neutral.':'Hold an arrow to aim; release to hold. Angles are head degrees.';
 }
 function mastPause(message){clearTimeout(mastArmTimer);mastActive=false;mastEnabling=false;$('enableConfirm').checked=false;mastRender();if(message)$('mastReply').textContent=message;}
 async function mastPost(operation,pan=0,tilt=0){
@@ -239,12 +266,13 @@ $('mastEnable').onclick=async()=>{if($('mastEnable').disabled)return;mastEnablin
  mastPost(mastPositions()?8:7);mastArmTimer=setTimeout(()=>{if(mastEnabling)mastPause('No arm confirmation; check S3 status.');},900);
  }catch(e){mastPause(e.message);}};
 $('mastMove').onclick=()=>mastPost(2,Math.round(Number($('mastPan').value)*10),Math.round(Number($('mastTilt').value)*10));
-$('mastCenter').onclick=()=>mastPost(2,0,0);$('mastScan').onclick=()=>mastPost(3);$('mastHold').onclick=()=>mastPost(1);
+$('mastCenter').onclick=()=>mastPost(2,0,0);$('mastHold').onclick=()=>mastPost(1);
 function mastOff(){mastPost(0);mastPause('Outputs OFF requested.');}
 $('mastStop').onclick=mastOff;
 document.querySelectorAll('[data-aim]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.disabled)return;b.setPointerCapture(e.pointerId);const v={left:[-1,0],right:[1,0],up:[0,1],down:[0,-1]}[b.dataset.aim];mastPost(6,...v);};const hold=()=>mastPost(1);b.onpointerup=hold;b.onpointercancel=hold;b.onlostpointercapture=hold;});
 $('mastSpeed').oninput=()=>{$('mastSpeedLabel').textContent=$('mastSpeed').value+(mastPositions()?'% of saved span/s':'°/s');};$('mastSpeed').onchange=()=>mastPost(5,mastRate(),0);
-window.addEventListener('blur',mastOff);document.addEventListener('visibilitychange',()=>{if(document.hidden)mastOff();});
+function stopManualMast(){if(mastActive||mastEnabling)mastOff();}
+window.addEventListener('blur',stopManualMast);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopManualMast();});
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='interface-stop')mastOff();});
 async function mastConfig(body){try{const r=await fetch('/api/mast/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(800)});if(!r.ok)throw Error(await r.text());$('mastReply').textContent='Commissioning request queued; check S3 action below.';}catch(e){$('mastReply').textContent=e.message;}}
 const number=id=>Number($(id).value);
@@ -255,14 +283,16 @@ function axisProfile(axis){for(const key of ['Low','Neutral','High','ShaftMin','
 $('saveMast').onclick=()=>{try{if(!$('calVerified').checked)throw Error('Verify the installed servos and clearance first.');mastConfig({action:'calibrate',panModel:'SG90',tiltModel:'SG90',positionalVerified:true,clearanceVerified:true,frequencyHz:number('testHz'),speedDeciDegPerSec:Math.round(number('mastSpeed')*10),pan:axisProfile('pan'),tilt:axisProfile('tilt')});}catch(e){$('mastReply').textContent=e.message;}};
 $('loadMast').onclick=()=>{const p=mastState?.profile;if(!p){$('mastReply').textContent='No saved calibration.';return;}for(const axis of ['pan','tilt']){const a=p[axis];for(const [key,value] of Object.entries({Pin:a.pin,Low:a.lowUs,Neutral:a.neutralUs,High:a.highUs,ShaftMin:a.shaftMinDeciDeg/10,ShaftMax:a.shaftMaxDeciDeg/10,Min:a.minDeciDeg/10,Max:a.maxDeciDeg/10}))$(axis+key).value=value;$(axis+'Reverse').checked=a.reversed;}$('testHz').value=p.frequencyHz;$('mastSpeed').value=p.speedDeciDegPerSec/10;$('mastSpeed').oninput();};
 async function refreshMast(){
- try{const r=await fetch('/api/mast',{cache:'no-store',signal:AbortSignal.timeout(350)});if(r.status===404)return;if(!r.ok)throw Error();const m=await r.json();let justEnabled=false;$('mastPanel').hidden=false;
+ try{const r=await fetch('/api/mast',{cache:'no-store',signal:AbortSignal.timeout(350)});if(r.status===404)return;if(!r.ok)throw Error();const m=await r.json();mastMisses=0;let justEnabled=false;$('mastPanel').hidden=false;
  if(mastEnabling&&m.fresh&&m.enabled&&m.owner===client){clearTimeout(mastArmTimer);mastActive=true;mastEnabling=false;mastToken=m.session;mastSeq=m.sequence||0;justEnabled=true;}
  if(mastActive&&(!m.fresh||!m.enabled||m.session!==mastToken||m.owner!==client))mastPause('Session ended. Enable deliberately to resume.');
  mastState=m;if(mastActive)mastSeq=Math.max(mastSeq,m.sequence||0);
  $('mastStatus').textContent=(m.fresh?(m.testActive?'TEST GPIO '+m.testPin+' · '+Number(m.testPulseUs).toFixed(0)+' µs':m.enabled?(m.scanning?'Scanning':'ARMED'):'DISARMED'):'UNAVAILABLE')+' · '+(m.controlMode==='saved-positions'?'commanded pan '+(m.commandedPanUs??'?')+' µs / tilt '+(m.commandedTiltUs??'?')+' µs · saved positions r'+(m.positionProfile?.setupRevision??'?'):'commanded '+(m.commandedPanDeg??'?')+'° / '+(m.commandedTiltDeg??'?')+'°')+' · '+(m.action||m.reason||'');
  for(const [id,min,max] of [['mastPan',m.panMinDeg,m.panMaxDeg],['mastTilt',m.tiltMinDeg,m.tiltMaxDeg]]){$(id).min=min;$(id).max=max;}
- mastRender();if(mastActive&&m.fresh&&m.enabled&&m.safe&&!document.hidden)mastPost(justEnabled?5:4,justEnabled?mastRate():0,0);
- }catch(e){mastState=null;mastToken=0;mastPause('Mast connection lost.');}setTimeout(refreshMast,100);
+ mastRender();
+ const setPositionRate=justEnabled&&mastPositions();
+ if(mastActive&&m.fresh&&m.enabled&&m.safe&&!document.hidden)mastPost(setPositionRate?5:4,setPositionRate?mastRate():0,0);
+ }catch(e){if(mastState&&++mastMisses<2){setTimeout(refreshMast,0);return;}mastMisses=0;mastState=null;mastToken=0;mastPause('Mast connection lost.');}setTimeout(refreshMast,100);
 }
 // Spotlight: the CAM flash LED. While on, this page renews it; the CAM turns it off if renewals stop.
 let lightWant=0,lightBusy=false,lightQueued=false;
@@ -278,7 +308,7 @@ $('lightFull').onclick=()=>lightSet(100);$('lightOff').onclick=()=>lightSet(0);
 setInterval(()=>{if(lightWant&&!document.hidden)lightSend();},45000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&lightWant)lightSet(0);});
 let cameraSettingsBusy=false;
-async function cameraSettings(body){if(cameraSettingsBusy)return;cameraSettingsBusy=true;try{const r=await fetch('/api/camera',{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(1800)});if(!r.ok)throw Error(await r.text());const c=await r.json();$('camResolution').value=c.resolution;$('camBrightness').value=c.brightness;$('camAuto').checked=!!c.aec;$('camExposure').value=c.aecValue;$('camFlip').checked=!!c.vflip;$('camMirror').checked=!!c.hmirror;$('cameraReply').textContent='Camera settings read back. Settings reset to firmware defaults on camera reboot.';}catch(e){$('cameraReply').textContent=e.message;}finally{cameraSettingsBusy=false;}}
+async function cameraSettings(body){if(cameraSettingsBusy)return;cameraSettingsBusy=true;try{const r=await fetch('/api/camera',{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(1800)});if(!r.ok)throw Error(await r.text());const c=await r.json();if(Array.isArray(c.resolutions)){const s=$('camResolution'),list=c.resolutions.join();if(s.dataset.list!==list){s.replaceChildren(...c.resolutions.map(n=>new Option(n,n)));s.dataset.list=list;}}$('camResolution').value=c.resolution;$('camBrightness').value=c.brightness;$('camAuto').checked=!!c.aec;$('camExposure').value=c.aecValue;$('camFlip').checked=!!c.vflip;$('camMirror').checked=!!c.hmirror;$('cameraReply').textContent='Camera settings read back. Settings reset to firmware defaults on camera reboot.';}catch(e){$('cameraReply').textContent=e.message;}finally{cameraSettingsBusy=false;}}
 $('readCamera').onclick=()=>cameraSettings();$('applyCamera').onclick=()=>cameraSettings({resolution:$('camResolution').value,brightness:number('camBrightness'),aec:$('camAuto').checked?1:0,aecValue:number('camExposure'),vflip:$('camFlip').checked?1:0,hmirror:$('camMirror').checked?1:0});
 // ---- Cockpit presentation (reads state only; sends nothing) ----
 function hud(s){
@@ -294,6 +324,8 @@ function hud(s){
  const mm=$('range').textContent==='—'?NaN:parseInt($('range').textContent,10);
  $('rangeFill').style.width=Number.isFinite(mm)?(Math.max(0,Math.min(1,(2000-mm)/1800))*100).toFixed(0)+'%':'0%';
  $('rangeFill').style.background=!Number.isFinite(mm)?'var(--faint)':mm<500?'var(--red)':mm<1000?'var(--amber)':'var(--cyan)';
+ const a=fresh?r.assist:null;$('modeRow').hidden=$('assistText').hidden=!a;if(fresh&&!a)driveMode=0;
+ if(a){const tilt=Number(a.tiltDeg||0).toFixed(0);$('assistText').textContent=!driveMode?'Manual: direct motor control.':a.active&&a.tiltLimited?'Slope '+tilt+'° · power limited to '+a.limit+'%':a.holding?'Holding heading':a.active&&!a.headingOk?'IMU heading unavailable · ramps only':driveMode===2?'Precision: slow and fine, at most 40%.':'Assisted: keeps its heading and smooths starts, stops and turns.';}
  $('driveOut').textContent=fresh&&c.power!=null?(c.power===255?'OVERDRIVE':c.power+'%'):'—';
  $('ageText').textContent=fresh&&Number.isFinite(s.telemetryAgeMs)?s.telemetryAgeMs+' ms':'—';
  $('alertBox').classList.toggle('clear',$('warnings').textContent==='No reported warnings');
@@ -301,10 +333,12 @@ function hud(s){
 function paint(){
  document.querySelectorAll('.pad [data-drive]').forEach(b=>b.classList.toggle('held',armed&&held===b.dataset.drive));
  document.querySelectorAll('#speedSeg button').forEach(b=>b.classList.toggle('on',b.dataset.speed===$('speed').value));
+ document.querySelectorAll('#modeSeg button').forEach(b=>{b.classList.toggle('on',Number(b.dataset.mode)===driveMode);b.disabled=held!==null;});
  const live=!$('cameraFeed').hidden;$('standby').hidden=live;$('feedBox').classList.toggle('live',live);
 }
 setInterval(paint,60);
 document.querySelectorAll('#speedSeg button').forEach(b=>b.onclick=()=>{$('speed').value=b.dataset.speed;$('speed').dispatchEvent(new Event('change'));paint();});
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{if(held!==null)return;driveMode=Number(b.dataset.mode);if(armed)command(2);hud(snapshot);paint();});
 // Keyboard driving: same hold/release path as the on-screen pad. Only while
 // this page holds an S3-confirmed arm; Space/Esc always disarm.
 const driveKeys={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};let driveKey=null;

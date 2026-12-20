@@ -1,5 +1,6 @@
 #include "../src/Orientation.h"
 #include "../src/BoardConfig.h"
+#include "../src/DrivePower.h"
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -11,23 +12,34 @@ static_assert(board::RIGHT_R_EN == 16 && board::RIGHT_L_EN == 11 &&
               board::RIGHT_RPWM == 17 && board::RIGHT_LPWM == 12 && board::RIGHT_SEPARATE_ENABLES, "new right wiring");
 static_assert(orientation::MOTOR_INVERTED, "both physical track polarities reverse");
 
-void oldTrim(int8_t &l, int8_t &r, bool overdrive) {
-  if (overdrive || l != r || l == 0) return;
-  int mag = std::abs(int(l)), a = std::max(1, (mag * (l > 0 ? 22 : 14) + 50) / 100);
-  bool positive = l > 0;
-  l = (positive ? 1 : -1) * std::max(0, mag - a);
-  r = (positive ? 1 : -1) * std::min(100, mag + a);
-}
 float angleError(float a, float b) { return std::remainder(a - b, 360.0F); }
 int main() {
   int commandChecks = 0, quaternionChecks = 0;
+  // Turns, zero and Overdrive are untouched; straight commands follow the measured table,
+  // whichever track it holds back. An empty table leaves every command alone.
   for (bool overdrive : {false, true}) for (int l = -100; l <= 100; ++l) for (int r = -100; r <= 100; ++r) {
-    int8_t newL = l, newR = r, oldL = -r, oldR = -l;
+    int8_t newL = l, newR = r;
     orientation::straightTrim(newL, newR, overdrive);
-    oldTrim(oldL, oldR, overdrive);
-    // Logical new RIGHT controls former LEFT, both with negative polarity.
-    assert(-newR == oldL && -newL == oldR);
+    if (overdrive || l != r || l == 0) assert(newL == l && newR == r);
+    else {
+      assert((newL > 0) == (l > 0) && (newR > 0) == (l > 0));        // direction kept
+      assert(std::abs(int(newL)) <= 100 && std::abs(int(newR)) <= 100);
+      assert(std::max(std::abs(int(newL)), std::abs(int(newR))) >= std::abs(l)); // strong side never loses power
+    }
     ++commandChecks;
+  }
+  auto capped = [](int command, int power, int &outL, int &outR) {
+    int8_t a = command, b = command; orientation::straightTrim(a, b, false); drivepower::cap(a, b, power, false); outL = a; outR = b;
+  };
+  // At each measured power the applied ratio is the table's: (100-a)/(100+a) for trim a.
+  const int powers[] = {25, 50, 75, 100};
+  for (int sign : {1, -1}) for (int i = 0; i < 4; ++i) {
+    int L, R;
+    const int p = powers[i];
+    capped(sign * p, p, L, R);
+    const auto &table = sign > 0 ? orientation::FORWARD_TRIM : orientation::REVERSE_TRIM;
+    const double a = table.percent[i], left = a > 0 ? (100 - a) / (100 + a) : 1, right = a < 0 ? (100 + a) / (100 - a) : 1;
+    assert(std::abs(L - sign * p * left) <= 1.5 && std::abs(R - sign * p * right) <= 1.5);
   }
   constexpr float rad = 0.01745329251994F, deg = 57.295779513F;
   for (int roll = -80; roll <= 80; roll += 20) for (int pitch = -80; pitch <= 80; pitch += 20)

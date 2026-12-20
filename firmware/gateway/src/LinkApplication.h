@@ -12,7 +12,7 @@ Health uartHealth,wifiHealth;
 WifiChannel wifiChannel;
 Decoder wifiDecoder;
 Transport primary=Transport::NONE;
-uint32_t sequences[3]={},topicReceived[6]={},detailReceived=0,systemReceived=0;
+uint32_t sequences[3]={},topicReceived[7]={},detailReceived=0,systemReceived=0;
 cJSON *robotCache=nullptr;
 std::shared_ptr<const std::string> systemJson;
 uint8_t nativeWire[MAX_PAYLOAD];size_t nativeWireSize=0;
@@ -62,6 +62,10 @@ cJSON *decodeTelemetry(const Frame &f,int &topic,const char *&key,rangegrid::Sam
     const auto battery=r.pos<r.size?interfacev1::Battery(r.u8()):interfacev1::Battery::UNKNOWN;
     cJSON_AddStringToObject(out,"state",interfacev1::name(state));
     cJSON_AddStringToObject(out,"battery",interfacev1::name(battery));
+  }else if(f.type==Type::ASSIST){topic=6;key="assist";number(out,"mode",r.u8());const uint8_t flags=r.u8();
+    const char *names[]={"active","headingOk","holding","turnControl","tiltLimited"};
+    for(unsigned i=0;i<5;++i)cJSON_AddBoolToObject(out,names[i],flags>>i&1);
+    number(out,"limit",r.u8());for(auto field:{"tiltDeg","headingErrorDeg","yawRate","correction"})number(out,field,r.f32());
   }else{
     cJSON_AddItemToObject(out,"meta",decodeMeta(r,sourceMs));auto d=cJSON_AddObjectToObject(out,"derived");
     switch(f.type){
@@ -95,7 +99,8 @@ void receiveTyped(const Frame &f,Transport transport){
   }
   if(f.bootId!=h.boot||!h.alive(nowMs())||!h.accept(f))return;
   if(f.type==Type::PONG&&f.length==0){lock();++state.pongs;unlock();return;}
-  if(f.type==Type::CONTROL_RESULT){Reader r(f);uint32_t client=r.u32(),sequence=r.u32(),epoch=r.u32();uint8_t result=r.u8();if(r.done()){lock();state.resultClient=client;state.resultSequence=sequence;state.resultEpoch=epoch;state.resultCode=result;unlock();}return;}
+  if(f.type==Type::CONTROL_RESULT){Reader r(f);uint32_t client=r.u32(),sequence=r.u32(),epoch=r.u32();uint8_t result=r.u8();if(r.done()){lock();state.resultClient=client;state.resultSequence=sequence;state.resultEpoch=epoch;state.resultCode=result;
+    if(client==state.handoffClient&&sequence==state.handoffSequence){state.handoffEpoch=epoch;state.handoffResult=result;}unlock();}return;}
   if(f.type==Type::SYSTEM&&f.length<=900){DetailReader reader{reinterpret_cast<const uint8_t *>(f.payload),f.length};cJSON *doc=readTree(reader);
     if(reader.valid&&reader.pos==reader.size&&cJSON_IsObject(doc)){auto json=serialize(doc);lock();systemJson=std::make_shared<const std::string>(std::move(json));systemReceived=nowMs();unlock();}else cJSON_Delete(doc);return;}
   if(f.type==Type::LOG){Reader r(f);uint32_t id=r.u32(),total=r.u32(),offset=r.u32();size_t chunk=f.length>=12?f.length-12:0;
@@ -137,8 +142,8 @@ void receiveTyped(const Frame &f,Transport transport){
 // Caller holds stateMutex. Ages grow even if that individual topic stops.
 cJSON *copyRobot(){
   cJSON *out=robotCache?cJSON_Duplicate(robotCache,true):cJSON_CreateObject();
-  const char *keys[]={"controller","power","imu","tofFront","presence","mast"};
-  for(unsigned i=0;i<6;++i){auto item=cJSON_GetObjectItemCaseSensitive(out,keys[i]);if(!item)continue;
+  const char *keys[]={"controller","power","imu","tofFront","presence","mast","assist"};
+  for(unsigned i=0;i<7;++i){auto item=cJSON_GetObjectItemCaseSensitive(out,keys[i]);if(!item)continue;
     number(item,"transportAgeMs",uint32_t(nowMs()-topicReceived[i]));
     auto age=cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItemCaseSensitive(item,"meta"),"ageMs");
     if(cJSON_IsNumber(age))cJSON_SetNumberValue(age,age->valuedouble+uint32_t(nowMs()-topicReceived[i]));

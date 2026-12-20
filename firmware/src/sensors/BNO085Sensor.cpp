@@ -63,7 +63,11 @@ BNO085Sensor::BNO085Sensor(I2CBus &bus, ImuData &data) : bus_(bus), data_(data),
     SH2_MAGNETIC_FIELD_CALIBRATED, SH2_LINEAR_ACCELERATION, SH2_GRAVITY,
     SH2_RAW_ACCELEROMETER, SH2_RAW_GYROSCOPE, SH2_RAW_MAGNETOMETER,
     SH2_GAME_ROTATION_VECTOR};
-  const uint32_t intervals[] = {10000,10000,10000,40000,20000,20000,10000,10000,40000,10000};
+  // v19 (100 kHz bus): about 120 reports/s instead of about 750. Driving and telemetry use
+  // only the game and rotation vectors; the gyro's accuracy gates calibration saves;
+  // accelerometer and magnetometer stay for diagnostics. 0 = not enabled.
+  //                          rot   accel gyro   mag    lin grav rawA rawG rawM game
+  const uint32_t intervals[] = {40000,100000,40000,100000,0,  0,   0,   0,   0,   20000};
   for (size_t i = 0; i < IMU_REPORT_COUNT; ++i) {
     data_.reports[i].id = ids[i]; data_.reports[i].intervalUs = intervals[i];
   }
@@ -95,6 +99,7 @@ bool BNO085Sensor::configureReports() {
   data_.derived.valid = data_.gameDerived.valid = false;
   for(auto &report:data_.reports){report.enabled=false;report.sequenceKnown=false;report.hasSample=false;}
   for (auto &report : data_.reports) {
+    if (!report.intervalUs) continue;  // deliberately off (v19 report budget)
     sensorProgress(SensorStep::IMU_REPORT,unsigned(report.id));
     report.enabled = device_.enableReport(report.id, report.intervalUs);
     if (!report.enabled) {
@@ -119,8 +124,11 @@ void BNO085Sensor::configureCalibration() {
   sensorProgress(SensorStep::IMU_CAL_GET);
   data_.calibration.known = sh2_getCalConfig(&active) == SH2_OK;
   data_.calibration.active = data_.calibration.known ? active : 0;
-  savedAccuracy_ = 0;
-  data_.calibration.savedAccuracy = 0;
+  // 2026-11-20: saves straight after a (re)configure lined up with hub resets, and
+  // the hub keeps its calibration (DCD) in its own flash across resets, so keep the
+  // saved level and let the hub settle for 10 s before any save.
+  data_.calibration.savedAccuracy = savedAccuracy_;
+  saveAllowedMs_ = millis() + 10000;
 }
 void BNO085Sensor::maybeSaveCalibration(uint32_t now) {
   // Converged calibration lives in RAM until it is written to the chip, so a
@@ -140,6 +148,9 @@ void BNO085Sensor::maybeSaveCalibration(uint32_t now) {
     if (reported > accuracy) accuracy = reported;
   }
   if (!fresh || accuracy < 2 || accuracy <= savedAccuracy_) return;
+  // A failed save waits up to 500 ms (bounded_sh2.py); retrying every loop pass
+  // starved the shared sensor task (27 failures in a minute, 2026-11-20).
+  if (int32_t(now - saveAllowedMs_) < 0) return;
   sensorProgress(SensorStep::IMU_SAVE);
   if (sh2_saveDcdNow() == SH2_OK) {
     savedAccuracy_ = accuracy;
@@ -147,6 +158,7 @@ void BNO085Sensor::maybeSaveCalibration(uint32_t now) {
     ++data_.calibration.saves;
   } else {
     ++data_.calibration.saveErrors;
+    saveAllowedMs_ = millis() + 60000;
   }
 }
 void BNO085Sensor::onReport(void *cookie, sh2_SensorEvent_t *event) {
@@ -207,6 +219,7 @@ void BNO085Sensor::update() {
   if (m.health == SensorHealth::OK || m.health == SensorHealth::DEGRADED) {
     bool degraded = false;
     for (const auto &report : data_.reports) {
+      if (!report.intervalUs) continue;  // only reports this build asks for count
       if (!report.enabled || !report.hasSample || now-report.lastUpdateMs > 300) degraded = true;
     }
     // Orientation quality is judged on the game rotation vector: it is the

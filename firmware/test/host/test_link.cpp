@@ -41,9 +41,35 @@ int main(){
   arm=command(session,0xfffffff0,1,0xfffffffe);assert(session.validate(arm,0xfffffff0,false)==Result::ACCEPTED);
   move=command(session,20,2,0xffffffff);assert(session.validate(move,20,false)==Result::ACCEPTED);move.sequence=0;assert(session.validate(move,20,false)==Result::ACCEPTED);
   auto stop=command(session,30,0,1);auto epoch=session.epoch;assert(session.validate(stop,30,false)==Result::ACCEPTED&&!session.armed&&session.epoch!=epoch);
+  arm=command(session,100,1,1);assert(session.validate(arm,100,false)==Result::ACCEPTED);
+  auto take=command(session,120,TAKE_CONTROL,1);take.client=7;take.left=25;
+  assert(session.validate(take,120,true)==Result::INVALID&&session.armed&&session.client==42);
+  take.left=0;
+  assert(session.validate(take,421,true)==Result::STALE&&session.armed);
+  assert(session.expire(451));
+  arm=command(session,460,1,2);assert(session.validate(arm,460,false)==Result::ACCEPTED);
+  take=command(session,470,TAKE_CONTROL,2);take.client=7;
+  assert(session.validate(take,470,true)==Result::ACCEPTED&&session.reserved(471)&&!session.armed);
+  assert(session.validate(arm,472,false)==Result::EXPIRED);
+  arm=command(session,480,1,3);
+  assert(session.validate(arm,480,false)==Result::OWNER);
+  arm.client=7;
+  assert(session.validate(arm,480,false)==Result::ACCEPTED&&session.armed&&session.client==7);
+  take=command(session,490,TAKE_CONTROL,4);take.client=8;
+  assert(session.validate(take,490,true)==Result::ACCEPTED&&!session.armed);
+  assert(session.reserved(5489)&&!session.reserved(5490));
+  arm=command(session,5490,1,5);
+  assert(session.validate(arm,5490,false)==Result::ACCEPTED&&session.client==42);
   // Typed control survives the exact framing used by BOTH adapters.
   auto payload=move.encode();uint8_t raw[MAX_RAW],wire[MAX_FRAME];size_t n=encode(Type::CONTROL,8,9,reinterpret_cast<const char *>(payload.data),payload.size,raw,wire,sizeof(wire));
   for(unsigned transport=0;transport<2;++transport){Decoder decoder;Frame received;bool got=false;for(size_t i=0;i<n;++i)got=decoder.feed(wire[i],20,received)||got;Control c;assert(got&&c.decode(received)&&c.client==move.client&&c.sequence==move.sequence);}
+  // Drive mode: Manual is byte-identical to the older format, others add one byte, unknown values are refused.
+  {Control c=move,back;assert(c.encode().size==payload.size);
+   for(uint8_t mode=1;mode<=2;++mode){c.mode=mode;auto w2=c.encode();assert(w2.size==payload.size+1&&back.decode(frame(Type::CONTROL,w2))&&back.mode==mode&&back.left==c.left);}
+   assert(back.decode(frame(Type::CONTROL,payload))&&back.mode==0);
+   auto extra=c.encode();extra.u8(1);assert(!back.decode(frame(Type::CONTROL,extra)));
+   Session s2;s2.epoch=77;auto a2=command(s2,10,1,1);a2.mode=1;assert(s2.validate(a2,10,false)==Result::ACCEPTED);
+   auto m2=command(s2,20,2,2);m2.mode=3;assert(s2.validate(m2,20,false)==Result::INVALID&&!s2.armed);}
   DetailWriter tree;tree.u8(3);tree.number(12345.6789);DetailReader reader{tree.data,tree.size};assert(reader.u8()==3&&reader.number()==12345.6789&&reader.valid);
   tree.size=MAX_PAYLOAD;tree.u8(1);assert(!tree.valid&&tree.size==MAX_PAYLOAD);
   puts("Gladiator Link tests passed: typed codecs, bidirectional loss, hysteresis, reboot/replay, clock wrap, ownership, arming, expiry and transport-invariant control.");

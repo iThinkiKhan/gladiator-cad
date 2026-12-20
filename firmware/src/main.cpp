@@ -18,6 +18,8 @@
 #include "status/StatusLed.h"
 #include "blackbox/BlackBox.h"
 #include "drive/StraightTrim.h"
+#include "drive/Ramp.h"
+#include "drive/Assist.h"
 #include "gateway/RobotLink.h"
 #include "gateway/ControlJson.h"
 #include "../shared/FieldPage.h"
@@ -54,7 +56,7 @@ constexpr bool RIGHT_MOTOR_INVERTED = orientation::MOTOR_INVERTED;
 constexpr uint32_t COMMAND_TIMEOUT_MS = 350;
 constexpr uint32_t STATUS_INTERVAL_MS = 250;
 constexpr uint32_t RAMP_INTERVAL_MS = 20;
-constexpr int8_t RAMP_STEP_PERCENT = 5;
+// Ramp steps live in drive/Ramp.h (normal and anti-tip).
 constexpr uint32_t POWER_LOG_INTERVAL_MS = 1000;
 // Measured 2026-09-08 on carpet with the BNO085 game rotation vector: eight
 // forward runs at left+right=100 with the trim bypassed (unequal pairs skip
@@ -180,6 +182,10 @@ volatile ControlSource activeControlSource = ControlSource::NONE;
 volatile int8_t targetLeftPercent = 0;
 volatile int8_t targetRightPercent = 0;
 volatile uint8_t selectedPowerMode = 25;
+// Chosen by the field/handheld session; BLE and the service page always drive in Manual.
+volatile drive::Mode driveMode = drive::Mode::Manual;
+drive::Assist assist;
+bool assisting = false;  // the last motor update came from the assist controller
 volatile uint8_t lastSequence = 0;
 volatile uint32_t lastCommandMs = 0;
 SemaphoreHandle_t commandMutex=nullptr;
@@ -190,6 +196,7 @@ struct ControlGuard {
 
 uint32_t lastRampMs = 0;
 uint32_t lastStatusMs = 0;
+uint32_t lastPowerStatusMs = 0;
 sensors::SensorManager sensorManager;
 sensors::RobotSensors sensorData;
 gateway::RobotLink gatewayLink;
@@ -216,8 +223,9 @@ uint32_t bootCount = 0;
 // is still PENDING_VERIFY makes esp_ota_set_boot_partition refuse the next
 // image, which surfaces only as a generic activation failure at the far end of
 // a completed upload. Record it so the cause is visible without a cable.
-esp_ota_handle_t webOtaHandle=0;const esp_partition_t *webOtaPartition=nullptr;
-esp_err_t webOtaError=ESP_FAIL;bool webOtaComplete=false;
+UpdateClass webOtaUpdate;
+const char* webOtaError="No complete image received";
+bool webOtaWriting=false,webOtaComplete=false;
 char otaPartition[8] = "?";
 const char *otaStateName = "UNKNOWN";
 bool otaMarkedValid = false;
@@ -582,7 +590,10 @@ void applyMotor(Motor &motor, int8_t signedPercent) {
   motor.currentPercent = motor.inverted ? -signedPercent : signedPercent;
 }
 
+bool releaseRamping = false;  // operator released while moving forward; see drive/Ramp.h
+
 void coastAll() {
+  releaseRamping = false;
   targetLeftPercent = 0;
   targetRightPercent = 0;
   overdrivePending = false;
@@ -592,10 +603,22 @@ void coastAll() {
 
 
 
-void forceSafeForUpdate() {
-  ControlGuard guard;
+// Operator release while still armed: forward motion ramps down in updateMotorOutputs
+// (anti-tip); anything else coasts immediately, exactly as before.
+void releaseMotors() {
+  if (drive::rampOnRelease(leftMotor.currentPercent, rightMotor.currentPercent)) {
+    targetLeftPercent = 0;
+    targetRightPercent = 0;
+    overdrivePending = false;
+    releaseRamping = true;
+  } else {
+    coastAll();
+  }
+}
+
+void stopControlOutputs() {
   mastController.stop(mast::Reason::SAFETY);mastTest.stop();mastHardware.stop();
-  remoteSession.invalidate();
+  mastOwner=0;
   activeControlSource = ControlSource::NONE;
   commandArmed = false;
   commandDeadman = false;
@@ -604,22 +627,36 @@ void forceSafeForUpdate() {
   coastAll();
 }
 
+void forceSafeForUpdate() {
+  ControlGuard guard;
+  remoteSession.invalidate();
+  stopControlOutputs();
+}
+
 robotlink::Result applyFieldControl(const robotlink::Control &c,bool viaLink) {
   ControlGuard guard;
   const ControlSource source=viaLink?ControlSource::LINK:ControlSource::FIELD;
-  if(batteryInhibitsMotion()){remoteSession.invalidate();return robotlink::Result::INVALID;}
-  const bool busy=activeControlSource!=source&&commandArmed&&commandDeadman&&(targetLeftPercent||targetRightPercent);
+  if(c.operation!=robotlink::TAKE_CONTROL&&batteryInhibitsMotion()){remoteSession.invalidate();return robotlink::Result::INVALID;}
+  const bool busy=activeControlSource!=source&&commandArmed;
   auto result=remoteSession.validate(c,millis(),busy);
   if(result!=robotlink::Result::ACCEPTED){
     if(!remoteSession.armed&&activeControlSource==source)forceSafeForUpdate();
     return result;
   }
+  if(c.operation==robotlink::TAKE_CONTROL){
+    stopControlOutputs();
+    revokeRemote=false;
+    bleMustRelease=webMustRelease=true;
+    return result;
+  }
   activeControlSource=remoteSession.armed?source:ControlSource::NONE;
   commandArmed=remoteSession.armed;commandDeadman=c.operation==2&&c.deadman;
   commandOverdrive=c.overdrive;selectedPowerMode=c.overdrive?0xff:c.power;
+  // A mode change waits for both tracks to stop, so feel never changes mid-motion.
+  if(!leftMotor.currentPercent&&!rightMotor.currentPercent)driveMode=drive::Mode(c.mode);
   targetLeftPercent=c.left;targetRightPercent=c.right;lastCommandMs=millis();
   watchdogStopped=false;overdrivePending=commandOverdrive&&commandDeadman;
-  if(!commandArmed||!commandDeadman)coastAll();
+  if(!commandArmed)coastAll();else if(!commandDeadman)releaseMotors();
   return result;
 }
 void serviceFieldControl(uint32_t now){
@@ -814,6 +851,10 @@ void setupMaintenanceWifi() {
     const bool deadman = maintenanceServer.arg("deadman") == "1";
     const bool overdrive = maintenanceServer.arg("overdrive") == "1";
     if(!armed)webMustRelease=false;
+    if(remoteSession.armed||remoteSession.reserved(millis())){
+      maintenanceServer.send(409,"text/plain","Another controller reserved drive");
+      return;
+    }
     if(webMustRelease&&armed){maintenanceServer.send(409,"text/plain","Release and arm again after timeout");return;}
     if (left < -100 || left > 100 || right < -100 || right > 100 ||
         requestedPower < 0 || requestedPower > 100) {
@@ -822,7 +863,7 @@ void setupMaintenanceWifi() {
       return;
     }
 
-    remoteSession.invalidate();
+    if(activeControlSource!=ControlSource::WEB)remoteSession.invalidate();
     activeControlSource = ControlSource::WEB;
     commandArmed = armed;
     commandDeadman = deadman;
@@ -834,8 +875,10 @@ void setupMaintenanceWifi() {
     lastCommandMs = millis();
     watchdogStopped = false;
     overdrivePending = overdrive && deadman;
-    if (!armed || !deadman || (left == 0 && right == 0)) {
+    if (!armed) {
       coastAll();
+    } else if (!deadman || (left == 0 && right == 0)) {
+      releaseMotors();
     }
     if (!armed) {
       activeControlSource = ControlSource::NONE;
@@ -881,6 +924,11 @@ void setupMaintenanceWifi() {
       forceSafeForUpdate();
       appendLog("Web console STOP; motors coasted and disarmed");
       maintenanceServer.send(200, "text/plain", "SAFE: motors coasted and disarmed.");
+      return;
+    }
+
+    if(remoteSession.armed||remoteSession.reserved(millis())){
+      maintenanceServer.send(409,"text/plain","Another controller reserved drive");
       return;
     }
 
@@ -1015,31 +1063,41 @@ void setupMaintenanceWifi() {
         200, "text/plain",
         "Motion accepted for one 350 ms watchdog-limited pulse.");
   });
-  // Native sequential OTA gives exact validation/activation errors and retains
-  // the running slot on every failure. No image validation is bypassed.
+  // Use the Arduino updater's buffered flash writes. It keeps the incoming image
+  // unbootable until it has finished writing and the SDK validates the new slot.
   maintenanceServer.on("/update", HTTP_POST,
       [](){
-        maintenanceServer.send(webOtaComplete?200:500,"text/plain",webOtaComplete?"Update complete. Gladiator is rebooting.":String("Update failed: ")+esp_err_to_name(webOtaError)+"; current firmware retained.");
+        maintenanceServer.send(webOtaComplete?200:500,"text/plain",webOtaComplete?"Update complete. Gladiator is rebooting.":String("Update failed: ")+webOtaError+"; current firmware retained.");
         if(webOtaComplete){delay(250);ESP.restart();}
       },
       [](){
         HTTPUpload &upload=maintenanceServer.upload();
         if(upload.status==UPLOAD_FILE_START){
-          forceSafeForUpdate();webOtaComplete=false;webOtaHandle=0;webOtaPartition=esp_ota_get_next_update_partition(nullptr);
-          webOtaError=webOtaPartition?esp_ota_begin(webOtaPartition,OTA_WITH_SEQUENTIAL_WRITES,&webOtaHandle):ESP_ERR_NOT_FOUND;
-          appendLogf("Native web OTA begin: %s",esp_err_to_name(webOtaError));
+          forceSafeForUpdate();
+          if(webOtaUpdate.isRunning())webOtaUpdate.abort();
+          webOtaComplete=false;
+          webOtaWriting=webOtaUpdate.begin(UPDATE_SIZE_UNKNOWN,U_FLASH);
+          webOtaError=webOtaWriting?"No complete image received":webOtaUpdate.errorString();
+          appendLogf("Web OTA begin: %s",webOtaWriting?"OK":webOtaError);
         }else if(upload.status==UPLOAD_FILE_WRITE){
-          if(webOtaError==ESP_OK)webOtaError=esp_ota_write(webOtaHandle,upload.buf,upload.currentSize);
+          if(webOtaWriting&&webOtaUpdate.write(upload.buf,upload.currentSize)!=upload.currentSize){
+            webOtaWriting=false;
+            webOtaError=webOtaUpdate.hasError()?webOtaUpdate.errorString():"Incomplete flash write";
+            if(webOtaUpdate.isRunning())webOtaUpdate.abort();
+          }
           feedLoopWDT();
         }else if(upload.status==UPLOAD_FILE_END){
-          if(webOtaError==ESP_OK){webOtaError=esp_ota_end(webOtaHandle);webOtaHandle=0;}
-          if(webOtaError==ESP_OK)webOtaError=esp_ota_set_boot_partition(webOtaPartition);
-          if(webOtaHandle){esp_ota_abort(webOtaHandle);webOtaHandle=0;}
-          webOtaComplete=webOtaError==ESP_OK;
-          appendLogf("Native web OTA %u bytes: %s",upload.totalSize,esp_err_to_name(webOtaError));
+          if(webOtaWriting){
+            webOtaComplete=upload.totalSize>0&&webOtaUpdate.end(true);
+            if(!webOtaComplete&&webOtaUpdate.hasError())webOtaError=webOtaUpdate.errorString();
+          }
+          if(webOtaUpdate.isRunning())webOtaUpdate.abort();
+          webOtaWriting=false;
+          appendLogf("Web OTA %u bytes: %s",upload.totalSize,webOtaComplete?"OK":webOtaError);
         }else if(upload.status==UPLOAD_FILE_ABORTED){
-          if(webOtaHandle)esp_ota_abort(webOtaHandle);webOtaHandle=0;webOtaError=ESP_FAIL;webOtaComplete=false;
-          appendLog("Native web OTA aborted; running slot retained");
+          if(webOtaUpdate.isRunning())webOtaUpdate.abort();
+          webOtaWriting=webOtaComplete=false;webOtaError="Upload interrupted";
+          appendLog("Web OTA aborted; running slot retained");
         }
       });
   maintenanceServer.begin();
@@ -1061,22 +1119,6 @@ void setupMaintenanceWifi() {
              WiFi.softAPIP().toString().c_str());
 }
 
-int8_t rampToward(int8_t current, int8_t target) {
-  if (current == target) {
-    return current;
-  }
-
-  // A direction reversal always crosses zero before energizing the other PWM
-  // input, which avoids commanding both halves of a BTS7960 during transition.
-  if ((current > 0 && target < 0) || (current < 0 && target > 0)) {
-    target = 0;
-  }
-
-  if (current < target) {
-    return min<int>(current + RAMP_STEP_PERCENT, target);
-  }
-  return max<int>(current - RAMP_STEP_PERCENT, target);
-}
 
 // Straight-line trim for both directions. Only equal, non-zero commands are
 // straight-ahead; turns carry their own differential and Overdrive is untrimmed
@@ -1087,8 +1129,31 @@ void applyStraightTrim(int8_t &left, int8_t &right) {
   orientation::straightTrim(left, right, commandOverdrive);
 }
 
+// Shape one tick of an already authorised command. Every stop, release and lockout is decided
+// in updateMotorOutputs before this is reached.
+void assistMotorOutputs(uint32_t now) {
+  if (!assisting) assist.reset(leftMotor.currentPercent, rightMotor.currentPercent);
+  assisting = true;
+  const auto &game = sensorData.imu.gameDerived;
+  drive::Attitude attitude;
+  attitude.valid = game.valid && sensorData.imu.reports[sensors::IMU_GAME_INDEX].hasSample;
+  attitude.yawDeg = game.yawDeg; attitude.rollDeg = game.rollDeg; attitude.pitchDeg = game.pitchDeg;
+  attitude.stampMs = sensorData.imu.reports[sensors::IMU_GAME_INDEX].lastUpdateMs;
+  drive::Tracks current;
+  current.left = leftMotor.currentPercent; current.right = rightMotor.currentPercent;
+  // Overdrive means "no shaping", which contradicts these modes: treat it as 100 %.
+  overdrivePending = false;
+  const drive::Tracks next = assist.step(driveMode, targetLeftPercent, targetRightPercent,
+      commandOverdrive ? 100 : uint8_t(selectedPowerMode), current, attitude,
+      orientation::FORWARD_TRIM, orientation::REVERSE_TRIM, now);
+  applyMotor(leftMotor, next.left);
+  applyMotor(rightMotor, next.right);
+}
+
 void updateMotorOutputs() {
   ControlGuard guard;
+  const bool wasAssisting = assisting;
+  assisting = false;  // every early return below is a stop, a release or Manual
   if(batteryInhibitsMotion()){coastAll();return;}
   const bool controlSourceOnline =
       activeControlSource == ControlSource::WEB ||
@@ -1097,8 +1162,30 @@ void updateMotorOutputs() {
       (activeControlSource == ControlSource::BLE && bleConnected);
   if (!controlSourceOnline || !commandArmed || !commandDeadman) {
     if (leftMotor.currentPercent != 0 || rightMotor.currentPercent != 0) {
+      // Released while armed and online, moving forward: anti-tip ramp to zero.
+      if (releaseRamping && controlSourceOnline && commandArmed && !commandDeadman) {
+        const uint32_t now = millis();
+        if (now - lastRampMs >= RAMP_INTERVAL_MS) {
+          lastRampMs = now;
+          applyMotor(leftMotor, drive::rampToward(leftMotor.currentPercent, 0, drive::RAMP_STEP_TIP));
+          applyMotor(rightMotor, drive::rampToward(rightMotor.currentPercent, 0, drive::RAMP_STEP_TIP));
+        }
+        return;
+      }
       coastAll();
     }
+    releaseRamping = false;
+    return;
+  }
+  releaseRamping = false;
+
+  if (driveMode != drive::Mode::Manual &&
+      (activeControlSource == ControlSource::LINK || activeControlSource == ControlSource::FIELD)) {
+    assisting = wasAssisting;
+    const uint32_t tick = millis();
+    if (tick - lastRampMs < RAMP_INTERVAL_MS) return;
+    lastRampMs = tick;
+    assistMotorOutputs(tick);
     return;
   }
 
@@ -1122,8 +1209,9 @@ void updateMotorOutputs() {
   }
   lastRampMs = now;
 
-  int8_t nextLeft = rampToward(leftMotor.currentPercent, outputLeft);
-  int8_t nextRight = rampToward(rightMotor.currentPercent, outputRight);
+  const int step = drive::rampStep(leftMotor.currentPercent, rightMotor.currentPercent, outputLeft, outputRight);
+  int8_t nextLeft = drive::rampToward(leftMotor.currentPercent, outputLeft, step);
+  int8_t nextRight = drive::rampToward(rightMotor.currentPercent, outputRight, step);
   drivepower::cap(nextLeft,nextRight,selectedPowerMode,commandOverdrive);
   applyMotor(leftMotor, nextLeft);
   applyMotor(rightMotor, nextRight);
@@ -1147,7 +1235,8 @@ void publishStatus(bool force = false) {
              (commandArmed ? 0x02 : 0x00) |
              ((leftMotor.currentPercent != 0 || rightMotor.currentPercent != 0) ? 0x04 : 0x00) |
              (watchdogStopped ? 0x08 : 0x00) |
-             (commandOverdrive ? 0x10 : 0x00);
+             (commandOverdrive ? 0x10 : 0x00) |
+             (activeControlSource==ControlSource::BLE ? 0x20 : 0x00) | 0x40;
   frame[3] = static_cast<uint8_t>(leftMotor.currentPercent);
   frame[4] = static_cast<uint8_t>(rightMotor.currentPercent);
   frame[5] = selectedPowerMode;
@@ -1164,9 +1253,10 @@ void publishPowerTelemetry(bool force = false) {
   }
 
   const uint32_t now = millis();
-  if (!force && now - lastStatusMs < STATUS_INTERVAL_MS) {
+  if (!force && now - lastPowerStatusMs < STATUS_INTERVAL_MS) {
     return;
   }
+  lastPowerStatusMs = now;
 
   uint8_t frame[POWER_FRAME_SIZE] = {};
   frame[0] = POWER_FRAME_MAGIC;
@@ -1228,20 +1318,21 @@ class CommandCallbacks final : public BLECharacteristicCallbacks {
       rejectInput();return;
     }
 
-    if (activeControlSource != ControlSource::BLE && activeControlSource != ControlSource::NONE && commandArmed &&
-        commandDeadman &&
-        (targetLeftPercent != 0 || targetRightPercent != 0)) {
-      appendLog("BLE command rejected while web controller is actively driving");
-      return;
+    const bool arm=(frame[3]&FLAG_ARMED)!=0;
+    if(!arm)bleMustRelease=false;
+    if(remoteSession.armed||remoteSession.reserved(millis()))return;
+    if(activeControlSource!=ControlSource::BLE){
+      // A connection or heartbeat must never steal control, or restart a held input.
+      if(!arm||(frame[3]&FLAG_DEADMAN)||left||right||commandArmed)return;
     }
     if (batteryInhibitsMotion()) {
       coastAll();
       return; // guard already logged; do not spam per frame
     }
-    if(!(frame[3]&FLAG_ARMED))bleMustRelease=false;
     if(bleMustRelease&&(frame[3]&FLAG_ARMED))return;
-    revokeRemote=true;
-    activeControlSource = ControlSource::BLE;
+    const bool armChanged=commandArmed!=arm;
+    if(activeControlSource!=ControlSource::BLE)revokeRemote=true;
+    activeControlSource = arm ? ControlSource::BLE : ControlSource::NONE;
 
     lastSequence = frame[2];
     commandArmed = (frame[3] & FLAG_ARMED) != 0;
@@ -1254,11 +1345,12 @@ class CommandCallbacks final : public BLECharacteristicCallbacks {
     watchdogStopped = false;
     overdrivePending = commandOverdrive && commandDeadman;
 
-    if (!commandArmed || !commandDeadman || (left == 0 && right == 0)) {
+    if (!commandArmed) {
       coastAll();
+    } else if (!commandDeadman || (left == 0 && right == 0)) {
+      releaseMotors();
     }
-    publishStatus(true);
-    publishPowerTelemetry(true);
+    if(armChanged)publishStatus(true);
   }
 };
 
@@ -1387,7 +1479,8 @@ void setup() {
   benchPowerCandidateSinceMs = millis();
   setupMotors();
   mastHardware.begin(); // GPIO10/13 remain detached at boot.
-  loadMastProfile(); // Never restores enabled state or current position.
+  loadMastProfile(); // Never restores enabled state.
+  loadMastPose(); // Last commanded pose, used only by an explicit in-place arm.
 
   // Read why the controller restarted before anything else can overwrite it.
   bootReason = esp_reset_reason();
@@ -1453,7 +1546,7 @@ void recordBlackBox(uint32_t now) {
   static BatteryState lastBattery = BatteryState::UNKNOWN;
   if (!headerWritten) {
     headerWritten = true;
-    blackbox::line("#,cols,F,ms,left,right,targetLeft,targetRight,yawDeg,rollDeg,pitchDeg,volts,amps,peak250msAmps");
+    blackbox::line("#,cols,F,ms,left,right,targetLeft,targetRight,yawDeg,rollDeg,pitchDeg,volts,amps,peak250msAmps,mode,holding,headingErr,yawRate,correction,limit");
     blackbox::line("#,cols,S,ms,boot,volts,amps,minVolts,peakAmps,state,armed,deadman,owner,left,right,yawDeg,rollDeg,pitchDeg,imuOk,loopMaxUs,heap,minHeap,psram,tempC,battery,apUp,apStations,ble,linkOnline,transport,wantsWifi,uartAlive,uartStable,rx,tx,linkErr,rejected,drops,switches,goodAgeMaxMs,taskGapMaxMs,bbPending,bbDropped,bbWriteMaxMs,bbFileKB,bbUsedKB,bbFsErr,hbTotal,hbNoEcho,echoLag,powerOk,peak1sAmps,min1sVolts");
   }
   const bool moving = leftMotor.currentPercent != 0 || rightMotor.currentPercent != 0;
@@ -1469,11 +1562,13 @@ void recordBlackBox(uint32_t now) {
 
   if (moving && now - lastFast >= 200) {
     lastFast = now;
-    char row[160];
-    snprintf(row, sizeof row, "F,%lu,%d,%d,%d,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f", (unsigned long)now,
+    char row[220];
+    const auto a = assisting ? assist.status : drive::AssistStatus();
+    snprintf(row, sizeof row, "F,%lu,%d,%d,%d,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%u,%d,%.2f,%.1f,%.1f,%u", (unsigned long)now,
              leftMotor.currentPercent, rightMotor.currentPercent, targetLeftPercent, targetRightPercent,
              yaw, roll, pitch, volts, amps,
-             powerOk ? power.recentPeakAmps : NAN);
+             powerOk ? power.recentPeakAmps : NAN, unsigned(assisting ? driveMode : drive::Mode::Manual), a.holding,
+             a.headingErrorDeg, a.yawRate, a.correction, unsigned(a.limit));
     blackbox::line(row);
   }
 
@@ -1565,10 +1660,12 @@ void loop() {
   linkController.sensorTaskStarted=sensorTaskStarted;
   linkController.loopMaxUs=loopMaxUs;
   linkController.bootCount=bootCount;
+  linkController.driveMode=driveMode;linkController.assisting=assisting;
+  if(assisting)linkController.assist=assist.status;
   gatewayLink.setController(linkController);
   static uint32_t lastSystem=0;
   if(now-lastSystem>=1000){ControlGuard guard;lastSystem=now;JsonDocument system;
-    system["firmware"]="Gladiator S3 Interface v1 / Link v2 / Mast operator v15 / saved-position mast";system["orientation"]=orientation::NAME;system["build"]=__DATE__ " " __TIME__;system["freeHeap"]=ESP.getFreeHeap();
+    system["firmware"]="Gladiator S3 Interface v1 / Link v2 / Mast operator v27 / drive modes: manual, assisted, precision / staggered servo start / arm in place / bounded pulse pan / stopped handoff / saved-position mast / IMU save backoff / 2026-12-20 trim table + anti-tip ramp + release ramp / I2C 100 kHz, IMU 120 reports/s";system["orientation"]=orientation::NAME;system["build"]=__DATE__ " " __TIME__;system["freeHeap"]=ESP.getFreeHeap();
     system["resetReason"]=status::resetReasonName(bootReason);system["bootCount"]=bootCount;system["otaSlot"]=otaPartition;
     system["batteryState"]=batteryStateName(batteryState);system["powerSource"]=benchPowerActive?"BENCH":"LIPO";
     system["benchPower"]=benchPowerActive;system["benchPowerSource"]=benchPowerSourceName();

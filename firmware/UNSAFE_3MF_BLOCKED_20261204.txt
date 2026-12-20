@@ -1,0 +1,18 @@
+UNSAFE ORCA PROJECT FILES - renamed 2026-12-04 (Claude)
+
+These 3MFs carry the old end G-code with a 34 mm retract (E-34) and a 250 mm bed, the fault that
+destroyed a hotend on 2026-10-31. Never open them as projects or print from them.
+Nothing was deleted or edited. Only '.BLOCKED_UNSAFE' was added to each name.
+
+masthead-plate-E/Gladiator_Head_ORCA-E_Display-Frame-v06_Pan-Carriage-v3.3mf.BLOCKED_UNSAFE
+screen-mount-v06-review/Gladiator_Head_ORCA-D_Rear_Display_Frame_v06.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-ALL_Rails-and-Deck_Jim-layout.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-ALL_Rails-and-Deck_one-plate.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-D2_Upper_Deck_v4_light.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-D_Upper_Deck_v4.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-H_Rear_Hood_0.28_tree.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-IM_INA226_Mount_v3_adapter.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-P_Front_Panels_0.28_tree.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-R_Arch_Rails_Left-Right.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-SPK_Speaker_Rail_Bracket_v1.3mf.BLOCKED_UNSAFE
+v2/print-plates/Gladiator_v2_ORCA-SW_Switch_Holder_v3.3mf.BLOCKED_UNSAFE

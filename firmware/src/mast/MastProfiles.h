@@ -32,6 +32,21 @@ bool parseMastProfile(const String &json,mast::Calibration &c){
     a.shaftMinDeciDeg=smn;a.shaftMaxDeciDeg=smx;a.gearRatio=i?1.0F:1.5F;
   }
   c.panPin=pin;c.tiltPin=tin;c.frequencyHz=hz;c.speedDeciDegPerSec=speed;c.modelsVerified=c.clearanceVerified=true;
+  const auto manualPan=d["manualPan"].as<JsonVariantConst>();
+  if(!manualPan.isNull()){
+    int low,high,jogSpeed;
+    if(!manualPan.is<JsonObjectConst>()||
+       !mastInteger(manualPan["lowUs"],500,c.pan.neutralUs,low)||
+       !mastInteger(manualPan["highUs"],c.pan.neutralUs,2575,high)||
+       !mastInteger(manualPan["speedUsPerSec"],1,mast::PAN_JOG_MAX_US_PER_SEC,jogSpeed))return false;
+    const int neutral=c.pan.neutralUs;
+    const bool reversed=c.pan.reversed;
+    c.manualPan.lowUs=low;c.manualPan.neutralUs=neutral;c.manualPan.highUs=high;
+    c.manualPan.reversed=reversed;
+    c.manualPan.minDeciDeg=reversed?neutral-high:low-neutral;
+    c.manualPan.maxDeciDeg=reversed?neutral-low:high-neutral;
+    c.panJogUsPerSec=jogSpeed;
+  }
   return c.valid();
 }
 void loadMastProfile(){

@@ -29,6 +29,8 @@
 #include "MaintenancePage.h"
 #include "IndicatorPolicy.h"
 #include "TargetObservation.h"
+#include "CameraSizes.h"
+#include "CameraTuning.h"
 
 namespace {
 SPIClass displaySpi(HSPI);
@@ -44,12 +46,12 @@ struct VisualState {
   opstatus::Facts diagnostics;
   visual::Mode mode=visual::Mode::OFFLINE;
   char state[12]="UNKNOWN",battery[12]="UNKNOWN",message[49]={};
-  float volts=0;int range=-1;bool fresh=false;uint32_t received=0;
+  float volts=-1;int range=-1;bool fresh=false;uint32_t received=0;
 } state;
 std::atomic<bool> cameraReady{false},streaming{false};
 std::atomic<int> cameraError{0};
-std::atomic<uint32_t> frames{0},streamErrors{0},pollErrors{0};
-httpd_handle_t api=nullptr,video=nullptr;
+std::atomic<uint32_t> frames{0},streamErrors{0},pollErrors{0},linkRejoins{0},lastPollOkMs{0};
+httpd_handle_t api=nullptr;
 
 // Two full-screen frames live in PSRAM; Wi-Fi and camera DMA retain internal RAM.
 // `canvas` is drawn every frame; `shownPixels` mirrors the glass so only changed
@@ -67,19 +69,27 @@ bool initCamera() {
   c.pin_xclk=0;c.pin_pclk=22;c.pin_vsync=25;c.pin_href=23;
   c.pin_sccb_sda=26;c.pin_sccb_scl=27;c.pin_pwdn=32;c.pin_reset=-1;
   c.xclk_freq_hz=20000000;c.pixel_format=PIXFORMAT_JPEG;
-  c.frame_size=FRAMESIZE_SVGA;c.jpeg_quality=14;c.fb_count=2; // Reserve room for live operator resolution changes.
+  c.frame_size=FRAMESIZE_UXGA;c.jpeg_quality=14;c.fb_count=2; // 1.4.6: buffers sized for UXGA so every size can be chosen live.
   c.fb_location=CAMERA_FB_IN_PSRAM;c.grab_mode=CAMERA_GRAB_LATEST;
   esp_err_t err=esp_camera_init(&c);
   cameraError=err;
   if(err!=ESP_OK){Serial.printf("Camera init failed: 0x%x\n",err);return false;}
-  if(esp_camera_sensor_get()->set_framesize(esp_camera_sensor_get(),FRAMESIZE_QVGA)!=0)return false;
+  // 1.4.6: start at the sensor's largest size unless the operator saved another; operator
+  // changes from Petey or the camera pages survive restarts. Saved pacing is restored too.
+  {sensor_t *s=esp_camera_sensor_get();camera_sensor_info_t *info=esp_camera_sensor_get_info(&s->id);
+   if(info&&info->max_size<cameraMaxSize)cameraMaxSize=info->max_size;
+   nvs_handle_t nvs;uint8_t saved=cameraMaxSize,fps=streamMaxFps;
+   if(nvs_open("masthead",NVS_READONLY,&nvs)==ESP_OK){nvs_get_u8(nvs,"framesize",&saved);nvs_get_u8(nvs,"maxfps",&fps);nvs_close(nvs);}
+   if(!cameraSizeAllowed(saved))saved=cameraMaxSize;if(fps>=1&&fps<=30)streamMaxFps=fps;
+   if(s->set_framesize(s,framesize_t(saved))!=0)return false;}
   // Mount orientation (vflip/hmirror) is saved by the operator page; default upright.
   {nvs_handle_t nvs;uint8_t vflip=0,hmirror=0;
    if(nvs_open("masthead",NVS_READONLY,&nvs)==ESP_OK){nvs_get_u8(nvs,"vflip",&vflip);nvs_get_u8(nvs,"hmirror",&hmirror);nvs_close(nvs);}
-   sensor_t *s=esp_camera_sensor_get();s->set_vflip(s,vflip?1:0);s->set_hmirror(s,hmirror?1:0);}
+   sensor_t *s=esp_camera_sensor_get();s->set_vflip(s,vflip?1:0);s->set_hmirror(s,hmirror?1:0);applySavedTuning(s);}
   return true;
 }
 #include "Maintenance.h"
+#include "VideoStream.h"
 #include "CameraControl.h"
 #include "TargetApplication.h"
 #include "Spotlight.h"
@@ -87,13 +97,14 @@ bool initCamera() {
 #include "DisplayDiagnostics.h"
 opstatus::Local localStatus(const VisualState &s,uint32_t now){
  opstatus::Local l;l.wifi=WiFi.status()==WL_CONNECTED;l.gateway=l.wifi&&s.received&&visual::fresh(now,s.received,config::STALE_MS);
- l.controller=l.gateway&&s.fresh;l.camera=cameraReady.load();l.cameraError=cameraError.load();l.starting=now<10000;l.battery=l.controller?s.battery:"UNKNOWN";return l;
+ l.controller=l.gateway&&s.fresh;l.camera=cameraReady.load();l.cameraError=cameraError.load();l.starting=now<10000;l.battery=l.controller?s.battery:"UNKNOWN";l.busVoltageZero=l.controller&&s.volts==0.0f;return l;
 }
 esp_err_t statusHandler(httpd_req_t *req) {
   StaticJsonDocument<2048> doc;
   VisualState s;xSemaphoreTake(stateMutex,portMAX_DELAY);s=state;xSemaphoreGive(stateMutex);
-  doc["firmware"]=config::VERSION;doc["cameraReady"]=cameraReady.load();doc["streaming"]=streaming.load();
+  doc["firmware"]=config::VERSION;doc["cameraReady"]=cameraReady.load();doc["streaming"]=streaming.load();doc["viewers"]=videostream::viewers.load();doc["maxFps"]=streamMaxFps.load();
   doc["frames"]=frames.load();doc["streamErrors"]=streamErrors.load();doc["pollErrors"]=pollErrors.load();
+  doc["linkRejoins"]=linkRejoins.load();if(lastPollOkMs.load())doc["lastPollOkAgeMs"]=millis()-lastPollOkMs.load();else doc["lastPollOkAgeMs"]=nullptr;
   doc["freeHeap"]=ESP.getFreeHeap();doc["freePsram"]=ESP.getFreePsram();doc["displayBuffered"]=canvas&&canvas->pixels&&shownPixels;
   doc["displayInitHz"]=config::DISPLAY_INIT_HZ;doc["displayHz"]=displayDrawHz.load();doc["displaySpiMode"]=displaySpiMode.load();doc["displayTest"]=displayPatternActive.load();
   auto local=localStatus(s,millis());auto problem=opstatus::select(s.diagnostics,local,millis());
@@ -116,27 +127,8 @@ esp_err_t statusHandler(httpd_req_t *req) {
   return httpd_resp_send(req,body,n);
 }
 esp_err_t rootHandler(httpd_req_t *req) {
-  constexpr char html[]=R"HTML(<!doctype html><meta name="viewport" content="width=device-width"><title>Gladiator camera</title><style>body{font:18px system-ui;background:#0c131a;color:white;max-width:640px;margin:32px auto}img{width:100%}</style><h1>Gladiator camera</h1><p>Live QVGA camera ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· display state comes from the C6 gateway.</p><button id="toggle">Start video</button><img id="feed" alt="Live camera" hidden><p><a href="/maintenance">Firmware updates and Wi-Fi settings</a></p><p><a href="/api/status">Subsystem status</a></p><script>let on=false;toggle.onclick=()=>{on=!on;feed.hidden=!on;if(on)feed.src='http://'+location.hostname+':81/stream';else feed.removeAttribute('src');toggle.textContent=on?'Stop video':'Start video'};document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)toggle.click()});</script>)HTML";
+  constexpr char html[]=R"HTML(<!doctype html><meta name="viewport" content="width=device-width"><title>Gladiator camera</title><style>body{font:18px system-ui;background:#0c131a;color:white;max-width:1600px;margin:32px auto;padding:0 16px}img{width:100%;height:auto}</style><h1>Gladiator camera</h1><p>Live camera at full sensor resolution; display state comes from the C6 gateway.</p><button id="toggle">Start video</button><img id="feed" alt="Live camera" hidden><p><a href="/maintenance">Firmware updates and Wi-Fi settings</a></p><p><a href="/api/status">Subsystem status</a></p><script>let on=false;toggle.onclick=()=>{on=!on;feed.hidden=!on;if(on)feed.src='http://'+location.hostname+':81/stream';else feed.removeAttribute('src');toggle.textContent=on?'Stop video':'Start video'};document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)toggle.click()});</script>)HTML";
   httpd_resp_set_type(req,"text/html");return httpd_resp_send(req,html,HTTPD_RESP_USE_STRLEN);
-}
-esp_err_t streamHandler(httpd_req_t *req) {
-  if(otaUpdating){httpd_resp_set_status(req,"503 Service Unavailable");return httpd_resp_send(req,"Firmware update in progress",HTTPD_RESP_USE_STRLEN);}
-  if(!cameraReady){httpd_resp_set_status(req,"503 Service Unavailable");return httpd_resp_send(req,"Camera unavailable",HTTPD_RESP_USE_STRLEN);}
-  bool expected=false;if(!streaming.compare_exchange_strong(expected,true)){httpd_resp_set_status(req,"503 Service Unavailable");return httpd_resp_send(req,"One viewer at a time",HTTPD_RESP_USE_STRLEN);}
-  httpd_resp_set_type(req,"multipart/x-mixed-replace;boundary=gladiator-frame");
-  httpd_resp_set_hdr(req,"Cache-Control","no-store");
-  esp_err_t err=ESP_OK;
-  while(err==ESP_OK&&(WiFi.status()==WL_CONNECTED||recoveryActive)&&!otaUpdating) {
-    const uint32_t start=millis();xSemaphoreTake(cameraMutex,portMAX_DELAY);camera_fb_t *fb=esp_camera_fb_get();xSemaphoreGive(cameraMutex);
-    if(!fb){err=ESP_FAIL;break;}
-    char header[128];int n=snprintf(header,sizeof(header),"\r\n--gladiator-frame\r\nContent-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n",unsigned(fb->len));
-    err=httpd_resp_send_chunk(req,header,n);
-    if(err==ESP_OK)err=httpd_resp_send_chunk(req,reinterpret_cast<const char *>(fb->buf),fb->len);
-    esp_camera_fb_return(fb); // Always return the framebuffer, including failed sends.
-    if(err==ESP_OK)++frames;
-    uint32_t elapsed=millis()-start;vTaskDelay(pdMS_TO_TICKS(elapsed<67?67-elapsed:1));
-  }
-  if(err!=ESP_OK)++streamErrors;streaming=false;return ESP_FAIL; // Close the old multipart socket.
 }
 bool startServers() {
   httpd_config_t cfg=HTTPD_DEFAULT_CONFIG();cfg.stack_size=8192;cfg.max_uri_handlers=14;
@@ -148,14 +140,11 @@ bool startServers() {
   struct Route {const char *uri;httpd_method_t method;esp_err_t(*handler)(httpd_req_t *);};
   const Route routes[]={{"/maintenance",HTTP_GET,maintenanceHandler},{"/api/ota",HTTP_POST,camOtaHandler},{"/api/confirm",HTTP_POST,confirmHandler},{"/api/config",HTTP_POST,camConfigHandler},{"/api/camera",HTTP_GET,cameraSettingsHandler},{"/api/camera",HTTP_POST,cameraSettingsHandler},{"/api/light",HTTP_GET,lightHandler},{"/api/light",HTTP_POST,lightHandler},{"/api/display",HTTP_GET,displayHandler},{"/api/display",HTTP_POST,displayHandler},{"/api/target",HTTP_GET,targetHandler},{"/api/target",HTTP_POST,targetHandler}};
   for(const auto &r:routes){httpd_uri_t route={};route.uri=r.uri;route.method=r.method;route.handler=r.handler;if(httpd_register_uri_handler(api,&route)!=ESP_OK)return false;}
-  cfg.server_port=81;cfg.ctrl_port+=1;cfg.max_open_sockets=1;cfg.max_uri_handlers=1;
-  // The infinite stream has its own HTTP task. Status stays responsive.
-  if(httpd_start(&video,&cfg)!=ESP_OK)return false;
-  httpd_uri_t stream={};stream.uri="/stream";stream.method=HTTP_GET;stream.handler=streamHandler;
-  return httpd_register_uri_handler(video,&stream)==ESP_OK;
+  // Video on port 81 has its own task serving up to three viewers; status stays responsive.
+  return videostream::start();
 }
 bool pollGateway() {
-  WiFiClient client;HTTPClient http;http.setConnectTimeout(250);http.setTimeout(300);http.useHTTP10(true);
+  WiFiClient client;HTTPClient http;http.setConnectTimeout(400);http.setTimeout(500);http.useHTTP10(true);
   auto settings=networkSnapshot();
   if(!http.begin(client,String(settings.gateway)+"/api/visual"))return false;
   int code=http.GET(),length=http.getSize();bool ok=false;
@@ -163,7 +152,7 @@ bool pollGateway() {
     // Arduino 2.x rounds WiFiClient timeout to whole seconds. Collect explicitly
     // with a deadline so fragmented HTTP bodies cannot block or fail immediately.
     char body[1537];size_t used=0;uint32_t start=millis();auto &stream=http.getStream();
-    while(used<size_t(length)&&millis()-start<300) {
+    while(used<size_t(length)&&millis()-start<500) {
       int available=stream.available();
       if(available>0){int n=stream.read(reinterpret_cast<uint8_t *>(body)+used,std::min(size_t(available),size_t(length)-used));if(n>0)used+=n;}
       else if(!stream.connected())break;
@@ -179,7 +168,7 @@ bool pollGateway() {
       strlcpy(next.message,doc["message"]|"",sizeof(next.message));
       next.diagnostics=opstatus::readFacts(doc["diagnostics"]);
       next.range=doc["nearestMm"].is<int>()?doc["nearestMm"].as<int>():-1;
-      float v=doc["volts"]|0.0f;next.volts=std::isfinite(v)&&v>=0&&v<100?v:0;
+      const float v=doc["volts"]|-1.0f;next.volts=std::isfinite(v)&&v>=0&&v<100?v:-1.0f;
       xSemaphoreTake(stateMutex,portMAX_DELAY);state=next;xSemaphoreGive(stateMutex);ok=true;
     }
   }
@@ -201,7 +190,7 @@ void connectStation(const NetworkSettings &settings) {
   WiFi.begin(settings.ssid,settings.password);
 }
 void networkTask(void *) {
-  uint32_t retry=millis()-10000;bool wasConnected=false;
+  uint32_t retry=millis()-10000,lastPollOk=millis(),lastRejoin=0,lastFrames=0,framesAt=0;bool wasConnected=false;
   for(;;) {
     lastNetworkMs=millis();
     if(otaUpdating){vTaskDelay(pdMS_TO_TICKS(100));continue;}
@@ -218,7 +207,20 @@ void networkTask(void *) {
       disconnectedSince=millis();
       if(!wasConnected){Serial.printf("Camera IP: %s\n",WiFi.localIP().toString().c_str());wasConnected=true;}
       if(recoveryActive&&WiFi.softAPgetStationNum()==0){WiFi.softAPdisconnect(true);WiFi.mode(WIFI_STA);recoveryActive=false;}
-      if(!pollGateway())++pollErrors;
+      if(pollGateway()){lastPollOk=millis();lastPollOkMs=lastPollOk;}
+      else{
+        ++pollErrors;
+        // Associated but the gateway is unreachable: the C6 AP can keep a station
+        // associated while its traffic is dead (2026-11-20). A fresh association fixes
+        // it. Skip while video is flowing, which proves the radio path works.
+        const uint32_t f=frames.load();if(f!=lastFrames){lastFrames=f;framesAt=millis();}
+        const bool videoFlowing=streaming.load()&&millis()-framesAt<3000;
+        if(!videoFlowing&&millis()-lastPollOk>=15000&&millis()-lastRejoin>=20000){
+          lastRejoin=millis();++linkRejoins;
+          Serial.println("Gateway unreachable for 15 s while associated; re-joining Wi-Fi");
+          WiFi.disconnect();retry=millis()-10000;
+        }
+      }
     }
     vTaskDelay(pdMS_TO_TICKS(config::POLL_MS));
   }

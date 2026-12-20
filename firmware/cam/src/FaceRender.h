@@ -225,7 +225,7 @@ private:
   void footer(FrameCanvas &c,const Scene &s,const Rgb &accent){
     c.drawFastHLine(0,FOOTER_LINE,W,shade(accent,0.22f));
     // Battery: outline, nub, voltage bar coloured by the S3 battery state.
-    const bool known=s.volts>0;const Rgb bc=batteryColor(s.battery);
+    const bool known=s.volts>0||s.local.busVoltageZero;const Rgb bc=s.local.busVoltageZero?RED:batteryColor(s.battery);
     const bool low=!strcmp(s.battery,"LOCKOUT")||!strcmp(s.battery,"CRITICAL");
     const uint16_t outline=known?shade(bc,0.9f):textDim();
     c.drawRect(8,145,30,15,outline);c.drawRect(9,146,28,13,shade(bc,known?0.35f:0.2f));c.fillRect(38,149,3,7,outline);
@@ -239,7 +239,7 @@ private:
     c.setTextColor(known?TEXT_WHITE:textDim());c.setCursor(47,158);c.print(text);
     const int bx=47+textWidth(c,text)+5;
     c.setFont(nullptr);c.setTextSize(1);c.setTextColor(shade(bc,known?1.0f:0.6f));c.setCursor(bx,150);
-    c.print(known?s.battery:"NO DATA");
+    c.print(s.local.busVoltageZero?"SENSE":known?s.battery:"NO DATA");
     // Front LiDAR nearest range: segments light up as something gets closer.
     const bool range=s.rangeMm>=0;
     const Rgb rc=!range?GREY:s.rangeMm<500?RED:s.rangeMm<1000?AMBER:accent;

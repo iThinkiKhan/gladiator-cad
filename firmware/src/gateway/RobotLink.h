@@ -7,6 +7,7 @@
 #include "../../shared/DetailCodec.h"
 #include "../../shared/InterfaceVocabulary.h"
 #include "../../shared/MastPolicy.h"
+#include "../drive/Assist.h"
 
 namespace gateway {
 struct ControllerState {
@@ -16,6 +17,7 @@ struct ControllerState {
   uint32_t loopMaxUs=0,bootCount=0,epoch=0,client=0;
   interfacev1::State state=interfacev1::State::UNKNOWN;
   interfacev1::Battery battery=interfacev1::Battery::UNKNOWN;
+  drive::Mode driveMode=drive::Mode::Manual;bool assisting=false;drive::AssistStatus assist;
 };
 struct PendingControl {robotlink::Control command;uint32_t receivedMs=0,generation=0;};
 struct PendingMast {mast::Command command;uint32_t receivedMs=0,generation=0;};

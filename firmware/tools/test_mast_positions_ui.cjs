@@ -13,7 +13,7 @@ const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'sha
    if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:html});
    if(req.method()==='POST'){const c=req.postDataJSON();posts.push({path:u.pathname,...c});
     if(u.pathname==='/api/mast'){
-     if(c.operation===8){m.enabled=true;m.owner=c.session;m.session=765;m.sequence=0;}
+     if(c.operation===7||c.operation===8){m.enabled=true;m.owner=c.session;m.session=765;m.sequence=0;}
      else if(c.operation===0){m.enabled=false;m.owner=0;m.session=0;}
      else m.sequence=c.sequence;
     }
@@ -41,7 +41,7 @@ const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'sha
   await page.waitForFunction(()=>!document.querySelector('[data-aim=right]').disabled);
   assert(posts.some(c=>c.operation===8));assert(!posts.some(c=>c.path==='/api/mast/config'));
   assert(posts.some(c=>c.operation===5&&c.pan===5),'rate is percent of recorded span, never guessed degrees');
-  assert(await page.isDisabled('#mastScan'));assert(!(await page.isVisible('#mastMove')));
+  assert.equal(await page.locator('#mastScan').count(),0,'Mast controls are manual only');assert(!(await page.isVisible('#mastMove')));
   await page.locator('[data-aim=right]').hover();await page.mouse.down();await page.waitForTimeout(80);const released=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/mast')&&r.request().postDataJSON().operation===1);await page.mouse.up();await released;
   assert(posts.some(c=>c.operation===6&&c.pan===1&&c.tilt===0));assert(posts.some(c=>c.operation===1));
   await page.locator('[data-aim=down]').hover();await page.mouse.down();await page.waitForTimeout(80);const releasedTilt=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/mast')&&r.request().postDataJSON().operation===1);await page.mouse.up();await releasedTilt;
@@ -57,7 +57,24 @@ const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'sha
   down=true;await page.waitForFunction(()=>document.querySelector('#mastReply').textContent.includes('connection lost'));
   down=false;m.enabled=false;m.owner=0;m.session=0;await page.waitForFunction(()=>document.querySelector('#mastStatus').textContent.startsWith('DISARMED'));
   assert(await page.isDisabled('#mastEnable'));assert(!(await page.isChecked('#enableConfirm')));
+  Object.assign(m,{calibrated:true,positionsReady:false,controlMode:'angles',speedDegPerSec:2,commandedPanDeg:0,commandedTiltDeg:0,panMinDeg:-9,panMaxDeg:7,tiltMinDeg:-1.5,tiltMaxDeg:2});
+  await page.waitForFunction(()=>document.getElementById('mastSpeedLabel').textContent==='2°/s');
+  const anglePosts=posts.length;
+  await page.check('#enableConfirm');
+  await page.click('#mastEnable');
+  await page.waitForFunction(()=>!document.getElementById('mastSpeed').disabled);
+  const heartbeat=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/mast')&&r.request().postDataJSON().operation===4);
+  await heartbeat;
+  assert(posts.slice(anglePosts).some(c=>c.operation===7));
+  assert(!posts.slice(anglePosts).some(c=>c.operation===5),'angular arm leaves the controller rate alone');
+  assert.equal(await page.inputValue('#mastSpeed'),'2');
+  const explicitRate=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/mast')&&r.request().postDataJSON().operation===5);
+  await page.locator('#mastSpeed').fill('1.5');
+  assert.equal((await explicitRate).request().postDataJSON().pan,15,'fine rate changes are explicit');
+  await page.click('#mastStop');
+  await page.waitForFunction(()=>document.querySelector('#mastStatus').textContent.startsWith('DISARMED'));
   assert(!posts.some(c=>c.path==='/api/mast/config'),'normal use never enters commissioning');assert.deepEqual(errors,[]);
+  console.log('Angular aim preserved the S3 rate at arm and sent an explicit fractional adjustment.');
   console.log('Saved-position UI passed: recorded positions, deliberate arm op8, correct speed/directions, hold/center/disarm, no tests/scan/angle targets, changed-record rejection, disconnect/recovery without auto-arm.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

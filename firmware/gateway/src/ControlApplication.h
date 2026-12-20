@@ -5,7 +5,10 @@ esp_err_t controlHandler(httpd_req_t *req){
   cJSON *doc=cJSON_ParseWithLength(body.data(),body.size());robotlink::Control c;double v=0;bool valid=cJSON_IsObject(doc);
   const char *keys[]={"epoch","client","sequence","observedMs","operation","deadman","overdrive","power","left","right"};
   double values[10]={};for(unsigned i=0;i<10;++i){valid=integerValue(doc,keys[i],i>=8?-128:0,i<4?4294967295.0:i>=8?127:255,v)&&valid;values[i]=v;}
+  // Optional: pages and apps that do not know about drive modes stay in Manual.
+  if(cJSON_GetObjectItemCaseSensitive(doc,"mode")){valid=integerValue(doc,"mode",0,2,v)&&valid;c.mode=v;}
   cJSON_Delete(doc);if(!valid)return httpd_resp_send_err(req,HTTPD_400_BAD_REQUEST,"Expected integer control fields");
   c.epoch=values[0];c.client=values[1];c.sequence=values[2];c.observedMs=values[3];c.operation=values[4];c.deadman=values[5];c.overdrive=values[6];c.power=values[7];c.left=values[8];c.right=values[9];
+  if(c.operation==robotlink::TAKE_CONTROL){lock();state.handoffClient=c.client;state.handoffSequence=c.sequence;state.handoffResult=-1;unlock();}
   return queueRequest(req,robotlink::Type::CONTROL,c.encode());
 }

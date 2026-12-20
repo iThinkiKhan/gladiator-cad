@@ -22,6 +22,7 @@ private:
   uint32_t lastDiscoveryMs_ = 0,lastFusionMs_=0;
   bool tried_ = false;
   uint8_t savedAccuracy_ = 0;
+  uint32_t saveAllowedMs_ = 0;  // no calibration save before this (after reconfigure or a failure)
 };
 const char *reportName(sh2_SensorId_t id);
 }

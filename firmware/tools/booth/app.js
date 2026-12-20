@@ -22,7 +22,7 @@ function validatePlayback({repeats=1,gapMs=5000}={}){
  return {repeats,gapMs};
 }
 class BoothRunner {
- constructor(api,clock=()=>performance.now(),pause=ms=>new Promise(r=>setTimeout(r,ms))){this.api=api;this.clock=clock;this.pause=pause;this.generation=0;this.running=false;this.client=crypto.getRandomValues(new Uint32Array(1))[0]||1;this.seq=0;this.mastSeq=0;this.owned=false;this.mastOwned=false;}
+ constructor(api,clock=()=>performance.now(),pause=ms=>new Promise(r=>setTimeout(r,ms))){this.api=api;this.clock=clock;this.pause=pause;this.generation=0;this.running=false;this.client=crypto.getRandomValues(new Uint32Array(1))[0]||1;this.seq=0;this.mastSeq=0;this.owned=false;}
  guard(g){if(g!==this.generation||!this.running)throw Error('Stopped.');}
  async post(path,body,g){this.guard(g);const result=await this.api(path,body);this.guard(g);return result;}
  async read(g){this.guard(g);const s=await this.api('/api/field');this.guard(g);const c=s.controller;
@@ -34,25 +34,12 @@ class BoothRunner {
  }
  driveBody(op,left=0,right=0){const c=this.snapshot.controller;return {epoch:c.epoch,client:this.client,sequence:++this.seq,observedMs:c.s3Ms,operation:op,deadman:op===2&&(left!==0||right!==0)?1:0,overdrive:0,power:25,left,right};}
  async track(op,left,right,g){await this.post('/api/control',this.driveBody(op,left,right),g);}
- async mastPost(op,pan,tilt,g){await this.post('/api/mast',{session:op===7?this.client:this.mastState.session,sequence:++this.mastSeq,operation:op,pan:Math.round(pan*10),tilt:Math.round(tilt*10)},g);}
- async readMast(g,confirm=false,fromField=false){
-  // Field telemetry already contains the same mast state. Avoid another radio
-  // round trip during every coordinated heartbeat, retaining both age checks.
-  let m=fromField?this.snapshot?.sensors?.mast:null;
-  if(m)m={...m,fresh:this.snapshot.telemetryAgeMs<250&&Number.isFinite(m.sourceAgeMs)&&m.sourceAgeMs>=0&&m.sourceAgeMs<250&&Number.isFinite(m.transportAgeMs)&&m.transportAgeMs>=0&&m.transportAgeMs<250};
-  else m=await this.api('/api/mast');this.guard(g);
-  if(!m.fresh||!m.calibrated||m.testActive||!m.safe)throw Error('Mast calibration, power or telemetry unavailable.');
-  if(!['panMinDeg','panMaxDeg','tiltMinDeg','tiltMaxDeg'].every(k=>Number.isFinite(m[k]))||m.panMinDeg>m.panMaxDeg||m.tiltMinDeg>m.tiltMaxDeg)throw Error('Mast limits unavailable.');
-  if(confirm&&(!m.enabled||m.owner!==this.client))return false;
-  if(this.mastOwned&&(!m.enabled||m.owner!==this.client||m.session!==this.mastState.session||m.rejected!==this.mastState.rejected))throw Error('Mast session ended or command rejected.');
-  this.mastState=m;return true;
- }
  async stop(message='Stopped.',all=false){++this.generation;this.running=false;this.onState?.();
-  const stopTracks=all||this.owned||this.trackPending,stopMast=all||this.mastOwned||this.mastPending;
-  this.owned=this.mastOwned=this.trackPending=this.mastPending=false;
+  const stopTracks=all||this.owned||this.trackPending;
+  this.owned=this.trackPending=false;
   const c=this.snapshot?.controller;const requests=[];
   if(c&&stopTracks)requests.push(this.api('/api/control',this.driveBody(0)));
-  if(stopMast)requests.push(this.api('/api/mast',{session:1,sequence:++this.mastSeq,operation:0,pan:0,tilt:0}));
+  if(all)requests.push(this.api('/api/mast',{session:1,sequence:++this.mastSeq,operation:0,pan:0,tilt:0}));
   const results=await Promise.allSettled(requests);this.onStatus?.(message+(results.some(r=>r.status==='rejected')?' Stop delivery unconfirmed; check robot.':''));
  }
  async hold(step,g){
@@ -60,33 +47,23 @@ class BoothRunner {
   while(first||this.clock()-start<step.ms){
    this.guard(g);if(this.clock()-this.lastCycle>250)throw Error('Control loop delayed; stopped.');this.lastCycle=this.clock();
    await this.read(g);if(this.clock()-this.lastCycle>250)throw Error('Control request delayed; stopped.');
-   if(this.mastOwned)await this.readMast(g,false,true);
-   if(this.clock()-this.lastCycle>250)throw Error('Control request delayed; stopped.');
    const active=this.clock()-start<step.ms;
-   if(first&&!active&&(usesTracks(step)||usesMast(step)))throw Error('Step expired before its movement could start.');
+   if(first&&!active&&usesTracks(step))throw Error('Step expired before its movement could start.');
    const requests=[];
-   // Submit the first track and mast targets from the same fresh snapshot.
-   // They share a cue, not a promise of hard real-time synchronization.
    if(this.owned)requests.push(this.track(2,active&&usesTracks(step)?step.left:0,active&&usesTracks(step)?step.right:0,g));
-   if(this.mastOwned)requests.push(first&&usesMast(step)?this.mastPost(2,step.pan,step.tilt,g):this.mastPost(4,0,0,g));
    if(first&&(step.type==='face'||Object.hasOwn(step,'mode')))requests.push(this.post('/api/visual',step.mode==='auto'?{mode:'auto'}:{mode:step.mode,leaseMs:Math.max(1000,step.ms),message:'Event booth'},g));
    await Promise.all(requests);first=false;await this.pause(40);
   }
   if(this.owned){await this.read(g);await this.track(2,0,0,g);}
  }
- async run(raw,{motion=false,mast=false,repeats=1,gapMs=5000}={}){
-  if(this.running)throw Error('Already running.');const steps=validateRoutine(raw),tracks=steps.some(usesTracks),aim=steps.some(usesMast);validatePlayback({repeats,gapMs});
-  if((tracks||aim)&&!motion)throw Error('Confirm the supervised rehearsal first.');if(aim&&!mast)throw Error('Select calibrated mast movement first.');
-  this.running=true;this.onState?.();const g=++this.generation;this.epoch=undefined;this.resultFloor=this.seq;this.owned=this.mastOwned=this.trackPending=this.mastPending=false;this.cycle=0;
+ async run(raw,{motion=false,repeats=1,gapMs=5000}={}){
+  if(this.running)throw Error('Already running.');const steps=validateRoutine(raw),tracks=steps.some(usesTracks);validatePlayback({repeats,gapMs});
+  if(steps.some(usesMast))throw Error('Mast playback is paused. Use the manual aiming controls.');
+  if(tracks&&!motion)throw Error('Confirm the supervised rehearsal first.');
+  this.running=true;this.onState?.();const g=++this.generation;this.epoch=undefined;this.resultFloor=this.seq;this.owned=this.trackPending=false;this.cycle=0;
   try {
    let s=await this.read(g);this.epoch=s.controller.epoch;
    if(s.controller.armed||s.controller.deadman||s.controller.leftPercent||s.controller.rightPercent)throw Error('Disarm and stop existing controls first.');
-   if(aim){await this.readMast(g);if(this.mastState.enabled)throw Error('Turn mast OFF in other controls first.');
-    for(const step of steps.filter(usesMast))if(step.pan<this.mastState.panMinDeg||step.pan>this.mastState.panMaxDeg||step.tilt<this.mastState.tiltMinDeg||step.tilt>this.mastState.tiltMaxDeg)throw Error('Aim exceeds the robot calibrated limits.');
-    this.mastPending=true;await this.mastPost(7,0,0,g);let accepted=false;
-    for(let i=0;i<5;++i){await this.pause(70);this.guard(g);if(await this.readMast(g,true)){accepted=true;break;}}
-    if(!accepted)throw Error('Mast enable not confirmed.');this.mastOwned=true;
-   }
    if(tracks){await this.read(g);this.trackPending=true;await this.track(1,0,0,g);let accepted=false;
     for(let i=0;i<5;++i){await this.pause(40);s=await this.read(g);if(s.controller.armed&&s.controller.client===this.client){accepted=true;break;}}
     if(!accepted)throw Error('Track arm not confirmed.');this.owned=true;
@@ -96,7 +73,7 @@ class BoothRunner {
     ++this.cycle;
     for(let i=0;i<steps.length;++i){this.guard(g);this.onStatus?.('Cycle '+this.cycle+(repeats?' / '+repeats:' / until STOP')+' — Step '+(i+1)+' / '+steps.length+' — '+steps[i].type);await this.hold(steps[i],g);}
     if(repeats&&this.cycle>=repeats)break;
-    this.onStatus?.('Cycle '+this.cycle+' complete — pause '+(gapMs/1000)+' s; tracks at zero, mast holds its target.');
+    this.onStatus?.('Cycle '+this.cycle+' complete — pause '+(gapMs/1000)+' s with tracks at zero.');
     await this.hold({type:'wait',ms:gapMs},g);
    }
    this.guard(g);await this.stop('Routine complete after '+this.cycle+' cycle'+(this.cycle===1?'':'s')+'. Outputs OFF requested; check S3 status.');
@@ -135,7 +112,7 @@ if(typeof document!=='undefined'){
   for(const [label,verb,fn,disabled] of [['↑','Move up',()=>{[steps[i-1],steps[i]]=[steps[i],steps[i-1]];},i===0],['↓','Move down',()=>{[steps[i+1],steps[i]]=[steps[i],steps[i+1]];},i===steps.length-1],['Duplicate','Duplicate',()=>{if(steps.length>=40)throw Error('Maximum 40 steps.');steps.splice(i+1,0,{...s});},false],['Remove','Remove',()=>steps.splice(i,1),false]]){const b=el('button',label);b.type='button';b.disabled=disabled;b.dataset.boundary=String(disabled);b.setAttribute('aria-label',verb+' step '+(i+1));b.onclick=action(()=>{fn();sync();render();});row.append(b);}
   card.append(row);list.append(card);
  });}
- function load(list){steps=validateRoutine(list);sync();render();$('motion').checked=$('mast').checked=false;}
+ function load(list){steps=validateRoutine(list);sync();render();$('motion').checked=false;}
  try{load(JSON.parse(localStorage.getItem(key)||JSON.stringify(initial)));}catch{load(initial);}
  function repeatChanged(){const mode=$('repeatMode').value;$('countLabel').hidden=mode!=='count';$('gapLabel').hidden=mode==='once';$('run').textContent=mode==='once'?'Run once':'Start repeating';refreshPreview();}
  try{const p=JSON.parse(localStorage.getItem(playKey)||'null');if(p){validatePlayback(p);$('repeatMode').value=p.repeats===0?'forever':p.repeats===1?'once':'count';$('repeatCount').value=p.repeats>1?p.repeats:3;$('gap').value=p.gapMs/1000;}}catch{}
@@ -148,9 +125,9 @@ if(typeof document!=='undefined'){
  $('example').onclick=action(()=>load([{type:'face',ms:1000,mode:'greeting'},{type:'drive',ms:300,left:10,right:10},{type:'wait',ms:2000},{type:'drive',ms:300,left:-10,right:-10},{type:'face',ms:1000,mode:'auto'}]));
  $('combined').onclick=action(()=>load([{type:'face',ms:1000,mode:'greeting'},{type:'cue',ms:300,left:10,right:10,pan:2,tilt:0},{type:'aim',ms:1500,pan:2,tilt:0},{type:'cue',ms:300,left:-10,right:-10,pan:-2,tilt:0},{type:'aim',ms:1500,pan:0,tilt:0},{type:'face',ms:1000,mode:'auto'}]));
  $('display').onclick=action(()=>load(initial));
- $('run').onclick=action(async()=>{const list=preview(),intent=++runIntent,options={motion:$('motion').checked,mast:$('mast').checked,...playback()};runStarting=true;busy();try{await workbench?.beforeRun(list);if(intent!==runIntent)throw Error('Stopped.');runStarting=false;await runner.run(list,options);}finally{if(intent===runIntent){runStarting=false;$('motion').checked=$('mast').checked=false;}busy();}});
- $('stop').onclick=()=>{++runIntent;runStarting=false;workbench?.cancel();runner.stop('STOP requested.',true);$('motion').checked=$('mast').checked=false;};
- function leave(){++runIntent;runStarting=false;workbench?.cancel();if(runner.running)runner.stop('Page left; outputs OFF requested.');$('motion').checked=$('mast').checked=false;}
+ $('run').onclick=action(async()=>{const list=preview(),intent=++runIntent,options={motion:$('motion').checked,...playback()};runStarting=true;busy();try{workbench?.beforeRun();if(intent!==runIntent)throw Error('Stopped.');runStarting=false;await runner.run(list,options);}finally{if(intent===runIntent){runStarting=false;$('motion').checked=false;}busy();}});
+ $('stop').onclick=()=>{++runIntent;runStarting=false;workbench?.cancel();runner.stop('STOP requested.',true);$('motion').checked=false;};
+ function leave(){++runIntent;runStarting=false;workbench?.cancel();if(runner.running)runner.stop('Page left; outputs OFF requested.');$('motion').checked=false;}
  window.addEventListener('blur',leave);window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});window.addEventListener('keydown',e=>{if(e.key==='Escape')$('stop').click();});
  function displayField(next){field=next;runner.snapshot=next;$('health').textContent=field.connected?'S3 connected / '+(field.transport||'unknown'):'S3 unavailable';$('power').textContent=field.powerValid?Number(field.volts).toFixed(2)+' V / '+(field.controller?.battery||'unknown'):'Power unavailable';const m=field.sensors?.mast;$('mastHealth').textContent=m?.calibrated?'S3 aiming profile applied / pan '+m.panMinDeg+'° to '+m.panMaxDeg+'° / tilt '+m.tiltMinDeg+'° to '+m.tiltMaxDeg+'°':'S3 aiming profile not applied — saved pulse settings are shown below.';$('uptime').textContent=field.controller?'S3 uptime '+Math.floor(field.controller.s3Ms/60000)+' min / boot '+(field.controller.bootCount??'?'):'';$('diagnostics').textContent=JSON.stringify(field,null,2);workbench?.update(field);}
  workbench=window.createMastWorkbench({api:(path,body)=>api(path,body,1200),isRunning:()=>runner.running||runStarting,onBusy:busy,addStep:step=>{if(steps.length>=40)throw Error('Maximum 40 steps.');steps.push(step);sync();render();}});

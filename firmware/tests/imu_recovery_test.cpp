@@ -21,7 +21,8 @@ int main(){
  assert(imuMock.enables==1 && mockNow-start==500);assert(!data.meta.online&&data.configurationErrors==1);
  assert(!data.derived.valid&&!data.gameDerived.valid);
  mockNow+=1000;driver.update();assert(imuMock.begins==1);
- mockNow+=4000;imuMock.failReport=-1;driver.update();assert(imuMock.begins==2&&data.meta.online&&imuMock.enables==11);
+ mockNow+=4000;imuMock.failReport=-1;driver.update();assert(imuMock.begins==2&&data.meta.online&&imuMock.enables==6); // v19: 5 reports enabled (1 failed earlier)
+ {unsigned on=0;for(auto &r:data.reports){if(r.intervalUs)assert(r.enabled);else assert(!r.enabled);on+=r.enabled;}assert(on==5);}
  // Raw data keep meta fresh but never constitute a working orientation stream.
  mockNow+=5001;data.meta.good(mockNow);driver.update();assert(!data.meta.online&&data.recoveryCount==1);
  mockNow+=4999;driver.update();assert(imuMock.begins==2);

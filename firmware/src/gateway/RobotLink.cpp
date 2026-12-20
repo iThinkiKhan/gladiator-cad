@@ -153,7 +153,10 @@ void RobotLink::run(){
         if(t==Transport::UART||buffers_->wifi.ready)send(Type::HEARTBEAT,p.encode(),t);}
     }
     Reply reply;for(unsigned budget=0;budget<3&&xQueueReceive(results_,&reply,0)==pdTRUE;++budget){Writer w;w.u32(reply.client);w.u32(reply.sequence);w.u32(reply.epoch);w.u8(reply.result);send(Type::CONTROL_RESULT,w,selector_.active);}
-    if(now-lastState>=100){lastState=now;Writer w;w.u32(now);w.u32(c.epoch);w.u32(c.client);w.u8(c.armed);w.u8(c.deadman);w.u8(c.watchdogStopped);w.u8(c.owner);w.u8(uint8_t(c.leftPercent));w.u8(uint8_t(c.rightPercent));w.u8(c.power);w.u8(c.sensorTaskStarted);w.u8(c.batteryLockout);w.u8(c.radiosShed);w.u8(c.benchPower);w.u32(c.loopMaxUs);w.u32(c.bootCount);w.u8(uint8_t(c.state));w.u8(uint8_t(c.battery));send(Type::CONTROLLER,w,selector_.active);}
+    if(now-lastState>=100){lastState=now;Writer w;w.u32(now);w.u32(c.epoch);w.u32(c.client);w.u8(c.armed);w.u8(c.deadman);w.u8(c.watchdogStopped);w.u8(c.owner);w.u8(uint8_t(c.leftPercent));w.u8(uint8_t(c.rightPercent));w.u8(c.power);w.u8(c.sensorTaskStarted);w.u8(c.batteryLockout);w.u8(c.radiosShed);w.u8(c.benchPower);w.u32(c.loopMaxUs);w.u32(c.bootCount);w.u8(uint8_t(c.state));w.u8(uint8_t(c.battery));send(Type::CONTROLLER,w,selector_.active);
+      const auto &a=c.assist;Writer d;d.u32(now);d.u8(uint8_t(c.driveMode));
+      d.u8(uint8_t(c.assisting|a.headingOk<<1|a.holding<<2|a.turnControl<<3|a.tiltLimited<<4));d.u8(a.limit);
+      for(float v:{a.tiltDeg,a.headingErrorDeg,a.yawRate,a.correction})d.f32(v);send(Type::ASSIST,d,selector_.active);}
     if(manager_->snapshot(snapshot)){
       if(now-lastPower>=200){lastPower=now;Writer w;w.u32(now);meta(w,snapshot.power.meta);auto &p=snapshot.power.derived;
         for(float v:{p.busVolts,p.currentAmps,p.watts,p.minimumVolts,p.peakAbsAmps})w.f32(v);send(Type::POWER,w,selector_.active);}

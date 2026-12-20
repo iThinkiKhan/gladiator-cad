@@ -28,7 +28,8 @@ esp_err_t cameraProxyHandler(httpd_req_t *req){
   auto *job=new(std::nothrow) CameraJob;if(!job){cameraBusy=false;return ESP_FAIL;}
   char ip[16];lock();strlcpy(ip,visualCameraIp,sizeof(ip));unlock();in_addr parsed={};
   if(inet_pton(AF_INET,ip,&parsed)!=1){delete job;cameraBusy=false;return httpd_resp_send_err(req,HTTPD_400_BAD_REQUEST,"Set camera address in maintenance");}
-  snprintf(job->url,sizeof(job->url),"http://%s/api/%s",ip,!strcmp(req->uri,"/api/camera/status")?"status":!strcmp(req->uri,"/api/camera/light")?"light":"camera");job->body=std::move(body);job->post=req->method==HTTP_POST;
+  const char *endpoint=!strcmp(req->uri,"/api/camera/status")?"status":!strcmp(req->uri,"/api/camera/light")?"light":"camera";
+  snprintf(job->url,sizeof(job->url),"http://%s/api/%s",ip,endpoint);job->body=std::move(body);job->post=req->method==HTTP_POST;
   if(httpd_req_async_handler_begin(req,&job->request)!=ESP_OK){delete job;cameraBusy=false;return ESP_FAIL;}
   if(xTaskCreate(cameraProxyTask,"camera-proxy",6144,job,3,nullptr)!=pdPASS){cameraUnavailable(job->request,"Camera worker unavailable");httpd_req_async_handler_complete(job->request);delete job;cameraBusy=false;}
   return ESP_OK;
