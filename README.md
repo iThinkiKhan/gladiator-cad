@@ -1,6 +1,6 @@
 # Gladiator CAD
 
-> **Looking to build or study Gladiator?** Go to **[Gladiator-V1-Skeletal](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal)**, the finished first robot: printable parts, firmware and docs for other makers. The story of the early build is in [Gladiator](https://github.com/iThinkiKhan/Gladiator).
+> **Looking to build or study Gladiator?** Go to **[Gladiator-V1-Skeletal](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal)**, the finished first robot: printable parts, firmware and docs for other makers. The story of the early build is in [Gladiator-V0.5](https://github.com/iThinkiKhan/Gladiator-V0.5).
 >
 > **This repository is the working CAD and agent workspace** for the next robot. It is deliberately a development tree and is not organised for builders.
 
