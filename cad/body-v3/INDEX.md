@@ -1,0 +1,28 @@
+# cad/body-v3 index
+
+V3 body work. Folder names are `<what>-<date>`. Each folder has its own README where one exists.
+
+## Current line (build on these)
+
+| Folder | What | Status |
+|---|---|---|
+| `experimental-a1-20261220/` | Body concept A1: sponsons, track skirts. Source in `source/`. | **Experimental master** (design only). |
+| `experimental-a2-20261220/` | A2 service revision, A3 print set (27 pieces). | Codex review. A3 is the print baseline. |
+| `experimental-a4-expansion-20261221/` | Raised driver mounts, Pi bay, wiring passages. | Codex review. |
+| `experimental-a5-center-cassette-20261221/` | Removable centre cassette on the lid. | Codex review. |
+| `experimental-a6-deck-hardpoints-20261221/` | Deck hard points for accessories. | Codex review. |
+| `experimental-a7-sponson-deck-20261221/` | Sponson deck. | Latest, in progress. |
+| `review-packages/` | Packaged copies of A4 to A6 for opening in FreeCAD. | Duplicates of the folders above. |
+
+## Possibly still used (inputs to the power system, not yet judged)
+
+| Folder | What |
+|---|---|
+| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. |
+| `rear-rail-switch-20261210/` | Rear rail-foot switch fit study. |
+
+## `archive/` (superseded, kept for history)
+
+Earlier concepts and revisions: concept r1 to r8, deck-fit coupons, the r5/r6 body (previous master, replaced by A1), tank sponsons, third-deck study, the sponson service and hardware studies, concept A rev2 and the ground-up A/B/C concepts. Do not build on them. Reuse a part only after checking it against A1 and `measurements/`.
+
+Source paths inside archived scripts were rewritten to `body-v3/archive/...` after the move. The scripts were not re-run.

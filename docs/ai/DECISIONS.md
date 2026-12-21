@@ -15,11 +15,11 @@ Do not record brainstorming or unaccepted proposals as decisions.
 
 Jim (chat): "Lets go with A", and earlier "id like to go with a full track cover from the side, like normal tanks have."
 It becomes the Experimental master only when Jim says so. The power system stays untouched. See
-[revision 2](../../cad/body-v3/concept-a-rev2-20261220/README.md).
+[revision 2](../../cad/body-v3/archive/concept-a-rev2-20261220/README.md).
 
 ## 2026-12-11 — Sponson hardware promoted to Experimental master
 
-Jim approved the sponson assembly with keyed deck supports, replaceable ToF carriers and rub blocks, and separate six-way bay disconnects as the Experimental master. The exact reviewed assembly is saved at [Gladiator_Experimental.FCStd](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [design notes](../../cad/body-v3/sponson-hardware-20261211/README.md) record open physical fit checks.
+Jim approved the sponson assembly with keyed deck supports, replaceable ToF carriers and rub blocks, and separate six-way bay disconnects as the Experimental master. The exact reviewed assembly is saved at [Gladiator_Experimental.FCStd](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [design notes](../../cad/body-v3/archive/sponson-hardware-20261211/README.md) record open physical fit checks.
 
 ## 2026-10-15 - deck v3, one insert per rail, real 20 mm driver standoffs
 

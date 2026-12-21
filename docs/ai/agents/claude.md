@@ -153,7 +153,7 @@ declined for now. Plate ORCA-D v4 (1 h 40 m, 18.9 g, no supports) in ~/3D-Printe
 
 ## Body v3 concept - 2026-11-25
 
-- `cad/body-v3/concept-20261125/`: the figures are built from `cad_rev6_bboxes.json`, read out of the rev6 FCStd by `read_cad_bboxes.FCMacro.py` (freecadcmd; about 1 min to open the 9 MB file). Hard points come from `electronics/redesign-20261123/mechanical-interfaces.json`.
+- `cad/body-v3/archive/concept-20261125/`: the figures are built from `cad_rev6_bboxes.json`, read out of the rev6 FCStd by `read_cad_bboxes.FCMacro.py` (freecadcmd; about 1 min to open the 9 MB file). Hard points come from `electronics/redesign-20261123/mechanical-interfaces.json`.
 - Telling sides apart in Jim's photos: in the CAD the S3 expander is at X -2..45 (LEFT, rear) and the C6/IMU breadboard at X 46..82 (RIGHT, rear). The left motor connection is at the front, so the grey sprocket shows at the front on the left side.
 - Free legacy antenna-pylon deck inserts: (60,10) and (76,10). D10 deck wire holes: (23,44) and (56,44).
 - NAS photo gallery: `X:/Projects/Gladiator/Photos/` (copies; the old photo folders are untouched; manifest.json lists sources and SHA-256).
@@ -195,7 +195,7 @@ Some old slicing scripts still refer to the former names.
   same day are exploration only. Footprint widths from freecadcmd BoundBox are loose on curved shapes; trust GUI-run or
   analytic numbers.
 
-2026-12-09 - Claude: V3 deck mounting plate R7 (cad/body-v3/deck-mounting-plate-r7-20261209) = fit coupon R6 + J 0.5 mm
+2026-12-09 - Claude: V3 deck mounting plate R7 (cad/body-v3/archive/deck-mounting-plate-r7-20261209) = fit coupon R6 + J 0.5 mm
   left; Jim: "this will be our new mounting plate". Still 1.05 mm; real thickness, insert bosses and ribs open, waiting on
   which boards mount on it. Handed over to another agent: read HANDOFF.md in that folder.
 ## BMS, charger, encoder readings - 2026-12-05 (Claude)
@@ -265,4 +265,4 @@ the measured gap). ECAD rev6 still points at the v4 parts until a new layout is 
 - In r6 the frame arch is about 2 mm above the cells; with sponsons on, the outer two cells cannot come out. The concepts
   raise the rails 10 mm and the arch to Z 44.
 - 10 mm is the largest pedestal tool hole that clears the pan belt (12 mm cuts into it).
-- Scripts rebuild each concept in about 20 s; see the README in `cad/body-v3/ground-up-concepts-20261220/`.
+- Scripts rebuild each concept in about 20 s; see the README in `cad/body-v3/archive/ground-up-concepts-20261220/`.

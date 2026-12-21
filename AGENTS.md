@@ -10,6 +10,8 @@ This repository is shared by human work and multiple AI assistants.
 
 Before substantial work, read:
 
+- README.md (repo map and current state)
+- cad/body-v3/INDEX.md (for any V3 body work: which folder is current)
 - docs/ai/STATUS.md
 - docs/ai/SHARED.md
 - docs/ai/DECISIONS.md

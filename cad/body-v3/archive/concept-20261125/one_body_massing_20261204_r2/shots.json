@@ -1,0 +1,699 @@
+{
+ "shots": {
+  "m_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/one_body_massing_20261204_r2/m_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     979,
+     623
+    ],
+    "deck": [
+     1123,
+     698
+    ],
+    "cradle": [
+     962,
+     633
+    ],
+    "half": [
+     1165,
+     767
+    ],
+    "stalk": [
+     730,
+     819
+    ],
+    "grille": [
+     831,
+     676
+    ],
+    "lift": [
+     852,
+     572
+    ],
+    "amp": [
+     747,
+     634
+    ],
+    "s3": [
+     1007,
+     800
+    ],
+    "pwr": [
+     694,
+     668
+    ],
+    "ina": [
+     773,
+     634
+    ],
+    "hub": [
+     824,
+     670
+    ],
+    "spk": [
+     813,
+     654
+    ],
+    "sw": [
+     692,
+     651
+    ],
+    "spare": [
+     909,
+     742
+    ],
+    "usF": [
+     1096,
+     739
+    ],
+    "usR": [
+     686,
+     947
+    ],
+    "spine": [
+     802,
+     641
+    ],
+    "duct": [
+     904,
+     614
+    ],
+    "riser": [
+     881,
+     645
+    ],
+    "socklo": [
+     959,
+     440
+    ],
+    "spotF": [
+     1165,
+     244
+    ],
+    "spotR": [
+     622,
+     520
+    ],
+    "needF": [
+     991,
+     197
+    ],
+    "needR": [
+     544,
+     424
+    ],
+    "neck": [
+     972,
+     742
+    ],
+    "drv": [
+     1152,
+     743
+    ]
+   }
+  },
+  "m_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/one_body_massing_20261204_r2/m_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     855,
+     543
+    ],
+    "deck": [
+     711,
+     573
+    ],
+    "cradle": [
+     872,
+     870
+    ],
+    "half": [
+     669,
+     837
+    ],
+    "stalk": [
+     1104,
+     656
+    ],
+    "grille": [
+     1003,
+     490
+    ],
+    "lift": [
+     982,
+     634
+    ],
+    "amp": [
+     1087,
+     561
+    ],
+    "s3": [
+     827,
+     625
+    ],
+    "pwr": [
+     1140,
+     712
+    ],
+    "ina": [
+     1061,
+     760
+    ],
+    "hub": [
+     1010,
+     654
+    ],
+    "spk": [
+     1021,
+     513
+    ],
+    "sw": [
+     1142,
+     550
+    ],
+    "spare": [
+     925,
+     862
+    ],
+    "usF": [
+     738,
+     921
+    ],
+    "usR": [
+     1148,
+     713
+    ],
+    "spine": [
+     1032,
+     660
+    ],
+    "duct": [
+     930,
+     687
+    ],
+    "riser": [
+     953,
+     465
+    ],
+    "socklo": [
+     875,
+     569
+    ],
+    "spotF": [
+     669,
+     496
+    ],
+    "spotR": [
+     1212,
+     221
+    ],
+    "needF": [
+     843,
+     543
+    ],
+    "needR": [
+     1290,
+     317
+    ],
+    "neck": [
+     862,
+     861
+    ],
+    "drv": [
+     682,
+     732
+    ]
+   }
+  },
+  "m_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/one_body_massing_20261204_r2/m_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     811,
+     641
+    ],
+    "deck": [
+     669,
+     697
+    ],
+    "cradle": [
+     1059,
+     900
+    ],
+    "half": [
+     781,
+     891
+    ],
+    "stalk": [
+     937,
+     407
+    ],
+    "grille": [
+     844,
+     454
+    ],
+    "lift": [
+     1012,
+     679
+    ],
+    "amp": [
+     990,
+     494
+    ],
+    "s3": [
+     719,
+     579
+    ],
+    "pwr": [
+     1118,
+     560
+    ],
+    "ina": [
+     1118,
+     682
+    ],
+    "hub": [
+     975,
+     594
+    ],
+    "spk": [
+     890,
+     480
+    ],
+    "sw": [
+     1012,
+     435
+    ],
+    "spare": [
+     1012,
+     766
+    ],
+    "usF": [
+     917,
+     941
+    ],
+    "usR": [
+     917,
+     316
+    ],
+    "spine": [
+     1018,
+     610
+    ],
+    "duct": [
+     981,
+     722
+    ],
+    "riser": [
+     811,
+     491
+    ],
+    "socklo": [
+     981,
+     807
+    ],
+    "spotF": [
+     917,
+     1047
+    ],
+    "spotR": [
+     917,
+     220
+    ],
+    "needF": [
+     1118,
+     1013
+    ],
+    "needR": [
+     1118,
+     332
+    ],
+    "neck": [
+     964,
+     807
+    ],
+    "drv": [
+     731,
+     813
+    ]
+   }
+  },
+  "m_side": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/one_body_massing_20261204_r2/m_side.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     889,
+     576
+    ],
+    "deck": [
+     945,
+     636
+    ],
+    "cradle": [
+     1149,
+     758
+    ],
+    "half": [
+     1139,
+     820
+    ],
+    "stalk": [
+     655,
+     745
+    ],
+    "grille": [
+     702,
+     575
+    ],
+    "lift": [
+     927,
+     594
+    ],
+    "amp": [
+     742,
+     588
+    ],
+    "s3": [
+     827,
+     721
+    ],
+    "pwr": [
+     808,
+     688
+    ],
+    "ina": [
+     930,
+     696
+    ],
+    "hub": [
+     842,
+     660
+    ],
+    "spk": [
+     728,
+     574
+    ],
+    "sw": [
+     683,
+     590
+    ],
+    "spare": [
+     1014,
+     815
+    ],
+    "usF": [
+     1189,
+     848
+    ],
+    "usR": [
+     564,
+     848
+    ],
+    "spine": [
+     858,
+     646
+    ],
+    "duct": [
+     970,
+     647
+    ],
+    "riser": [
+     739,
+     544
+    ],
+    "socklo": [
+     1055,
+     485
+    ],
+    "spotF": [
+     1295,
+     336
+    ],
+    "spotR": [
+     467,
+     336
+    ],
+    "needF": [
+     1261,
+     332
+    ],
+    "needR": [
+     580,
+     332
+    ],
+    "neck": [
+     1055,
+     816
+    ],
+    "drv": [
+     1061,
+     749
+    ]
+   }
+  },
+  "m_rear_low": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/one_body_massing_20261204_r2/m_rear_low.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "frame": [
+     837,
+     558
+    ],
+    "deck": [
+     686,
+     609
+    ],
+    "cradle": [
+     930,
+     827
+    ],
+    "half": [
+     691,
+     845
+    ],
+    "stalk": [
+     1061,
+     687
+    ],
+    "grille": [
+     956,
+     520
+    ],
+    "lift": [
+     996,
+     612
+    ],
+    "amp": [
+     1065,
+     562
+    ],
+    "s3": [
+     787,
+     671
+    ],
+    "pwr": [
+     1146,
+     692
+    ],
+    "ina": [
+     1087,
+     727
+    ],
+    "hub": [
+     1004,
+     652
+    ],
+    "spk": [
+     985,
+     531
+    ],
+    "sw": [
+     1113,
+     554
+    ],
+    "spare": [
+     954,
+     846
+    ],
+    "usF": [
+     786,
+     903
+    ],
+    "usR": [
+     1087,
+     764
+    ],
+    "spine": [
+     1034,
+     649
+    ],
+    "duct": [
+     947,
+     669
+    ],
+    "riser": [
+     910,
+     494
+    ],
+    "socklo": [
+     907,
+     531
+    ],
+    "spotF": [
+     735,
+     431
+    ],
+    "spotR": [
+     1134,
+     247
+    ],
+    "needF": [
+     928,
+     448
+    ],
+    "needR": [
+     1256,
+     297
+    ],
+    "neck": [
+     892,
+     849
+    ],
+    "drv": [
+     685,
+     752
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "Front": {
+   "Need_Front_L": 3.6,
+   "Need_Front_R": 3.6
+  },
+  "Front_beam_hits": [
+   [
+    "Cassette_USB_C_plug_forward",
+    1567.9
+   ],
+   [
+    "Keepout_USB_C_plug_path",
+    3721.0
+   ]
+  ],
+  "Front_beam_hits_new_parts": [],
+  "Rear": {
+   "Need_Rear_L": 1.7,
+   "Need_Rear_R": 1.7
+  },
+  "Rear_beam_hits": [],
+  "Rear_beam_hits_new_parts": []
+ },
+ "clashes": {
+  "P1_Frame": [],
+  "P2_Main_Deck": [
+   [
+    "Ref_DrvV5_Wedge_L",
+    117.4
+   ],
+   [
+    "Ref_DrvV5_Wedge_R",
+    117.4
+   ]
+  ],
+  "P4_Driver_Cradles_with_pillars": [
+   [
+    "Ref_DrvV5_Base_R",
+    16586.8
+   ],
+   [
+    "Ref_DrvV5_Wedge_R",
+    24378.1
+   ]
+  ],
+  "P5a_Half_Deck_front": [],
+  "P5b_Half_Deck_rear": [],
+  "P6_Rear_Sensor_Stalk": [],
+  "E_S3_on_left_wing": [],
+  "E_PowerBoard_on_right_wing": [],
+  "E_INA226_by_power_board": [],
+  "E_Hub_37x60_on_deck_centre": [],
+  "E_Speaker_rear_bay": [],
+  "E_Amp_rear_bay": [],
+  "E_Fuse_rear_bay": [],
+  "E_Switch_enclosure_v2_on_frame_rear": [],
+  "E_Liftoff_strip_under_deck": [],
+  "E_Ultrasonic_Front": [],
+  "E_Ultrasonic_Rear": []
+ },
+ "bed": {
+  "P1_Frame": {
+   "dims": [
+    52.5,
+    75.0,
+    140.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P2_Main_Deck": {
+   "dims": [
+    4.0,
+    160.0,
+    175.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P4_Driver_Cradles_with_pillars": {
+   "dims": [
+    63.5,
+    63.9,
+    116.6
+   ],
+   "fits_220x220x250": true
+  },
+  "P5a_Half_Deck_front": {
+   "dims": [
+    4.0,
+    37.0,
+    95.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P5b_Half_Deck_rear": {
+   "dims": [
+    4.0,
+    30.0,
+    95.0
+   ],
+   "fits_220x220x250": true
+  },
+  "P6_Rear_Sensor_Stalk": {
+   "dims": [
+    27.0,
+    45.0,
+    59.5
+   ],
+   "fits_220x220x250": true
+  }
+ }
+}

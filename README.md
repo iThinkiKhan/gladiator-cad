@@ -1,0 +1,43 @@
+# Gladiator CAD
+
+CAD, firmware and documentation for Gladiator, a tracked robot with a camera mast head. Owner: Jim. Shared by Jim and several AI agents (Claude, Codex, Micro).
+
+**Agents: read [AGENTS.md](AGENTS.md) first.** Printer safety rules are in [docs/safety/PRINTER.md](docs/safety/PRINTER.md) and are mandatory before touching any print file.
+
+## Branches
+
+| Branch | Use |
+|---|---|
+| `gladiator-v3-experimental` | Active work: the V3 body (A-series). Start here. |
+| `main` | Older V2 baseline, updated less often. |
+| `masthead-v2`, `v2-frame-shell`, `codex/*` | Old topic branches, kept for history. Do not build on them. |
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` | Jim's one-file overview of the current experimental body (A1). Read-only for agents: replace only when Jim says so. |
+| `MASTER MODEL/Gladiator_V3.FCStd` | V3 master. |
+| `cad/body-v3/` | V3 body work. See [cad/body-v3/INDEX.md](cad/body-v3/INDEX.md) for which folder is current. |
+| `cad/v2/`, `cad/head/`, `cad/master/` | V2 chassis, mast head and V2 master (built and in use). |
+| `cad/battery-cassette/`, `cad/power-board/`, `cad/drivers/` | Subsystem CAD. |
+| `firmware/` | PC-side firmware mirror (public repo: never commit secrets). |
+| `docs/` | Engineering docs. `docs/ORIENTATION.md` first (axes, which end is front). |
+| `docs/ai/` | Agent coordination: STATUS (newest first), SHARED, DECISIONS, HANDOFF, HISTORY, `agents/<name>.md`. |
+| `docs/archive/` | Stale top-level notes kept for reference. |
+| `measurements/` | Measured values with provenance. These beat anything in CAD. |
+| `scripts/` | Build, verify and slicing helper scripts. |
+
+## Current state in four lines
+
+1. Experimental master = body concept **A1** (sponsons, full track skirts), promoted 2026-12-20.
+2. **A2 to A7** (`cad/body-v3/experimental-a2…a7-*`) are Codex review revisions on top of A1. They are not the master.
+3. Nothing in V3 has been printed or physically fit-tested yet. All of it is design only.
+4. `docs/ai/STATUS.md` has the newest entries at the top of the file.
+
+## Rules that bite
+
+- No G-code in this repo. Jim slices his own, with his own presets.
+- Any print-bound file must satisfy the limits in `docs/safety/PRINTER.md` (retract, bed and Z limits).
+- Keep one file in `MASTER MODEL/Experimental/`.
+- Archived folders had their internal paths rewritten after the move and were not re-run.

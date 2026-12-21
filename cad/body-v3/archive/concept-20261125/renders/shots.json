@@ -1,0 +1,2150 @@
+{
+ "shots": {
+  "now_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/now_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     760,
+     574
+    ],
+    "pod": [
+     705,
+     561
+    ],
+    "amp": [
+     751,
+     520
+    ],
+    "fuse": [
+     765,
+     461
+    ],
+    "dropR": [
+     675,
+     500
+    ],
+    "dropF": [
+     1075,
+     643
+    ],
+    "beamF": [
+     1153,
+     92
+    ],
+    "deck3": [
+     938,
+     554
+    ],
+    "beamR": [
+     629,
+     390
+    ],
+    "needF": [
+     973,
+     37
+    ],
+    "needFL": [
+     1295,
+     167
+    ],
+    "needR": [
+     499,
+     290
+    ],
+    "needRL": [
+     822,
+     421
+    ],
+    "enc": [
+     822,
+     356
+    ],
+    "encF": [
+     989,
+     221
+    ],
+    "strip": [
+     766,
+     521
+    ],
+    "harn": [
+     1044,
+     538
+    ],
+    "cover": [
+     789,
+     445
+    ],
+    "coverL": [
+     957,
+     513
+    ],
+    "spare": [
+     724,
+     475
+    ],
+    "cass": [
+     907,
+     293
+    ],
+    "usb": [
+     1036,
+     194
+    ]
+   },
+   "probe": [
+    [
+     896,
+     920
+    ],
+    [
+     896,
+     228
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "now"
+  },
+  "now_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/now_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1074,
+     587
+    ],
+    "pod": [
+     1129,
+     351
+    ],
+    "amp": [
+     1083,
+     357
+    ],
+    "fuse": [
+     1069,
+     293
+    ],
+    "dropR": [
+     1159,
+     259
+    ],
+    "dropF": [
+     759,
+     866
+    ],
+    "beamF": [
+     681,
+     398
+    ],
+    "deck3": [
+     896,
+     839
+    ],
+    "beamR": [
+     1205,
+     100
+    ],
+    "needF": [
+     861,
+     453
+    ],
+    "needFL": [
+     539,
+     323
+    ],
+    "needR": [
+     1335,
+     200
+    ],
+    "needRL": [
+     1012,
+     69
+    ],
+    "enc": [
+     1012,
+     249
+    ],
+    "encF": [
+     845,
+     383
+    ],
+    "strip": [
+     1068,
+     415
+    ],
+    "harn": [
+     790,
+     533
+    ],
+    "cover": [
+     1045,
+     520
+    ],
+    "coverL": [
+     877,
+     452
+    ],
+    "spare": [
+     1110,
+     479
+    ],
+    "cass": [
+     927,
+     338
+    ],
+    "usb": [
+     798,
+     440
+    ]
+   },
+   "probe": [
+    [
+     938,
+     954
+    ],
+    [
+     938,
+     262
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "now"
+  },
+  "now_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/now_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1044,
+     576
+    ],
+    "pod": [
+     928,
+     359
+    ],
+    "amp": [
+     927,
+     427
+    ],
+    "fuse": [
+     913,
+     434
+    ],
+    "dropR": [
+     930,
+     315
+    ],
+    "dropF": [
+     955,
+     954
+    ],
+    "beamF": [
+     955,
+     1072
+    ],
+    "deck3": [
+     1102,
+     914
+    ],
+    "beamR": [
+     930,
+     245
+    ],
+    "needF": [
+     1168,
+     1043
+    ],
+    "needFL": [
+     741,
+     1043
+    ],
+    "needR": [
+     1168,
+     321
+    ],
+    "needRL": [
+     741,
+     321
+    ],
+    "enc": [
+     913,
+     520
+    ],
+    "encF": [
+     977,
+     848
+    ],
+    "strip": [
+     956,
+     484
+    ],
+    "harn": [
+     817,
+     748
+    ],
+    "cover": [
+     1066,
+     645
+    ],
+    "coverL": [
+     844,
+     645
+    ],
+    "spare": [
+     1066,
+     545
+    ],
+    "cass": [
+     956,
+     699
+    ],
+    "usb": [
+     1001,
+     947
+    ]
+   },
+   "probe": [
+    [
+     956,
+     682
+    ],
+    [
+     956,
+     682
+    ]
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "mode": "now"
+  },
+  "concept_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     769,
+     748
+    ],
+    "pod": [
+     714,
+     735
+    ],
+    "amp": [
+     760,
+     694
+    ],
+    "fuse": [
+     774,
+     634
+    ],
+    "dropR": [
+     684,
+     674
+    ],
+    "dropF": [
+     1083,
+     816
+    ],
+    "beamF": [
+     1160,
+     267
+    ],
+    "deck3": [
+     946,
+     728
+    ],
+    "beamR": [
+     638,
+     564
+    ],
+    "needF": [
+     981,
+     212
+    ],
+    "needFL": [
+     1302,
+     342
+    ],
+    "needR": [
+     509,
+     465
+    ],
+    "needRL": [
+     830,
+     595
+    ],
+    "enc": [
+     830,
+     530
+    ],
+    "encF": [
+     997,
+     396
+    ],
+    "strip": [
+     774,
+     695
+    ],
+    "harn": [
+     1052,
+     711
+    ],
+    "cover": [
+     798,
+     619
+    ],
+    "coverL": [
+     965,
+     687
+    ],
+    "spare": [
+     732,
+     649
+    ],
+    "cass": [
+     915,
+     467
+    ],
+    "usb": [
+     1044,
+     369
+    ]
+   },
+   "probe": [
+    [
+     904,
+     1093
+    ],
+    [
+     904,
+     403
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1065,
+     716
+    ],
+    "pod": [
+     1120,
+     480
+    ],
+    "amp": [
+     1074,
+     486
+    ],
+    "fuse": [
+     1060,
+     423
+    ],
+    "dropR": [
+     1150,
+     389
+    ],
+    "dropF": [
+     751,
+     994
+    ],
+    "beamF": [
+     674,
+     527
+    ],
+    "deck3": [
+     888,
+     967
+    ],
+    "beamR": [
+     1196,
+     231
+    ],
+    "needF": [
+     853,
+     582
+    ],
+    "needFL": [
+     532,
+     452
+    ],
+    "needR": [
+     1325,
+     330
+    ],
+    "needRL": [
+     1004,
+     200
+    ],
+    "enc": [
+     1004,
+     379
+    ],
+    "encF": [
+     837,
+     513
+    ],
+    "strip": [
+     1060,
+     544
+    ],
+    "harn": [
+     782,
+     662
+    ],
+    "cover": [
+     1036,
+     649
+    ],
+    "coverL": [
+     869,
+     581
+    ],
+    "spare": [
+     1102,
+     608
+    ],
+    "cass": [
+     919,
+     467
+    ],
+    "usb": [
+     790,
+     569
+    ]
+   },
+   "probe": [
+    [
+     930,
+     1081
+    ],
+    [
+     930,
+     391
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_rear_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     903,
+     661
+    ],
+    "pod": [
+     674,
+     497
+    ],
+    "amp": [
+     717,
+     503
+    ],
+    "fuse": [
+     712,
+     448
+    ],
+    "dropR": [
+     646,
+     404
+    ],
+    "dropF": [
+     1083,
+     994
+    ],
+    "beamF": [
+     1160,
+     527
+    ],
+    "deck3": [
+     1168,
+     877
+    ],
+    "beamR": [
+     601,
+     246
+    ],
+    "needF": [
+     1302,
+     452
+    ],
+    "needFL": [
+     981,
+     582
+    ],
+    "needR": [
+     830,
+     200
+    ],
+    "needRL": [
+     509,
+     330
+    ],
+    "enc": [
+     768,
+     404
+    ],
+    "encF": [
+     1030,
+     499
+    ],
+    "strip": [
+     777,
+     543
+    ],
+    "harn": [
+     845,
+     745
+    ],
+    "cover": [
+     965,
+     581
+    ],
+    "coverL": [
+     798,
+     649
+    ],
+    "spare": [
+     899,
+     540
+    ],
+    "cass": [
+     917,
+     466
+    ],
+    "usb": [
+     1113,
+     541
+    ]
+   },
+   "probe": [
+    [
+     906,
+     1080
+    ],
+    [
+     906,
+     390
+    ]
+   ],
+   "dir": [
+    -1,
+    1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_front_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_front_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     931,
+     802
+    ],
+    "pod": [
+     1160,
+     719
+    ],
+    "amp": [
+     1117,
+     677
+    ],
+    "fuse": [
+     1122,
+     609
+    ],
+    "dropR": [
+     1188,
+     659
+    ],
+    "dropF": [
+     751,
+     816
+    ],
+    "beamF": [
+     674,
+     267
+    ],
+    "deck3": [
+     666,
+     817
+    ],
+    "beamR": [
+     1233,
+     549
+    ],
+    "needF": [
+     532,
+     342
+    ],
+    "needFL": [
+     853,
+     212
+    ],
+    "needR": [
+     1004,
+     595
+    ],
+    "needRL": [
+     1325,
+     465
+    ],
+    "enc": [
+     1066,
+     505
+    ],
+    "encF": [
+     804,
+     409
+    ],
+    "strip": [
+     1057,
+     696
+    ],
+    "harn": [
+     989,
+     628
+    ],
+    "cover": [
+     869,
+     687
+    ],
+    "coverL": [
+     1036,
+     619
+    ],
+    "spare": [
+     935,
+     716
+    ],
+    "cass": [
+     917,
+     468
+    ],
+    "usb": [
+     721,
+     397
+    ]
+   },
+   "probe": [
+    [
+     928,
+     1094
+    ],
+    [
+     928,
+     404
+    ]
+   ],
+   "dir": [
+    1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "concept"
+  },
+  "concept_top": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_top.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1006,
+     545
+    ],
+    "pod": [
+     891,
+     329
+    ],
+    "amp": [
+     889,
+     397
+    ],
+    "fuse": [
+     876,
+     404
+    ],
+    "dropR": [
+     892,
+     285
+    ],
+    "dropF": [
+     917,
+     922
+    ],
+    "beamF": [
+     917,
+     1039
+    ],
+    "deck3": [
+     1064,
+     882
+    ],
+    "beamR": [
+     892,
+     215
+    ],
+    "needF": [
+     1130,
+     1011
+    ],
+    "needFL": [
+     704,
+     1011
+    ],
+    "needR": [
+     1130,
+     291
+    ],
+    "needRL": [
+     704,
+     291
+    ],
+    "enc": [
+     876,
+     489
+    ],
+    "encF": [
+     939,
+     816
+    ],
+    "strip": [
+     919,
+     453
+    ],
+    "harn": [
+     780,
+     717
+    ],
+    "cover": [
+     1028,
+     614
+    ],
+    "coverL": [
+     806,
+     614
+    ],
+    "spare": [
+     1028,
+     514
+    ],
+    "cass": [
+     919,
+     668
+    ],
+    "usb": [
+     963,
+     915
+    ]
+   },
+   "probe": [
+    [
+     919,
+     651
+    ],
+    [
+     919,
+     651
+    ]
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "mode": "concept"
+  },
+  "concept_under_front": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_under_front.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     773,
+     713
+    ],
+    "pod": [
+     744,
+     485
+    ],
+    "amp": [
+     784,
+     490
+    ],
+    "fuse": [
+     799,
+     426
+    ],
+    "dropR": [
+     717,
+     392
+    ],
+    "dropF": [
+     1062,
+     997
+    ],
+    "beamF": [
+     1129,
+     514
+    ],
+    "deck3": [
+     919,
+     959
+    ],
+    "beamR": [
+     677,
+     231
+    ],
+    "needF": [
+     939,
+     554
+    ],
+    "needFL": [
+     1287,
+     454
+    ],
+    "needR": [
+     526,
+     312
+    ],
+    "needRL": [
+     875,
+     212
+    ],
+    "enc": [
+     848,
+     378
+    ],
+    "encF": [
+     983,
+     503
+    ],
+    "strip": [
+     792,
+     546
+    ],
+    "harn": [
+     1057,
+     671
+    ],
+    "cover": [
+     795,
+     641
+    ],
+    "coverL": [
+     976,
+     588
+    ],
+    "spare": [
+     738,
+     601
+    ],
+    "cass": [
+     915,
+     461
+    ],
+    "usb": [
+     1021,
+     557
+    ]
+   },
+   "probe": [
+    [
+     905,
+     1094
+    ],
+    [
+     905,
+     384
+    ]
+   ],
+   "dir": [
+    -0.7,
+    -1.0,
+    0.55
+   ],
+   "mode": "concept"
+  },
+  "concept_side_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_side_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1041,
+     744
+    ],
+    "pod": [
+     1257,
+     598
+    ],
+    "amp": [
+     1189,
+     579
+    ],
+    "fuse": [
+     1182,
+     509
+    ],
+    "dropR": [
+     1301,
+     513
+    ],
+    "dropF": [
+     664,
+     935
+    ],
+    "beamF": [
+     547,
+     362
+    ],
+    "deck3": [
+     704,
+     877
+    ],
+    "beamR": [
+     1371,
+     361
+    ],
+    "needF": [
+     575,
+     373
+    ],
+    "needFL": [
+     575,
+     352
+    ],
+    "needR": [
+     1295,
+     373
+    ],
+    "needRL": [
+     1295,
+     352
+    ],
+    "enc": [
+     1097,
+     425
+    ],
+    "encF": [
+     770,
+     428
+    ],
+    "strip": [
+     1133,
+     613
+    ],
+    "harn": [
+     869,
+     682
+    ],
+    "cover": [
+     972,
+     635
+    ],
+    "coverL": [
+     972,
+     624
+    ],
+    "spare": [
+     1072,
+     628
+    ],
+    "cass": [
+     918,
+     442
+    ],
+    "usb": [
+     671,
+     446
+    ]
+   },
+   "probe": [
+    [
+     935,
+     1140
+    ],
+    [
+     935,
+     363
+    ]
+   ],
+   "dir": [
+    1,
+    0,
+    -0.05
+   ],
+   "mode": "concept"
+  },
+  "concept_side_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_side_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     793,
+     735
+    ],
+    "pod": [
+     577,
+     601
+    ],
+    "amp": [
+     645,
+     581
+    ],
+    "fuse": [
+     652,
+     513
+    ],
+    "dropR": [
+     533,
+     515
+    ],
+    "dropF": [
+     1170,
+     935
+    ],
+    "beamF": [
+     1287,
+     362
+    ],
+    "deck3": [
+     1130,
+     863
+    ],
+    "beamR": [
+     463,
+     364
+    ],
+    "needF": [
+     1259,
+     352
+    ],
+    "needFL": [
+     1259,
+     373
+    ],
+    "needR": [
+     539,
+     352
+    ],
+    "needRL": [
+     539,
+     373
+    ],
+    "enc": [
+     737,
+     429
+    ],
+    "encF": [
+     1064,
+     426
+    ],
+    "strip": [
+     701,
+     613
+    ],
+    "harn": [
+     965,
+     696
+    ],
+    "cover": [
+     862,
+     624
+    ],
+    "coverL": [
+     862,
+     635
+    ],
+    "spare": [
+     762,
+     617
+    ],
+    "cass": [
+     916,
+     441
+    ],
+    "usb": [
+     1163,
+     441
+    ]
+   },
+   "probe": [
+    [
+     899,
+     1140
+    ],
+    [
+     899,
+     362
+    ]
+   ],
+   "dir": [
+    -1,
+    0,
+    -0.05
+   ],
+   "mode": "concept"
+  },
+  "concept_rear_low": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_rear_low.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1042,
+     718
+    ],
+    "pod": [
+     1004,
+     526
+    ],
+    "amp": [
+     980,
+     521
+    ],
+    "fuse": [
+     966,
+     454
+    ],
+    "dropR": [
+     1021,
+     433
+    ],
+    "dropF": [
+     834,
+     983
+    ],
+    "beamF": [
+     795,
+     451
+    ],
+    "deck3": [
+     985,
+     922
+    ],
+    "beamR": [
+     1043,
+     270
+    ],
+    "needF": [
+     1005,
+     461
+    ],
+    "needFL": [
+     603,
+     428
+    ],
+    "needR": [
+     1243,
+     305
+    ],
+    "needRL": [
+     841,
+     272
+    ],
+    "enc": [
+     937,
+     391
+    ],
+    "encF": [
+     889,
+     467
+    ],
+    "strip": [
+     990,
+     568
+    ],
+    "harn": [
+     772,
+     688
+    ],
+    "cover": [
+     1039,
+     627
+    ],
+    "coverL": [
+     831,
+     610
+    ],
+    "spare": [
+     1072,
+     599
+    ],
+    "cass": [
+     919,
+     447
+    ],
+    "usb": [
+     879,
+     506
+    ]
+   },
+   "probe": [
+    [
+     924,
+     1125
+    ],
+    [
+     924,
+     367
+    ]
+   ],
+   "dir": [
+    0.35,
+    1,
+    -0.25
+   ],
+   "mode": "concept"
+  },
+  "concept_under_rear": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_under_rear.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1061,
+     754
+    ],
+    "pod": [
+     1090,
+     726
+    ],
+    "amp": [
+     1050,
+     686
+    ],
+    "fuse": [
+     1035,
+     624
+    ],
+    "dropR": [
+     1117,
+     663
+    ],
+    "dropF": [
+     772,
+     827
+    ],
+    "beamF": [
+     705,
+     265
+    ],
+    "deck3": [
+     915,
+     746
+    ],
+    "beamR": [
+     1157,
+     548
+    ],
+    "needF": [
+     895,
+     224
+    ],
+    "needFL": [
+     547,
+     324
+    ],
+    "needR": [
+     1308,
+     466
+    ],
+    "needRL": [
+     959,
+     566
+    ],
+    "enc": [
+     986,
+     518
+    ],
+    "encF": [
+     851,
+     393
+    ],
+    "strip": [
+     1042,
+     690
+    ],
+    "harn": [
+     777,
+     703
+    ],
+    "cover": [
+     1039,
+     625
+    ],
+    "coverL": [
+     858,
+     677
+    ],
+    "spare": [
+     1096,
+     653
+    ],
+    "cass": [
+     919,
+     461
+    ],
+    "usb": [
+     813,
+     370
+    ]
+   },
+   "probe": [
+    [
+     929,
+     1105
+    ],
+    [
+     929,
+     395
+    ]
+   ],
+   "dir": [
+    0.7,
+    1.0,
+    0.55
+   ],
+   "mode": "concept"
+  },
+  "concept_bottom": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_bottom.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     828,
+     545
+    ],
+    "pod": [
+     943,
+     329
+    ],
+    "amp": [
+     945,
+     397
+    ],
+    "fuse": [
+     958,
+     404
+    ],
+    "dropR": [
+     942,
+     285
+    ],
+    "dropF": [
+     917,
+     922
+    ],
+    "beamF": [
+     917,
+     1039
+    ],
+    "deck3": [
+     770,
+     882
+    ],
+    "beamR": [
+     942,
+     215
+    ],
+    "needF": [
+     704,
+     1011
+    ],
+    "needFL": [
+     1130,
+     1011
+    ],
+    "needR": [
+     704,
+     291
+    ],
+    "needRL": [
+     1130,
+     291
+    ],
+    "enc": [
+     958,
+     489
+    ],
+    "encF": [
+     895,
+     816
+    ],
+    "strip": [
+     915,
+     453
+    ],
+    "harn": [
+     1054,
+     717
+    ],
+    "cover": [
+     806,
+     614
+    ],
+    "coverL": [
+     1028,
+     614
+    ],
+    "spare": [
+     806,
+     514
+    ],
+    "cass": [
+     915,
+     668
+    ],
+    "usb": [
+     871,
+     915
+    ]
+   },
+   "probe": [
+    [
+     915,
+     651
+    ],
+    [
+     915,
+     651
+    ]
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "mode": "concept"
+  },
+  "concept_shell_front_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_shell_front_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     769,
+     748
+    ],
+    "pod": [
+     714,
+     735
+    ],
+    "amp": [
+     760,
+     694
+    ],
+    "fuse": [
+     774,
+     634
+    ],
+    "dropR": [
+     684,
+     674
+    ],
+    "dropF": [
+     1083,
+     816
+    ],
+    "beamF": [
+     1160,
+     267
+    ],
+    "deck3": [
+     946,
+     728
+    ],
+    "beamR": [
+     638,
+     564
+    ],
+    "needF": [
+     981,
+     212
+    ],
+    "needFL": [
+     1302,
+     342
+    ],
+    "needR": [
+     509,
+     465
+    ],
+    "needRL": [
+     830,
+     595
+    ],
+    "enc": [
+     830,
+     530
+    ],
+    "encF": [
+     997,
+     396
+    ],
+    "strip": [
+     774,
+     695
+    ],
+    "harn": [
+     1052,
+     711
+    ],
+    "cover": [
+     798,
+     619
+    ],
+    "coverL": [
+     965,
+     687
+    ],
+    "spare": [
+     732,
+     649
+    ],
+    "cass": [
+     915,
+     467
+    ],
+    "usb": [
+     1044,
+     369
+    ]
+   },
+   "probe": [
+    [
+     904,
+     1093
+    ],
+    [
+     904,
+     403
+    ]
+   ],
+   "dir": [
+    -1,
+    -1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  },
+  "concept_shell_rear_left": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_shell_rear_left.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     1065,
+     716
+    ],
+    "pod": [
+     1120,
+     480
+    ],
+    "amp": [
+     1074,
+     486
+    ],
+    "fuse": [
+     1060,
+     423
+    ],
+    "dropR": [
+     1150,
+     389
+    ],
+    "dropF": [
+     751,
+     994
+    ],
+    "beamF": [
+     674,
+     527
+    ],
+    "deck3": [
+     888,
+     967
+    ],
+    "beamR": [
+     1196,
+     231
+    ],
+    "needF": [
+     853,
+     582
+    ],
+    "needFL": [
+     532,
+     452
+    ],
+    "needR": [
+     1325,
+     330
+    ],
+    "needRL": [
+     1004,
+     200
+    ],
+    "enc": [
+     1004,
+     379
+    ],
+    "encF": [
+     837,
+     513
+    ],
+    "strip": [
+     1060,
+     544
+    ],
+    "harn": [
+     782,
+     662
+    ],
+    "cover": [
+     1036,
+     649
+    ],
+    "coverL": [
+     869,
+     581
+    ],
+    "spare": [
+     1102,
+     608
+    ],
+    "cass": [
+     919,
+     467
+    ],
+    "usb": [
+     790,
+     569
+    ]
+   },
+   "probe": [
+    [
+     930,
+     1081
+    ],
+    [
+     930,
+     391
+    ]
+   ],
+   "dir": [
+    1,
+    1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  },
+  "concept_shell_rear_right": {
+   "file": "/home/buralien/projects/gladiator-cad/cad/body-v3/archive/concept-20261125/renders/concept_shell_rear_right.png",
+   "size": [
+    1834,
+    1338
+   ],
+   "pts": {
+    "hub": [
+     903,
+     661
+    ],
+    "pod": [
+     674,
+     497
+    ],
+    "amp": [
+     717,
+     503
+    ],
+    "fuse": [
+     712,
+     448
+    ],
+    "dropR": [
+     646,
+     404
+    ],
+    "dropF": [
+     1083,
+     994
+    ],
+    "beamF": [
+     1160,
+     527
+    ],
+    "deck3": [
+     1168,
+     877
+    ],
+    "beamR": [
+     601,
+     246
+    ],
+    "needF": [
+     1302,
+     452
+    ],
+    "needFL": [
+     981,
+     582
+    ],
+    "needR": [
+     830,
+     200
+    ],
+    "needRL": [
+     509,
+     330
+    ],
+    "enc": [
+     768,
+     404
+    ],
+    "encF": [
+     1030,
+     499
+    ],
+    "strip": [
+     777,
+     543
+    ],
+    "harn": [
+     845,
+     745
+    ],
+    "cover": [
+     965,
+     581
+    ],
+    "coverL": [
+     798,
+     649
+    ],
+    "spare": [
+     899,
+     540
+    ],
+    "cass": [
+     917,
+     466
+    ],
+    "usb": [
+     1113,
+     541
+    ]
+   },
+   "probe": [
+    [
+     906,
+     1080
+    ],
+    [
+     906,
+     390
+    ]
+   ],
+   "dir": [
+    -1,
+    1.15,
+    -0.8
+   ],
+   "mode": "shell"
+  }
+ },
+ "callouts": {
+  "hub": "Sensor hub",
+  "pod": "Rear pod",
+  "amp": "Amp",
+  "fuse": "Fuse",
+  "dropR": "Rear ultrasonic",
+  "dropF": "Front ultrasonic",
+  "beamF": "Front beam footprint",
+  "deck3": "Third deck",
+  "beamR": "Rear beam footprint",
+  "needF": "Floor to see",
+  "needFL": "",
+  "needR": "",
+  "needRL": "",
+  "enc": "Encoder",
+  "encF": "",
+  "strip": "Lift-off strip",
+  "harn": "Harness",
+  "cover": "Cover",
+  "coverL": "",
+  "spare": "Spare",
+  "cass": "Cassette",
+  "usb": "USB-C"
+ },
+ "p3": {
+  "hub": [
+   66.5,
+   38.0,
+   78.5
+  ],
+  "pod": [
+   31.5,
+   -27.5,
+   36.0
+  ],
+  "amp": [
+   31.0,
+   -7.0,
+   30.0
+  ],
+  "fuse": [
+   27.0,
+   -5.0,
+   9.0
+  ],
+  "dropR": [
+   32.0,
+   -41.0,
+   10.0
+  ],
+  "dropF": [
+   39.5,
+   152.0,
+   137.73777120880567
+  ],
+  "beamF": [
+   39.5,
+   187.60000000000002,
+   -36.0
+  ],
+  "deck3": [
+   84.0,
+   140.0,
+   118.0
+  ],
+  "beamR": [
+   32.0,
+   -62.0,
+   -36.0
+  ],
+  "needF": [
+   104.0,
+   179.0,
+   -36.0
+  ],
+  "needFL": [
+   -25.0,
+   179.0,
+   -36.0
+  ],
+  "needR": [
+   104.0,
+   -39.0,
+   -36.0
+  ],
+  "needRL": [
+   -25.0,
+   -39.0,
+   -36.0
+  ],
+  "enc": [
+   27.0,
+   21.0,
+   -16.5
+  ],
+  "encF": [
+   46.25,
+   120.0,
+   -16.5
+  ],
+  "strip": [
+   40.0,
+   10.0,
+   40.0
+  ],
+  "harn": [
+   -2.0,
+   90.0,
+   63.0
+  ],
+  "cover": [
+   73.0,
+   58.9,
+   45.0
+  ],
+  "coverL": [
+   6.0,
+   58.9,
+   45.0
+  ],
+  "spare": [
+   73.0,
+   28.6,
+   43.0
+  ],
+  "cass": [
+   40.0,
+   75.0,
+   -12.0
+  ],
+  "usb": [
+   53.4,
+   150.0,
+   -11.4
+  ]
+ },
+ "encoders": {
+  "Front": {
+   "max_length_mm": 3.5,
+   "first_obstacle": [
+    [
+     "Cassette_Lid_Fin001",
+     21.9
+    ]
+   ]
+  },
+  "Rear": {
+   "max_length_mm": 15.0,
+   "first_obstacle": [
+    [
+     "Cassette_Tray001",
+     45.1
+    ]
+   ]
+  }
+ },
+ "hub_x": 46.5,
+ "collisions": {
+  "Hub_Board_37x60": [],
+  "Hub_XIAO_C6": [],
+  "Hub_BNO08x": [],
+  "Hub_JST_XH_row": [],
+  "Hub_Caps": [],
+  "Pod_Tray_Wall": [],
+  "Pod_Fixings_M3": [],
+  "Speaker_28x31x15": [],
+  "Amp_board_assumed_MAX98357A_size": [],
+  "Fuse_holder_inline": [],
+  "Ultrasonic_Front_PCB": [],
+  "Ultrasonic_Front_Cans": [],
+  "Ultrasonic_Rear_PCB": [],
+  "Ultrasonic_Rear_Cans": [],
+  "ThirdDeck_Plate": [],
+  "ThirdDeck_Standoffs_M3x10_over_board": [],
+  "ThirdDeck_Sensor_Pivot_M3": [],
+  "Cover_Screws_Middle_pair": [],
+  "Spare_Hood_Inserts_marker": [],
+  "Liftoff_Strip_Board": [],
+  "Liftoff_JST_row": []
+ },
+ "coverage": {
+  "Front": {
+   "face": [
+    39.5,
+    152.0,
+    120.0
+   ],
+   "height_above_floor": 156.0,
+   "tilt_deg": 12,
+   "footprint_x": [
+    -3.3,
+    82.3
+   ],
+   "footprint_y": [
+    143.8,
+    231.4
+   ],
+   "percent_of_track_zone_seen": {
+    "Need_Front_L": 3.7,
+    "Need_Front_R": 3.7
+   }
+  },
+  "Rear": {
+   "face": [
+    32.0,
+    -47.0,
+    -2.4
+   ],
+   "height_above_floor": 33.6,
+   "tilt_deg": -30,
+   "footprint_x": [
+    21.5,
+    42.5
+   ],
+   "footprint_y": [
+    -80.5,
+    -55.9
+   ],
+   "percent_of_track_zone_seen": {
+    "Need_Rear_L": 0.0,
+    "Need_Rear_R": 0.0
+   }
+  }
+ },
+ "shell_overlaps": []
+}
