@@ -266,3 +266,14 @@ the measured gap). ECAD rev6 still points at the v4 parts until a new layout is 
   raise the rails 10 mm and the arch to Z 44.
 - 10 mm is the largest pedestal tool hole that clears the pan belt (12 mm cuts into it).
 - Scripts rebuild each concept in about 20 s; see the README in `cad/body-v3/archive/ground-up-concepts-20261220/`.
+
+## Spine solids A1 to A9 are damaged (2026-12-21)
+
+A1 put the mast socket block top (Z 9) exactly tangent to the 8 mm cross-bolt pockets. The solid says "valid", but
+cuts on it can return empty or tiny solids that also say valid, watertight and uncrossed. Always compare volume.
+Use `spine()` in `cad/body-v3/experimental-a10-print-ready-20261221/source/spine_clean.py` instead.
+
+## A14 one-deck styling pass (2026-12-21)
+
+`cad/body-v3/experimental-a14-one-deck-20261221/` (README has the style rules). Built on A13. Experimental master since 2026-12-21 (Jim: "Promote A14"). FreeCAD 1.0 `mirror()` on a shape with a placement lands in the wrong spot; use `bake()` in its `build.py`.
+A sponson solid can hide a sealed air pocket: check `countComponents()` of the mesh, not only `isValid()`.

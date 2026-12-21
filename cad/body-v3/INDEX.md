@@ -13,7 +13,13 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 | `experimental-a6-deck-hardpoints-20261221/` | Deck hard points for accessories. | Codex review. |
 | `experimental-a7-sponson-deck-20261221/` | Sponson deck and ribbed front panel. | Prior revision. |
 | `experimental-a8-styled-deck-20261221/` | Unit 02 styling and filament previews. | Prior revision. |
-| [A9 lift-out power board](experimental-a9-power-cassette-20261221/README.md) | Lift-out power cassette, black center and skirts, grey sponsons. | **Current Experimental master.** |
+| [A9 lift-out power board](experimental-a9-power-cassette-20261221/README.md) | Lift-out power cassette, black center and skirts, grey sponsons. | Former Experimental master (backup of it). |
+| [A10 print-ready pass](experimental-a10-print-ready-20261221/README.md) | Power unit clearance, finger lips, flush lids, C6 and IMU in the left sponson, rear hub removed. | Former Experimental master (backup of it). Most print files still come from here. |
+| [A11 rear hub](experimental-a11-rear-hub-20261221/README.md) | A10 plus the existing breadboard and upright IMU in a bolt-on box on the rear panel. | Superseded by A13. |
+| [A12 C6 wall mount](experimental-a12-c6-wall-20261221/README.md) | A11 plus the C6 on edge on the left sponson wall. | Included in A13. |
+| [VL53L0X drop-off sensors](floor-sensors-vl53l0x-20261221/README.md) | New floor sensor pods for the ordered boards. | In A13 and the Experimental master (A14). The A11 and A12 files still have the old pods. |
+| [A13 deeper rear panel](experimental-a13-deep-rear-20261221/README.md) | A12 with the breadboard hub, IMU, switch and antenna in one rear panel 10 mm deeper. Replaces the A11 box. | Former Experimental master (backup of it in A14). |
+| [A14 one deck](experimental-a14-one-deck-20261221/README.md) | A13 with one continuous deck look, corner bumpers, status lenses, recessed end openings, one grille slot, S3 moved for USB access. | **Current Experimental master** (Jim, 2026-12-21). |
 | `review-packages/` | Packaged copies of A4 to A6 for opening in FreeCAD. | Duplicates of the folders above. |
 
 ## Possibly still used (inputs to the power system, not yet judged)

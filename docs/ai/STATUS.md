@@ -7,6 +7,31 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## VL53L0X drop-off sensors in the Experimental master — 2026-12-21 (Claude)
+
+[README](../../cad/body-v3/floor-sensors-vl53l0x-20261221/README.md). Jim ordered DiGiYes VL53L0X boards and asked for them in the model. Four pods redrawn for a 25 x 10.9 mm board and installed in the A10 master in both checkouts. **Now also in A13 and A14, the current master.** The A11 and A12 files still have the old pods. Boards are held by two M2x5 into recessed M2 heat-set inserts (Jim). Board size and 19.3 mm hole spacing are not measured. Not printed.
+
+## A14 one-deck styling pass, promoted to Experimental — 2026-12-21 (Claude)
+
+[README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md). Jim: "Promote A14". Now the master in both checkouts; A13 is backed up in the A14 folder. Continuous deck look, corner bumpers, status lenses, recessed end openings, one grille slot, S3 moved so its USB ports are reached from the rear left.
+Open: charge extension and cable route, LED type and pin, soldered leads on the rear left drop sensor. Nothing printed.
+
+## A13 deeper rear panel, promoted to Experimental — 2026-12-21 (Claude)
+
+[README](../../cad/body-v3/experimental-a13-deep-rear-20261221/README.md). Jim: the I2C hub must stay pluggable, "Id prefer just extending the back". One rear panel, 10 mm deeper, holds breadboard, upright IMU, switch and antenna; the A11 box is dropped. Includes the A12 C6 wall mount. The README lists which folder each print file comes from. Jim: "Promote A13". It is the master in both the v3 worktree and `~/projects/gladiator-cad`; A10 is kept unchanged in its own folder. A13 also carries the VL53L0X sensors (Jim) and the original R9 carrier (Jim: "Restore the carrier"; A1 to A12 have a filled pocket over the INA terminals). The first A13 copy overwrote the A10 sensor master for a few minutes; that master was recovered from its session scratch file and is in the A13 `previous_master_backup/`. Before replacing a master, compare it with the expected file and stop on any difference.
+
+## A10 promoted to Experimental; A12 C6 wall mount proposed — 2026-12-21 (Claude)
+
+Jim: "You can promote A10." It is now `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` in both the v3 worktree (was A9) and `~/projects/gladiator-cad` (was A1). Old masters: identical copies in the A9 and A1 folders. [A12](../../cad/body-v3/experimental-a12-c6-wall-20261221/README.md) puts the C6 on the left sponson wall as Jim suggested; it replaces A10 part 14, which has no room for Dupont plugs.
+
+## A11 rear hub proposal, waiting for Jim — 2026-12-21 (Claude)
+
+[README](../../cad/body-v3/experimental-a11-rear-hub-20261221/README.md). Jim did not promote A10 yet and wants the hub kept on the rear panel with the IMU vertical. A11 holds the uncut breadboard in a bolt-on box. An upright IMU needs an S3 firmware mount change before driving.
+
+## A10 print-ready pass — 2026-12-21 (Claude)
+
+[README](../../cad/body-v3/experimental-a10-print-ready-20261221/README.md). Proposal on A9: 8.2 mm under and 12.4 mm above the power board, finger lips on the lids, driver brackets redrawn, rear hub removed, C6 (Jim) and IMU (assumed) in the left sponson. Spine rebuilt because every spine from A1 to A9 carries a bad face at the mast cross-bolt; do not cut on those solids. CAD checks passed, nothing sliced or printed. Promoted later the same day.
+
 ## A9 promoted to Experimental — 2026-12-21 (Codex)
 
 [CAD concept](../../cad/body-v3/experimental-a9-power-cassette-20261221/README.md). The modeled power board moves under the center battery cover. The new hanger positions clear the board and the right-hand mounting area becomes available for another module. Sampled extraction of the cassette and board cleared. Fit the actual disconnects, verify isolation and check installed temperature above the cells before print preparation.
