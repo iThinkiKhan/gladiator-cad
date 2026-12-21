@@ -1,0 +1,121 @@
+"""Open a service exploded copy of the installed Experimental assembly."""
+import os
+import shutil
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+
+folder=Path(os.environ["GLADIATOR_EXPLODE_DIR"])
+master=Path(os.environ["GLADIATOR_EXPERIMENTAL"])
+V=App.Vector
+
+def displacement(o,mast):
+    n=o.Name
+    x,y,z=tuple(o.Shape.BoundBox.Center)
+    side=-1 if x<39.5 else 1
+    if n in mast:
+        return (0,0,58)
+    if n.startswith(("Power_Board","Equipment_Tray","Signal_LiftOut","Power_LiftOut","S_Power_board","I_Power_board")):
+        return (0,-4,105)
+    if n.startswith(("Battery_Lid","Cassette_Insert","Washer_M3","Wing_nut_M3")):
+        return (0,-36,163)
+    if n=="Spine" or n.startswith("Mast_Front_Mount"):
+        return (0,0,28)
+    if n.startswith(("Main_Lid","Sponson_L_Mount","Sponson_R_Mount")):
+        return (side*62,-18,155)
+    if n.startswith(("Nose_Lid",)):
+        return (side*62,18,132)
+    if n.startswith(("Sponson_",)):
+        return (side*62,0,32)
+    if n.startswith(("Driver_","Cradle_","Heatsink_")):
+        return (side*62,10,78)
+    if n.startswith(("S3","Pi_")):
+        return (side*62,0,118)
+    if n.startswith(("Skirt_","S_Skirt_")):
+        return (side*133,0,-3)
+    if n.startswith(("Encoder_Mount","AS5600","S_Encoder_mount")):
+        return (side*103,0,7)
+    if n.startswith(("Magnet","Magnet_Plug")):
+        return (side*47,0,-4)
+    if n.startswith(("Pod_","ToF_Front","ToF_Rear","S_Sensor_pod")):
+        return (side*64,40 if y>70 else -40,19)
+    if n in ("Front_Panel","Speaker","Speaker_Strap") or n.startswith(("S_Front_panel","I_Speaker","S_Speaker")):
+        return (0,78 if n=="Front_Panel" or n.startswith("S_Front_panel") else 48,20)
+    if n in ("Rear_Panel","Switch","Switch_Keeper","Antenna") or n.startswith("S_Rear_panel"):
+        return (0,-64,26)
+    if n in ("Hub","Hub_Top"):
+        return (0,-18,91)
+    if n=="Cells":
+        return (0,-15,71)
+    if n=="Stud_M3":
+        return (0,0,28)
+    return (0,0,0)
+
+def run():
+    try:
+        doc=App.openDocument(str(master))
+        if os.environ.get("GLADIATOR_PROMOTE_BLACK_SKIRTS")=="1":
+            stage=Path(os.environ["XDG_CONFIG_HOME"]).parent
+            def style_skirts(model):
+                for name in ("Skirt_L","Skirt_R"):
+                    shape=model.getObject(name).ViewObject
+                    shape.ShapeColor=(.135,.143,.151)
+                    shape.LineColor=(.05,.053,.056)
+                model.recompute()
+            def publish(source,target):
+                temp=target.with_name(target.name+".promotion")
+                shutil.copyfile(source,temp)
+                temp.replace(target)
+            style_skirts(doc)
+            doc.Comment="A9 Experimental. Black center and skirts, grey sponsons."
+            installed=stage/"Gladiator_Experimental.FCStd"
+            doc.saveAs(str(installed))
+            publish(installed,master)
+            publish(installed,folder/"Gladiator_A9_Power_Cassette.FCStd")
+        visible_mast=doc.G06_Mast.Group+doc.G07_Head.Group
+        mast={o.Name for o in visible_mast if not o.Name.startswith("S_Mast")}
+        for o in visible_mast:
+            o.Visibility=True
+        for n in ("G10_Tools","G11_Beams","A6_Accessory_Gauges"):
+            obj=doc.getObject(n)
+            if obj:
+                for o in obj.Group:
+                    o.Visibility=False
+        moved=0
+        for o in doc.Objects:
+            if o.TypeId!="Part::Feature" or o.Shape.isNull():
+                continue
+            delta=V(*displacement(o,mast))
+            if delta.Length:
+                placement=o.Placement
+                placement.Base+=delta
+                o.Placement=placement
+                moved+=1
+        assert moved>45
+        doc.Label="Gladiator Experimental A9 | Exploded"
+        doc.Comment="Service exploded view of the A9 master."
+        doc.READ_ME.Text="EXPLODED A9 REVIEW\n\nParts are spaced for inspection. Use the installed Experimental master for mating dimensions.\n\n"+doc.READ_ME.Text
+        doc.recompute()
+        assert len(doc.Objects)==355 and all(o.isValid() for o in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        view=Gui.getDocument(doc.Name).activeView()
+        d=V(-.86,-1.25,-.78).normalize()
+        r=d.cross(V(0,0,1)).normalize()
+        view.setCameraType("Orthographic")
+        view.setCameraOrientation(App.Rotation(r,r.cross(d),-d,"ZXY"))
+        view.fitAll()
+        Gui.updateGui()
+        doc.saveAs(str(folder/"Gladiator_A9_Experimental_Exploded.FCStd"))
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (folder/"exploded-ready.txt").write_text(f"{doc.FileName}\n{moved} objects moved\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (folder/"exploded-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,run)

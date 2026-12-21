@@ -1,0 +1,15 @@
+Attachment Skirt_L available cut 403.159 actual 403.159
+Attachment Skirt_R available cut 403.159 actual 403.159
+Attachment Battery_Lid available cut 225.337 actual 225.337
+Attachment Front_Panel available cut 220.426 actual 220.426
+Attachment Rear_Panel available cut 296.8 actual 296.8
+Skirt_L 403.16 mm3 removed nearest protected geometry 1.30 mm (Encoder_Mount_L)
+Skirt_R 403.16 mm3 removed nearest protected geometry 1.30 mm (Encoder_Mount_R)
+Battery_Lid 225.34 mm3 removed nearest protected geometry 3.16 mm (S_Sponson_to_spine_Y110_6_110_61p5_R)
+Front_Panel 220.43 mm3 removed nearest protected geometry 3.90 mm (Speaker)
+Rear_Panel 296.80 mm3 removed nearest protected geometry 2.11 mm (S_Hub_top_20_4p5_62p1_C)
+Main_Lid_L 166.96 mm3 removed nearest protected geometry 3.56 mm (Main_Lid_L_Fastener_3)
+Nose_Lid_L 67.89 mm3 removed nearest protected geometry 5.75 mm (Nose_Lid_L_Fastener_1)
+Main_Lid_R 166.96 mm3 removed nearest protected geometry 3.56 mm (Main_Lid_R_Fastener_3)
+Nose_Lid_R 67.89 mm3 removed nearest protected geometry 5.75 mm (Nose_Lid_R_Fastener_1)
+All nine parts are valid inside their A7 outlines. No fasteners or mating equipment intersect the style cuts.

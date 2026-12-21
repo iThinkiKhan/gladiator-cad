@@ -1,0 +1,81 @@
+import os,sys,traceback
+from pathlib import Path
+from PySide import QtCore
+from pivy import coin
+import FreeCADGui as Gui
+root=Path(os.environ["GLADIATOR_A9_DIR"])
+sys.path[:0]=[str(root/"source")]+[str(root.parent/p/"source") for p in
+ ("experimental-a5-center-cassette-20261221","experimental-a4-expansion-20261221","experimental-a2-20261220/print-build/A3")]
+from power import *
+
+def move(o,d):
+    p=o.Placement
+    p.Base+=d
+    o.Placement=p
+
+def view(doc,center,height):
+    v=Gui.getDocument(doc.Name).activeView()
+    d=V(-.65,-.82,-1.23).normalize()
+    r=d.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(A.Rotation(r,r.cross(d),-d,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    c=v.getCameraNode()
+    c.position.setValue(*tuple(V(*center)-d*900))
+    c.focalDistance.setValue(900)
+    c.height.setValue(height)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def run():
+    try:
+        doc=original()
+        cover,tray,board=parts(doc)
+        doc.Battery_Lid.Shape=cover
+        doc.Equipment_Tray.Shape=tray
+        doc.Power_Board.Shape=board
+        doc.Power_Board.Label="Power board on lift-out cassette"
+        doc.Equipment_Tray.Label="Cassette with four power board seats"
+        doc.Installed_Board_Allowance.Visibility=False
+        hardware=[]
+        for o in doc.Objects:
+            if o.Name.startswith(("S_Power_board","I_Power_board")):
+                move(o,SHIFT)
+                hardware.append(o)
+        for i,((ox,oy),(x,y)) in enumerate(zip(PEGS,NEW_PEGS),1):
+            move(doc.getObject("Cassette_Insert_"+str(i)),V(x-ox,y-oy,0))
+        doc.Label="Gladiator A9 | Lift-out power board"
+        doc.Comment="Packaging concept. Select plugs and verify working temperature before release."
+        doc.READ_ME.Text=(
+          "A9 | POWER BOARD ON THE CENTER CASSETTE\n\n"
+          "The existing power board and fasteners attach to the tray and lift with the M3 wing-nut cover. "
+          "The right power seats remain available for reuse. The Pi tray stays in the right rear bay. "
+          "Fixed harness tails, real connector envelopes and installed temperature are review items.\n"
+        )
+        doc.recompute()
+        assert all(o.isValid() for o in doc.Objects)
+        window=Gui.getMainWindow()
+        window.showMaximized()
+        Gui.activateWorkbench("PartWorkbench")
+        camera=view(doc,(39.5,69,44),287)
+        doc.saveAs(str(root/"Gladiator_A9_Power_Cassette.FCStd"))
+        for o in [doc.Equipment_Tray,doc.Power_Board,doc.Signal_LiftOut_Bundle,doc.Power_LiftOut_Bundle]+hardware:
+            move(o,V(0,-4,59))
+        move(doc.Battery_Lid,V(0,-33,115))
+        move(doc.Wing_nut_M3,V(0,-33,115))
+        move(doc.Washer_M3,V(0,-33,115))
+        doc.recompute()
+        camera=view(doc,(39.5,67,77),330)
+        doc.Label="Gladiator A9 | Power cassette lifted for review"
+        doc.saveAs(str(root/"Gladiator_A9_Cassette_Lifted.FCStd"))
+        camera.saveImage(str(root/"Views"/"Power_Cassette.png"),1480,1000,"White")
+        window.raise_()
+        window.activateWindow()
+        Gui.updateGui()
+        (root/"view-ready.txt").write_text(f"{doc.FileName}\n{hex(int(window.winId()))}\n")
+    except Exception:
+        (root/"view-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,run)

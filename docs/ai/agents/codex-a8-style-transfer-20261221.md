@@ -1,0 +1,3 @@
+# A8 style transfer · 2026-12-21
+
+Derived from A7 and the user-supplied Gladiator A3 Styled 20261221 archive. Imported the five styled BREP shapes as geometry. Source styled.py computes their old-to-styled subtractive deltas and applies them to A7. It adds tapered edge bevels to the four new side covers. Nine solids passed geometric containment and modeled hardware checks, with a minimum protected clearance of 1.30 mm at the skirt encoder mount. The native file reopened with 355 valid objects. The palette and A7 structural interfaces carry through. [Concept notes](../../../cad/body-v3/experimental-a8-styled-deck-20261221/README.md).

@@ -1,0 +1,120 @@
+import os, sys, traceback
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+work=Path(os.environ["GLADIATOR_A7_DIR"])
+folders=["source","../experimental-a6-deck-hardpoints-20261221/source",
+         "../experimental-a5-center-cassette-20261221/source","../experimental-a4-expansion-20261221/source",
+         "../experimental-a2-20261220/print-build/A3/source"]
+sys.path[:0]=[str(work/f) for f in folders]
+from deck import *
+
+def feature(doc,group,name,label,shape,color):
+    o=doc.addObject("Part::Feature",name)
+    o.Label,o.Shape=label,shape
+    o.ViewObject.ShapeColor=color
+    o.ViewObject.DisplayMode="Flat Lines"
+    if group: group.addObject(o)
+    return o
+
+def view(doc,vector,center,height):
+    v=Gui.getDocument(doc.Name).activeView()
+    d=V(*vector).normalize()
+    r=d.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(A.Rotation(r,r.cross(d),-d,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    c=v.getCameraNode()
+    c.position.setValue(*tuple(V(*center)-d*900))
+    c.focalDistance.setValue(900)
+    c.height.setValue(height)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def insert(x,y,z):
+    return cyl(2.22,4.6,(x,y,z-4.75)).cut(cyl(1.3,4.8,(x,y,z-4.85)))
+
+def lid_screw(x,y):
+    return fuse([cyl(1.5,6,(x,y,59.15)),cyl(2.9,2.15,(x,y,65.15))])
+
+def run():
+    try:
+        d=open_a6()
+        revised=build_parts(d)
+        assert all(s.isValid() and len(s.Solids)==1 for s in revised.values())
+        for o in list(d.Objects):
+            if o.Name.startswith(("Spine_Accessory_Insert_","Spine_Gauge_")):
+                d.removeObject(o.Name)
+        d.Label="Gladiator A7 | Closed deck and ribbed front cover"
+        d.Comment="Concept for CAD review. Print release pending."
+        lids=d.addObject("App::DocumentObjectGroup","A7_Sponson_Lids")
+        lids.Label="A7 | Main sponson lids and front sections"
+        hardware=d.addObject("App::DocumentObjectGroup","A7_Lid_Fasteners")
+        hardware.Label="A7 | Recessed M3 lid screws"
+        for n,s in revised.items():
+            if n.startswith(("Main_Lid_","Nose_Lid_")):
+                side=n[-1]
+                main=n.startswith("Main")
+                title=f"{side} sponson | "+("Main lid with 40 x 50 mm mounting pattern" if main else "Front closure around driver brackets")
+                feature(d,lids,n,title,s,(.48,.52,.37) if main else (.42,.46,.32))
+                for j,(x,y) in enumerate(MAIN_FIX if main else NOSE_FIX,1):
+                    gx,gy=coord(x,y,side)
+                    feature(d,hardware,n+"_Fastener_"+str(j),"M3 lid screw",lid_screw(gx,gy),(.35,.36,.39))
+            else:
+                d.getObject(n).Shape=s
+        d.Spine.Label="Fixed front deck | two forward M3 points"
+        d.Front_Panel.Label="Front fascia | ribbed rear and speaker collar"
+        d.A6_Hardpoints.Label="Deck mount points | 14 M3 insert locations"
+        for side in ("L","R"):
+            for i,(x,y) in enumerate(points(SIDE_PATTERN),1):
+                px,py=coord(x,y,side)
+                feature(d,d.A6_Hardpoints,f"Sponson_{side}_Mount_{i}",f"{side} lid M3 mount {i}",insert(px,py,72),(.81,.62,.25))
+        for i,(x,y) in enumerate(points(MAST_PATTERN),1):
+            feature(d,d.A6_Hardpoints,"Mast_Front_Mount_"+str(i),
+                    f"Fixed front M3 mount {i}",insert(x,y,72),(.81,.62,.25))
+        for o in (d.Stud_M3,d.Washer_M3,d.Wing_nut_M3,d.Battery_Lid):
+            o.Visibility=True
+        d.READ_ME.Text=(
+            "GLADIATOR A7 CLOSED DECK\n\n"
+            "The three main lids, front sponson sections and fixed mast deck have a common top height. "
+            "All fourteen M3 accessory points are coplanar. The mast deck has the two forward points. "
+            "Remove each main sponson lid separately, moving it up, rearward and outboard. "
+            "The small front sections fit around the driver brackets and come off after bracket removal. "
+            "The front fascia uses a thin face sheet, rear ribs, and the original speaker and mounting interfaces. "
+            "This is a concept for review."
+        )
+        d.recompute()
+        assert all(o.isValid() for o in d.Objects)
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        Gui.activateWorkbench("PartWorkbench")
+        v=view(d,(-.32,-.53,-1.55),(39.5,70,41),282)
+        d.saveAs(str(work/"Gladiator_A7_Closed_Deck.FCStd"))
+        v.saveImage(str(work/"Views"/"Closed_Deck.png"),1560,1020,"White")
+        shown=[(o,o.Visibility) for o in d.Objects if o.TypeId=="Part::Feature"]
+        for o,_ in shown:
+            o.Visibility=o.Name=="Front_Panel"
+        Gui.updateGui()
+        v=Gui.getDocument(d.Name).activeView()
+        dd=V(.24,.94,-.24).normalize()
+        rr=dd.cross(V(0,0,1)).normalize()
+        v.setCameraOrientation(A.Rotation(rr,rr.cross(dd),-dd,"ZXY"))
+        v.fitAll()
+        v.redraw()
+        Gui.updateGui()
+        v.saveImage(str(work/"Views"/"Fascia_Rear.png"),1380,940,"White")
+        for o,state in shown:
+            o.Visibility=state
+        view(d,(-.32,-.53,-1.55),(39.5,70,41),282)
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (work/"view-ready.txt").write_text(f"{d.FileName}\n{len(d.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (work/"view-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(950,run)

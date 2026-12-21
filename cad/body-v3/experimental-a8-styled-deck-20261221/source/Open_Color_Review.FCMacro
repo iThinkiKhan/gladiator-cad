@@ -1,0 +1,77 @@
+import os, traceback
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+root=Path(os.environ["GLADIATOR_COLOR_DIR"])
+out=root/"Color_Review"
+BLACK=(.135,.143,.151)
+PALETTES=[
+    ("Black_Grey",(.50,.52,.55)),
+    ("Black_Red",(.72,.095,.12)),
+    ("All_Black",BLACK),
+]
+CORE=("Spine","Front_Panel","Rear_Panel","Battery_Lid","Speaker_Strap",
+      "Hub_Top","Switch_Keeper","Equipment_Tray")
+SIDE=("Sponson_L","Sponson_R","Main_Lid_L","Main_Lid_R","Nose_Lid_L","Nose_Lid_R","Skirt_L","Skirt_R")
+TRIM=("Pod_Front_L","Pod_Front_R","Pod_Rear_L","Pod_Rear_R",
+      "Cradle_L1","Cradle_L2","Cradle_R1","Cradle_R2",
+      "Encoder_Mount_L","Encoder_Mount_R","Magnet_Plug_L","Magnet_Plug_R","Pi_Tray_Trial")
+
+def set_color(obj,rgb):
+    v=obj.ViewObject
+    v.ShapeColor=rgb
+    v.LineColor=tuple(max(.022, channel*.37) for channel in rgb)
+    v.DisplayMode="Flat Lines"
+
+def set_palette(doc,rgb):
+    for key in CORE+TRIM:
+        set_color(doc.getObject(key),BLACK)
+    for key in SIDE:
+        set_color(doc.getObject(key),rgb)
+    Gui.updateGui()
+
+def framing(doc):
+    v=Gui.getDocument(doc.Name).activeView()
+    d=App.Vector(-.72,-.92,-.90).normalize()
+    r=d.cross(App.Vector(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(App.Rotation(r,r.cross(d),-d,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    node=v.getCameraNode()
+    node.position.setValue(*tuple(App.Vector(39.5,71,34)-d*900))
+    node.focalDistance.setValue(900)
+    node.height.setValue(257)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def run():
+    try:
+        doc=App.openDocument(str(root/"Gladiator_A8_Styled_Deck.FCStd"))
+        doc.Label="Gladiator A8 | Black spine and grey sponsons"
+        doc.Comment="Filament color concept. Black center and trim with grey side shells."
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        view=framing(doc)
+        for tag,rgb in PALETTES:
+            set_palette(doc,rgb)
+            view.redraw()
+            Gui.updateGui()
+            view.saveImage(str(out/(tag+".png")),1200,900,"White")
+        set_palette(doc,PALETTES[0][1])
+        doc.recompute()
+        assert len(doc.Objects)==355 and all(o.isValid() for o in doc.Objects)
+        doc.saveAs(str(out/"Gladiator_A8_Black_Grey.FCStd"))
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (out/"ready.txt").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (out/"error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,run)

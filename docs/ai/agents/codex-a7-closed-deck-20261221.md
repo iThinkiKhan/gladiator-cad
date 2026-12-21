@@ -1,0 +1,3 @@
+# A7 closed deck review · 2026-12-21
+
+Derived from A6 and the unmodified A5 mast deck. Two forward fixed M3 points replaced the earlier four. Eight side-lid points and four battery-lid points share the Z 72 mounting plane. Rebuilt the front fascia using the old grille, collar and screw seats with new rear ribs and a thin top return. The native model reopened with 355 valid objects. Sponson lids pull upward, rearward and outboard. The front closure sections fit around the angled driver brackets. The Pi and power-board access data, checks and native model are in the project A7 review directory. Confirm cable bends and hardware and check printed stiffness before release.

@@ -7,6 +7,20 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## A9 promoted to Experimental — 2026-12-21 (Codex)
+
+[CAD concept](../../cad/body-v3/experimental-a9-power-cassette-20261221/README.md). The modeled power board moves under the center battery cover. The new hanger positions clear the board and the right-hand mounting area becomes available for another module. Sampled extraction of the cassette and board cleared. Fit the actual disconnects, verify isolation and check installed temperature above the cells before print preparation.
+
+Jim promoted A9 to the working Experimental model and chose black skirts with the black spine and grey sponsons. The assembled master is under `MASTER MODEL/Experimental/`. The [exploded review](../../cad/body-v3/experimental-a9-power-cassette-20261221/Gladiator_A9_Experimental_Exploded.FCStd) opens separately for inspection.
+
+## A8 styled deck, unit 02 — 2026-12-21 (Codex)
+
+[CAD review](../../cad/body-v3/experimental-a8-styled-deck-20261221/README.md). Applied the supplied A3 Unit 02 exterior cuts to the A7 skirts, battery cover, front fascia and rear panel. Adapted the style bevels to the four A7 sponson covers. Nine styled solids passed containment and hardware clearance. All fourteen deck mounting points remain. A8 is open on cad-lab and stored in the Gladiator project for review.
+
+## A7 closed deck and ribbed front fascia — 2026-12-21 (Codex)
+
+[CAD review](../../cad/body-v3/experimental-a7-sponson-deck-20261221/README.md). The independent sponson lids, removable center cover and forward sections make a level deck at Z 67.5 mm. Each side lid has a 40 x 50 mm M3 pattern. Keep the center square and only the forward two fixed mast points. The front fascia has a thin top return, localized rear ribs, and the retained speaker collar and screw seats. CAD concept stays under the project. See Checks.txt for the sampled service movements.
+
 ## A6 deck hardpoints — 2026-12-21 (Codex)
 
 [Review notes](../../cad/body-v3/experimental-a6-deck-hardpoints-20261221/README.md). The removable A5 cover has a 50 x 50 mm M3 pattern. The fixed deck has two 20 mm M3 pairs beside the mast spaced 30 mm across. The new pads, tool access and 26 cassette withdrawal poses passed with sample accessory envelopes. A6 is open on the cad-lab desktop and packaged in cad/body-v3/review-packages/Gladiator_A6_Deck_Hardpoints_REVIEW. Verify actual insert fit, loads and accessory clearance before release.

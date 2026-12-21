@@ -1,0 +1,2 @@
+Installed A9: 355 valid objects, 14 hardpoints, 13 sampled cassette removal poses, four clear power-board screw paths.
+Exploded A9: 355 valid objects, 14 hardpoints.

@@ -1,0 +1,15 @@
+Surface,X_mm,Y_mm,Seat_Z_mm,Pilot_diameter_mm,Pilot_depth_mm
+Battery_Lid,14.5,26,72,4.6,5.2
+Battery_Lid,64.5,26,72,4.6,5.2
+Battery_Lid,14.5,76,72,4.6,5.2
+Battery_Lid,64.5,76,72,4.6,5.2
+Fixed mast deck,24.5,130,72,4.6,5.2
+Fixed mast deck,54.5,130,72,4.6,5.2
+L main lid,-49.3,19.5,72,4.6,5.2
+L main lid,-9.3,19.5,72,4.6,5.2
+L main lid,-49.3,69.5,72,4.6,5.2
+L main lid,-9.3,69.5,72,4.6,5.2
+R main lid,128.3,19.5,72,4.6,5.2
+R main lid,88.3,19.5,72,4.6,5.2
+R main lid,128.3,69.5,72,4.6,5.2
+R main lid,88.3,69.5,72,4.6,5.2

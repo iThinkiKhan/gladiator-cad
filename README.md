@@ -20,7 +20,7 @@ CAD, firmware and documentation for Gladiator, a tracked robot with a camera mas
 
 | Path | What |
 |---|---|
-| `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` | Jim's one-file overview of the current experimental body (A1). Read-only for agents: replace only when Jim says so. |
+| `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` | Jim's one-file overview of the current experimental body (A9). Read-only for agents: replace only when Jim says so. |
 | `MASTER MODEL/Gladiator_V3.FCStd` | V3 master. |
 | `cad/body-v3/` | V3 body work. See [cad/body-v3/INDEX.md](cad/body-v3/INDEX.md) for which folder is current. |
 | `cad/v2/`, `cad/head/`, `cad/master/` | V2 chassis, mast head and V2 master (built and in use). |
@@ -34,9 +34,9 @@ CAD, firmware and documentation for Gladiator, a tracked robot with a camera mas
 
 ## Current state in four lines
 
-1. Experimental master = body concept **A1** (sponsons, full track skirts), promoted 2026-12-20.
-2. **A2 to A7** (`cad/body-v3/experimental-a2…a7-*`) are Codex review revisions on top of A1. They are not the master.
-3. Nothing in V3 has been printed or physically fit-tested yet. All of it is design only.
+1. **A9** is the current Experimental master. The center cover carries the power board, and the body has a black center and skirts with grey sponsons.
+2. **A1–A8** record the earlier stages of the V3 body. See [the body index](cad/body-v3/INDEX.md).
+3. A9 still needs harness, thermal and physical fit checks before print preparation.
 4. `docs/ai/STATUS.md` has the newest entries at the top of the file.
 
 ## Rules that bite

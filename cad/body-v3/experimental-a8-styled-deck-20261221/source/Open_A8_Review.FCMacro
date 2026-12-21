@@ -1,0 +1,66 @@
+import os, sys, traceback
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+root=Path(os.environ["GLADIATOR_A8_DIR"])
+folders=["source","../experimental-a7-sponson-deck-20261221/source",
+         "../experimental-a6-deck-hardpoints-20261221/source","../experimental-a5-center-cassette-20261221/source",
+         "../experimental-a4-expansion-20261221/source","../experimental-a2-20261220/print-build/A3/source"]
+sys.path[:0]=[str(root/p) for p in folders]
+from styled import *
+
+def camera(doc, vector, center, height):
+    v=Gui.getDocument(doc.Name).activeView()
+    direction=V(*vector).normalize()
+    right=direction.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(A.Rotation(right,right.cross(direction),-direction,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    c=v.getCameraNode()
+    c.position.setValue(*tuple(V(*center)-direction*900))
+    c.focalDistance.setValue(900)
+    c.height.setValue(height)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def run():
+    try:
+        doc=original_doc()
+        updates=build(doc)
+        for name,shape in updates.items():
+            assert shape.isValid() and len(shape.Solids)==1
+            obj=doc.getObject(name)
+            obj.Shape=shape
+            obj.Label+=" | A3 styling"
+        doc.Label="Gladiator A8 | Styled A7 deck"
+        doc.Comment="A3 unit 02 styling transferred to the closed A7 assembly."
+        doc.READ_ME.Text=(
+            "GLADIATOR A8 STYLING REVIEW\n\n"
+            "The GLD-02 skirt markings, GLADIATOR on the cassette lid and 02 on the fascia "
+            "come from the supplied styled A3. The A3 lid bevels were adapted to the A7 "
+            "covers with tapered ends to clear the screw seats. All A7 mounting and service "
+            "interfaces remain in place. Display colors are for CAD review.\n\n"+doc.READ_ME.Text
+        )
+        doc.recompute()
+        assert len(doc.Objects)==355 and all(o.isValid() for o in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        v=camera(doc,(-.32,-.53,-1.55),(39.5,70,42),275)
+        doc.saveAs(str(root/"Gladiator_A8_Styled_Deck.FCStd"))
+        v.saveImage(str(root/"Views"/"Deck.png"),1560,1020,"White")
+        v=camera(doc,(-1,-.85,-.43),(39.5,69,26),238)
+        v.saveImage(str(root/"Views"/"Unit_02.png"),1560,1020,"White")
+        camera(doc,(-.32,-.53,-1.55),(39.5,70,42),275)
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (root/"view-ready.txt").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (root/"view-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(950,run)
