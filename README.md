@@ -1,5 +1,9 @@
 # Gladiator CAD
 
+> **Looking to build or study Gladiator?** Go to **[Gladiator-V1-Skeletal](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal)**, the finished first robot: printable parts, firmware and docs for other makers. The story of the early build is in [Gladiator](https://github.com/iThinkiKhan/Gladiator).
+>
+> **This repository is the working CAD and agent workspace** for the next robot. It is deliberately a development tree and is not organised for builders.
+
 CAD, firmware and documentation for Gladiator, a tracked robot with a camera mast head. Owner: Jim. Shared by Jim and several AI agents (Claude, Codex, Micro).
 
 **Agents: read [AGENTS.md](AGENTS.md) first.** Printer safety rules are in [docs/safety/PRINTER.md](docs/safety/PRINTER.md) and are mandatory before touching any print file.
