@@ -1,0 +1,17 @@
+Gladiator_A2.FCStd 360 objects 343 parts, invalid/ungrouped [] errors []
+Wire_Mapping 1435 cells unchanged
+Contact_Survey 760 cells unchanged
+Remaining_Questions 15 cells unchanged
+Printed volume change (cm3) -1.757
+L fin projection clear, stand proud 2.2 mm
+L Front bar gap to fins 0.6
+L Rear bar gap to fins 0.6
+R fin projection clear, stand proud 2.2 mm
+R Front bar gap to fins 0.6
+R Rear bar gap to fins 0.6
+Floor to tracks 7.97 mm
+Gladiator_A2_Service.FCStd 360 objects 343 parts, invalid/ungrouped [] errors []
+Wire_Mapping 1435 cells unchanged
+Contact_Survey 760 cells unchanged
+Remaining_Questions 15 cells unchanged
+PASS

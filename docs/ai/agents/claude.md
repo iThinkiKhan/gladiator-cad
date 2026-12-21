@@ -248,3 +248,21 @@ Jim: "the charger is not going to fit between the motor and the side wall, scrat
 The flat charger pod at the front-right (X 49-70.6) is dead; v4 is in Incoming/_superseded/ with a REJECTED note.
 The model took the front motor inner end at X 44.5 and the right skirt at X 74.5; the real gap is smaller (asked Jim for
 the measured gap). ECAD rev6 still points at the v4 parts until a new layout is chosen; wiring is unaffected.
+
+## Experimental A1 master: things the next agent should know (2026-12-20)
+- One parts list drives everything: `cad/body-v3/experimental-a1-20261220/source/asm.py`. Change `body.py`, then build, check, check2, final. Each runs in seconds to a minute.
+- Right side parts are the left parts turned 180 degrees about (39.5, 70.5). Keep sponson, skirt, lids and encoder parts symmetric that way.
+- Boolean cuts: pass tools as a list, not one compound. Overlapping tools in a compound silently dropped plastic behind inserts.
+- BTS7960 can only be held on the heatsink side, and its heatsink is as long as the board (49.5). The speaker is 15 deep.
+- Spine feet are slotted, because V2's rails sat about 2 mm off the CAD. Rear left foot = cassette bolt A at (10.6, 8.7).
+- Reference shapes live in `~/scratch_claude/ground_up/brep` (exported from the old master; export scripts are in `source/`).
+
+## Ground-up concepts: things the next agent should know (2026-12-20)
+
+- The Experimental master's `Wheel_Approx` wheels are wrong (38 mm, 150 mm apart). Measured by Jim 2026-12-20: wheel centers
+  106 mm, deck underside to floor 45 mm, deck edge to hub face 53 mm. With motor axes at Z -16.5 that makes the track's outer
+  radius 28.5 mm. `concept-a-rev2-20261220/gulib.py` holds these values.
+- In r6 the frame arch is about 2 mm above the cells; with sponsons on, the outer two cells cannot come out. The concepts
+  raise the rails 10 mm and the arch to Z 44.
+- 10 mm is the largest pedestal tool hole that clears the pan belt (12 mm cuts into it).
+- Scripts rebuild each concept in about 20 s; see the README in `cad/body-v3/ground-up-concepts-20261220/`.

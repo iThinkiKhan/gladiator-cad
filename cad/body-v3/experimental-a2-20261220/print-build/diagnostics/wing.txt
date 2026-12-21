@@ -1,0 +1,8 @@
+wing lid restored BoundBox (2.2, 0.2, 60, 76.8, 101.2, 67.5)
+stud CLEAR
+washer CLEAR
+turning envelope CLEAR
+finger space CLEAR
+33 battery cover positions CLEAR
+Stud nominal radial slot play 0.35 mm, 5 mm engagement, 9 mm exposed, 5.5 mm above washer.
+PASS

@@ -1,0 +1,21 @@
+side L sink margin 1.5
+L frame only 1 parts 9 poses CLEAR
+L lid slide then lift 1 parts 14 poses CLEAR
+L skirt 1 parts 7 poses CLEAR
+L driver, bars and hardware 14 parts 15 poses CLEAR
+S3 with plugs 2 parts 12 poses CLEAR
+S_Bay_lid_m50_m4p5_66_L 90 mm shaft CLEAR
+S_Bay_lid_m5p5_m4p5_66_L 90 mm shaft CLEAR
+S_Driver_bar_m50_145p5_49p4_L 90 mm shaft ['Grille_L']
+S_Driver_bar_m50_84p5_49p4_L 90 mm shaft ['Grille_L']
+S_Driver_bar_m5p8_145p5_49p4_L 90 mm shaft ['Grille_L']
+S_Driver_bar_m5p8_84p5_49p4_L 90 mm shaft ['Grille_L']
+S_Grille_m27p9_138p5_67p3_L 90 mm shaft CLEAR
+S_Grille_m27p9_91p5_67p3_L 90 mm shaft CLEAR
+S_S3_board_m49_10p4_34p1_L 90 mm shaft ['Bay_Lid_L']
+S_S3_board_m49_74p4_34p1_L 90 mm shaft ['Bay_Lid_L']
+S_S3_board_m8p8_10p4_34p1_L 90 mm shaft ['Bay_Lid_L']
+S_S3_board_m8p8_74p4_34p1_L 90 mm shaft ['Bay_Lid_L']
+S_Sponson_to_spine_Y110_6_110_61p5_L 45 mm shaft CLEAR
+S_Sponson_to_spine_Y31_6_31_61p5_L 45 mm shaft ['Battery_Lid']
+S_Sponson_to_spine_Y70_6_70p5_61p5_L 45 mm shaft ['Battery_Lid']

@@ -1,0 +1,1316 @@
+{
+ "bad": [],
+ "bed": {
+  "Frame": {
+   "dims": [
+    75.0,
+    140.0,
+    62.5
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 123.2
+  },
+  "Skirt_L": {
+   "dims": [
+    6.4,
+    185.0,
+    66.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 31.4
+  },
+  "HatchSensor_L": {
+   "dims": [
+    5.0,
+    43.2,
+    35.1
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 4.0
+  },
+  "HatchBlank_L": {
+   "dims": [
+    3.5,
+    43.2,
+    35.1
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 3.8
+  },
+  "Skirt_R": {
+   "dims": [
+    6.4,
+    185.0,
+    66.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 31.4
+  },
+  "HatchSensor_R": {
+   "dims": [
+    5.0,
+    43.2,
+    35.1
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 4.0
+  },
+  "HatchBlank_R": {
+   "dims": [
+    3.5,
+    43.2,
+    35.1
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 3.8
+  },
+  "SponsonL": {
+   "dims": [
+    68.0,
+    190.0,
+    51.5
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 107.1
+  },
+  "SponsonR": {
+   "dims": [
+    68.0,
+    190.0,
+    51.5
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 107.1
+  },
+  "SideLidL": {
+   "dims": [
+    47.2,
+    157.0,
+    3.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 16.3
+  },
+  "SideLidR": {
+   "dims": [
+    47.2,
+    157.0,
+    3.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 16.3
+  },
+  "BatteryLid": {
+   "dims": [
+    81.0,
+    95.0,
+    5.5
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 24.7
+  },
+  "LockCollar": {
+   "dims": [
+    50.0,
+    42.0,
+    17.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 12.7
+  },
+  "RearPanel": {
+   "dims": [
+    60.6,
+    2.4,
+    37.8
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 5.0
+  },
+  "FrontPanel": {
+   "dims": [
+    45.0,
+    2.4,
+    30.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 3.0
+  }
+ },
+ "shots": {
+  "A_front": {
+   "file": "A_front.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     972,
+     574
+    ],
+    "lidR": [
+     688,
+     447
+    ],
+    "lidC": [
+     765,
+     550
+    ],
+    "fins": [
+     1071,
+     544
+    ],
+    "finsR": [
+     553,
+     523
+    ],
+    "skL": [
+     1045,
+     363
+    ],
+    "skR": [
+     589,
+     218
+    ],
+    "hatL": [
+     1165,
+     288
+    ],
+    "hatR": [
+     471,
+     241
+    ],
+    "idlL": [
+     946,
+     377
+    ],
+    "idlR": [
+     690,
+     151
+    ],
+    "tofF": [
+     831,
+     289
+    ],
+    "tofL": [
+     1165,
+     376
+    ],
+    "tofB": [
+     469,
+     437
+    ],
+    "tofBL": [
+     803,
+     523
+    ],
+    "sponR": [
+     610,
+     356
+    ],
+    "sponL": [
+     1045,
+     509
+    ],
+    "lock": [
+     869,
+     527
+    ],
+    "s3": [
+     941,
+     503
+    ],
+    "pdb": [
+     677,
+     379
+    ],
+    "hub": [
+     695,
+     547
+    ],
+    "spk": [
+     759,
+     369
+    ],
+    "cell": [
+     796,
+     393
+    ],
+    "frame": [
+     711,
+     497
+    ],
+    "frameX": [
+     882,
+     513
+    ],
+    "cells": [
+     871,
+     382
+    ],
+    "mast": [
+     903,
+     569
+    ],
+    "cas": [
+     796,
+     262
+    ],
+    "sock": [
+     877,
+     336
+    ],
+    "drvR": [
+     554,
+     475
+    ],
+    "drvL": [
+     1084,
+     490
+    ],
+    "rail": [
+     772,
+     473
+    ]
+   }
+  },
+  "A_rear": {
+   "file": "A_rear.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     586,
+     706
+    ],
+    "lidR": [
+     967,
+     943
+    ],
+    "lidC": [
+     867,
+     782
+    ],
+    "fins": [
+     445,
+     794
+    ],
+    "finsR": [
+     1158,
+     838
+    ],
+    "skL": [
+     487,
+     368
+    ],
+    "skR": [
+     1102,
+     640
+    ],
+    "hatL": [
+     316,
+     422
+    ],
+    "hatR": [
+     1270,
+     518
+    ],
+    "idlL": [
+     626,
+     261
+    ],
+    "idlR": [
+     960,
+     679
+    ],
+    "tofF": [
+     765,
+     871
+    ],
+    "tofL": [
+     311,
+     707
+    ],
+    "tofB": [
+     1277,
+     605
+    ],
+    "tofBL": [
+     823,
+     441
+    ],
+    "sponR": [
+     1073,
+     847
+    ],
+    "sponL": [
+     487,
+     560
+    ],
+    "lock": [
+     720,
+     880
+    ],
+    "s3": [
+     628,
+     573
+    ],
+    "pdb": [
+     982,
+     804
+    ],
+    "hub": [
+     967,
+     688
+    ],
+    "spk": [
+     865,
+     917
+    ],
+    "cell": [
+     824,
+     614
+    ],
+    "frame": [
+     939,
+     821
+    ],
+    "frameX": [
+     707,
+     699
+    ],
+    "cells": [
+     722,
+     537
+    ],
+    "mast": [
+     672,
+     980
+    ],
+    "cas": [
+     824,
+     441
+    ],
+    "sock": [
+     709,
+     640
+    ],
+    "drvR": [
+     1156,
+     774
+    ],
+    "drvL": [
+     426,
+     738
+    ],
+    "rail": [
+     853,
+     865
+    ]
+   }
+  },
+  "A_open": {
+   "file": "A_open.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     527,
+     889
+    ],
+    "lidR": [
+     1226,
+     709
+    ],
+    "lidC": [
+     775,
+     692
+    ],
+    "fins": [
+     659,
+     1069
+    ],
+    "finsR": [
+     1003,
+     475
+    ],
+    "skL": [
+     408,
+     752
+    ],
+    "skR": [
+     1268,
+     390
+    ],
+    "hatL": [
+     564,
+     935
+    ],
+    "hatR": [
+     1114,
+     164
+    ],
+    "idlL": [
+     280,
+     561
+    ],
+    "idlR": [
+     1398,
+     539
+    ],
+    "tofF": [
+     1345,
+     835
+    ],
+    "tofL": [
+     800,
+     1126
+    ],
+    "tofB": [
+     876,
+     217
+    ],
+    "tofBL": [
+     330,
+     508
+    ],
+    "sponR": [
+     1294,
+     551
+    ],
+    "sponL": [
+     408,
+     879
+    ],
+    "lock": [
+     906,
+     884
+    ],
+    "s3": [
+     488,
+     764
+    ],
+    "pdb": [
+     1161,
+     603
+    ],
+    "hub": [
+     683,
+     544
+    ],
+    "spk": [
+     1297,
+     779
+    ],
+    "cell": [
+     814,
+     617
+    ],
+    "frame": [
+     951,
+     654
+    ],
+    "frameX": [
+     672,
+     778
+    ],
+    "cells": [
+     691,
+     656
+    ],
+    "mast": [
+     950,
+     992
+    ],
+    "cas": [
+     814,
+     503
+    ],
+    "sock": [
+     916,
+     735
+    ],
+    "drvR": [
+     1001,
+     434
+    ],
+    "drvL": [
+     673,
+     1048
+    ],
+    "rail": [
+     1029,
+     757
+    ]
+   }
+  },
+  "A_section": {
+   "file": "A_section.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     258,
+     986
+    ],
+    "lidR": [
+     1425,
+     986
+    ],
+    "lidC": [
+     821,
+     1010
+    ],
+    "fins": [
+     262,
+     1014
+    ],
+    "finsR": [
+     1372,
+     1014
+    ],
+    "skL": [
+     24,
+     378
+    ],
+    "skR": [
+     1610,
+     378
+    ],
+    "hatL": [
+     24,
+     310
+    ],
+    "hatR": [
+     1610,
+     310
+    ],
+    "idlL": [
+     24,
+     310
+    ],
+    "idlR": [
+     1610,
+     310
+    ],
+    "tofF": [
+     1352,
+     684
+    ],
+    "tofL": [
+     282,
+     684
+    ],
+    "tofB": [
+     1352,
+     684
+    ],
+    "tofBL": [
+     282,
+     684
+    ],
+    "sponR": [
+     1610,
+     765
+    ],
+    "sponL": [
+     24,
+     765
+    ],
+    "lock": [
+     817,
+     1059
+    ],
+    "s3": [
+     258,
+     765
+    ],
+    "pdb": [
+     1368,
+     765
+    ],
+    "hub": [
+     821,
+     926
+    ],
+    "spk": [
+     1401,
+     845
+    ],
+    "cell": [
+     821,
+     628
+    ],
+    "frame": [
+     1091,
+     962
+    ],
+    "frameX": [
+     543,
+     886
+    ],
+    "cells": [
+     580,
+     547
+    ],
+    "mast": [
+     817,
+     1208
+    ],
+    "cas": [
+     821,
+     282
+    ],
+    "sock": [
+     817,
+     564
+    ],
+    "drvR": [
+     1368,
+     886
+    ],
+    "drvL": [
+     258,
+     886
+    ],
+    "rail": [
+     1091,
+     962
+    ]
+   }
+  },
+  "A_side": {
+   "file": "A_side.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     854,
+     473
+    ],
+    "lidR": [
+     705,
+     484
+    ],
+    "lidC": [
+     910,
+     489
+    ],
+    "fins": [
+     668,
+     486
+    ],
+    "finsR": [
+     985,
+     496
+    ],
+    "skL": [
+     854,
+     189
+    ],
+    "skR": [
+     780,
+     203
+    ],
+    "hatL": [
+     630,
+     157
+    ],
+    "hatR": [
+     1000,
+     172
+    ],
+    "idlL": [
+     1037,
+     157
+    ],
+    "idlR": [
+     593,
+     172
+    ],
+    "tofF": [
+     481,
+     343
+    ],
+    "tofL": [
+     481,
+     333
+    ],
+    "tofB": [
+     1153,
+     343
+    ],
+    "tofBL": [
+     1153,
+     333
+    ],
+    "sponR": [
+     742,
+     383
+    ],
+    "sponL": [
+     854,
+     368
+    ],
+    "lock": [
+     720,
+     511
+    ],
+    "s3": [
+     910,
+     370
+    ],
+    "pdb": [
+     757,
+     380
+    ],
+    "hub": [
+     1041,
+     450
+    ],
+    "spk": [
+     586,
+     418
+    ],
+    "cell": [
+     854,
+     312
+    ],
+    "frame": [
+     854,
+     469
+    ],
+    "frameX": [
+     854,
+     429
+    ],
+    "cells": [
+     854,
+     272
+    ],
+    "mast": [
+     656,
+     581
+    ],
+    "cas": [
+     854,
+     151
+    ],
+    "sock": [
+     705,
+     282
+    ],
+    "drvR": [
+     985,
+     436
+    ],
+    "drvL": [
+     645,
+     426
+    ],
+    "rail": [
+     742,
+     469
+    ]
+   }
+  },
+  "A_sidelow": {
+   "file": "A_sidelow.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     873,
+     1044
+    ],
+    "lidR": [
+     242,
+     1276
+    ],
+    "lidC": [
+     807,
+     1199
+    ],
+    "fins": [
+     524,
+     1039
+    ],
+    "finsR": [
+     779,
+     1336
+    ],
+    "skL": [
+     943,
+     455
+    ],
+    "skR": [
+     325,
+     792
+    ],
+    "hatL": [
+     526,
+     357
+    ],
+    "hatR": [
+     735,
+     769
+    ],
+    "idlL": [
+     1283,
+     425
+    ],
+    "idlR": [
+     -22,
+     701
+    ],
+    "tofF": [
+     -153,
+     956
+    ],
+    "tofL": [
+     171,
+     720
+    ],
+    "tofB": [
+     1098,
+     1068
+    ],
+    "tofBL": [
+     1421,
+     832
+    ],
+    "sponR": [
+     256,
+     1128
+    ],
+    "sponL": [
+     943,
+     797
+    ],
+    "lock": [
+     454,
+     1209
+    ],
+    "s3": [
+     977,
+     858
+    ],
+    "pdb": [
+     356,
+     1077
+    ],
+    "hub": [
+     1050,
+     1146
+    ],
+    "spk": [
+     27,
+     1127
+    ],
+    "cell": [
+     702,
+     851
+    ],
+    "frame": [
+     621,
+     1206
+    ],
+    "frameX": [
+     786,
+     1018
+    ],
+    "cells": [
+     775,
+     727
+    ],
+    "mast": [
+     335,
+     1330
+    ],
+    "cas": [
+     702,
+     546
+    ],
+    "sock": [
+     426,
+     769
+    ],
+    "drvR": [
+     780,
+     1222
+    ],
+    "drvL": [
+     484,
+     920
+    ],
+    "rail": [
+     413,
+     1188
+    ]
+   }
+  },
+  "A_encoder": {
+   "file": "A_encoder.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     705,
+     1057
+    ],
+    "lidR": [
+     8,
+     1190
+    ],
+    "lidC": [
+     522,
+     1170
+    ],
+    "fins": [
+     480,
+     1029
+    ],
+    "finsR": [
+     366,
+     1272
+    ],
+    "skL": [
+     809,
+     606
+    ],
+    "skR": [
+     15,
+     819
+    ],
+    "hatL": [
+     541,
+     502
+    ],
+    "hatR": [
+     279,
+     828
+    ],
+    "idlL": [
+     1028,
+     605
+    ],
+    "idlR": [
+     -208,
+     725
+    ],
+    "tofF": [
+     -228,
+     916
+    ],
+    "tofL": [
+     248,
+     759
+    ],
+    "tofB": [
+     577,
+     1085
+    ],
+    "tofBL": [
+     1052,
+     929
+    ],
+    "sponR": [
+     -30,
+     1075
+    ],
+    "sponL": [
+     809,
+     871
+    ],
+    "lock": [
+     296,
+     1154
+    ],
+    "s3": [
+     772,
+     919
+    ],
+    "pdb": [
+     96,
+     1043
+    ],
+    "hub": [
+     678,
+     1145
+    ],
+    "spk": [
+     -124,
+     1059
+    ],
+    "cell": [
+     455,
+     893
+    ],
+    "frame": [
+     335,
+     1162
+    ],
+    "frameX": [
+     578,
+     1029
+    ],
+    "cells": [
+     562,
+     803
+    ],
+    "mast": [
+     220,
+     1240
+    ],
+    "cas": [
+     455,
+     656
+    ],
+    "sock": [
+     278,
+     811
+    ],
+    "drvR": [
+     368,
+     1183
+    ],
+    "drvL": [
+     455,
+     935
+    ],
+    "rail": [
+     201,
+     1134
+    ]
+   }
+  },
+  "A_encsec": {
+   "file": "A_encsec.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "lidL": [
+     791,
+     1488
+    ],
+    "lidR": [
+     2659,
+     1488
+    ],
+    "lidC": [
+     1693,
+     1526
+    ],
+    "fins": [
+     798,
+     1533
+    ],
+    "finsR": [
+     2575,
+     1533
+    ],
+    "skL": [
+     418,
+     515
+    ],
+    "skR": [
+     2955,
+     515
+    ],
+    "hatL": [
+     418,
+     406
+    ],
+    "hatR": [
+     2955,
+     406
+    ],
+    "idlL": [
+     418,
+     406
+    ],
+    "idlR": [
+     2955,
+     406
+    ],
+    "tofF": [
+     2543,
+     1005
+    ],
+    "tofL": [
+     830,
+     1005
+    ],
+    "tofB": [
+     2543,
+     1005
+    ],
+    "tofBL": [
+     830,
+     1005
+    ],
+    "sponR": [
+     2955,
+     1133
+    ],
+    "sponL": [
+     418,
+     1133
+    ],
+    "lock": [
+     1686,
+     1604
+    ],
+    "s3": [
+     791,
+     1133
+    ],
+    "pdb": [
+     2569,
+     1133
+    ],
+    "hub": [
+     1693,
+     1391
+    ],
+    "spk": [
+     2620,
+     1262
+    ],
+    "cell": [
+     1693,
+     914
+    ],
+    "frame": [
+     2124,
+     1449
+    ],
+    "frameX": [
+     1248,
+     1327
+    ],
+    "cells": [
+     1306,
+     786
+    ],
+    "mast": [
+     1686,
+     1842
+    ],
+    "cas": [
+     1693,
+     361
+    ],
+    "sock": [
+     1686,
+     811
+    ],
+    "drvR": [
+     2569,
+     1327
+    ],
+    "drvL": [
+     791,
+     1327
+    ],
+    "rail": [
+     2124,
+     1449
+    ]
+   }
+  }
+ },
+ "log": [
+  "drive wheel L axis Y 120.0",
+  "drive wheel R axis Y 21.0",
+  "ToF LF tilt 20.0 spot Y 167..208 X -48..-6",
+  "ToF LB tilt 20.0 spot Y -68..-27 X -48..-6",
+  "ToF RF tilt 20.0 spot Y 167..208 X 85..127",
+  "ToF RB tilt 20.0 spot Y -68..-27 X 85..127",
+  "outer cell lift path vs Frame 0.0",
+  "outer cell lift path vs SponsonL 0.0",
+  "outer cell lift path vs HubBoard 0.0",
+  "outer cell lift path vs LockCollar 0.0",
+  "lid opening between rails 61 wide x 79 long",
+  "INTERIOR sponsons cm3 721  spine bay above the cells cm3 249",
+  "SKIRT L gap to track 4.6, to drive wheel 2.6 mm; bottom edge 12 mm above the estimated floor | hatch gap to wheel 4.0 | chip to magnet 1.00",
+  "SKIRT R gap to track 4.6, to drive wheel 2.6 mm; bottom edge 12 mm above the estimated floor | hatch gap to wheel 4.0 | chip to magnet 1.00",
+  "lowest point of skirt, hatch, sensor: 12.0 mm above the estimated floor",
+  "hatch heat-sets L 1 mm wall solid % [100, 100, 100, 100, 100, 100]",
+  "hatch heat-sets R 1 mm wall solid % [100, 100, 100, 100, 100, 100]",
+  "overall width 197.0",
+  "CLASH none",
+  "BEAM Beam_LF blocked by nothing",
+  "BEAM Beam_LB blocked by nothing",
+  "BEAM Beam_RF blocked by nothing",
+  "BEAM Beam_RB blocked by nothing",
+  "bed Frame {'dims': [75.0, 140.0, 62.5], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 123.2}",
+  "bed Skirt_L {'dims': [6.4, 185.0, 66.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 31.4}",
+  "bed HatchSensor_L {'dims': [5.0, 43.2, 35.1], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 4.0}",
+  "bed HatchBlank_L {'dims': [3.5, 43.2, 35.1], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 3.8}",
+  "bed Skirt_R {'dims': [6.4, 185.0, 66.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 31.4}",
+  "bed HatchSensor_R {'dims': [5.0, 43.2, 35.1], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 4.0}",
+  "bed HatchBlank_R {'dims': [3.5, 43.2, 35.1], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 3.8}",
+  "bed SponsonL {'dims': [68.0, 190.0, 51.5], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 107.1}",
+  "bed SponsonR {'dims': [68.0, 190.0, 51.5], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 107.1}",
+  "bed SideLidL {'dims': [47.2, 157.0, 3.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 16.3}",
+  "bed SideLidR {'dims': [47.2, 157.0, 3.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 16.3}",
+  "bed BatteryLid {'dims': [81.0, 95.0, 5.5], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 24.7}",
+  "bed LockCollar {'dims': [50.0, 42.0, 17.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 12.7}",
+  "bed RearPanel {'dims': [60.6, 2.4, 37.8], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 5.0}",
+  "bed FrontPanel {'dims': [45.0, 2.4, 30.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 3.0}",
+  "shot A_front 17s",
+  "shot A_rear 19s",
+  "shot A_open 22s",
+  "shot A_section 26s",
+  "shot A_side 28s",
+  "shot A_sidelow 31s",
+  "shot A_encoder 32s",
+  "shot A_encsec 33s"
+ ]
+}

@@ -1,0 +1,2 @@
+Closed, consistently oriented two-face edges, positive area, no self intersections, bed bounds, component counts: 47
+PASS

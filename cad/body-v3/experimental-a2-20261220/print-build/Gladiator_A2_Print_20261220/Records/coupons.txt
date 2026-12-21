@@ -1,0 +1,5 @@
+Key BoundBox (0, 0, 0, 21, 25, 23.5) ml 2.88
+Socket BoundBox (0, 0, 0, 12.5, 25, 20.5) ml 4.36
+Wing_test BoundBox (0, 0, 0, 30, 20, 3) ml 1.71
+Stud_base BoundBox (0, 0, 0, 23, 9, 14) ml 2.79
+PASS

@@ -1,0 +1,89 @@
+import os, sys, traceback
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+work=Path(os.environ["GLADIATOR_A6_DIR"])
+sys.path[:0]=[str(work/"source"),str(work.parent/"experimental-a5-center-cassette-20261221/source"),
+              str(work.parent/"experimental-a4-expansion-20261221/source"),
+              str(work.parent/"experimental-a2-20261220/print-build/A3/source")]
+from hardpoints import *
+
+def set_view(doc,direction,center,height):
+    v=Gui.getDocument(doc.Name).activeView()
+    dd=V(*direction).normalize()
+    rr=dd.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(A.Rotation(rr,rr.cross(dd),-dd,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    cam=v.getCameraNode()
+    cam.position.setValue(*tuple(V(*center)-dd*900))
+    cam.focalDistance.setValue(900)
+    cam.height.setValue(height)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def build():
+    try:
+        doc=open_study()
+        doc.Label="Gladiator A6 | Deck hardpoints"
+        doc.Comment="Deck hardpoint and cassette removal review."
+        modified=installed(doc)
+        group=doc.addObject("App::DocumentObjectGroup","A6_Hardpoints")
+        group.Label="A6 | M3 inserts by mounting location"
+        gauges=doc.addObject("App::DocumentObjectGroup","A6_Accessory_Gauges")
+        gauges.Label="A6 | Sample envelopes for lift clearance"
+        for name,shape in modified.items():
+            parent=doc.getObject(name)
+            parent.Shape=shape
+            p=PATTERNS[name]
+            kind="Cover" if name=="Battery_Lid" else "Fixed deck"
+            parent.Label=kind+(" | 50 x 50 mm accessory pattern" if name=="Battery_Lid" else " | two 20 mm pairs beside mast")
+            for i,(x,y) in enumerate(points(p),1):
+                part=doc.addObject("Part::Feature",name+"_Accessory_Insert_"+str(i))
+                part.Label=f"{kind} M3 insert {i}  ({x:g}, {y:g})"
+                z=p["surface"]-4.75
+                part.Shape=cyl(2.22,4.6,(x,y,z)).cut(cyl(1.3,4.8,(x,y,z-.1)))
+                part.ViewObject.ShapeColor=(.8,.59,.23)
+                group.addObject(part)
+            for i,(label,envelope) in enumerate(intended_access(name),1):
+                ref=doc.addObject("Part::Feature",name+"_Gauge_"+str(i))
+                ref.Label=label+" test envelope"
+                ref.Shape=envelope
+                ref.ViewObject.ShapeColor=(.20,.68,.88)
+                ref.ViewObject.Transparency=76
+                gauges.addObject(ref)
+                ref.Visibility=False
+        doc.READ_ME.Text=(
+            "GLADIATOR A6 DECK HARDPOINTS\n\n"
+            "Four M3 hardpoints on the removable cover form a 50 x 50 mm square. "
+            "Two 20 mm pairs on the fixed deck flank the mast, with 30 mm between rows. "
+            "The pilot bores are 4.6 mm in diameter and 5.2 mm deep. "
+            "The cover still releases at the M3 wing nut. Use the fixed pairs for any "
+            "bracket that needs to stay fitted during cassette service. "
+            "The hidden accessory gauges record the footprints used for clearance checks. "
+            "Actual insert fit and load capacity require hardware testing.\n"
+        )
+        doc.recompute()
+        assert all(o.isValid() for o in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        view=set_view(doc,(-.34,-.48,-1.6),(39.5,70,45),242)
+        doc.saveAs(str(work/"Gladiator_A6_Deck_Hardpoints.FCStd"))
+        view.saveImage(str(work/"Views"/"Deck_Hardpoints.png"),1560,1080,"White")
+        view=set_view(doc,(0,-.04,-1.6),(39.5,70,45),227)
+        view.saveImage(str(work/"Views"/"Top.png"),1560,1080,"White")
+        set_view(doc,(-.34,-.48,-1.6),(39.5,70,45),242)
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (work/"view-ready.txt").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (work/"view-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,build)
+

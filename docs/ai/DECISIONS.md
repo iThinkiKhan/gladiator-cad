@@ -7,6 +7,16 @@ Use dated entries and include the reason or evidence behind the decision.
 
 Do not record brainstorming or unaccepted proposals as decisions.
 
+## 2026-12-20 - Concept A is the new Experimental master; encoder magnets stay 4 x 2 mm
+- Jim: "we have the magnets we have, cant make them bigger. Let's get it designed as our new experimental model so i can open it free cad"
+- Encoders are designed for the 4 x 2 mm magnets in hand. Do not propose larger ones again.
+
+## 2026-12-20 - Ground-up body: concept A, with full track skirts
+
+Jim (chat): "Lets go with A", and earlier "id like to go with a full track cover from the side, like normal tanks have."
+It becomes the Experimental master only when Jim says so. The power system stays untouched. See
+[revision 2](../../cad/body-v3/concept-a-rev2-20261220/README.md).
+
 ## 2026-12-11 — Sponson hardware promoted to Experimental master
 
 Jim approved the sponson assembly with keyed deck supports, replaceable ToF carriers and rub blocks, and separate six-way bay disconnects as the Experimental master. The exact reviewed assembly is saved at [Gladiator_Experimental.FCStd](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [design notes](../../cad/body-v3/sponson-hardware-20261211/README.md) record open physical fit checks.

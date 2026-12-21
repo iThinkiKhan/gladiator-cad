@@ -1,0 +1,39 @@
+S_Driver_bar_m50_84p5_49p4_L []
+S_Driver_bar_m50_84p5_49p4_R []
+S_S3_board_m49_10p4_34p1_L []
+S_Power_board_m46p1_15p3_44p6_R []
+S_Driver_bar_m50_145p5_49p4_L []
+S_Driver_bar_m50_145p5_49p4_R []
+S_S3_board_m49_74p4_34p1_L []
+S_Power_board_m46p1_69p5_44p6_R []
+S_Driver_bar_m5p8_84p5_49p4_L []
+S_Driver_bar_m5p8_84p5_49p4_R []
+S_S3_board_m8p8_10p4_34p1_L []
+S_Power_board_m11p6_15p3_44p6_R []
+S_Driver_bar_m5p8_145p5_49p4_L []
+S_Driver_bar_m5p8_145p5_49p4_R []
+S_S3_board_m8p8_74p4_34p1_L []
+S_Power_board_m11p6_69p5_44p6_R []
+S_Hub_top_20_4p5_62p1_C []
+S_Hub_top_59_4p5_62p1_C []
+S_Front_panel_14_141p2_60p5_C []
+S_Front_panel_65_141p2_60p5_C []
+S_Front_panel_5p5_141p2_14_C []
+S_Front_panel_73p5_141p2_14_C []
+insert wall at F 1.0
+insert wall at F 1.0
+insert wall at R 1.0
+insert wall at R 1.0
+insert wall at speaker 1.0
+insert wall at speaker 1.0
+insert wall at PDB 1.0
+insert wall at PDB 1.0
+insert wall at PDB 1.0
+insert wall at PDB 1.0
+Cell0 10 7 poses clear
+Cell3 10 7 poses clear
+skirt_L 18 6 poses clear
+driver_L 75 8 poses clear
+skirt_R 18 6 poses clear
+driver_R 74 8 poses clear
+DONE

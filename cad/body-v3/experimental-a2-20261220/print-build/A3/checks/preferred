@@ -1,0 +1,12 @@
+150 pairs 18 expected M2 insert fits clear
+pod FrontL 46 9 poses clear
+pod FrontR 46 9 poses clear
+pod RearL 30 9 poses clear
+pod RearR 30 9 poses clear
+Sponson_L 31 45 mm key []
+Sponson_L 70.5 45 mm key []
+Sponson_L 110 45 mm key []
+Sponson_R 110 45 mm key []
+Sponson_R 70.5 45 mm key []
+Sponson_R 31 45 mm key []
+DONE

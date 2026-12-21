@@ -1,0 +1,9 @@
+Surface,ID,X_mm,Y_mm,Seat_Z_mm,Pilot_diameter_mm,Pilot_depth_mm
+Removable cover,1,14.5,26,72.0,4.6,5.2
+Removable cover,2,64.5,26,72.0,4.6,5.2
+Removable cover,3,14.5,76,72.0,4.6,5.2
+Removable cover,4,64.5,76,72.0,4.6,5.2
+Fixed deck,1,24.5,110,67.5,4.6,5.2
+Fixed deck,2,54.5,110,67.5,4.6,5.2
+Fixed deck,3,24.5,130,67.5,4.6,5.2
+Fixed deck,4,54.5,130,67.5,4.6,5.2

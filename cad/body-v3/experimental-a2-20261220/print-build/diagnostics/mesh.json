@@ -1,0 +1,431 @@
+{
+  "Spine": {
+    "size": [
+      75.0,
+      140.0,
+      64.3
+    ],
+    "cm3": 120.036,
+    "difference_mm3": 15.27,
+    "error_pct": 0.0007,
+    "openings": 10,
+    "bed": 3693.6,
+    "overhang": 1792.0
+  },
+  "Sponson_L": {
+    "size": [
+      71.5,
+      192.0,
+      44.5
+    ],
+    "cm3": 93.6712,
+    "difference_mm3": 0.0,
+    "error_pct": -0.0087,
+    "openings": 0,
+    "bed": 8659.5,
+    "overhang": 278.5
+  },
+  "Skirt_L": {
+    "size": [
+      70.4,
+      181.0,
+      6.0
+    ],
+    "cm3": 34.2564,
+    "difference_mm3": 5.4454,
+    "error_pct": 0.0028,
+    "openings": 2,
+    "bed": 11231.6,
+    "overhang": 526.2
+  },
+  "Bay_Lid_L": {
+    "size": [
+      63.2,
+      93.5,
+      6.55
+    ],
+    "cm3": 18.5483,
+    "difference_mm3": 5.524,
+    "error_pct": 0.0006,
+    "openings": 2,
+    "bed": 5265.5,
+    "overhang": 76.5
+  },
+  "Grille_L": {
+    "size": [
+      63.2,
+      70.15,
+      6.5
+    ],
+    "cm3": 8.6085,
+    "difference_mm3": 5.524,
+    "error_pct": 0.008,
+    "openings": 2,
+    "bed": 2003.6,
+    "overhang": 50.1
+  },
+  "Battery_Lid": {
+    "size": [
+      74.6,
+      101.0,
+      7.5
+    ],
+    "cm3": 24.1882,
+    "difference_mm3": 1.5446,
+    "error_pct": 0.0015,
+    "openings": 1,
+    "bed": 7258.1,
+    "overhang": 2.4
+  },
+  "Lid_Knob": {
+    "size": [
+      14.867,
+      14.99,
+      7.0
+    ],
+    "cm3": 1.0504,
+    "difference_mm3": 1.5446,
+    "error_pct": -0.0355,
+    "openings": 1,
+    "bed": 151.7,
+    "overhang": 0.0
+  },
+  "Driver_Bar_Front_L": {
+    "size": [
+      51.2,
+      17.9,
+      21.6
+    ],
+    "cm3": 4.5662,
+    "difference_mm3": 2.9505,
+    "error_pct": -0.0054,
+    "openings": 4,
+    "bed": 342.3,
+    "overhang": 326.6
+  },
+  "Encoder_Mount_L": {
+    "size": [
+      64.5,
+      29.6,
+      3.6
+    ],
+    "cm3": 3.7217,
+    "difference_mm3": 5.768,
+    "error_pct": 0.021,
+    "openings": 4,
+    "bed": 1174.5,
+    "overhang": 73.4
+  },
+  "Magnet_Plug_L": {
+    "size": [
+      11.498,
+      11.498,
+      9.5
+    ],
+    "cm3": 0.802,
+    "difference_mm3": -0.0,
+    "error_pct": -0.0926,
+    "openings": 0,
+    "bed": 79.1,
+    "overhang": 24.7
+  },
+  "Pod_Front_L": {
+    "size": [
+      50.0,
+      22.0,
+      12.752
+    ],
+    "cm3": 4.5775,
+    "difference_mm3": -0.0,
+    "error_pct": 0.0246,
+    "openings": 0,
+    "bed": 967.5,
+    "overhang": 92.3
+  },
+  "Power_Tray": {
+    "size": [
+      48.0,
+      74.0,
+      10.5
+    ],
+    "cm3": 7.7746,
+    "difference_mm3": 6.1785,
+    "error_pct": -0.0064,
+    "openings": 4,
+    "bed": 2759.6,
+    "overhang": 0.0
+  },
+  "Front_Panel": {
+    "size": [
+      74.2,
+      61.3,
+      2.35
+    ],
+    "cm3": 8.3454,
+    "difference_mm3": 4.8106,
+    "error_pct": 0.0017,
+    "openings": 6,
+    "bed": 3503.0,
+    "overhang": 45.2
+  },
+  "Rear_Panel": {
+    "size": [
+      74.2,
+      61.3,
+      8.4
+    ],
+    "cm3": 11.4838,
+    "difference_mm3": 5.0639,
+    "error_pct": 0.0027,
+    "openings": 5,
+    "bed": 4383.2,
+    "overhang": 45.2
+  },
+  "Speaker_Box": {
+    "size": [
+      49.5,
+      50.5,
+      8.55
+    ],
+    "cm3": 9.3474,
+    "difference_mm3": 11.1919,
+    "error_pct": 0.0056,
+    "openings": 36,
+    "bed": 844.0,
+    "overhang": 0.0
+  },
+  "Speaker_Strap": {
+    "size": [
+      46.0,
+      8.2,
+      8.0
+    ],
+    "cm3": 1.3732,
+    "difference_mm3": 0.0,
+    "error_pct": 0.0107,
+    "openings": 0,
+    "bed": 189.3,
+    "overhang": 41.5
+  },
+  "Switch_Keeper": {
+    "size": [
+      11.2,
+      26.0,
+      2.0
+    ],
+    "cm3": 0.4721,
+    "difference_mm3": 1.0904,
+    "error_pct": 0.0056,
+    "openings": 2,
+    "bed": 230.1,
+    "overhang": 0.0
+  },
+  "Hub_Foot": {
+    "size": [
+      56.6,
+      9.8,
+      22.0
+    ],
+    "cm3": 3.7358,
+    "difference_mm3": 2.3038,
+    "error_pct": 0.0035,
+    "openings": 2,
+    "bed": 419.1,
+    "overhang": 57.7
+  },
+  "Hub_Top": {
+    "size": [
+      52.6,
+      21.7,
+      5.3
+    ],
+    "cm3": 2.2264,
+    "difference_mm3": 3.0892,
+    "error_pct": 0.0033,
+    "openings": 2,
+    "bed": 693.4,
+    "overhang": 0.0
+  },
+  "Mast_Lock": {
+    "size": [
+      52.0,
+      42.0,
+      17.0
+    ],
+    "cm3": 13.0279,
+    "difference_mm3": 11.2312,
+    "error_pct": -0.0017,
+    "openings": 3,
+    "bed": 982.2,
+    "overhang": 72.7
+  },
+  "Lock_Shoe": {
+    "size": [
+      7.8,
+      8.5,
+      10.4
+    ],
+    "cm3": 0.567,
+    "difference_mm3": 0.0,
+    "error_pct": 0.0,
+    "openings": 0,
+    "bed": 54.5,
+    "overhang": 0.0
+  },
+  "Tool_Plate": {
+    "size": [
+      23.0,
+      38.5,
+      1.5
+    ],
+    "cm3": 1.1594,
+    "difference_mm3": 4.7647,
+    "error_pct": 0.0154,
+    "openings": 1,
+    "bed": 757.0,
+    "overhang": 0.0
+  },
+  "Tool_Pin": {
+    "size": [
+      17.993,
+      17.996,
+      20.0
+    ],
+    "cm3": 2.9658,
+    "difference_mm3": 0.0,
+    "error_pct": -0.1055,
+    "openings": 0,
+    "bed": 254.2,
+    "overhang": 0.0
+  },
+  "Tool_Push": {
+    "size": [
+      17.993,
+      17.996,
+      8.95
+    ],
+    "cm3": 1.6615,
+    "difference_mm3": 0.0,
+    "error_pct": -0.1055,
+    "openings": 0,
+    "bed": 254.2,
+    "overhang": 0.0
+  },
+  "Encoder_Shim": {
+    "size": [
+      9.2,
+      28.0,
+      0.5
+    ],
+    "cm3": 0.0901,
+    "difference_mm3": -0.0,
+    "error_pct": 0.0454,
+    "openings": 0,
+    "bed": 180.2,
+    "overhang": 0.0
+  },
+  "Foot_Check": {
+    "size": [
+      75.0,
+      140.0,
+      1.05
+    ],
+    "cm3": 4.3766,
+    "difference_mm3": 12.4427,
+    "error_pct": 0.0125,
+    "openings": 10,
+    "bed": 4108.2,
+    "overhang": 0.0
+  },
+  "H_Mast_Tube": {
+    "size": [
+      20.0,
+      19.998,
+      144.0
+    ],
+    "cm3": 26.6631,
+    "difference_mm3": 4.8435,
+    "error_pct": -0.0707,
+    "openings": 1,
+    "bed": 181.2,
+    "overhang": 136.9
+  },
+  "H_Neck": {
+    "size": [
+      81.443,
+      92.442,
+      64.1
+    ],
+    "cm3": 32.9049,
+    "difference_mm3": 20.4,
+    "error_pct": -0.0332,
+    "openings": 0,
+    "bed": 331.1,
+    "overhang": 1913.3
+  },
+  "H_Pedestal": {
+    "size": [
+      54.0,
+      43.0,
+      23.5
+    ],
+    "cm3": 15.885,
+    "difference_mm3": 14.9487,
+    "error_pct": -0.0088,
+    "openings": 5,
+    "bed": 838.7,
+    "overhang": 1807.5
+  },
+  "H_Tilt_Yoke": {
+    "size": [
+      60.0,
+      35.0,
+      70.0
+    ],
+    "cm3": 13.9582,
+    "difference_mm3": 11.3944,
+    "error_pct": 0.008,
+    "openings": 3,
+    "bed": 1295.0,
+    "overhang": 230.0
+  },
+  "H_Tilt_Receiver": {
+    "size": [
+      54.0,
+      44.0,
+      43.65
+    ],
+    "cm3": 9.9169,
+    "difference_mm3": 6.1785,
+    "error_pct": -0.0042,
+    "openings": 4,
+    "bed": 1256.1,
+    "overhang": 488.0
+  },
+  "H_Tilt_Axle": {
+    "size": [
+      18.8,
+      18.0,
+      15.5
+    ],
+    "cm3": 1.5761,
+    "difference_mm3": 3.8525,
+    "error_pct": -0.0361,
+    "openings": 2,
+    "bed": 289.5,
+    "overhang": 22.6
+  },
+  "Wing_Lid": {
+    "size": [
+      74.6,
+      101.0,
+      7.5
+    ],
+    "cm3": 24.1341,
+    "difference_mm3": 55.639,
+    "error_pct": 0.0014,
+    "openings": 1,
+    "bed": 7237.7,
+    "overhang": 2.4
+  }
+}

@@ -1,0 +1,26 @@
+side R sink margin 1.5
+R frame only 1 parts 9 poses CLEAR
+R lid slide then lift 1 parts 14 poses CLEAR
+R skirt 1 parts 7 poses CLEAR
+R driver, bars and hardware 14 parts 15 poses CLEAR
+PDB alone 1 parts 8 poses CLEAR
+PDB and tray 10 parts 10 poses CLEAR
+S_Bay_lid_m50_m4p5_66_R 90 mm shaft CLEAR
+S_Bay_lid_m5p5_m4p5_66_R 90 mm shaft CLEAR
+S_Driver_bar_m50_145p5_49p4_R 90 mm shaft ['Grille_R']
+S_Driver_bar_m50_84p5_49p4_R 90 mm shaft ['Grille_R']
+S_Driver_bar_m5p8_145p5_49p4_R 90 mm shaft ['Grille_R']
+S_Driver_bar_m5p8_84p5_49p4_R 90 mm shaft ['Grille_R']
+S_Grille_m27p9_138p5_67p3_R 90 mm shaft CLEAR
+S_Grille_m27p9_91p5_67p3_R 90 mm shaft CLEAR
+S_Power_board_m11p6_15p3_44p6_R 90 mm shaft ['Bay_Lid_R']
+S_Power_board_m11p6_69p5_44p6_R 90 mm shaft ['Bay_Lid_R']
+S_Power_board_m46p1_15p3_44p6_R 90 mm shaft ['Bay_Lid_R']
+S_Power_board_m46p1_69p5_44p6_R 90 mm shaft ['Bay_Lid_R']
+S_Power_tray_m49_10p4_35_R 90 mm shaft ['Bay_Lid_R', 'Power_Board']
+S_Power_tray_m49_74p4_35_R 90 mm shaft ['Bay_Lid_R', 'Power_Board']
+S_Power_tray_m8p8_10p4_35_R 90 mm shaft ['Bay_Lid_R', 'Power_Board']
+S_Power_tray_m8p8_74p4_35_R 90 mm shaft ['Bay_Lid_R', 'Power_Board']
+S_Sponson_to_spine_Y110_6_110_61p5_R 45 mm shaft ['Battery_Lid']
+S_Sponson_to_spine_Y31_6_31_61p5_R 45 mm shaft CLEAR
+S_Sponson_to_spine_Y70_6_70p5_61p5_R 45 mm shaft ['Battery_Lid']

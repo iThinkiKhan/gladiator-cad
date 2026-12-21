@@ -1,0 +1,33 @@
+GG INSERTS 50 checked; all have 1.2 mm of wall, an open bore and 3+ mm of thread
+GG ACCESS Sponson_to_spine_Y31 1 screws: first remove Battery_Lid
+GG ACCESS Sponson_to_spine_Y70 1 screws: first remove Battery_Lid, SG90_Pan_Reference
+GG ACCESS Sponson_to_spine_Y110 1 screws: clear
+GG ACCESS Bay_lid 2 screws: clear
+GG ACCESS Grille 2 screws: clear
+GG ACCESS Driver_bar 4 screws: first remove Grille_L
+GG ACCESS Driver_board 4 screws: first remove Grille_L
+GG ACCESS S3_board 4 screws: first remove Bay_Lid_L
+GG ACCESS Power_tray 4 screws: first remove Bay_Lid_R
+GG ACCESS Power_board 4 screws: first remove Bay_Lid_R
+GG ACCESS Skirt 2 screws: clear
+GG ACCESS Encoder_mount 2 screws: first remove Skirt_L
+GG ACCESS Sensor_pod_front 2 screws: clear
+GG ACCESS Sensor_pod_rear 2 screws: clear
+GG ACCESS Battery_lid 1 screws: clear
+GG ACCESS Spine_to_deck 2 screws: first remove Battery_Lid
+GG ACCESS Spine_to_deck 1 screws: first remove Mast_Lock
+GG ACCESS Spine_to_deck 1 screws: clear
+GG ACCESS Spine_to_deck_M2 2 screws: clear
+GG ACCESS Hub_foot 2 screws: first remove Battery_Lid, Hub, Hub_Top
+GG ACCESS Mast_cross_bolt 1 screws: first remove Encoder_Mount_L, Skirt_L, Track_L
+GG ACCESS Mast_lock_base 1 screws: first remove H_Neck, Pan_Rotor
+GG ACCESS Mast_lock_base 1 screws: first remove Pan_Rotor
+GG ACCESS Hub_top 2 screws: first remove Battery_Lid
+GG ACCESS Rear_panel 1 screws: first remove Antenna
+GG ACCESS Rear_panel 3 screws: clear
+GG ACCESS Front_panel 4 screws: clear
+GG ACCESS Switch_keeper 1 screws: first remove Cells, Holder, Hub_Foot
+GG ACCESS Switch_keeper 1 screws: first remove Hub
+GG ACCESS Speaker 2 screws: clear
+GG ACCESS Mast_lock_screw 1 screws: clear
+GG ACCESS Tilt_axle 2 screws: clear

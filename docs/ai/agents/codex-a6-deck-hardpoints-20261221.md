@@ -1,0 +1,3 @@
+# A6 deck hardpoints · 2026-12-21
+
+Built from the A5 installed assembly. Four blind M3 insert bosses on the removable cover and four on the fixed deck beside the mast. [Patterns and notes](../../../cad/body-v3/experimental-a6-deck-hardpoints-20261221/README.md). Native assembly reopened with 333 valid objects. Source hardpoints.py checks geometry, pilot floor and surrounding wall, tool access and withdrawal in the A5 direction. The sample accessory envelopes remain in the tree. Insert selection, mast travel with any specific accessory and pullout strength remain physical fit items. No print release.

@@ -1,0 +1,5 @@
+# A4 packaging review · 2026-12-21
+
+Derived from the 27-part A3. [Native review and measurements](../../../cad/body-v3/experimental-a4-expansion-20261221/README.md). A pair of raised, front-facing 70-degree driver modules reclaimed the original driver bays. The right rear accepts the Pi carrier mock-up and clears a vertical removal path. The power board clears with the Pi removed by lifting 8 mm, sliding 33 mm toward the rear and then lifting. Left static reserve is measured with the floor sensor pod present.
+
+Tested 19 x 11 mm connector sweeps, 5 mm signal and 7 mm power route segments, and low neck geometry at 15-degree pan increments. Cd into the A4 folder and set PYTHONPATH to source, A3/source and FreeCAD lib. expansion.py and clearance.py write the checks. Open_A4_Review.FCMacro generates the model and renderings with GLADIATOR_A4_DIR set. Pretend plug volumes are placeholders. Real plug and loom fit, final brackets, cover and access details remain. No change to A3 or the Experimental master.

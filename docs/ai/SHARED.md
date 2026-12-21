@@ -6,6 +6,10 @@ See `../safety/PRINTER.md` for authoritative requirements.
 
 This file contains concise project state useful across AI assistants.
 
+## cad-lab Incoming
+
+Jim reserves `~/3D-Printer/Incoming/` for files he is about to print. Keep concept models, previews, and CAD review packages under the Gladiator project. Put models in Incoming when Jim identifies that revision as ready to print or asks for delivery there.
+
 ## Sources of truth
 
 Use the repository's engineering documentation and measurements for detailed

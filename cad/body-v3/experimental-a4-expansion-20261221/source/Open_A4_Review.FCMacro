@@ -1,0 +1,120 @@
+import os, sys, traceback
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+work = Path(os.environ["GLADIATOR_A4_DIR"])
+sys.path[:0] = [str(work/"source"), str(work.parent/"experimental-a2-20261220/print-build/A3/source")]
+from clearance import *
+
+def show(doc, group, name, title, shape, color, transparency=0):
+    obj = doc.addObject("Part::Feature", name)
+    group.addObject(obj)
+    obj.Label, obj.Shape = title, shape
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.Transparency = transparency
+    obj.ViewObject.DisplayMode = "Flat Lines"
+    return obj
+
+def pi_preview(doc, group):
+    x, y, z = 90.5, -2, 44.5
+    pins = [(x+u,y+v) for u in (3.5,26.5) for v in (3.5,61.5)]
+    board = box(x,y,z,x+30,y+65,z+1.6)
+    board = board.cut([cyl(1.375,4,(a,b,z-1)) for a,b in pins])
+    show(doc,group,"Pi_Zero_2_W","Pi Zero 2 W | 65 x 30 mm outline",board,(.14,.56,.27))
+    for i,(p0,p1) in enumerate(((9.5,17.5),(38,45.5),(50.5,57.5)),1):
+        envelope=box(x+29,y+p0,z+1.6,130.5,y+p1,z+8)
+        show(doc,group,"Pi_Port_"+str(i),"Plug clearance mock-up",envelope,(.77,.63,.19),38)
+    show(doc,group,"Pi_SD","microSD access",box(x+4,-6.75,z,x+18,-2,z+5),(.77,.63,.19),38)
+    tray=fuse([box(89,-6.5,40,129.5,67.5,42)]+[cyl(2.7,2.7,(a,b,41.9)) for a,b in pins])
+    tray=tray.cut([cyl(1.4,6,(a,b,39.9)) for a,b in pins])
+    show(doc,group,"Pi_Tray_Trial","Carrier mock-up | 58 x 23 mm hole pattern",tray,(.45,.49,.57))
+
+def camera(doc, direction, focus, height):
+    v=Gui.getDocument(doc.Name).activeView()
+    vec=V(*direction).normalize()
+    right=vec.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(A.Rotation(right,right.cross(vec),-vec,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    node=v.getCameraNode()
+    node.position.setValue(*tuple(V(*focus)-vec*900))
+    node.focalDistance.setValue(900)
+    node.height.setValue(height)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def build():
+    try:
+        doc=open_base()
+        doc.Label="Gladiator A4 | Expansion bays and wiring"
+        doc.Comment="Packaging study, 2026-12-21. A3 is the print baseline."
+        revised=geometry(doc)
+        obsolete=("Driver_Bar_","Grille_","Bay_Lid_","S_Grille","I_Grille",
+                  "I_Driver_bar","S_Driver_bar","S_Bay_lid","I_Bay_lid","I_Driver_board","S_Driver_board")
+        for o in list(doc.Objects):
+            if o.Name.startswith(obsolete):
+                doc.removeObject(o.Name)
+        for name,shape in revised.items():
+            if name.startswith("Cradle_"):
+                for i,half in enumerate(sorted(shape.Solids,key=lambda a:a.BoundBox.ZMax),1):
+                    show(doc,doc.G01_Body,name+str(i),f"{name[-1]} driver bracket {i} | 70 degree trial",half,(.28,.32,.37))
+            else:
+                doc.getObject(name).Shape=shape
+        doc.Sponson_L.Label="Left tub | processing and accessory space"
+        doc.Sponson_R.Label="Right tub | power and Pi carrier"
+        doc.Spine.Label="Spine | signal and power passages"
+        wiring=doc.addObject("App::DocumentObjectGroup","A4_Harness")
+        wiring.Label="A4 | Power and signal harness routes"
+        colors={"Signal":(.21,.75,.58),"Power":(.98,.49,.14)}
+        for kind,points in LANES.items():
+            for i,shape in enumerate(segments(points,2.5 if kind=="Signal" else 3.5),1):
+                show(doc,wiring,kind+"_Segment_"+str(i),kind+" representative bundle",shape,colors[kind],9)
+        gauges=doc.addObject("App::DocumentObjectGroup","A4_Port_Gauges")
+        gauges.Label="A4 | 19 x 11 mm connector gauges"
+        for side in ("L","R"):
+            for kind,y in PORTS[side]:
+                gauge=show(doc,gauges,kind+"_Gauge_"+side,side+" "+kind+" connector gauge",
+                           port_gauge(side,y),colors[kind],65)
+                gauge.Visibility=False
+        reserve=doc.addObject("App::DocumentObjectGroup","A4_Space")
+        reserve.Label="A4 | Clear accessory spaces"
+        for side,dims in RESERVES.items():
+            obj=show(doc,reserve,"Reserve_"+side,side+" clear volume",box(*dims),(.35,.56,.92),76)
+            obj.Visibility=side=="L"
+        pi=doc.addObject("App::DocumentObjectGroup","A4_Pi")
+        pi.Label="A4 | Pi Zero 2 W fit mock-up"
+        pi_preview(doc,pi)
+        doc.READ_ME.Text=(
+            "GLADIATOR A4 EXPANSION STUDY\n\n"
+            "Both drivers sit on the front shoulders at 70 degrees. The heatsink faces are open. "
+            "Blue shows reserved volume in the left bay. The right Pi mock-up lifts out from above. "
+            "Orange is the power harness and green is the signal harness. "
+            "Harness ends, plug bends, final fastening and the covers require a hardware fit pass.\n\n"
+            "Use A3 as the print baseline."
+        )
+        doc.recompute()
+        assert all(o.isValid() for o in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        for o in doc.G06_Mast.Group+doc.G07_Head.Group+[doc.Battery_Lid,doc.Stud_M3,doc.Washer_M3,doc.Wing_nut_M3]:
+            o.Visibility=False
+        v=camera(doc,(-.51,-.7,-1.32),(39.5,71,36),261)
+        doc.saveAs(str(work/"Gladiator_A4_Expansion_Review.FCStd"))
+        v.saveImage(str(work/"Views"/"Expansion.png"),1550,1000,"White")
+        v=camera(doc,(.28,.69,-1.5),(39.5,70,42),247)
+        v.saveImage(str(work/"Views"/"Harness.png"),1550,1000,"White")
+        camera(doc,(-.51,-.7,-1.32),(39.5,71,36),261)
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (work/"view-ready.txt").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (work/"view-error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,build)
+

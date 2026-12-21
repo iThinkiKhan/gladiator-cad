@@ -1,0 +1,541 @@
+{
+ "bad": [],
+ "bed": {
+  "Frame": {
+   "dims": [
+    75.0,
+    140.0,
+    62.5
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 123.3
+  },
+  "FenderL": {
+   "dims": [
+    56.0,
+    192.0,
+    26.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 59.8
+  },
+  "FenderR": {
+   "dims": [
+    56.0,
+    192.0,
+    26.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 59.8
+  },
+  "FenderLidL": {
+   "dims": [
+    54.0,
+    164.0,
+    3.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 26.1
+  },
+  "FenderLidR": {
+   "dims": [
+    54.0,
+    164.0,
+    3.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 26.1
+  },
+  "DrvStandL": {
+   "dims": [
+    49.4,
+    59.8,
+    15.0
+   ],
+   "ok": true,
+   "solids": 2,
+   "valid": true,
+   "cm3": 3.6
+  },
+  "DrvStandR": {
+   "dims": [
+    49.4,
+    59.8,
+    15.0
+   ],
+   "ok": true,
+   "solids": 2,
+   "valid": true,
+   "cm3": 3.6
+  },
+  "CaseBase": {
+   "dims": [
+    147.0,
+    108.0,
+    12.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 46.8
+  },
+  "CaseCover": {
+   "dims": [
+    138.9,
+    103.2,
+    29.6
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 55.1
+  },
+  "LockCollar": {
+   "dims": [
+    50.0,
+    42.0,
+    17.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 12.7
+  },
+  "RearPanel": {
+   "dims": [
+    60.6,
+    2.4,
+    37.8
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 5.5
+  },
+  "FrontPanel": {
+   "dims": [
+    45.0,
+    2.4,
+    30.0
+   ],
+   "ok": true,
+   "solids": 1,
+   "valid": true,
+   "cm3": 3.2
+  }
+ },
+ "shots": {
+  "C_front": {
+   "file": "C_front.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "case": [
+     605,
+     573
+    ],
+    "caseT": [
+     755,
+     664
+    ],
+    "fender": [
+     569,
+     355
+    ],
+    "fins": [
+     1077,
+     595
+    ],
+    "finsR": [
+     750,
+     505
+    ],
+    "shelfR": [
+     589,
+     433
+    ],
+    "shelfL": [
+     936,
+     537
+    ],
+    "tofF": [
+     831,
+     289
+    ],
+    "tofB": [
+     469,
+     437
+    ],
+    "tofBL": [
+     803,
+     523
+    ],
+    "lock": [
+     938,
+     499
+    ],
+    "cells": [
+     796,
+     393
+    ],
+    "hinge": [
+     731,
+     592
+    ],
+    "roller": [
+     1024,
+     403
+    ],
+    "rocker": [
+     995,
+     440
+    ],
+    "board": [
+     997,
+     432
+    ],
+    "trk": [
+     924,
+     410
+    ],
+    "floor": [
+     962,
+     462
+    ],
+    "s3": [
+     718,
+     697
+    ],
+    "rail": [
+     732,
+     489
+    ],
+    "stand": [
+     643,
+     391
+    ]
+   }
+  },
+  "C_rear": {
+   "file": "C_rear.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "case": [
+     1069,
+     861
+    ],
+    "caseT": [
+     877,
+     856
+    ],
+    "fender": [
+     1111,
+     700
+    ],
+    "fins": [
+     461,
+     822
+    ],
+    "finsR": [
+     875,
+     980
+    ],
+    "shelfR": [
+     1088,
+     701
+    ],
+    "shelfL": [
+     648,
+     520
+    ],
+    "tofF": [
+     769,
+     811
+    ],
+    "tofB": [
+     1247,
+     562
+    ],
+    "tofBL": [
+     823,
+     409
+    ],
+    "lock": [
+     636,
+     867
+    ],
+    "cells": [
+     824,
+     571
+    ],
+    "hinge": [
+     914,
+     566
+    ],
+    "roller": [
+     530,
+     524
+    ],
+    "rocker": [
+     570,
+     497
+    ],
+    "board": [
+     565,
+     581
+    ],
+    "trk": [
+     663,
+     413
+    ],
+    "floor": [
+     616,
+     408
+    ],
+    "s3": [
+     932,
+     650
+    ],
+    "rail": [
+     904,
+     778
+    ],
+    "stand": [
+     1013,
+     837
+    ]
+   }
+  },
+  "C_open": {
+   "file": "C_open.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "case": [
+     636,
+     653
+    ],
+    "caseT": [
+     802,
+     809
+    ],
+    "fender": [
+     609,
+     386
+    ],
+    "fins": [
+     1196,
+     743
+    ],
+    "finsR": [
+     840,
+     506
+    ],
+    "shelfR": [
+     620,
+     507
+    ],
+    "shelfL": [
+     995,
+     777
+    ],
+    "tofF": [
+     951,
+     255
+    ],
+    "tofB": [
+     454,
+     565
+    ],
+    "tofBL": [
+     821,
+     795
+    ],
+    "lock": [
+     1052,
+     563
+    ],
+    "cells": [
+     857,
+     520
+    ],
+    "hinge": [
+     744,
+     826
+    ],
+    "roller": [
+     1125,
+     575
+    ],
+    "rocker": [
+     1079,
+     641
+    ],
+    "board": [
+     1094,
+     592
+    ],
+    "trk": [
+     987,
+     627
+    ],
+    "floor": [
+     1023,
+     713
+    ],
+    "s3": [
+     722,
+     950
+    ],
+    "rail": [
+     792,
+     571
+    ],
+    "stand": [
+     711,
+     385
+    ]
+   }
+  },
+  "C_encoder": {
+   "file": "C_encoder.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {
+    "case": [
+     296,
+     2695
+    ],
+    "caseT": [
+     800,
+     2452
+    ],
+    "fender": [
+     -208,
+     2095
+    ],
+    "fins": [
+     405,
+     1369
+    ],
+    "finsR": [
+     -763,
+     2346
+    ],
+    "shelfR": [
+     245,
+     2197
+    ],
+    "shelfL": [
+     1599,
+     1153
+    ],
+    "tofF": [
+     -1268,
+     1415
+    ],
+    "tofB": [
+     1002,
+     2315
+    ],
+    "tofBL": [
+     2120,
+     1317
+    ],
+    "lock": [
+     -330,
+     1633
+    ],
+    "cells": [
+     548,
+     1335
+    ],
+    "hinge": [
+     1800,
+     1909
+    ],
+    "roller": [
+     733,
+     646
+    ],
+    "rocker": [
+     1099,
+     758
+    ],
+    "board": [
+     640,
+     875
+    ],
+    "trk": [
+     1363,
+     762
+    ],
+    "floor": [
+     1683,
+     754
+    ],
+    "s3": [
+     2027,
+     2293
+    ],
+    "rail": [
+     140,
+     2041
+    ],
+    "stand": [
+     -696,
+     2180
+    ]
+   }
+  }
+ },
+ "log": [
+  "drive wheel L axis Y 120.0",
+  "drive wheel R axis Y 21.0",
+  "ToF LF tilt 20.0 spot Y 168..208 X -48..-6",
+  "ToF LB tilt 20.0 spot Y -68..-28 X -48..-6",
+  "ToF RF tilt 20.0 spot Y 168..208 X 85..127",
+  "ToF RB tilt 20.0 spot Y -68..-28 X 85..127",
+  "INTERIOR bins cm3 348 casemate cm3 449",
+  "CLASH none",
+  "BEAM Beam_LF blocked by nothing",
+  "BEAM Beam_LB blocked by nothing",
+  "BEAM Beam_RF blocked by nothing",
+  "BEAM Beam_RB blocked by nothing",
+  "bed Frame {'dims': [75.0, 140.0, 62.5], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 123.3}",
+  "bed FenderL {'dims': [56.0, 192.0, 26.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 59.8}",
+  "bed FenderR {'dims': [56.0, 192.0, 26.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 59.8}",
+  "bed FenderLidL {'dims': [54.0, 164.0, 3.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 26.1}",
+  "bed FenderLidR {'dims': [54.0, 164.0, 3.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 26.1}",
+  "bed DrvStandL {'dims': [49.4, 59.8, 15.0], 'ok': True, 'solids': 2, 'valid': True, 'cm3': 3.6}",
+  "bed DrvStandR {'dims': [49.4, 59.8, 15.0], 'ok': True, 'solids': 2, 'valid': True, 'cm3': 3.6}",
+  "bed CaseBase {'dims': [147.0, 108.0, 12.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 46.8}",
+  "bed CaseCover {'dims': [138.9, 103.2, 29.6], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 55.1}",
+  "bed LockCollar {'dims': [50.0, 42.0, 17.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 12.7}",
+  "bed RearPanel {'dims': [60.6, 2.4, 37.8], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 5.5}",
+  "bed FrontPanel {'dims': [45.0, 2.4, 30.0], 'ok': True, 'solids': 1, 'valid': True, 'cm3': 3.2}",
+  "shot C_front 10s",
+  "shot C_rear 13s",
+  "shot C_open 16s",
+  "shot C_encoder 20s"
+ ]
+}

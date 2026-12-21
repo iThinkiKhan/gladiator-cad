@@ -1,0 +1,120 @@
+import os, sys, traceback
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+work=Path(os.environ["GLADIATOR_A5_DIR"])
+sys.path[:0]=[str(work/"source"),str(work.parent/"experimental-a4-expansion-20261221/source"),
+              str(work.parent/"experimental-a2-20261220/print-build/A3/source")]
+from cassette import *
+
+
+def add_part(doc, group, name, label, shape, color, transparency=0):
+    obj=doc.addObject("Part::Feature",name)
+    group.addObject(obj)
+    obj.Label,obj.Shape=label,shape
+    obj.ViewObject.ShapeColor=color
+    obj.ViewObject.Transparency=transparency
+    obj.ViewObject.DisplayMode="Flat Lines"
+    return obj
+
+
+def frame(doc, direction, center, height):
+    view=Gui.getDocument(doc.Name).activeView()
+    dd=V(*direction).normalize()
+    right=dd.cross(V(0,0,1)).normalize()
+    view.setCameraType("Orthographic")
+    view.setCameraOrientation(A.Rotation(right,right.cross(dd),-dd,"ZXY"))
+    view.fitAll()
+    Gui.updateGui()
+    cam=view.getCameraNode()
+    cam.position.setValue(*tuple(V(*center)-dd*900))
+    cam.focalDistance.setValue(900)
+    cam.height.setValue(height)
+    view.redraw()
+    Gui.updateGui()
+    return view
+
+
+def displace(o, dx, dy, dz):
+    pl=o.Placement
+    pl.Base+=V(dx,dy,dz)
+    o.Placement=pl
+
+
+def build():
+    try:
+        doc=open_a4()
+        doc.Label="Gladiator A5 | Center electronics cassette"
+        doc.Comment="Center packaging review. The installed and exploded files are separate."
+        cover,tray=carrier(doc.Battery_Lid.Shape)
+        assert cover.isValid() and tray.isValid() and len(cover.Solids)==len(tray.Solids)==1
+        doc.Battery_Lid.Shape=cover
+        doc.Battery_Lid.Label="Battery lid | four cassette bosses and M3 wing nut"
+        doc.A4_Harness.Visibility=False
+        for o in doc.A4_Harness.Group:
+            o.Visibility=False
+        cassette=doc.addObject("App::DocumentObjectGroup","A5_Cassette")
+        cassette.Label="A5 | Removable center cassette"
+        tray_obj=add_part(doc,cassette,"Equipment_Tray","Slotted equipment tray",tray,(.48,.53,.58))
+        envelope=add_part(doc,cassette,"Installed_Board_Allowance","Equipment envelope | 65 x 30 x 18.5 mm",
+                          box(*payload),(.36,.67,.76),64)
+        wires=[]
+        for kind,s in harness_samples():
+            color=(.2,.75,.57) if kind=="Signal" else (.98,.49,.14)
+            wires.append(add_part(doc,cassette,kind+"_LiftOut_Bundle",
+                                  kind+" removable span | connector tails are fit items",s,color))
+        for i,(x,y) in enumerate(PEGS,1):
+            add_part(doc,cassette,"Cassette_Insert_"+str(i),"M3 threaded insert envelope",
+                     cyl(2.25,5,(x,y,MATE_Z)),(.74,.57,.22)).Visibility=False
+        doc.READ_ME.Text=(
+            "GLADIATOR A5 CENTER ELECTRONICS CASSETTE\n\n"
+            "The slotted tray fits above the cells and fastens to the M3 wing-nut lid. "
+            "Release the pigtails and wing nut, draw the lid rearward 4 mm while lifting "
+            "2.4 mm, then lift the assembly straight up. The orange and green sections "
+            "travel with the tray. The A4 passage positions are retained. Select and "
+            "verify the actual plugs, disconnect placement, and harness slack on the robot. "
+            "The light blue block is the equipment envelope. This is a CAD review.\n"
+        )
+        doc.recompute()
+        assert all(o.isValid() for o in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win=Gui.getMainWindow()
+        win.showMaximized()
+        view=frame(doc,(.57,.9,-1.39),(39.5,70,36),285)
+        doc.Battery_Lid.Visibility=True
+        doc.saveAs(str(work/"Gladiator_A5_Center_Cassette.FCStd"))
+
+        # Show what fits under the cover, with the mating hardware in the tree.
+        for o in (doc.Battery_Lid,doc.Stud_M3,doc.Washer_M3,doc.Wing_nut_M3):
+            o.Visibility=False
+        view=frame(doc,(.57,.9,-1.39),(39.5,70,36),285)
+        view.saveImage(str(work/"Views"/"Equipment_Bay.png"),1560,1020,"White")
+
+        # Translate the unit and separate the lid for a diagram of the two prints.
+        for o in [tray_obj,envelope]+wires:
+            displace(o,0,-4,66)
+        displace(doc.Battery_Lid,0,-36,120)
+        displace(doc.Washer_M3,0,-36,127)
+        displace(doc.Wing_nut_M3,0,-36,130)
+        for o in (doc.Battery_Lid,doc.Washer_M3,doc.Wing_nut_M3):
+            o.Visibility=True
+        doc.Label="Gladiator A5 | Cassette lifted for review"
+        doc.Comment="Exploded review. See the installed assembly for the actual positions."
+        doc.recompute()
+        view=frame(doc,(.88,.93,-.92),(39.5,60,83),328)
+        doc.saveAs(str(work/"Gladiator_A5_Cassette_Lifted.FCStd"))
+        view.saveImage(str(work/"Views"/"Cassette_Lifted.png"),1560,1020,"White")
+
+        Gui.updateGui()
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (work/"view-ready.txt").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (work/"view-error.txt").write_text(traceback.format_exc())
+
+
+QtCore.QTimer.singleShot(950,build)
+

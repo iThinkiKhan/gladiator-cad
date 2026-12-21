@@ -1,0 +1,2 @@
+shot(P, I, "encoder", (1, -.75, -.3), only=("Encoder_Mount_L", "AS5600_L", "Magnet", "DriveWheel_L", "Track_L", "Sponson_L", "S_Encoder"), moves={"Encoder_Mount_L": (-30, 0, 0), "AS5600_L": (-30, 30, 0), "Magnet_Plug_L": (-14, 0, 0), "Magnet_L": (-20, 0, 0), "S_Encoder": (-50, 0, 0)}, focus=(-70, 118, 2), height=118)
+shot(P, I, "encsec", (0, 1, 0), hide=X+("Motor", "R9"), sect=box(-200, 120, -100, 5, 200, 80), focus=(-45, 120, 2), height=80)

@@ -1,0 +1,6 @@
+Foot_Check BoundBox (0, 0, 0, 75, 140, 1.05) 2408 solid True shells 1 nonManifold False self-crossing False ml 4.389 mesh err % 0.0198
+Driver_Bar_Front_L BoundBox (0, 0, 0, 51.2, 17.9, 21.6) 1772 solid True shells 1 nonManifold False self-crossing False ml 4.569 mesh err % -0.0122
+Grille_L BoundBox (0, 0, 0, 63.2, 70.15, 6.5) 3148 solid True shells 1 nonManifold False self-crossing False ml 8.614 mesh err % 0.0141
+Bay_Lid_L BoundBox (0, 0, 0, 63.2, 93.5, 6.55) 1120 solid True shells 1 nonManifold False self-crossing False ml 18.554 mesh err % 0.0023
+Sponson_L BoundBox (4.26326e-14, 0, 2.84217e-14, 71.5, 192, 44.5) 9176 solid True shells 1 nonManifold False self-crossing False ml 93.671 mesh err % -0.011
+PASS

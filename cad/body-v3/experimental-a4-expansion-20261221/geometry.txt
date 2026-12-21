@@ -1,0 +1,21 @@
+Shape bounds, validity and solid volumes
+Spine 1 True (2.0, 77.0, -0.0, 140.0, 0.2, 64.5) [119576.7]
+Sponson_L 1 True (-61.5, 10.0, -25.5, 166.5, 20.0, 64.5) [91060.8]
+Driver_L 5 True (-52.65, -3.15, 103.56, 134.72, 67.4, 115.96) [3994.0, 3182.4, 850.0, 942.5, 942.5]
+Heatsink_L 1 True (-52.65, -3.15, 120.53, 157.78, 76.96, 116.61) [12432.0]
+Cradle_L 2 True (-54.3, -1.5, 113.2, 148.8, 59.58, 126.64) [3780.0, 3657.9]
+Sponson_R 1 True (69.0, 140.5, -25.5, 166.5, 20.0, 64.5) [93778.9]
+Driver_R 5 True (82.15, 131.65, 103.56, 134.72, 67.4, 115.96) [3994.0, 3182.4, 850.0, 942.5, 942.5]
+Heatsink_R 1 True (82.15, 131.65, 120.53, 157.78, 76.96, 116.61) [12432.0]
+Cradle_R 2 True (80.5, 133.3, 113.2, 148.8, 59.58, 126.64) [3814.3, 5180.5]
+Port interference in the 19 x 11 mm connector sweep
+L Signal {}
+L Power {}
+R Signal {}
+R Power {}
+Cradle_L intersections {}
+Driver_L intersections {}
+Heatsink_L intersections {}
+Cradle_R intersections {}
+Driver_R intersections {}
+Heatsink_R intersections {}

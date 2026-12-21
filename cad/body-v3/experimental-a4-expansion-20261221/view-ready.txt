@@ -1,0 +1,3 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a4-expansion-20261221/Gladiator_A4_Expansion_Review.FCStd
+311 objects
+0x3c0010d

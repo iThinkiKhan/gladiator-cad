@@ -1,0 +1,18 @@
+# Opens the exploded copy of the new Experimental model in Jim's remote desktop (2026-12-20, Claude)
+import os, traceback
+import FreeCAD as App, FreeCADGui as Gui
+from PySide import QtCore
+ST = "/tmp/a1-exploded-rdp"
+F = "/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a1-20261220/Gladiator_Experimental_Exploded.FCStd"
+def go():
+    try:
+        d = App.openDocument(F); Gui.activateWorkbench("PartWorkbench"); Gui.updateGui()
+        w = Gui.getMainWindow(); w.showMaximized(); w.raise_(); w.activateWindow()
+        v = Gui.ActiveDocument.ActiveView; v.setCameraType("Orthographic"); v.viewIsometric(); Gui.updateGui()
+        c = App.Rotation(App.Vector(0, 0, 1), 0)
+        dd = App.Vector(1, -1.25, -.55).normalize(); r = dd.cross(App.Vector(0, 0, 1)).normalize(); u = r.cross(dd).normalize()
+        v.setCameraOrientation(App.Rotation(r, u, dd*-1, "ZXY")); v.fitAll(); Gui.updateGui()
+        open(ST+"/rdp-ready.txt", "w").write("opened %s, %d objects\n" % (d.Label, len(d.Objects)))
+    except Exception:
+        open(ST+"/rdp-error.txt", "w").write(traceback.format_exc())
+QtCore.QTimer.singleShot(1500, go)

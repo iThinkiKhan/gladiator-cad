@@ -7,6 +7,52 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## A6 deck hardpoints — 2026-12-21 (Codex)
+
+[Review notes](../../cad/body-v3/experimental-a6-deck-hardpoints-20261221/README.md). The removable A5 cover has a 50 x 50 mm M3 pattern. The fixed deck has two 20 mm M3 pairs beside the mast spaced 30 mm across. The new pads, tool access and 26 cassette withdrawal poses passed with sample accessory envelopes. A6 is open on the cad-lab desktop and packaged in cad/body-v3/review-packages/Gladiator_A6_Deck_Hardpoints_REVIEW. Verify actual insert fit, loads and accessory clearance before release.
+
+## A5 removable center cassette — 2026-12-21 (Codex)
+
+[Review notes](../../cad/body-v3/experimental-a5-center-cassette-20261221/README.md). The existing wing-nut lid carries a slotted 68 x 45.6 mm cassette above the cells. The central payload envelope is 65 x 30.2 x 18.5 mm. The tray carries the cross-body bundle spans and lifts off with the cover. Twenty-six sampled withdrawal poses and all four cell removal paths cleared. A5 installed and lifted models are in cad-lab cad/body-v3/review-packages/Gladiator_A5_Center_Cassette_REVIEW. Confirm electronics fit, plug and service-loop positions, working temperature, and fasteners before release.
+
+## A4 expansion and wiring review — 2026-12-21 (Codex)
+
+[Review notes](../../cad/body-v3/experimental-a4-expansion-20261221/README.md). Both drivers moved to raised 70-degree front mounts. The right rear has a clear 75 x 43 x 21 mm Pi bay and the left front has a 56 x 43 x 22 mm static reserve. Four rounded wall passages separate signal and power routing. The Pi lift and sampled power-board service path passed in CAD. A4 model opened on the cad-lab desktop and saved in cad/body-v3/review-packages/Gladiator_A4_Expansion_REVIEW. Retain A3 as the print baseline pending A4 hardware and cover design.
+
+## A3 simplified body with existing V2 mast — 2026-12-21 (Codex)
+
+[Build guide and models](../../cad/body-v3/experimental-a2-20261220/print-build/A3/Gladiator_A3_Body/START_HERE.md) copied to cad-lab Incoming. Recommend 27 pieces with independent sensor pods, integral power posts and hub guides, and a combined grille and front panel. 23 pieces is a sensor fit trial only. Check physical fit, lead clearance and strength before adoption. No change to the experimental master.
+
+The 27-part exploded assembly is in the A3 package and was opened on the cad-lab desktop. The 11 build layouts passed a fresh mesh and bed check. Print 01 and 02 twice and the other build layouts once. First fit checks are 00 and 00B.
+
+## Optional A2 body with existing V2 mast — 2026-12-20 (Codex)
+
+[Body-only set and socket trial](../../cad/body-v3/experimental-a2-20261220/print-build/Gladiator_A2_Body_Only/START_HERE.md) in cad-lab Incoming. Omit 11–15, retain lower cross-bolt and check actual lead fit and play.
+
+## A2 print set with M3 wing nut — 2026-12-20 (Codex)
+
+Jim confirmed M3 wing nuts. [Print guide](../../cad/body-v3/experimental-a2-20261220/print-build/Gladiator_A2_Print_20261220/START_HERE.md). Delivered to cad-lab Incoming/Gladiator_A2_Print_20261220. Plate 07 replaces the printed knob with a 3.7 mm slot, M3 × 14 stud, washer and wing nut. Neck guide ends flush with collar. 38 installed parts plus tools and fit checks. Mesh and bed checks passed. Unsliced and not physically tested. A1 and A2 source assemblies preserved.
+
+## A2 service revision for review — 2026-12-20 (Codex)
+
+[A2 assembly and service notes](../../cad/body-v3/experimental-a2-20261220/START_HERE.md) derive from the December 20 A1 master. Exposed driver fins, separate two-screw covers, one common clamp and braced tub posts. Both master files remain A1. Verified native saves, meshes, insert seats and sampled service paths. Wiring, heat, mechanical loads and physical fit remain open. Delivered to cad-lab Incoming/Gladiator_A2_Service_20261220.
+
+## NEW EXPERIMENTAL MASTER: body concept A with track skirts - 2026-12-20 (Claude)
+- Jim: "Let's get it designed as our new experimental model so i can open it free cad". Installed in both copies of `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd`
+  (sha256 4d93756c...). Replaced master (r6, f04a1b93...) backed up in `cad/body-v3/experimental-a1-20261220/previous_master_backup/`.
+- Source, README, pictures: `cad/body-v3/experimental-a1-20261220/`. Design only: nothing printed or sliced. Not committed, not pushed.
+- CAD checks pass: overlaps, insert walls, screw access, removal paths, sensor cones, bed size, overhangs. Not checked: strength, weight, heat, wire routes.
+- Before printing big parts: 1 mm foot check plate on the deck; hub face to hub face (model 185 mm); idler nut height (model allows 7 mm);
+  floor sensor boards and speaker amp not measured.
+
+## Ground-up body: concept A chosen, revision 2 drawn - 2026-12-20 (Claude)
+
+Jim chose A (Broadside: raised spine, two sponsons, full track skirts) from the
+[three concepts](../../cad/body-v3/ground-up-concepts-20261220/README.md).
+[Revision 2](../../cad/body-v3/concept-a-rev2-20261220/README.md) is built on Jim's measurements (wheel centers 106 mm, deck to
+floor 45 mm, deck edge to hub face 53 mm) and on research into real tanks and RC builds. Still a concept: the Experimental
+master is untouched, nothing printed, nothing pushed. Open: gap behind the drive wheel, idler nut, real weights, heat test.
+
 ## V3 replaceable sponson hardware and bay wiring — 2026-12-11 (Codex)
 
 Jim approved the sponson hardware assembly as the new [Experimental master](../../MASTER%20MODEL/Experimental/Gladiator_Experimental.FCStd). The [build notes and checks](../../cad/body-v3/sponson-hardware-20261211/README.md) trace it back to the keyed sponson study. Four M2-fastened ToF carriers, four replaceable rub blocks, and two six-way bay disconnect stations with in-bay tie anchors. Modeled extraction, optical and jacket clearances passed. The 7 mm static track gap carries forward. Connector clip, breakout dimensions and pigtail travel are physical fit items. Review model and four small STL fit parts delivered to cad-lab Incoming.

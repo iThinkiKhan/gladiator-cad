@@ -1,0 +1,9 @@
+# A3 body integration · 2026-12-21
+
+Derived from the A2 body-only build with V2 mast and M3 wing nut. [Package](../../../cad/body-v3/experimental-a2-20261220/print-build/A3/Gladiator_A3_Body/START_HERE.md) and adjacent source/ live under print-build/A3. Kept prior designs and the master in place. The 27-part version removes the power tray, hub foot and speaker box, four M3 screws and inserts and two M2 screws. The 23-part trial also replaces the four protective pods with integral pockets and eight loose insulating washers.
+
+Source files integrate.py, preferred.py, checkA3.py and servicechecks.py build and check changes using the A2 geometry. model.py generates native assemblies and views. printset.py exports model layouts. Reopened both FreeCAD files, checked 150 and 283 candidate pairs respectively, sampled withdrawals and fastener access, and checked 18 STL meshes and build envelopes. See Checks/ for outputs. Verified 37 file hashes in both cad-lab Incoming/Gladiator_A3_Body and the Gladiator share under body-v3-concept-20261125/Gladiator_A3_Body. No G-code.
+
+Pending hands-on checks include the existing mast fit, insert stock, board and speaker clearance, lead routing, printed strength, optics and travel. Use 00 and 00B before the body. Use 00C and check actual boards before considering the 23-part trial. Never mix left and right trial configurations.
+
+Opened the 27-part exploded assembly on the cad-lab RDP desktop. The display copy retains all 335 objects and translates service parts for inspection. Reopened the saved exploded file and checked object validity. Rechecked the 11 build and four fit and tool layouts from Incoming for bounds, mesh closure, manifold edges, self-intersection and piece count. Thirteen print runs produce 27 parts. The exploded model and preview are linked from the package. No slicing.

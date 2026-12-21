@@ -1,0 +1,5 @@
+Front_Panel True 1 BoundBox (2.4, 140.05, 3, 76.6, 151, 64.3) 20.503
+Spine True 1 BoundBox (2, -2.13163e-14, 0.2, 77, 140, 64.5) 121.492
+RightBase True 1 BoundBox (69, -25.5, 20, 140.5, 166.5, 64.5) 97.955
+Sponson_L True 1 BoundBox (-61.5, -25.5, 20, 10, 166.5, 64.5) 101.112
+Sponson_R True 1 BoundBox (69, -25.5, 20, 140.5, 166.5, 64.5) 105.396

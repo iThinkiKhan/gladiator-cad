@@ -1,0 +1,5 @@
+GG beam Beam_Front_L clear
+GG beam Beam_Front_R clear
+GG beam Beam_Rear_L clear
+GG beam Beam_Rear_R clear
+GG part 0 pairs 656 clashes 0 expected {'M2 inserts melt into a 2.8 mm bore': 26, 'press fit, slotted plug': 2, 'V shoe seated in the groove': 1, 'same in the old master': 2, 'deck slot positions in the CAD are approximate': 5, 'M2 thread in the 1.6 mm deck hole': 2, 'motor envelope reaches the deck, same bolt as V2': 1, 'motor envelope reaches the deck, same nut as V2': 1, 'same bolt: frame foot and cassette share bolt A': 1} 43s

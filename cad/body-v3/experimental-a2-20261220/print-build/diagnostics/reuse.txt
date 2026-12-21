@@ -1,0 +1,16 @@
+Tube BoundBox (29.5, 103, 6, 49.5, 123, 150)
+tube vs spine vs spine 0.0  
+M3 nominal vs spine 0.0 vs tube 0.0
+3.6 bore vs spine 0.0 vs tube 0.0
+wire path 9.8 x 11.8 vs spine 0.0 vs tube 0.0
+shoe overlap mm3 40.98386773198373
+tube vs Spine 0.0
+tube vs S_Mast_cross_bolt_24_113_13_C 0.0
+axial probe r 1 [('Track_L', 0.0), ('DriveWheel_L', 0.0), ('Spine', 0.0)]
+axial probe r 1.16 [('Track_L', 5.726), ('DriveWheel_L', 0.0), ('Spine', 0.0)]
+axial probe r 1.5 [('Track_L', 34.702), ('DriveWheel_L', 0.0), ('Spine', 0.0)]
+axial probe r 2.4 [('Track_L', 147.423), ('DriveWheel_L', 0.0), ('Spine', 0.0)]
+axial probe r 2.8 [('Track_L', 196.82), ('DriveWheel_L', 0.0), ('Spine', 0.0)]
+coupon BoundBox (19.8019, 9, -2.22045e-16, 55.1981, 44, 64.3) 1 True 28.44900245428583
+bed / hang [np.float64(781.16), np.float64(543.5)]
+Mesh BoundBox (92.5, 93, 0, 127.5, 127, 64.3) 3880 pass

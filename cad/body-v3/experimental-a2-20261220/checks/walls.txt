@@ -1,0 +1,5 @@
+GG PRINT Sponson          fits 72x192x44 bed 8660 mm2 | overhang: 25 mm2 at z 7.6, 7 x 3 at (6,124); 25 mm2 at z 7.6, 7 x 3 at (6,68); 22 mm2 at z 7.6, 6 x 3 at (9,155); 35 mm2 at z 8.0, 8 x 4 at (10,146); 22 mm2 at z 7.6, 6 x 3 at (9,136); 20 mm2 at z 5.8, 6 x 3 at (8,87); 17 mm2 at z 5.8, 5 x 3 at (54,88); 17 mm2 at z 5.8, 5 x 3 at (54,124) | thin: none
+GG PRINT Bay_Lid          fits 63x94x7 bed 5288 mm2 | overhang: 25 mm2 at z 2.0, 7 x 7 at (12,88); 25 mm2 at z 2.0, 7 x 7 at (56,88) | thin: none
+GG PRINT Grille           fits 63x70x6 bed 2027 mm2 | overhang: 25 mm2 at z 2.0, 7 x 7 at (34,59); 25 mm2 at z 2.0, 7 x 7 at (34,12) | thin: none
+GG PRINT Driver_Bar_Front fits 51x18x22 bed 360 mm2 | overhang: 327 mm2 at z 2.6, 31 x 10 at (26,5) | thin: none
+GG print done 5s

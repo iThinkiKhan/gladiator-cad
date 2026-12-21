@@ -1,0 +1,160 @@
+import os
+from pathlib import Path
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+
+stage = Path(os.environ["A3_VIEW_STAGE"])
+package = Path.home() / "3D-Printer/Incoming/Gladiator_A3_Body"
+view_name = "Gladiator_A3_27_Exploded.FCStd"
+source = package / "Gladiator_A3_27.FCStd"
+
+
+def part_offset(name, is_mast):
+    side = -1 if name.endswith("_L") else 1
+    if is_mast:
+        return (0, 0, 82)
+    if name == "Spine":
+        return (0, 0, 32)
+    if name.startswith("Sponson_"):
+        return (53 * side, 0, 44)
+    if name.startswith("Bay_Lid"):
+        return (53 * side, -16, 167)
+    if name.startswith("Grille"):
+        return (53 * side, 0, 186)
+    if name.startswith("Driver_Bar"):
+        return (53 * side, 0, 144)
+    if name.startswith(("Driver_", "Heatsink_")):
+        return (53 * side, 0, 109)
+    if name.startswith("S3"):
+        return (-53, 0, 102)
+    if name == "Power_Board":
+        return (53, 0, 102)
+    if name.startswith("Skirt"):
+        return (115 * side, 0, -6)
+    if name.startswith(("AS5600", "Encoder_Mount")):
+        return (90 * side, 0, 9)
+    if name.startswith(("Magnet_Plug", "Magnet_")):
+        return (46 * side, 0, -4)
+    if name.startswith(("Pod_", "ToF_", "Beam_")):
+        fore = 1 if "_Front_" in name else -1
+        return (56 * side, fore * (52 if name.startswith("Pod_") else 39), 32)
+    if name == "Front_Panel":
+        return (0, 75, 43)
+    if name == "Speaker":
+        return (0, 42, 43)
+    if name == "Speaker_Strap":
+        return (0, 16, 43)
+    if name == "Rear_Panel":
+        return (0, -82, 43)
+    if name == "Switch":
+        return (0, -58, 43)
+    if name == "Switch_Keeper":
+        return (0, -35, 43)
+    if name == "Antenna":
+        return (0, -106, 43)
+    if name == "Battery_Lid":
+        return (0, -20, 177)
+    if name == "Stud_M3":
+        return (0, 0, 32)
+    if name == "Washer_M3":
+        return (0, -20, 184)
+    if name == "Wing_nut_M3":
+        return (0, -20, 198)
+    if name == "Hub_Top":
+        return (0, 0, 142)
+    if name == "Hub":
+        return (0, 0, 100)
+    if name == "Cells":
+        return (0, -10, 114)
+    return (0, 0, 0)
+
+
+def fastener_offset(obj):
+    name = obj.Name
+    side = "R" if name.endswith("_R") else "L"
+    joint = name[2:].lower()
+    insert = name.startswith("I_")
+    # The insert moves with its host. The screw follows the part it retains.
+    joints = {
+        "sponson_to_spine": ("Spine", f"Sponson_{side}", (-17 if side=="L" else 17, 0, 0)),
+        "bay_lid": (f"Sponson_{side}", f"Bay_Lid_{side}", (0, 0, 19)),
+        "grille": (f"Driver_Bar_{side}", f"Grille_{side}", (0, 0, 20)),
+        "driver_bar": (f"Sponson_{side}", f"Driver_Bar_{side}", (0, 0, 15)),
+        "driver_board": (f"Driver_{side}", f"Driver_{side}", (0, 0, 16)),
+        "s3_board": ("Sponson_L", "S3", (0, 0, 19)),
+        "power_board": ("Sponson_R", "Power_Board", (0, 0, 19)),
+        "skirt": (f"Sponson_{side}", f"Skirt_{side}", (-18 if side=="L" else 18, 0, 0)),
+        "encoder_mount": (f"Sponson_{side}", f"Encoder_Mount_{side}", (-18 if side=="L" else 18, 0, 0)),
+        "sensor_pod_front": (f"Sponson_{side}", f"Pod_Front_{side}", (0, 18, 0)),
+        "sensor_pod_rear": (f"Sponson_{side}", f"Pod_Rear_{side}", (0, -18, 0)),
+        "front_panel": ("Spine", "Front_Panel", (0, 18, 0)),
+        "rear_panel": ("Spine", "Rear_Panel", (0, -18, 0)),
+        "switch_keeper": ("Rear_Panel", "Switch_Keeper", (0, 15, 0)),
+        "speaker": ("Front_Panel", "Speaker_Strap", (0, -12, 0)),
+        "hub_top": ("Spine", "Hub_Top", (0, 0, 17)),
+        "battery_lid": ("Spine", "Battery_Lid", (0, 0, 0)),
+        "mast_cross_bolt": ("Spine", "Spine", (-55, 0, 0)),
+        "spine_to_deck": ("Deck", "Spine", (0, 0, 20)),
+    }
+    for prefix, (host, part, pull) in joints.items():
+        if joint.startswith(prefix):
+            move = App.Vector(*part_offset(host if insert else part, False))
+            if not insert:
+                move += App.Vector(*pull)
+            return move
+    raise ValueError(f"Missing fastener assignment for {name}")
+
+
+def explode():
+    try:
+        doc = App.openDocument(str(source))
+        doc.Label = "Gladiator A3 | 27-part exploded assembly"
+        doc.Comment = "Exploded view for assembly review. Use the supplied STL layouts for printing."
+        doc.READ_ME.Text = (
+            "EXPLODED ASSEMBLY VIEW\n\n"
+            "Parts are translated for inspection. Print using 27_part_build in the A3 package.\n"
+            "The assembled model is Gladiator_A3_27.FCStd.\n\n" + doc.READ_ME.Text
+        )
+        mast_parts = {o.Name for o in doc.G06_Mast.Group + doc.G07_Head.Group}
+        moved = 0
+        for obj in doc.Objects:
+            if obj.TypeId != "Part::Feature":
+                continue
+            if obj.Name.startswith(("S_", "I_")):
+                offset = fastener_offset(obj)
+            else:
+                offset = App.Vector(*part_offset(obj.Name, obj.Name in mast_parts))
+            if offset.Length:
+                placement = obj.Placement
+                placement.Base += offset
+                obj.Placement = placement
+                moved += 1
+        assert moved > 100, moved
+        doc.recompute()
+        assert all(obj.isValid() for obj in doc.Objects)
+        Gui.activateWorkbench("PartWorkbench")
+        win = Gui.getMainWindow()
+        win.showMaximized()
+        Gui.updateGui()
+        view = Gui.getDocument(doc.Name).activeView()
+        direction = App.Vector(-.75, -1.39, -.87).normalize()
+        right = direction.cross(App.Vector(0, 0, 1)).normalize()
+        view.setCameraType("Orthographic")
+        view.setCameraOrientation(App.Rotation(right, right.cross(direction), -direction, "ZXY"))
+        view.fitAll()
+        Gui.updateGui()
+        doc.saveAs(str(stage / view_name))
+        view.saveImage(str(stage / "Exploded.png"), 1550, 950, "White")
+        win.raise_()
+        win.activateWindow()
+        Gui.updateGui()
+        (stage / "ready").write_text(f"{doc.FileName}\n{len(doc.Objects)} objects, {moved} moved\n{win.windowTitle()}\n{hex(int(win.winId()))}\n")
+    except Exception:
+        (stage / "error").write_text(traceback.format_exc())
+
+
+QtCore.QTimer.singleShot(950, explode)
+

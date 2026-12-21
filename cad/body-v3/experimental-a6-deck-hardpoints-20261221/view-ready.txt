@@ -1,0 +1,3 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a6-deck-hardpoints-20261221/Gladiator_A6_Deck_Hardpoints.FCStd
+333 objects
+0x400010d

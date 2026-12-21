@@ -1,0 +1,27 @@
+Joint,Thread,Length mm,Qty,Fastens into,Retention,Washer qty
+Sponson to spine Y31,M3,16,2,Spine,Heat-set,0
+Sponson to spine Y70.5,M3,16,2,Spine,Heat-set,0
+Sponson to spine Y110,M3,16,2,Spine,Heat-set,0
+Bay lid,M3,6,4,Sponson,Heat-set,0
+Grille,M3,6,2,Driver_Bar_Rear,Heat-set,0
+Grille,M3,6,2,Driver_Bar_Front,Heat-set,0
+Driver bar,M3,12,8,Sponson,Heat-set,0
+Driver board,M3,10,8,Driver PCB,Hex nut,0
+S3 board,M3,6,4,Sponson,Heat-set,4
+Power tray,M3,6,4,Sponson,Heat-set,0
+Power board,M2,5,4,Power_Tray,Heat-set,0
+Skirt,M3,8,4,Sponson,Heat-set,0
+Encoder mount,M3,8,4,Sponson,Heat-set,4
+Sensor pod front,M2,5,4,Sponson,Heat-set,0
+Sensor pod rear,M2,5,4,Sponson,Heat-set,0
+Battery lid,M3 stud,14,1,Spine,Heat-set,1
+Spine to deck,M3,14,1,Deck,Existing chassis,0
+Spine to deck,M3,12,3,Deck,Hex nut,0
+Spine to deck M2,M2,6,2,Deck,Existing chassis,0
+Hub foot,M2,5,2,Deck,Existing chassis,0
+Mast cross bolt,M3,32,1,Mast,Hex nut,0
+Hub top,M3,8,2,Spine,Heat-set,0
+Rear panel,M2,5,4,Spine,Heat-set,0
+Front panel,M2,5,4,Spine,Heat-set,0
+Switch keeper,M2,5,2,Rear_Panel,Heat-set,0
+Speaker,M2,12,2,Speaker_Box,Heat-set,0

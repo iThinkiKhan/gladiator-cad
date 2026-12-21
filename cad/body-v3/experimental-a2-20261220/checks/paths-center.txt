@@ -1,0 +1,8 @@
+battery cover incl antenna and hub screws in place 2 parts 14 poses CLEAR
+Antenna BoundBox (13.4, -17.6, 31, 22.6, 7, 140)
+Hub_Top BoundBox (13.2, 0.6, 56.8, 65.8, 22.3, 62.1)
+Battery_Lid BoundBox (2.2, 0.2, 60, 76.8, 101.2, 67.5)
+S_Hub_top_20_4p5_62p1_C BoundBox (17.2, 1.7, 54.1, 22.8, 7.3, 64.1)
+SG90_Pan_Reference BoundBox (-11.2703, 62.2297, 150.2, 20.2667, 93.7667, 182.2)
+Track_L BoundBox (-51, -14.519, -45.0285, -6, 148.519, 12.0285)
+H_Neck BoundBox (-26.9427, 46.5573, 112.5, 54.5, 139, 177.1)

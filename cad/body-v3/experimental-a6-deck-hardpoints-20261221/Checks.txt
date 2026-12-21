@@ -1,0 +1,17 @@
+All pilot depths 5.2 diameter 4.6
+Battery_Lid (2.2, 76.8, 0.2, 101.2, 60.0, 72.0)
+(14.5, 26) tool clearance {}
+(64.5, 26) tool clearance {}
+(14.5, 76) tool clearance {}
+(64.5, 76) tool clearance {}
+Battery_Lid new material interference {}
+Spine (2.0, 77.0, -0.0, 140.0, 0.2, 67.5)
+(24.5, 110) tool clearance {}
+(54.5, 110) tool clearance {}
+(24.5, 130) tool clearance {}
+(54.5, 130) tool clearance {}
+Spine new material interference {}
+Withdrawal with accessory gauges []
+Wing-nut hand allowance {}
+Mast tube and neck are included in the extraction checks.
+PASS 26 sampled withdrawal poses

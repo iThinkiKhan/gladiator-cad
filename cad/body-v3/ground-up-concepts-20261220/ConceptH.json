@@ -1,0 +1,117 @@
+{
+ "shots": {
+  "H_ped_old": {
+   "file": "H_ped_old.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {}
+  },
+  "H_ped_new": {
+   "file": "H_ped_new.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {}
+  },
+  "H_tool_new": {
+   "file": "H_tool_new.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {}
+  },
+  "H_wire_old": {
+   "file": "H_wire_old.png",
+   "size": [
+    1634,
+    1288
+   ],
+   "pts": {}
+  },
+  "H_wire_new": {
+   "file": "H_wire_new.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_wire_new2": {
+   "file": "H_wire_new2.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_tilt_old": {
+   "file": "H_tilt_old.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_tilt_new": {
+   "file": "H_tilt_new.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_tilt_exp": {
+   "file": "H_tilt_exp.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_lock_exp": {
+   "file": "H_lock_exp.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  },
+  "H_lock_sec": {
+   "file": "H_lock_sec.png",
+   "size": [
+    1634,
+    1071
+   ],
+   "pts": {}
+  }
+ },
+ "log": [
+  "pedestal flange: material left round each 10 mm hole, 1 mm ring, % [71, 100, 71, 100]",
+  "10 mm tool vs belt mm3 0.2  12 mm tool vs belt 72.6",
+  "pedestal valid True 1 yoke True 1",
+  "tube wall left beside the new window, % of full ring 80",
+  "neck with wire gutter: valid True solids 1 dims [81.4, 92.4, 64.6]",
+  "yoke2 valid True solids 1",
+  "receiver2 valid True solids 1",
+  "axle valid True solids 1",
+  "axle vs yoke/receiver/servo mm3 [0.0, 0.0, 0.0] receiver2 vs yoke2/servo [0.0, 0.0] as today: receiver vs yoke/servo [0.0, 0.0]",
+  "tilt sweep deg, new clash, today's clash mm3 [(-30, 0.0, 0.0), (-15, 0.0, 0.0), (15, 0.0, 0.0), (30, 0.0, 0.0)]",
+  "shot H_ped_old 5s",
+  "shot H_ped_new 8s",
+  "shot H_tool_new 11s",
+  "shot H_wire_old 14s",
+  "shot H_wire_new 17s",
+  "shot H_wire_new2 19s",
+  "shot H_tilt_old 21s",
+  "old tilt parts [('O_Yoke', 'x', 92.0, True), ('O_Recv', 'x', 89.5, True), ('O_Bolt', 'x', 110.3, True), ('O_Nut', 'x', 109.8, True)]",
+  "shot H_tilt_new 23s",
+  "shot H_tilt_exp 24s",
+  "shot H_lock_exp 26s",
+  "shot H_lock_sec 27s",
+  "shoe vs groove play: shoe 45-deg flanks touch both flanks; screw load 1 M3"
+ ]
+}
