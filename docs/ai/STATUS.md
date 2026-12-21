@@ -13,8 +13,8 @@ Authority: Project engineering files and Jim's confirmations
 
 ## A14 one-deck styling pass, promoted to Experimental — 2026-12-21 (Claude)
 
-[README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md). Jim: "Promote A14". Now the master in both checkouts; A13 is backed up in the A14 folder. Continuous deck look, corner bumpers, status lenses, recessed end openings, one grille slot, S3 moved so its USB ports are reached from the rear left.
-Open: charge extension and cable route, LED type and pin, soldered leads on the rear left drop sensor. Nothing printed.
+[README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md). Jim: "Promote A14". Now the master in both checkouts; A13 is backed up in the A14 folder. Continuous deck look, corner bumpers, recessed end openings, one grille slot, S3 moved so its USB ports are reached from the rear left.
+Open: charge extension and cable route, soldered leads on the rear left drop sensor. Nothing printed. Status lights removed the same day (Jim: "Get rid of the light strips").
 
 ## A13 deeper rear panel, promoted to Experimental — 2026-12-21 (Claude)
 

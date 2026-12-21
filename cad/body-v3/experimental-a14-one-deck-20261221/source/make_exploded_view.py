@@ -14,8 +14,6 @@ def host(n,c):
     if w("Cradle_","Driver_","Heatsink_") and not n.startswith("I_"): return V(s*75,45,130)
     if k=="Front_Deck_Plate" or n.startswith("S_Deck_plate"): return V(0,65,80)
     if w("Bumper_"): return V(s*(75+32),e*32,0)
-    if w("Status_LED"): return V(s*75,e*14,14)
-    if w("Status_Lens") or (w("Lens_") and n[0]=="S"): return V(s*75,e*32,32)
     if w("Port_Plate","Grille_Plate") or (w("Module_") and n[0]=="S"): return V(s*75,e*45,0)
     if w("Skirt_") and n[0]=="S": return V(s*135,0,0)
     if w("Encoder_Mount","AS5600") or n.startswith("S_Encoder_mount"): return V(s*105,0,-5)
@@ -24,13 +22,13 @@ def host(n,c):
     if w("S3") : return V(s*75,0,50)
     if w("C6") and n!="I_C6_holder": return V(s*75,0,50)
     if w("Pi_") : return V(s*75,0,50)
-    if w("Sponson_L","Sponson_R","Main_lid","Driver_bracket","Lens_","Module_","Skirt","Encoder_mount","Sensor_pod","C6_holder"): return V(s*75,0,0)
+    if w("Sponson_L","Sponson_R","Main_lid","Driver_bracket","Module_","Skirt","Encoder_mount","Sensor_pod","C6_holder"): return V(s*75,0,0)
     if n.startswith("S_Sponson_to_spine"): return V(0,0,45)
     if k=="Front_Panel" or n.startswith("S_Front_panel"): return V(0,75,0)
     if w("Speaker"): return V(0,48,0)
     if w("Rear_Panel","Breadboard","IMU","Switch","Antenna","Plug_Room") or n.startswith(("S_Rear","I_Breadboard","I_Switch")): return V(0,-70,0)
     return V(0,0,0)
-PULL={"S_Main_lid":14,"S_Driver_bracket":16,"S_Deck_plate":14,"S_Bumper":12,"S_Lens":12,"S_Module":12,"S_Skirt":14,"S_Front_panel":0,"S_Rear_panel":0}
+PULL={"S_Main_lid":14,"S_Driver_bracket":16,"S_Deck_plate":14,"S_Bumper":12,"S_Module":12,"S_Skirt":14,"S_Front_panel":0,"S_Rear_panel":0}
 def go():
     d=A.openDocument(R+"Gladiator_A14_One_Deck.FCStd"); G.getMainWindow().resize(1700,1250)
     F=[o for o in d.Objects if o.TypeId=="Part::Feature" and not o.Shape.isNull()]

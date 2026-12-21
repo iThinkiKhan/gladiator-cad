@@ -19,7 +19,7 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 | [A12 C6 wall mount](experimental-a12-c6-wall-20261221/README.md) | A11 plus the C6 on edge on the left sponson wall. | Included in A13. |
 | [VL53L0X drop-off sensors](floor-sensors-vl53l0x-20261221/README.md) | New floor sensor pods for the ordered boards. | In A13 and the Experimental master (A14). The A11 and A12 files still have the old pods. |
 | [A13 deeper rear panel](experimental-a13-deep-rear-20261221/README.md) | A12 with the breadboard hub, IMU, switch and antenna in one rear panel 10 mm deeper. Replaces the A11 box. | Former Experimental master (backup of it in A14). |
-| [A14 one deck](experimental-a14-one-deck-20261221/README.md) | A13 with one continuous deck look, corner bumpers, status lenses, recessed end openings, one grille slot, S3 moved for USB access. | **Current Experimental master** (Jim, 2026-12-21). |
+| [A14 one deck](experimental-a14-one-deck-20261221/README.md) | A13 with one continuous deck look, corner bumpers, recessed end openings, one grille slot, S3 moved for USB access. | **Current Experimental master** (Jim, 2026-12-21). |
 | `review-packages/` | Packaged copies of A4 to A6 for opening in FreeCAD. | Duplicates of the folders above. |
 
 ## Possibly still used (inputs to the power system, not yet judged)

@@ -1,15 +1,15 @@
 import FreeCAD as A, FreeCADGui as G, Part, json, os, glob, traceback
 R=os.environ["ROOT"]+"/"; OUT=os.environ["OUT"]+"/"
 def say(*a): open(OUT+"assemble.txt","a").write(" ".join(map(str,a))+"\n")
-DECK,DARK,LENS=(.40,.42,.44),(.13,.14,.15),(.35,.85,.95)
+DECK,DARK=(.40,.42,.44),(.13,.14,.15)
 def go():
     d=A.openDocument(os.environ["A9"]); names=[n for f in glob.glob(OUT+"parts_*.json") for n in json.load(open(f))["new"]]
-    LAB={"Bumper":"Corner bumper, same part x4 (print 4)","Status_Lens":"Status lens, clear or white (print 4)","Status_LED":"One LED cut from a 10 mm strip, reference","Grille_Plate":"Front grille plate (print 2)","Port_Plate_Rear_L":"USB cover for the S3 (print 1)","Port_Plate_Rear_R":"Charge port plate, USB-C cutout (print 1)","USB_Plug_Room":"Room for two S3 USB plugs"}
+    LAB={"Bumper":"Corner bumper, same part x4 (print 4)","Grille_Plate":"Front grille plate (print 2)","Port_Plate_Rear_L":"USB cover for the S3 (print 1)","Port_Plate_Rear_R":"Charge port plate, USB-C cutout (print 1)","USB_Plug_Room":"Room for two S3 USB plugs"}
     for n in names:
         s=Part.Shape(); s.importBrep(OUT+n+".brep"); o=d.getObject(n)
         if not o:
-            o=d.addObject("Part::Feature",n); d.getObject("G12_Screws" if n[:2] in("S_","I_") else "G05_Electronics" if n.startswith(("Status_LED","USB")) else "G01_Body").addObject(o)
-            o.ViewObject.ShapeColor=(.82,.59,.24) if n[:2]=="I_" else (.72,.75,.79) if n[:2]=="S_" else LENS if n.startswith("Status_Lens") else DARK
+            o=d.addObject("Part::Feature",n); d.getObject("G12_Screws" if n[:2] in("S_","I_") else "G05_Electronics" if n.startswith("USB") else "G01_Body").addObject(o)
+            o.ViewObject.ShapeColor=(.82,.59,.24) if n[:2]=="I_" else (.72,.75,.79) if n[:2]=="S_" else DARK
             o.ViewObject.LineWidth=1; o.Label=n.replace("_"," ")+(" | "+[v for k,v in LAB.items() if n.startswith(k)][0] if n[:2] not in("S_","I_") else "")
         o.Placement=A.Placement(); o.Shape=s
     for n in names:

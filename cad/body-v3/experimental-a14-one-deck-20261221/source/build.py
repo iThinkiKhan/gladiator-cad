@@ -1,4 +1,4 @@
-"""A14 styling pass on A13: one continuous deck, one chamfer rule, one grille slot, corner bumpers, status lenses, end modules.
+"""A14 styling pass on A13: one continuous deck, one chamfer rule, one grille slot, corner bumpers, end modules.
 Env: BASE (A13 FCStd or folder of breps), OUT. STAGE = lids,end,panels (run side by side)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib10 import *
@@ -64,20 +64,15 @@ if "end" in ST:
     bk=[prism([(CX+2,CY+d,ZB0-4.5),(CX+2,CY+d,53),(CX+2,CY+d,53)],(1,0,0)) for d in ()]
     side=prism([(-59.5,0,41.5),(-59.5,0,52),(-51.3,0,52),(-51.3,0,45),(-55.8,0,40.6),(-58.4,0,40.6)],(0,15.0,0)).translated(V(0,-22.8,0))
     end=prism([(0,-23,41.6),(0,-23,52),(0,-15.2,52),(0,-15.2,43.6),(0,-17.2,41.6)],(14.0,0,0)).translated(V(-59.5,0,0))
-    # -- end module: one opening, takes a grille, lens or port plate
+    # -- end module: one opening, takes a grille or port plate
     MX,MW,MH=-26.9,35.0,8.5; MZ=46.15; SEAT=CY+4.1; MS=(MX-14.6,MX+14.6); UZ=45.3; S3D=V(2,-4.9,.5)     # S3 slid back so its two USB ports line up with the opening
     pad=prism([(0,-23,41.9),(0,-22.8,52.6),(0,-14.6,52.6),(0,-14.6,44.4),(0,-17.1,41.9)],(MW+2,0,0)).translated(V(MX-MW/2-1,0,0))
-    # -- status lens on the 45 degree face
-    LU,LC=-42.0,V(-42.0,-17.486,59.364)
-    def loc(q): return q.transformed(A.Placement(LC,A.Rotation(V(1,0,0),45)).toMatrix(),True)      # local x along the edge, y up the slope, z out
-    lpad=loc(box(-17.5,-6.6,-8.4,15.5,6.6,-1.5)).cut([box(-80,-40,64.3,0,20,80),prism([(-60.65,-40,60.5),(-56.65,-40,64.5),(-56.65,-40,66),(-66,-40,66),(-66,-40,60.5)],(0,60,0))])
-    add=[side,end,pad,lpad]; post=[cyl(4.5,33.0-20.5,(x+S3D.x,y+S3D.y,20.5)) for x,y in PO] if 0 else None
+    add=[side,end,pad]; post=[cyl(4.5,33.0-20.5,(x+S3D.x,y+S3D.y,20.5)) for x,y in PO] if 0 else None
     cutb=[ell(D,3,.0,ZB0,ZB1)]
     cutb+=[cyl(2.3,5.7,(CX+SC,CY+D-.1,ZM),(0,1,0)),cyl(2.3,5.7,(CX+D-.1,CY+SC,ZM),(1,0,0))]
     cutm=[box(MX-MW/2,CY-1,MZ-MH/2,MX+MW/2,SEAT,MZ+MH/2),box(MX-12.1,CY,UZ-3.4,MX+12.1,-1,UZ+3.4)]+[cyl(1.4,4.4,(x,SEAT-.1,MZ),(0,1,0)) for x in MS]
     PO=[(-49,10.4),(-49,74.4),(-8.8,10.4),(-8.8,74.4)]                                              # old and new S3 posts
     s=s.cut([cyl(4.55,10.2,(x,y,22.4)) for x,y in PO]).removeSplitter()
-    cutl=[loc(q) for q in [box(-14.6,-4.6,-2.6,14.6,4.6,3),box(-7,-3,-8,7,3,0),box(-8.6,-5.2,-9,8.6,5.2,-4.0)]+[cyl(1.4,4.4,(x,0,-7.0)) for x in (-11.6,11.6)]]
     v0=s.Volume; s=s.fuse([box(-61.5,99,44.9,-59.0,133,58.2)]).removeSplitter()                    # old rectangular vents closed
     s=s.fuse([f(q) for f in ENDS for q in add]).removeSplitter()
     vent=[]                                                                                       # family grille in the side wall
@@ -86,7 +81,7 @@ if "end" in ST:
     print("GG vent box",vent[0].BoundBox)
     inside=box(-60,-30,22.3,0,150,40)
     s=s.fuse([cyl(4.5,33.0-22.3,(x+S3D.x,y+S3D.y,22.3)) for x,y in PO]).removeSplitter()
-    s=s.cut([f(q) for f in ENDS for q in cutb+cutm+cutl]+vent+[cyl(2.3,6.5,(x+S3D.x,y+S3D.y,26.5)) for x,y in PO]).removeSplitter()
+    s=s.cut([f(q) for f in ENDS for q in cutb+cutm]+vent+[cyl(2.3,6.5,(x+S3D.x,y+S3D.y,26.5)) for x,y in PO]).removeSplitter()
     for n in os.listdir(BR):
         if n.startswith(("S3","S_S3_board","I_S3_board")): N[n[:-5]]=g(n[:-5]).translated(S3D)
     N["ToF_Rear_L"]=Part.makeCompound(g("ToF_Rear_L").Solids[:3])          # soldered leads, no upright pins under the USB plugs
@@ -96,7 +91,7 @@ if "end" in ST:
     # right tub differs inside, so it gets the same operations on its own solid
     r=mir(g("Sponson_R")); vent_r=[fwd(q) for q in vent]
     r=r.fuse([fwd(box(-61.5,99,44.9,-59.0,133,58.2))]).removeSplitter().fuse([f(q) for f in ENDS for q in add]).removeSplitter()
-    N["Sponson_R"]=mir(r.cut([f(q) for f in ENDS for q in cutb+cutm+cutl]+vent_r).removeSplitter())
+    N["Sponson_R"]=mir(r.cut([f(q) for f in ENDS for q in cutb+cutm]+vent_r).removeSplitter())
     # bumper part
     c=.15; b=ell(D-c,2.5,-c,ZB0+c,ZB1-.4)      # more room on top: that ledge prints as a 2.5 overhang
     b=b.cut([box(CX+D-c,CY+D-c,30,0,0,60)])
@@ -120,16 +115,13 @@ if "end" in ST:
     usb=lambda x: [box(x-4.75,SEAT-9,MZ-1.9,x+4.75,SEAT+9,MZ+1.9),box(x-6.2,SEAT-1.4,MZ-3.3,x+6.2,SEAT+9,MZ+3.3)]
     grille=pl.cut(gr).removeSplitter(); one=pl.cut(usb(MX)).removeSplitter(); two=pl                                 # USB cover: solid, take it off to plug the S3 in
     ms=[cyl(1,5,(x,SEAT-1.0,MZ),(0,1,0)).fuse(cyl(1.9,1.5,(x,SEAT-2.5,MZ),(0,1,0))).removeSplitter() for x in MS]; mi=[cyl(1.5,3,(x,SEAT,MZ),(0,1,0)).cut(cyl(1,9,(x,SEAT-3,MZ),(0,1,0))) for x in MS]
-    ln=box(-14.45,-4.45,-2.6,14.45,4.45,0).fuse(box(-6.85,-2.85,-3.9,6.85,2.85,-2.5)).removeSplitter().cut([cyl(1.3,9,(x,0,-6)) for x in (-11.6,11.6)]+[cyl(2.1,5,(x,0,-1.6)) for x in (-11.6,11.6)])
-    ln=loc(ln); ls=[loc(cyl(1,5,(x,0,-6.6)).fuse(cyl(1.9,1.5,(x,0,-1.6))).removeSplitter()) for x in (-11.6,11.6)]; li=[loc(cyl(1.5,3,(x,0,-5.6)).cut(cyl(1,9,(x,0,-9)))) for x in (-11.6,11.6)]
-    led=loc(box(-8.3,-5,-4.4,8.3,5,-4.05).fuse(box(-2.5,-2.5,-4.1,2.5,2.5,-4.0)).removeSplitter()) if 0 else loc(box(-8.3,-5,-6.2,8.3,5,-5.8)).fuse(loc(box(-2.5,-2.5,-5.8,2.5,2.5,-4.2))).removeSplitter()
     for sd,f in (("L",lambda q:q),("R",mir)):
         for en,h in (("Rear",ENDS[0]),("Front",ENDS[1])):
             t=lambda q: f(h(q)); w=en+"_"+sd
-            N["Bumper_"+w]=t(b); N["Status_Lens_"+w]=t(ln); N["Status_LED_"+w]=t(led)
+            N["Bumper_"+w]=t(b)
             N[("Grille_Plate_" if en=="Front" else "Port_Plate_")+w]=t(grille if en=="Front" else two if sd=="L" else one)
             for i in (0,1): 
-                for nm,A_,B_ in (("Bumper",bs,bi),("Module",ms,mi),("Lens",ls,li)): N["S_%s_%s_%d"%(nm,w,i+1)]=t(A_[i]); N["I_%s_%s_%d"%(nm,w,i+1)]=t(B_[i])
+                for nm,A_,B_ in (("Bumper",bs,bi),("Module",ms,mi)): N["S_%s_%s_%d"%(nm,w,i+1)]=t(A_[i]); N["I_%s_%s_%d"%(nm,w,i+1)]=t(B_[i])
 if "panels" in ST:
     fp=g("Front_Panel"); fp=fp.common(box(-5,130,-5,90,160,64.4)).removeSplitter()
     v0=fp.Volume; b0=fp.BoundBox
