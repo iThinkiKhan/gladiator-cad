@@ -7,9 +7,14 @@ Use dated entries and include the reason or evidence behind the decision.
 
 Do not record brainstorming or unaccepted proposals as decisions.
 
+## 2026-12-21 — V1 is frozen; Experimental drops the C6
+
+- Jim: "Also freeze the current bot forever as completed Gladiator-V1-Skeletal". No further changes to that repository or to `MASTER MODEL/Gladiator_V3.FCStd`.
+- Jim: "Lets remove the C6 from experimental, with its functions planned to migrate to the pi." ESP-NOW can move to the S3 as the second control path (Jim).
+
 ## 2026-12-21 — A9 is the Experimental master
 
-Jim approved the A9 lift-out power cassette as the working Experimental model and requested black skirts with the black center and grey sponsons. See [the A9 review](../../cad/body-v3/experimental-a9-power-cassette-20261221/README.md) for fit items.
+Jim approved the A9 lift-out power cassette as the working Experimental model and requested black skirts with the black center and grey sponsons. See [the A9 review](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a9-power-cassette-20261221/README.md) for fit items.
 
 ## 2026-12-20 - Concept A is the new Experimental master; encoder magnets stay 4 x 2 mm
 - Jim: "we have the magnets we have, cant make them bigger. Let's get it designed as our new experimental model so i can open it free cad"

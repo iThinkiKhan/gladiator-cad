@@ -73,6 +73,7 @@ if "end" in ST:
     cutm=[box(MX-MW/2,CY-1,MZ-MH/2,MX+MW/2,SEAT,MZ+MH/2),box(MX-12.1,CY,UZ-3.4,MX+12.1,-1,UZ+3.4)]+[cyl(1.4,4.4,(x,SEAT-.1,MZ),(0,1,0)) for x in MS]
     PO=[(-49,10.4),(-49,74.4),(-8.8,10.4),(-8.8,74.4)]                                              # old and new S3 posts
     s=s.cut([cyl(4.55,10.2,(x,y,22.4)) for x,y in PO]).removeSplitter()
+    s=s.cut([box(-56.2,80.8,22.4,-47.9,92.5,32),cyl(4.6,10,(-42.9,105.2,22.4))]).removeSplitter()      # C6 holder mount gone: its jobs move to the Pi
     v0=s.Volume; s=s.fuse([box(-61.5,99,44.9,-59.0,133,58.2)]).removeSplitter()                    # old rectangular vents closed
     s=s.fuse([f(q) for f in ENDS for q in add]).removeSplitter()
     vent=[]                                                                                       # family grille in the side wall
@@ -148,4 +149,5 @@ for n,s in N.items():
     b=s.BoundBox; ok=s.isValid() and (len(s.Solids)==1 or n.startswith(("S3","ToF","USB")))
     if not n.startswith(("S_","I_")) or not ok: print("GG %-26s %s solids %d  %.1f:%.1f %.1f:%.1f %.1f:%.1f  %.1f cm3 %s"%(n,s.isValid(),len(s.Solids),b.XMin,b.XMax,b.YMin,b.YMax,b.ZMin,b.ZMax,s.Volume/1000,"" if ok else "<<<<< "+str([round(q.Volume,2) for q in s.Solids])),flush=True)
     s.exportBrep(OUT+n+".brep")
-json.dump({"new":list(N),"remove":[]},open(OUT+"parts_%s.json"%"".join(ST),"w"))
+GONE=["C6_Board","C6_Plug_Room","C6_Wall_Holder","I_C6_clamp_1","I_C6_clamp_2","I_C6_holder","S_C6_clamp_1","S_C6_clamp_2","S_C6_holder"]
+json.dump({"new":list(N),"remove":GONE},open(OUT+"parts_%s.json"%"".join(ST),"w"))

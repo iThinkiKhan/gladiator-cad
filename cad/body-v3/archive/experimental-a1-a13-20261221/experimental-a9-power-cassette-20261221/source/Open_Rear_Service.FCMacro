@@ -1,0 +1,106 @@
+"""Color-coded rear service view of the A9 master."""
+import os,traceback
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+from pivy import coin
+
+folder=Path(os.environ["GLADIATOR_REAR_DIR"])
+master=Path(os.environ["GLADIATOR_EXPERIMENTAL"])
+V=App.Vector
+C={
+    "Spine":(.58,.61,.65), "Rear_Panel":(.27,.32,.39), "Hub":(.08,.58,.49),
+    "Hub_Top":(.98,.64,.16), "Switch_Keeper":(.66,.41,.20),
+    "Switch":(.28,.29,.32), "Antenna":(.19,.20,.22),
+    "Stud_M3":(.72,.72,.75),
+}
+def view(d,direction,center,height):
+    v=Gui.getDocument(d.Name).activeView()
+    a=V(*direction).normalize()
+    r=a.cross(V(0,0,1)).normalize()
+    v.setCameraType("Orthographic")
+    v.setCameraOrientation(App.Rotation(r,r.cross(a),-a,"ZXY"))
+    v.fitAll()
+    Gui.updateGui()
+    c=v.getCameraNode()
+    c.height.setValue(c.height.getValue()*1.16)
+    v.redraw()
+    Gui.updateGui()
+    return v
+
+def run():
+    try:
+        import Part
+        d=App.openDocument(str(master))
+        app=Gui.getMainWindow()
+        app.showMaximized()
+        Gui.activateWorkbench("PartWorkbench")
+        hardware=("S_Rear_panel_","I_Rear_panel_","S_Hub_top_","I_Hub_top_","S_Switch_keeper_","I_Switch_keeper_")
+        for o in d.Objects:
+            if o.TypeId!="Part::Feature":
+                continue
+            n=o.Name
+            o.Visibility=n in C or n.startswith(hardware)
+            if o.Visibility:
+                o.ViewObject.ShapeColor=C.get(n,(.82,.59,.24) if n.startswith("I_") else (.72,.75,.79))
+        # Keep the original file intact. Crop the rails and show the
+        # integral lower guide regions in the same teal as the hub.
+        s=d.Spine.Shape
+        s=s.common(Part.makeBox(79,51,72,V(0,-3,0)))
+        strips=[Part.makeBox(14,5.8,8.3,V(8,15.3,16.6)),Part.makeBox(13,5.8,8.3,V(58,15.3,16.6))]
+        seats=s.common(strips)
+        d.Spine.Shape=s.cut(strips)
+        o=d.addObject("Part::Feature","Lower_Hub_Guide_Highlight")
+        o.Shape=seats
+        o.Label="Integral hub seats (highlighted only)"
+        o.ViewObject.ShapeColor=(.10,.69,.59)
+        # Show the base of the antenna in these close-ups.
+        d.Antenna.Shape=d.Antenna.Shape.common(Part.makeBox(15,30,76,V(10,-20,25)))
+        d.Label="A9 rear service | Panel and hub"
+        d.READ_ME.Text=(
+            "Rear service review. The cropped spine and the teal guide highlights are for illustration. "
+            "The rear panel attaches to the spine with four M2 x 5 screws. The hub lifts up "
+            "after removing the two M3 x 8 keeper screws and the yellow keeper. "
+            "The teal guide seats are part of the spine.\n"
+        )
+        d.recompute()
+        photo=view(d,(.46,-.95,-.94),(39.5,12,40),126)
+        photo.saveImage(str(folder/"Rear_Assembled.png"),1400,940,"White")
+        for o in d.Objects:
+            if o.TypeId!="Part::Feature" or not o.Visibility:
+                continue
+            n=o.Name
+            delta=V(0,0,0)
+            if n=="Hub":
+                delta=V(0,0,42)
+            elif n=="Hub_Top":
+                delta=V(0,0,66)
+            elif n.startswith("S_Hub_top_"):
+                delta=V(0,0,81)
+            elif n=="Rear_Panel" or n.startswith("I_Switch_keeper_"):
+                delta=V(0,-39,0)
+            elif n in ("Switch","Antenna"):
+                delta=V(0,-39,0)
+            elif n=="Switch_Keeper" or n.startswith("S_Switch_keeper_"):
+                delta=V(0,-26,0)
+            elif n.startswith("S_Rear_panel_"):
+                delta=V(0,-54,0)
+            if delta.Length:
+                placement=o.Placement
+                placement.Base+=delta
+                o.Placement=placement
+        d.Label="A9 rear service | Exploded panel and hub"
+        d.recompute()
+        photo=view(d,(.64,-1.05,-.66),(39.5,-15,67),174)
+        d.saveAs(str(folder/"A9_Rear_Service.FCStd"))
+        photo.saveImage(str(folder/"Rear_Exploded.png"),1560,1020,"White")
+        app.raise_()
+        app.activateWindow()
+        Gui.updateGui()
+        (folder/"ready.txt").write_text(f"{d.FileName}\n{hex(int(app.winId()))}\n")
+    except Exception:
+        (folder/"error.txt").write_text(traceback.format_exc())
+
+QtCore.QTimer.singleShot(900,run)
+

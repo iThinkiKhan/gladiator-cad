@@ -1,0 +1,3 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a8-styled-deck-20261221/Gladiator_A8_Styled_Deck.FCStd
+355 objects
+0x480010d

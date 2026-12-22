@@ -4,6 +4,8 @@ def say(*a): open(OUT+"assemble.txt","a").write(" ".join(map(str,a))+"\n")
 DECK,DARK=(.40,.42,.44),(.13,.14,.15)
 def go():
     d=A.openDocument(os.environ["A9"]); names=[n for f in glob.glob(OUT+"parts_*.json") for n in json.load(open(f))["new"]]
+    for n in {n for f in glob.glob(OUT+"parts_*.json") for n in json.load(open(f))["remove"]}: d.removeObject(n)
+    d.Antenna.Label="SMA antenna, kept for the Pi Wi-Fi (adapter not chosen)"
     LAB={"Bumper":"Corner bumper, same part x4 (print 4)","Grille_Plate":"Front grille plate (print 2)","Port_Plate_Rear_L":"USB cover for the S3 (print 1)","Port_Plate_Rear_R":"Charge port plate, USB-C cutout (print 1)","USB_Plug_Room":"Room for two S3 USB plugs"}
     for n in names:
         s=Part.Shape(); s.importBrep(OUT+n+".brep"); o=d.getObject(n)

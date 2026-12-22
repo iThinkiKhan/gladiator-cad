@@ -250,7 +250,7 @@ The model took the front motor inner end at X 44.5 and the right skirt at X 74.5
 the measured gap). ECAD rev6 still points at the v4 parts until a new layout is chosen; wiring is unaffected.
 
 ## Experimental A1 master: things the next agent should know (2026-12-20)
-- One parts list drives everything: `cad/body-v3/experimental-a1-20261220/source/asm.py`. Change `body.py`, then build, check, check2, final. Each runs in seconds to a minute.
+- One parts list drives everything: `cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a1-20261220/source/asm.py`. Change `body.py`, then build, check, check2, final. Each runs in seconds to a minute.
 - Right side parts are the left parts turned 180 degrees about (39.5, 70.5). Keep sponson, skirt, lids and encoder parts symmetric that way.
 - Boolean cuts: pass tools as a list, not one compound. Overlapping tools in a compound silently dropped plastic behind inserts.
 - BTS7960 can only be held on the heatsink side, and its heatsink is as long as the board (49.5). The speaker is 15 deep.
@@ -271,7 +271,7 @@ the measured gap). ECAD rev6 still points at the v4 parts until a new layout is 
 
 A1 put the mast socket block top (Z 9) exactly tangent to the 8 mm cross-bolt pockets. The solid says "valid", but
 cuts on it can return empty or tiny solids that also say valid, watertight and uncrossed. Always compare volume.
-Use `spine()` in `cad/body-v3/experimental-a10-print-ready-20261221/source/spine_clean.py` instead.
+Use `spine()` in `cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a10-print-ready-20261221/source/spine_clean.py` instead.
 
 ## A14 one-deck styling pass (2026-12-21)
 

@@ -1,0 +1,3 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a9-power-cassette-20261221/Gladiator_A9_Experimental_Exploded.FCStd
+163 objects moved
+0x260010d

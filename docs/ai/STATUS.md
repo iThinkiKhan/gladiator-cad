@@ -7,9 +7,15 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## C6 removed from Experimental, V1 frozen, old designs archived — 2026-12-21 (Claude)
+
+- Jim: "Lets remove the C6 from experimental, with its functions planned to migrate to the pi." Done in A14 and both master copies. The Pi work is planned, not started; the list of jobs is in the [A14 README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md).
+- Jim: "Also freeze the current bot forever as completed Gladiator-V1-Skeletal". [v1.0.0](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal/releases/tag/v1.0.0) is published and the repository is read-only. V1 keeps its C6. `MASTER MODEL/Gladiator_V3.FCStd` is that robot: do not change it.
+- A1 to A13, the sensor work and the review packages moved to `cad/body-v3/archive/experimental-a1-a13-20261221/`. Print files are now all in the A14 `stl/` folder, plus the R9 cassette.
+
 ## VL53L0X drop-off sensors in the Experimental master — 2026-12-21 (Claude)
 
-[README](../../cad/body-v3/floor-sensors-vl53l0x-20261221/README.md). Jim ordered DiGiYes VL53L0X boards and asked for them in the model. Four pods redrawn for a 25 x 10.9 mm board and installed in the A10 master in both checkouts. **Now also in A13 and A14, the current master.** The A11 and A12 files still have the old pods. Boards are held by two M2x5 into recessed M2 heat-set inserts (Jim). Board size and 19.3 mm hole spacing are not measured. Not printed.
+[README](../../cad/body-v3/archive/experimental-a1-a13-20261221/floor-sensors-vl53l0x-20261221/README.md). Jim ordered DiGiYes VL53L0X boards and asked for them in the model. Four pods redrawn for a 25 x 10.9 mm board and installed in the A10 master in both checkouts. **Now also in A13 and A14, the current master.** The A11 and A12 files still have the old pods. Boards are held by two M2x5 into recessed M2 heat-set inserts (Jim). Board size and 19.3 mm hole spacing are not measured. Not printed.
 
 ## A14 one-deck styling pass, promoted to Experimental — 2026-12-21 (Claude)
 
@@ -18,68 +24,68 @@ Open: charge extension and cable route, soldered leads on the rear left drop sen
 
 ## A13 deeper rear panel, promoted to Experimental — 2026-12-21 (Claude)
 
-[README](../../cad/body-v3/experimental-a13-deep-rear-20261221/README.md). Jim: the I2C hub must stay pluggable, "Id prefer just extending the back". One rear panel, 10 mm deeper, holds breadboard, upright IMU, switch and antenna; the A11 box is dropped. Includes the A12 C6 wall mount. The README lists which folder each print file comes from. Jim: "Promote A13". It is the master in both the v3 worktree and `~/projects/gladiator-cad`; A10 is kept unchanged in its own folder. A13 also carries the VL53L0X sensors (Jim) and the original R9 carrier (Jim: "Restore the carrier"; A1 to A12 have a filled pocket over the INA terminals). The first A13 copy overwrote the A10 sensor master for a few minutes; that master was recovered from its session scratch file and is in the A13 `previous_master_backup/`. Before replacing a master, compare it with the expected file and stop on any difference.
+[README](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a13-deep-rear-20261221/README.md). Jim: the I2C hub must stay pluggable, "Id prefer just extending the back". One rear panel, 10 mm deeper, holds breadboard, upright IMU, switch and antenna; the A11 box is dropped. Includes the A12 C6 wall mount. The README lists which folder each print file comes from. Jim: "Promote A13". It is the master in both the v3 worktree and `~/projects/gladiator-cad`; A10 is kept unchanged in its own folder. A13 also carries the VL53L0X sensors (Jim) and the original R9 carrier (Jim: "Restore the carrier"; A1 to A12 have a filled pocket over the INA terminals). The first A13 copy overwrote the A10 sensor master for a few minutes; that master was recovered from its session scratch file and is in the A13 `previous_master_backup/`. Before replacing a master, compare it with the expected file and stop on any difference.
 
 ## A10 promoted to Experimental; A12 C6 wall mount proposed — 2026-12-21 (Claude)
 
-Jim: "You can promote A10." It is now `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` in both the v3 worktree (was A9) and `~/projects/gladiator-cad` (was A1). Old masters: identical copies in the A9 and A1 folders. [A12](../../cad/body-v3/experimental-a12-c6-wall-20261221/README.md) puts the C6 on the left sponson wall as Jim suggested; it replaces A10 part 14, which has no room for Dupont plugs.
+Jim: "You can promote A10." It is now `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd` in both the v3 worktree (was A9) and `~/projects/gladiator-cad` (was A1). Old masters: identical copies in the A9 and A1 folders. [A12](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a12-c6-wall-20261221/README.md) puts the C6 on the left sponson wall as Jim suggested; it replaces A10 part 14, which has no room for Dupont plugs.
 
 ## A11 rear hub proposal, waiting for Jim — 2026-12-21 (Claude)
 
-[README](../../cad/body-v3/experimental-a11-rear-hub-20261221/README.md). Jim did not promote A10 yet and wants the hub kept on the rear panel with the IMU vertical. A11 holds the uncut breadboard in a bolt-on box. An upright IMU needs an S3 firmware mount change before driving.
+[README](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a11-rear-hub-20261221/README.md). Jim did not promote A10 yet and wants the hub kept on the rear panel with the IMU vertical. A11 holds the uncut breadboard in a bolt-on box. An upright IMU needs an S3 firmware mount change before driving.
 
 ## A10 print-ready pass — 2026-12-21 (Claude)
 
-[README](../../cad/body-v3/experimental-a10-print-ready-20261221/README.md). Proposal on A9: 8.2 mm under and 12.4 mm above the power board, finger lips on the lids, driver brackets redrawn, rear hub removed, C6 (Jim) and IMU (assumed) in the left sponson. Spine rebuilt because every spine from A1 to A9 carries a bad face at the mast cross-bolt; do not cut on those solids. CAD checks passed, nothing sliced or printed. Promoted later the same day.
+[README](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a10-print-ready-20261221/README.md). Proposal on A9: 8.2 mm under and 12.4 mm above the power board, finger lips on the lids, driver brackets redrawn, rear hub removed, C6 (Jim) and IMU (assumed) in the left sponson. Spine rebuilt because every spine from A1 to A9 carries a bad face at the mast cross-bolt; do not cut on those solids. CAD checks passed, nothing sliced or printed. Promoted later the same day.
 
 ## A9 promoted to Experimental — 2026-12-21 (Codex)
 
-[CAD concept](../../cad/body-v3/experimental-a9-power-cassette-20261221/README.md). The modeled power board moves under the center battery cover. The new hanger positions clear the board and the right-hand mounting area becomes available for another module. Sampled extraction of the cassette and board cleared. Fit the actual disconnects, verify isolation and check installed temperature above the cells before print preparation.
+[CAD concept](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a9-power-cassette-20261221/README.md). The modeled power board moves under the center battery cover. The new hanger positions clear the board and the right-hand mounting area becomes available for another module. Sampled extraction of the cassette and board cleared. Fit the actual disconnects, verify isolation and check installed temperature above the cells before print preparation.
 
-Jim promoted A9 to the working Experimental model and chose black skirts with the black spine and grey sponsons. The assembled master is under `MASTER MODEL/Experimental/`. The [exploded review](../../cad/body-v3/experimental-a9-power-cassette-20261221/Gladiator_A9_Experimental_Exploded.FCStd) opens separately for inspection.
+Jim promoted A9 to the working Experimental model and chose black skirts with the black spine and grey sponsons. The assembled master is under `MASTER MODEL/Experimental/`. The [exploded review](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a9-power-cassette-20261221/Gladiator_A9_Experimental_Exploded.FCStd) opens separately for inspection.
 
 ## A8 styled deck, unit 02 — 2026-12-21 (Codex)
 
-[CAD review](../../cad/body-v3/experimental-a8-styled-deck-20261221/README.md). Applied the supplied A3 Unit 02 exterior cuts to the A7 skirts, battery cover, front fascia and rear panel. Adapted the style bevels to the four A7 sponson covers. Nine styled solids passed containment and hardware clearance. All fourteen deck mounting points remain. A8 is open on cad-lab and stored in the Gladiator project for review.
+[CAD review](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a8-styled-deck-20261221/README.md). Applied the supplied A3 Unit 02 exterior cuts to the A7 skirts, battery cover, front fascia and rear panel. Adapted the style bevels to the four A7 sponson covers. Nine styled solids passed containment and hardware clearance. All fourteen deck mounting points remain. A8 is open on cad-lab and stored in the Gladiator project for review.
 
 ## A7 closed deck and ribbed front fascia — 2026-12-21 (Codex)
 
-[CAD review](../../cad/body-v3/experimental-a7-sponson-deck-20261221/README.md). The independent sponson lids, removable center cover and forward sections make a level deck at Z 67.5 mm. Each side lid has a 40 x 50 mm M3 pattern. Keep the center square and only the forward two fixed mast points. The front fascia has a thin top return, localized rear ribs, and the retained speaker collar and screw seats. CAD concept stays under the project. See Checks.txt for the sampled service movements.
+[CAD review](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a7-sponson-deck-20261221/README.md). The independent sponson lids, removable center cover and forward sections make a level deck at Z 67.5 mm. Each side lid has a 40 x 50 mm M3 pattern. Keep the center square and only the forward two fixed mast points. The front fascia has a thin top return, localized rear ribs, and the retained speaker collar and screw seats. CAD concept stays under the project. See Checks.txt for the sampled service movements.
 
 ## A6 deck hardpoints — 2026-12-21 (Codex)
 
-[Review notes](../../cad/body-v3/experimental-a6-deck-hardpoints-20261221/README.md). The removable A5 cover has a 50 x 50 mm M3 pattern. The fixed deck has two 20 mm M3 pairs beside the mast spaced 30 mm across. The new pads, tool access and 26 cassette withdrawal poses passed with sample accessory envelopes. A6 is open on the cad-lab desktop and packaged in cad/body-v3/review-packages/Gladiator_A6_Deck_Hardpoints_REVIEW. Verify actual insert fit, loads and accessory clearance before release.
+[Review notes](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a6-deck-hardpoints-20261221/README.md). The removable A5 cover has a 50 x 50 mm M3 pattern. The fixed deck has two 20 mm M3 pairs beside the mast spaced 30 mm across. The new pads, tool access and 26 cassette withdrawal poses passed with sample accessory envelopes. A6 is open on the cad-lab desktop and packaged in cad/body-v3/review-packages/Gladiator_A6_Deck_Hardpoints_REVIEW. Verify actual insert fit, loads and accessory clearance before release.
 
 ## A5 removable center cassette — 2026-12-21 (Codex)
 
-[Review notes](../../cad/body-v3/experimental-a5-center-cassette-20261221/README.md). The existing wing-nut lid carries a slotted 68 x 45.6 mm cassette above the cells. The central payload envelope is 65 x 30.2 x 18.5 mm. The tray carries the cross-body bundle spans and lifts off with the cover. Twenty-six sampled withdrawal poses and all four cell removal paths cleared. A5 installed and lifted models are in cad-lab cad/body-v3/review-packages/Gladiator_A5_Center_Cassette_REVIEW. Confirm electronics fit, plug and service-loop positions, working temperature, and fasteners before release.
+[Review notes](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a5-center-cassette-20261221/README.md). The existing wing-nut lid carries a slotted 68 x 45.6 mm cassette above the cells. The central payload envelope is 65 x 30.2 x 18.5 mm. The tray carries the cross-body bundle spans and lifts off with the cover. Twenty-six sampled withdrawal poses and all four cell removal paths cleared. A5 installed and lifted models are in cad-lab cad/body-v3/review-packages/Gladiator_A5_Center_Cassette_REVIEW. Confirm electronics fit, plug and service-loop positions, working temperature, and fasteners before release.
 
 ## A4 expansion and wiring review — 2026-12-21 (Codex)
 
-[Review notes](../../cad/body-v3/experimental-a4-expansion-20261221/README.md). Both drivers moved to raised 70-degree front mounts. The right rear has a clear 75 x 43 x 21 mm Pi bay and the left front has a 56 x 43 x 22 mm static reserve. Four rounded wall passages separate signal and power routing. The Pi lift and sampled power-board service path passed in CAD. A4 model opened on the cad-lab desktop and saved in cad/body-v3/review-packages/Gladiator_A4_Expansion_REVIEW. Retain A3 as the print baseline pending A4 hardware and cover design.
+[Review notes](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a4-expansion-20261221/README.md). Both drivers moved to raised 70-degree front mounts. The right rear has a clear 75 x 43 x 21 mm Pi bay and the left front has a 56 x 43 x 22 mm static reserve. Four rounded wall passages separate signal and power routing. The Pi lift and sampled power-board service path passed in CAD. A4 model opened on the cad-lab desktop and saved in cad/body-v3/review-packages/Gladiator_A4_Expansion_REVIEW. Retain A3 as the print baseline pending A4 hardware and cover design.
 
 ## A3 simplified body with existing V2 mast — 2026-12-21 (Codex)
 
-[Build guide and models](../../cad/body-v3/experimental-a2-20261220/print-build/A3/Gladiator_A3_Body/START_HERE.md) copied to cad-lab Incoming. Recommend 27 pieces with independent sensor pods, integral power posts and hub guides, and a combined grille and front panel. 23 pieces is a sensor fit trial only. Check physical fit, lead clearance and strength before adoption. No change to the experimental master.
+[Build guide and models](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a2-20261220/print-build/A3/Gladiator_A3_Body/START_HERE.md) copied to cad-lab Incoming. Recommend 27 pieces with independent sensor pods, integral power posts and hub guides, and a combined grille and front panel. 23 pieces is a sensor fit trial only. Check physical fit, lead clearance and strength before adoption. No change to the experimental master.
 
 The 27-part exploded assembly is in the A3 package and was opened on the cad-lab desktop. The 11 build layouts passed a fresh mesh and bed check. Print 01 and 02 twice and the other build layouts once. First fit checks are 00 and 00B.
 
 ## Optional A2 body with existing V2 mast — 2026-12-20 (Codex)
 
-[Body-only set and socket trial](../../cad/body-v3/experimental-a2-20261220/print-build/Gladiator_A2_Body_Only/START_HERE.md) in cad-lab Incoming. Omit 11–15, retain lower cross-bolt and check actual lead fit and play.
+[Body-only set and socket trial](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a2-20261220/print-build/Gladiator_A2_Body_Only/START_HERE.md) in cad-lab Incoming. Omit 11–15, retain lower cross-bolt and check actual lead fit and play.
 
 ## A2 print set with M3 wing nut — 2026-12-20 (Codex)
 
-Jim confirmed M3 wing nuts. [Print guide](../../cad/body-v3/experimental-a2-20261220/print-build/Gladiator_A2_Print_20261220/START_HERE.md). Delivered to cad-lab Incoming/Gladiator_A2_Print_20261220. Plate 07 replaces the printed knob with a 3.7 mm slot, M3 × 14 stud, washer and wing nut. Neck guide ends flush with collar. 38 installed parts plus tools and fit checks. Mesh and bed checks passed. Unsliced and not physically tested. A1 and A2 source assemblies preserved.
+Jim confirmed M3 wing nuts. [Print guide](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a2-20261220/print-build/Gladiator_A2_Print_20261220/START_HERE.md). Delivered to cad-lab Incoming/Gladiator_A2_Print_20261220. Plate 07 replaces the printed knob with a 3.7 mm slot, M3 × 14 stud, washer and wing nut. Neck guide ends flush with collar. 38 installed parts plus tools and fit checks. Mesh and bed checks passed. Unsliced and not physically tested. A1 and A2 source assemblies preserved.
 
 ## A2 service revision for review — 2026-12-20 (Codex)
 
-[A2 assembly and service notes](../../cad/body-v3/experimental-a2-20261220/START_HERE.md) derive from the December 20 A1 master. Exposed driver fins, separate two-screw covers, one common clamp and braced tub posts. Both master files remain A1. Verified native saves, meshes, insert seats and sampled service paths. Wiring, heat, mechanical loads and physical fit remain open. Delivered to cad-lab Incoming/Gladiator_A2_Service_20261220.
+[A2 assembly and service notes](../../cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a2-20261220/START_HERE.md) derive from the December 20 A1 master. Exposed driver fins, separate two-screw covers, one common clamp and braced tub posts. Both master files remain A1. Verified native saves, meshes, insert seats and sampled service paths. Wiring, heat, mechanical loads and physical fit remain open. Delivered to cad-lab Incoming/Gladiator_A2_Service_20261220.
 
 ## NEW EXPERIMENTAL MASTER: body concept A with track skirts - 2026-12-20 (Claude)
 - Jim: "Let's get it designed as our new experimental model so i can open it free cad". Installed in both copies of `MASTER MODEL/Experimental/Gladiator_Experimental.FCStd`
-  (sha256 4d93756c...). Replaced master (r6, f04a1b93...) backed up in `cad/body-v3/experimental-a1-20261220/previous_master_backup/`.
-- Source, README, pictures: `cad/body-v3/experimental-a1-20261220/`. Design only: nothing printed or sliced. Not committed, not pushed.
+  (sha256 4d93756c...). Replaced master (r6, f04a1b93...) backed up in `cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a1-20261220/previous_master_backup/`.
+- Source, README, pictures: `cad/body-v3/archive/experimental-a1-a13-20261221/experimental-a1-20261220/`. Design only: nothing printed or sliced. Not committed, not pushed.
 - CAD checks pass: overlaps, insert walls, screw access, removal paths, sensor cones, bed size, overhangs. Not checked: strength, weight, heat, wire routes.
 - Before printing big parts: 1 mm foot check plate on the deck; hub face to hub face (model 185 mm); idler nut height (model allows 7 mm);
   floor sensor boards and speaker amp not measured.

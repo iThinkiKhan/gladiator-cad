@@ -1,6 +1,6 @@
 # Gladiator A14: one-deck styling pass (2026-12-21, Claude)
 
-**Experimental master since 2026-12-21** (Jim: "Promote A14"). A13 is in `previous_master_backup/`. Nothing printed, sliced or copied to Incoming.
+**Experimental master since 2026-12-21** (Jim: "Promote A14"). A13, the base this is built from, is in `previous_master_backup/`. Nothing printed, sliced or copied to Incoming.
 Open `Gladiator_A14_One_Deck.FCStd`. Pictures in `pictures/`, STLs (turned for the bed) in `stl/`.
 
 Jim: "Consistent chamfers across all exterior panels. Continuous panel lines across neighboring lids. Recessed rather than protruding fasteners where practical. Replaceable corner impact protection. Integrated status lighting. Recessed charging and diagnostic ports. A consistent family of ventilation grilles. Keep the independent lids and make them visually read as a single continuous deck."
@@ -26,7 +26,7 @@ The skirts keep their A8 bevels.
 - **Corner bumpers:** one part, print 4. Sits 2.5 mm into the corner, stands 2.5 mm out, two M3x6 each. The robot is about 5 mm wider and longer at the corners.
 - **Status lights:** removed. Jim, 2026-12-21: "Get rid of the light strips. everything else looks good". The sloped end faces are plain; do not add lights back unless he asks. The version with lenses is in git at 8dd5883.
 - **Ends:** the same 35 x 8.5 opening on all four sponson ends. Front: grille plates. Rear left: USB cover. Rear right: charge port plate. Two M2x5 each.
-- **S3** moved 4.9 mm back, 2 mm inboard, 0.5 mm up, on new posts. Both USB ports are reached through the rear left opening with the cover off. C6 not moved: it updates over Wi-Fi.
+- **S3** moved 4.9 mm back, 2 mm inboard, 0.5 mm up, on new posts. Both USB ports are reached through the rear left opening with the cover off.
 - **Vents:** side vents, speaker grille and front grilles all use the one slot.
 - Still proud: the center lid wing nut (no-tool battery access) and the driver brackets.
 
@@ -34,14 +34,24 @@ The skirts keep their A8 bevels.
 - **Rear left drop sensor:** solder its leads (inline plug further along). Upright pins and plugs there would block the USB cables. The other three keep plugs.
 - **Charge port:** the R9 cassette is untouched. The plate has a 9.5 x 3.8 USB-C cutout for a panel extension that is not chosen; the cable route from the cassette is **not modelled**. Until then use the port underneath.
 
+## No C6: its jobs are planned for the Pi
+Jim, 2026-12-21: "Lets remove the C6 from experimental, with its functions planned to migrate to the pi."
+- Gone: the board, its wall holder (part 14), screws and inserts, and the holder slot and post in the left sponson. That corner is free.
+- **Planned for the Pi, not started:** the robot Wi-Fi network at the same name and addresses, web pages and API, UDP drive and mast relay, camera proxy, masthead status, saved mast setup. Same UART protocol to the S3 (GPIO 4/5, 460800). The S3 keeps motors, safety and sensors.
+- **ESP-NOW** is planned for the S3 as the second way to drive.
+- The antenna stays in the rear panel for the Pi's Wi-Fi. How it connects is **not chosen**.
+- The Pi tray is still a mock-up with no fixing and has no print file.
+- The finished V1 robot keeps its C6: https://github.com/iThinkiKhan/Gladiator-V1-Skeletal
+
 ## Print set
-A14 `stl/` replaces the same numbers from A10, A12 and A13. Unchanged: 00, 06, 18, 19, 20, 21 (A10), 01 and 22 (A13), 14 C6 wall holder (A12), R9 cassette. 15 and 23 stay dropped.
-- There is no part 25. 24 bumper: TPU suits it best, PLA fits too.
+All body parts are in `stl/`: 00 to 13, 16 to 22, 24 and 26 to 29 (26 files). The number after x is how many to print. The power cassette is in `../r9-secured-power-cassette-20261209/`. Numbers 14, 15, 23 and 25 are dropped.
+- Print `00_Foot_Check_PRINT_FIRST` and try it on the robot before the spine. Print one sensor pod (22) and try a real board before the other three.
+- 24 bumper: TPU suits it best, PLA fits too.
 - 13 needs support. Sponsons: in the preview look at the 24 mm bridge over each end opening and the 2.5 mm ledge above each bumper seat.
 
 ## Checked in CAD
-No overlaps in about 28,900 part pairs. New inserts have at least 95 % of a 1 mm wall around them and open holes. Drop sensor views clear of every A14 part. Main lids, deck plate, S3 and bumpers come off freely;
-the center lid clears the spine by 0.3 mm, as before. All 18 STLs watertight, one piece, not self-crossing. Remaining thin spots were in A13 already, except small 0.5 mm wedges in the lower driver bracket feet.
+No overlaps in about 28,200 part pairs, rechecked after the C6 came out. New inserts have at least 95 % of a 1 mm wall around them and open holes. Drop sensor views clear of every A14 part. Main lids, deck plate, S3 and bumpers come off freely;
+the center lid clears the spine by 0.3 mm, as before. All 18 STLs made here watertight, one piece, not self-crossing. Remaining thin spots were in A13 already, except small 0.5 mm wedges in the lower driver bracket feet.
 
 ## Not checked
 Slicing, strength, bumper impact, real USB plugs (room is 11.6 x 6.6 x 25 each; wider ones go in one at a time), S3 port positions against the real board,
@@ -49,4 +59,4 @@ S3 Dupont plug height (0.1 mm under the lid bosses with the assumed plug, was 0.
 
 ## Rebuild
 Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `xvfb-run -a freecad assemble.py`,
-`freecadcmd export.py`, `freecadcmd motion.py`, `MODE=over|ins2|path|access|print freecadcmd checks.py`. FreeCAD 1.0 mirrors a shape that carries a placement to the wrong spot: `bake()` it first.
+`freecadcmd export.py`, `freecadcmd motion.py`, `MODE=over|ins2|print|saved freecadcmd checks.py` (its `path` and `access` modes are for A10 and do not run here). FreeCAD 1.0 mirrors a shape that carries a placement to the wrong spot: `bake()` it first.

@@ -2,7 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib10 import *
 import json
-OUT=os.environ["OUT"]+"/"; M=os.environ["MODE"]; import glob; PP=[json.load(open(f)) for f in glob.glob(OUT+"parts_*.json")]; P={"new":sorted({n for p in PP for n in p["new"]}),"remove":PP[0]["remove"]}; t0=time.time()
+OUT=os.environ["OUT"]+"/"; M=os.environ["MODE"]; import glob; PP=[json.load(open(f)) for f in glob.glob(OUT+"parts_*.json")]; P={"new":sorted({n for p in PP for n in p["new"]}),"remove":sorted({n for p in PP for n in p["remove"]})}; t0=time.time()
 def rd(n): s=Part.Shape(); s.importBrep(OUT+n+".brep"); return s
 N={n:rd(n) for n in P["new"]}
 def full():
@@ -124,7 +124,7 @@ if M=="inserts":
     say("done %.0fs"%(time.time()-t0))
 
 if M=="saved":       # reopened file: validity, battery removal, plug room
-    d=A.openDocument(os.environ["ROOT"]+"/Gladiator_A10_Print_Ready.FCStd"); S={o.Name:o.Shape for o in d.Objects if o.TypeId=="Part::Feature"}
+    d=A.openDocument(os.environ["ROOT"]+"/Gladiator_A14_One_Deck.FCStd"); S={o.Name:o.Shape for o in d.Objects if o.TypeId=="Part::Feature"}
     say("SAVED objects",len(d.Objects),"bad shapes",[n for n,s in S.items() if not s.isValid()])
     for n in N:
         if abs(S[n].Volume-N[n].Volume)>.01 or (S[n].BoundBox.Center-N[n].BoundBox.Center).Length>.05: say("SAVED differs",n)

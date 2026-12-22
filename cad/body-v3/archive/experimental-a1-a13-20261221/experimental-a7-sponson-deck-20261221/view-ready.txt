@@ -1,0 +1,3 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a7-sponson-deck-20261221/Gladiator_A7_Closed_Deck.FCStd
+355 objects
+0x460010d

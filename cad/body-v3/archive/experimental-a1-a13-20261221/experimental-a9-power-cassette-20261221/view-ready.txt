@@ -1,0 +1,2 @@
+/home/buralien/projects/gladiator-cad-v3-wt/cad/body-v3/experimental-a9-power-cassette-20261221/Gladiator_A9_Cassette_Lifted.FCStd
+0x4e0010d

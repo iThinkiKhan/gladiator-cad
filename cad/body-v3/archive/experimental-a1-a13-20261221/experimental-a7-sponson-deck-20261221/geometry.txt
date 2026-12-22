@@ -1,0 +1,17 @@
+Spine True 1 (2.0, 77.0, -0.0, 140.0, 0.2, 72.0) 126.242
+Spine installed intersections {}
+Front_Panel True 1 (2.4, 76.6, 140.05, 151.0, 3.0, 64.3) 17.402
+Front_Panel installed intersections {'I_Speaker_20p1_134p2_31_C': 2.733, 'I_Speaker_58p9_134p2_31_C': 2.733}
+Sponson_L True 1 (-61.5, 10.0, -25.5, 166.5, 20.0, 64.5) 92.058
+Sponson_L installed intersections {}
+Main_Lid_L True 1 (-57.45, 1.55, -12.35, 108.0, 61.8, 72.0) 23.387
+Main_Lid_L installed intersections {}
+Nose_Lid_L True 1 (-57.45, 1.55, 108.4, 152.75, 63.55, 67.5) 6.097
+Nose_Lid_L installed intersections {}
+Sponson_R True 1 (69.0, 140.5, -25.5, 166.5, 20.0, 64.5) 94.99
+Sponson_R installed intersections {}
+Main_Lid_R True 1 (77.45, 136.45, -12.35, 108.0, 61.8, 72.0) 23.387
+Main_Lid_R installed intersections {}
+Nose_Lid_R True 1 (77.45, 136.45, 108.4, 152.75, 63.55, 67.5) 5.884
+Nose_Lid_R installed intersections {}
+Fascia volumes mm3 before and after 20502.9 17402.3
