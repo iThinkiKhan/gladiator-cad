@@ -55,6 +55,11 @@ Jim: "Grab a model of it from online and make our mounts/bay and other options r
 - Not checked: a real board, real plugs, board temperature under the closed lid, antenna cable path, Wi-Fi range.
 - The finished V1 robot keeps its C6: https://github.com/iThinkiKhan/Gladiator-V1-Skeletal
 
+## First fit tests (2026-12-22)
+- Bumper, 0.15 mm gap. Jim: "bumper is great". Unchanged.
+- Sponson joint, 0.17 mm on the slanted sides. Jim: "slighty tight- I got them in with finger force, but I dont think i could get them out again", then: "I think this is primarily an issue in one corner of the print... there is a bur". The gap is unchanged. The spine prints with this face on the bed, so its six sockets now have a 0.4 mm bevel on that edge (`source/spine_bevel.py`) to leave room for first-layer flare. **Use the new `01_Spine_x1.stl`.** Refit after trimming the burr is still open.
+- Sensor pod: no result yet.
+
 ## Print set
 All body parts are in `stl/`: 00 to 13, 16 to 22, 24 and 26 to 30 (27 files). The number after x is how many to print. The power cassette is in `../r9-secured-power-cassette-20261209/`. Numbers 14, 15, 23 and 25 are dropped.
 - Print `00_Foot_Check_PRINT_FIRST` and try it on the robot before the spine. Print one sensor pod (22) and try a real board before the other three.
@@ -70,5 +75,5 @@ Slicing, strength, bumper impact, real USB plugs (room is 11.6 x 6.6 x 25 each; 
 S3 Dupont plug height (0.1 mm under the lid bosses with the assumed plug, was 0.6).
 
 ## Rebuild
-Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `PI=<brep of the Orange Pi STEP> freecadcmd pi_bay.py` (check with `PART=fit|out|use freecadcmd pi_move.py`), `xvfb-run -a freecad assemble.py`,
+Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `PI=<brep of the Orange Pi STEP> freecadcmd pi_bay.py` (check with `PART=fit|out|use freecadcmd pi_move.py`), `freecadcmd spine_bevel.py`, `xvfb-run -a freecad assemble.py`,
 `freecadcmd export.py`, `freecadcmd motion.py`, `MODE=over|ins2|print|saved freecadcmd checks.py` (its `path` and `access` modes are for A10 and do not run here). FreeCAD 1.0 mirrors a shape that carries a placement to the wrong spot: `bake()` it first.

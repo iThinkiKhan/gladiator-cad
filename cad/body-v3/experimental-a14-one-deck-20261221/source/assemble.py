@@ -5,6 +5,7 @@ DECK,DARK=(.40,.42,.44),(.13,.14,.15)
 def go():
     d=A.openDocument(os.environ["A9"]); names=[n for f in glob.glob(OUT+"parts_*.json") for n in json.load(open(f))["new"]]
     for n in {n for f in glob.glob(OUT+"parts_*.json") for n in json.load(open(f))["remove"]}: d.removeObject(n)
+    if d.getObject("A4_Pi") and not d.A4_Pi.Group: d.removeObject("A4_Pi")     # empty folder of the old mock-up
     d.Antenna.Label="SMA antenna for the Orange Pi Wi-Fi, short cable to the small socket on the board"
     LAB={"Bumper":"Corner bumper, same part x4 (print 4)","Grille_Plate":"Front grille plate (print 2)","Port_Plate_Rear_L":"USB cover for the S3 (print 1)","Port_Plate_Rear_R":"Charge port plate, USB-C cutout (print 1)","USB_Plug_Room":"Room for two S3 USB plugs","Pi_Board":"Orange Pi Zero 2W, detailed model","Pi_Chips":"chips and header base","Pi_Connectors":"ports and header pins","Pi_SD_Card":"microSD card","Pi_Plug_14pin":"one 2x7 plug on pins 1-14: 5V, GND, UART5 TX RX","Pi_Plug_Room":"Room for HDMI, two USB-C plugs, heatsink, antenna plug","Pi_Tray":"Pi tray, lifts out (print 1)"}
     for n in names:
