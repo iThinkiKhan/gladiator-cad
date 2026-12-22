@@ -71,7 +71,7 @@ if M=="access":
 if M=="print":
     import numpy as np, MeshPart
     R=lambda a,x:A.Rotation(V(*a),x); UP,FL=R((0,0,1),0),R((1,0,0),180)
-    OR={"Bumper_Rear_L":UP,"Grille_Plate_Front_L":R((1,0,0),90),"Port_Plate_Rear_L":R((1,0,0),-90),"Port_Plate_Rear_R":R((1,0,0),-90),"Spine":FL,"Front_Deck_Plate":FL,"Sponson_L":UP,"Sponson_R":UP,"Battery_Lid":FL,"Main_Lid_L":FL,"Nose_Lid_L":FL,"Equipment_Tray":UP,"Cradle_L1":R((1,0,0),70),"Cradle_L2":R((1,0,0),90),"Cradle_R2":R((1,0,0),90),"C6_Carrier":UP,"C6_Clamp":FL,"Skirt_L":R((0,1,0),-90),"Front_Panel":R((1,0,0),-90),"Rear_Panel":R((1,0,0),90)}
+    OR={"Pi_Tray":UP,"Bumper_Rear_L":UP,"Grille_Plate_Front_L":R((1,0,0),90),"Port_Plate_Rear_L":R((1,0,0),-90),"Port_Plate_Rear_R":R((1,0,0),-90),"Spine":FL,"Front_Deck_Plate":FL,"Sponson_L":UP,"Sponson_R":UP,"Battery_Lid":FL,"Main_Lid_L":FL,"Nose_Lid_L":FL,"Equipment_Tray":UP,"Cradle_L1":R((1,0,0),70),"Cradle_L2":R((1,0,0),90),"Cradle_R2":R((1,0,0),90),"C6_Carrier":UP,"C6_Clamp":FL,"Skirt_L":R((0,1,0),-90),"Front_Panel":R((1,0,0),-90),"Rear_Panel":R((1,0,0),90)}
     for n in os.environ["PART"].split(","):
         if n in N: s=N[n]
         else: d=A.openDocument(os.environ["A9"]); s=d.getObject(n).Shape.copy()

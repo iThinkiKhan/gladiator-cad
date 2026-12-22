@@ -7,6 +7,12 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## Pi Zero 2 W bay is real; first test prints ready — 2026-12-22 (Claude)
+
+- Lift-out Pi tray, detailed board model and new mounts in the right sponson, in A14 and both master copies. Details in the [A14 README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md).
+- Test prints (seven pieces, hand fit only, no heat-set inserts) are in cad-lab `~/3D-Printer/Incoming/Gladiator_A14_Test_Set_20261222/`.
+- **Power is resolved.** The rebuilt V1 power system is carried over unchanged. Read [V1 POWER.md](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal/blob/main/docs/POWER.md), not the November question lists in `electronics/`.
+
 ## C6 removed from Experimental, V1 frozen, old designs archived — 2026-12-21 (Claude)
 
 - Jim: "Lets remove the C6 from experimental, with its functions planned to migrate to the pi." Done in A14 and both master copies. The Pi work is planned, not started; the list of jobs is in the [A14 README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md).

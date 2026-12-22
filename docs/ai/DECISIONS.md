@@ -7,6 +7,13 @@ Use dated entries and include the reason or evidence behind the decision.
 
 Do not record brainstorming or unaccepted proposals as decisions.
 
+## 2026-12-22 — Power carried over, wiring by hand, 50 % minimum drive
+
+- Jim: the revised power system "is part of the frozen skeletal design and is an unchanged part of the experimental design. Power distribution has been resolved."
+- Jim: "Wiring cannot really be done until I have the physical thing in front of me."
+- Jim: "We will likely have to peg the new operating minimum at 50%". Planned, not in firmware yet.
+- Open: whether to keep a third radio besides the Pi and the S3 (Jim: "arguable and perhaps should be kept").
+
 ## 2026-12-21 — V1 is frozen; Experimental drops the C6
 
 - Jim: "Also freeze the current bot forever as completed Gladiator-V1-Skeletal". No further changes to that repository or to `MASTER MODEL/Gladiator_V3.FCStd`.

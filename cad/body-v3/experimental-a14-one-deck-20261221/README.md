@@ -39,12 +39,22 @@ Jim, 2026-12-21: "Lets remove the C6 from experimental, with its functions plann
 - Gone: the board, its wall holder (part 14), screws and inserts, and the holder slot and post in the left sponson. That corner is free.
 - **Planned for the Pi, not started:** the robot Wi-Fi network at the same name and addresses, web pages and API, UDP drive and mast relay, camera proxy, masthead status, saved mast setup. Same UART protocol to the S3 (GPIO 4/5, 460800). The S3 keeps motors, safety and sensors.
 - **ESP-NOW** is planned for the S3 as the second way to drive.
-- The antenna stays in the rear panel for the Pi's Wi-Fi. How it connects is **not chosen**.
-- The Pi tray is still a mock-up with no fixing and has no print file.
+- The rear antenna is now a spare. The Pi uses its own on-board antenna, and it has no antenna socket. Try its range first.
+
+## Pi bay (2026-12-22)
+Jim: "Grab a model of it from online and make our mounts/bay and other options real."
+- **Model:** detailed Raspberry Pi Zero 2 W from [AndrewK0val/CAD-Models](https://github.com/AndrewK0val/CAD-Models) ("free to use and modify"), ports and holes match the [official drawing](https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008358-DS-1-raspberry-pi-zero-2-w-mechanical-drawing.pdf). The 40 pin header, card and plug are added by us at standard sizes.
+- **Tray (part 30):** board on four 3 mm standoffs, 4x M2x5 into M2 inserts. The rear edge slides under a hook on the sponson floor; two M3x6 button heads hold the front. To take it out: two screws, slide 4.5 mm forward, lift.
+- **Power and serial in one plug:** pins 2, 4, 6, 8, 10 are 5V, 5V, GND, TXD, RXD in one row, so one 1x5 Dupont plug does it. Tie slots beside it.
+- **Ports face the middle of the robot** with 20 mm for plug bodies. Short or right-angle plugs fit in place; for others lift the tray. The microSD card comes out forward with only the lid off.
+- **Room kept for:** a 10 mm heatsink, or a pHAT 11 mm up (then the 1x5 plug has to go through the pHAT). The side vents are next to the board.
+- **Right sponson changed:** four unused posts from the old power board position are gone; hook and two posts added. Old copies of 03 do not fit the tray.
+- Checked: no clashes, tray lifts out, card comes out, insert walls whole, tray prints without support. Lid to plug gap is 3.4 mm: bend the wires right at the plug.
+- Not checked: real plugs, Pi temperature under the closed lid, Wi-Fi range.
 - The finished V1 robot keeps its C6: https://github.com/iThinkiKhan/Gladiator-V1-Skeletal
 
 ## Print set
-All body parts are in `stl/`: 00 to 13, 16 to 22, 24 and 26 to 29 (26 files). The number after x is how many to print. The power cassette is in `../r9-secured-power-cassette-20261209/`. Numbers 14, 15, 23 and 25 are dropped.
+All body parts are in `stl/`: 00 to 13, 16 to 22, 24 and 26 to 30 (27 files). The number after x is how many to print. The power cassette is in `../r9-secured-power-cassette-20261209/`. Numbers 14, 15, 23 and 25 are dropped.
 - Print `00_Foot_Check_PRINT_FIRST` and try it on the robot before the spine. Print one sensor pod (22) and try a real board before the other three.
 - 24 bumper: TPU suits it best, PLA fits too.
 - 13 needs support. Sponsons: in the preview look at the 24 mm bridge over each end opening and the 2.5 mm ledge above each bumper seat.
@@ -58,5 +68,5 @@ Slicing, strength, bumper impact, real USB plugs (room is 11.6 x 6.6 x 25 each; 
 S3 Dupont plug height (0.1 mm under the lid bosses with the assumed plug, was 0.6).
 
 ## Rebuild
-Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `xvfb-run -a freecad assemble.py`,
+Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `PI=<brep of the Pi STEP> freecadcmd pi_bay.py` (check with `PART=fit|out|use freecadcmd pi_move.py`), `xvfb-run -a freecad assemble.py`,
 `freecadcmd export.py`, `freecadcmd motion.py`, `MODE=over|ins2|print|saved freecadcmd checks.py` (its `path` and `access` modes are for A10 and do not run here). FreeCAD 1.0 mirrors a shape that carries a placement to the wrong spot: `bake()` it first.
