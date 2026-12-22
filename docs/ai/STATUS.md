@@ -7,10 +7,11 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
-## Pi Zero 2 W bay is real; first test prints ready — 2026-12-22 (Claude)
+## Orange Pi Zero 2W bay in the masters; first test prints ready — 2026-12-22 (Claude)
 
+- **Board is now an Orange Pi Zero 2W** (Jim), not a Raspberry Pi. Only the tray (part 30) changed. Serial to the S3 is UART5 on pins 11 and 13, not 8 and 10. It needs the rear antenna. "Update the master" (Jim): done in A14 and both master copies. It is settled as the C6 replacement and the onboard compute module (Jim). Its software is planned, not started.
 - Lift-out Pi tray, detailed board model and new mounts in the right sponson, in A14 and both master copies. Details in the [A14 README](../../cad/body-v3/experimental-a14-one-deck-20261221/README.md).
-- Test prints (seven pieces, hand fit only, no heat-set inserts) are in cad-lab `~/3D-Printer/Incoming/Gladiator_A14_Test_Set_20261222/`.
+- Test prints (five small pieces, about 1.5 h, hand fit only, no heat-set inserts) are in cad-lab `~/3D-Printer/Incoming/Gladiator_A14_Test_Set_20261222/`.
 - **Power is resolved.** The rebuilt V1 power system is carried over unchanged. Read [V1 POWER.md](https://github.com/iThinkiKhan/Gladiator-V1-Skeletal/blob/main/docs/POWER.md), not the November question lists in `electronics/`.
 
 ## C6 removed from Experimental, V1 frozen, old designs archived — 2026-12-21 (Claude)

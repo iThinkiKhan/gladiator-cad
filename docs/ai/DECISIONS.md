@@ -7,6 +7,13 @@ Use dated entries and include the reason or evidence behind the decision.
 
 Do not record brainstorming or unaccepted proposals as decisions.
 
+## 2026-12-22 — Orange Pi Zero 2W instead of the Raspberry Pi
+
+- Jim: "I think im going to use this board instead - lets update the model for it". Then: "Update the master".
+- Settled, Jim: "I want to settle the Opi as the replacement for the C6 and the new onboard compute module."
+- Board model: Jim found it online and reports it is free to share.
+- S3 serial moves to UART5 (pins 11 and 13), because pins 8 and 10 are the debug console on this board. The rear antenna is used again.
+
 ## 2026-12-22 — Power carried over, wiring by hand, 50 % minimum drive
 
 - Jim: the revised power system "is part of the frozen skeletal design and is an unchanged part of the experimental design. Power distribution has been resolved."

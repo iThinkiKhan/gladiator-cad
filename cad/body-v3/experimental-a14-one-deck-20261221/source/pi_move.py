@@ -18,10 +18,10 @@ unit=[n for n in S if n.startswith(("Pi_","I_Pi_board","S_Pi_board")) and n!="Pi
 fx={n:s for n,s in S.items() if n not in unit and n!="Pi_Plug_Room" and not n.startswith("USB")}
 def hits(q,ex=()): return [(n,round(vol(q,s),2)) for n,s in fx.items() if not n.startswith(ex) and vol(q,s)>.05]
 if "fit" in PART:
-    say("LID ON, plug and tall parts under the lid: gap",round(S["Pi_Plug_5pin"].distToShape(S["Main_Lid_R"])[0],2))
-    for n in ("Pi_Tray","Pi_Zero_2_W","Pi_Connectors","Pi_Chips","Pi_SD_Card","Pi_Plug_5pin"): say("in place",n,hits(S[n],("S_Pi","I_Pi")) or "clear", "| nearest sponson %.2f"%S[n].distToShape(S["Sponson_R"])[0])
-    say("tray against board parts",[(n,round(vol(S["Pi_Tray"],S[n]),2)) for n in ("Pi_Zero_2_W","Pi_Connectors","Pi_Chips","Pi_SD_Card") if vol(S["Pi_Tray"],S[n])>.01] or "clear")
-    for i,q in enumerate(S["Pi_Plug_Room"].Solids): say("room",("HDMI plug","USB data plug","USB power plug","heatsink")[i],hits(q) or "clear", [n for n in ("Pi_Tray","Pi_Connectors","Pi_Zero_2_W") if vol(q,S[n])>.3] or "")
+    say("LID ON, plug and tall parts under the lid: gap",round(S["Pi_Plug_14pin"].distToShape(S["Main_Lid_R"])[0],2))
+    for n in ("Pi_Tray","Pi_Board","Pi_Connectors","Pi_Chips","Pi_SD_Card","Pi_Plug_14pin"): say("in place",n,hits(S[n],("S_Pi","I_Pi")) or "clear", "| nearest sponson %.2f"%S[n].distToShape(S["Sponson_R"])[0])
+    say("belly to tray %.2f"%min(q.distToShape(S["Pi_Tray"])[0] for q in S["Pi_Chips"].Solids if q.BoundBox.ZMax<41.5)); say("tray against board parts",[(n,round(vol(S["Pi_Tray"],S[n]),2)) for n in ("Pi_Board","Pi_Connectors","Pi_Chips","Pi_SD_Card") if vol(S["Pi_Tray"],S[n])>.01] or "clear")
+    for i,q in enumerate(S["Pi_Plug_Room"].Solids): say("room",("HDMI plug","USB-C plug 1","USB-C plug 2","heatsink","antenna plug")[i],hits(q) or "clear", [n for n in ("Pi_Tray","Pi_Connectors","Pi_Board") if vol(q,S[n])>.3] or "")
     hat=box(102.5,5,42+11,132.5,70,42+11+1.6); say("pHAT 11 mm up + 5 mm parts",hits(hat.fuse(box(104,7,54.6,131,68,59.6))) or "clear")
 if "out" in PART:
     fxp={n:s for n,s in S.items() if n in unit}

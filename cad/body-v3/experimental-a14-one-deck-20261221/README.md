@@ -35,22 +35,24 @@ The skirts keep their A8 bevels.
 - **Charge port:** the R9 cassette is untouched. The plate has a 9.5 x 3.8 USB-C cutout for a panel extension that is not chosen; the cable route from the cassette is **not modelled**. Until then use the port underneath.
 
 ## No C6: its jobs are planned for the Pi
+**Settled 2026-12-22 (Jim):** the Orange Pi Zero 2W is the replacement for the C6 and the new onboard compute module. "The Pi" below means that board.
+
 Jim, 2026-12-21: "Lets remove the C6 from experimental, with its functions planned to migrate to the pi."
 - Gone: the board, its wall holder (part 14), screws and inserts, and the holder slot and post in the left sponson. That corner is free.
 - **Planned for the Pi, not started:** the robot Wi-Fi network at the same name and addresses, web pages and API, UDP drive and mast relay, camera proxy, masthead status, saved mast setup. Same UART protocol to the S3 (GPIO 4/5, 460800). The S3 keeps motors, safety and sensors.
 - **ESP-NOW** is planned for the S3 as the second way to drive.
-- The rear antenna is now a spare. The Pi uses its own on-board antenna, and it has no antenna socket. Try its range first.
+- The rear antenna is for the Orange Pi's Wi-Fi. That board has no built-in antenna, only a small socket at its rear end. The straight run is about 110 mm, so plan on a cable of about 200 mm; check the socket type on the real board first.
 
 ## Pi bay (2026-12-22)
 Jim: "Grab a model of it from online and make our mounts/bay and other options real."
-- **Model:** detailed Raspberry Pi Zero 2 W from [AndrewK0val/CAD-Models](https://github.com/AndrewK0val/CAD-Models) ("free to use and modify"), ports and holes match the [official drawing](https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008358-DS-1-raspberry-pi-zero-2-w-mechanical-drawing.pdf). The 40 pin header, card and plug are added by us at standard sizes.
-- **Tray (part 30):** board on four 3 mm standoffs, 4x M2x5 into M2 inserts. The rear edge slides under a hook on the sponson floor; two M3x6 button heads hold the front. To take it out: two screws, slide 4.5 mm forward, lift.
-- **Power and serial in one plug:** pins 2, 4, 6, 8, 10 are 5V, 5V, GND, TXD, RXD in one row, so one 1x5 Dupont plug does it. Tie slots beside it.
-- **Ports face the middle of the robot** with 20 mm for plug bodies. Short or right-angle plugs fit in place; for others lift the tray. The microSD card comes out forward with only the lid off.
-- **Room kept for:** a 10 mm heatsink, or a pHAT 11 mm up (then the 1x5 plug has to go through the pHAT). The side vents are next to the board.
+- **Board:** Orange Pi Zero 2W since 2026-12-22 (Jim: "I think im going to use this board instead"). It replaces the Raspberry Pi Zero 2 W; same outline and holes. Detailed STEP supplied by Jim, checked against the [Orange Pi manual v1.1](https://www.nikom.biz/pic_info/A704017/OrangePi_Zero2w_H618_User-Manual_v1.1.pdf). Jim found it online and reports it is free to share; the exact page is not recorded. The 40 pin header, card and plug are added by us at standard sizes; the header has to be soldered on.
+- **Tray (part 30):** board on four 3.4 mm standoffs, 4x M2x5 into M2 inserts. The board has parts underneath, 2.25 mm deep at most, 1.15 mm clear of the tray. The rear edge slides under a hook on the sponson floor; two M3x6 button heads hold the front. To take it out: two screws, slide 4.5 mm forward, lift.
+- **Power and serial in one plug:** 2x7 on pins 1 to 14. 2 and 4 = 5V, 6, 9 and 14 = GND, 11 = UART5 TX, 13 = UART5 RX. UART5 must be enabled in the board's software. Leave 8 and 10 free: they are the debug console, and the manual says not to use them as a normal serial port. Leave 1 (3.3V) free. Tie slots beside it.
+- **Ports face the middle of the robot** with 20 mm for plug bodies. Mini HDMI and two USB-C, with room for full-size USB-C plugs side by side. Short or right-angle plugs fit in place; for others lift the tray. The microSD card comes out forward with only the lid off.
+- **Room kept for:** a 10 mm heatsink, or a pHAT 11 mm up (then the plug has to go through the pHAT). The side vents are next to the board.
 - **Right sponson changed:** four unused posts from the old power board position are gone; hook and two posts added. Old copies of 03 do not fit the tray.
-- Checked: no clashes, tray lifts out, card comes out, insert walls whole, tray prints without support. Lid to plug gap is 3.4 mm: bend the wires right at the plug.
-- Not checked: real plugs, Pi temperature under the closed lid, Wi-Fi range.
+- Checked: no clashes, tray lifts out, card comes out, insert walls whole, tray prints without support. Lid to plug gap is 3.3 mm: bend the wires right at the plug.
+- Not checked: a real board, real plugs, board temperature under the closed lid, antenna cable path, Wi-Fi range.
 - The finished V1 robot keeps its C6: https://github.com/iThinkiKhan/Gladiator-V1-Skeletal
 
 ## Print set
@@ -68,5 +70,5 @@ Slicing, strength, bumper impact, real USB plugs (room is 11.6 x 6.6 x 25 each; 
 S3 Dupont plug height (0.1 mm under the lid bosses with the assumed plug, was 0.6).
 
 ## Rebuild
-Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `PI=<brep of the Pi STEP> freecadcmd pi_bay.py` (check with `PART=fit|out|use freecadcmd pi_move.py`), `xvfb-run -a freecad assemble.py`,
+Env: `A9` = A13 FCStd, `BR` = folder of its breps (`dump_breps.py`), `OUT` = scratch, `ROOT` = this folder. `STAGE=lids|end|panels freecadcmd build.py`, `PI=<brep of the Orange Pi STEP> freecadcmd pi_bay.py` (check with `PART=fit|out|use freecadcmd pi_move.py`), `xvfb-run -a freecad assemble.py`,
 `freecadcmd export.py`, `freecadcmd motion.py`, `MODE=over|ins2|print|saved freecadcmd checks.py` (its `path` and `access` modes are for A10 and do not run here). FreeCAD 1.0 mirrors a shape that carries a placement to the wrong spot: `bake()` it first.
