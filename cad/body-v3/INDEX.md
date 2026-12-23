@@ -6,20 +6,21 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 
 | Folder | What | Status |
 |---|---|---|
-| [A16 rear wire cutout](experimental-a16-rear-wire-cutout-20261223/README.md) | Full Experimental body with every body print file in its `stl/`. Wire-room check. | **Current Experimental master** (Jim, 2026-12-23). |
-| [A15 bus in sponson](experimental-a15-bus-in-sponson-20261222/README.md) | I2C rail and BNO in the left sponson, build scripts. | Built on by A16. Do not print 17 from here. |
+| [A17 full rail](experimental-a17-full-rail-20261223/README.md) | Full Experimental body with every body print file in its `stl/`. | **Current Experimental master** (Jim, 2026-12-23). |
+| [A16 rear wire cutout](experimental-a16-rear-wire-cutout-20261223/README.md) | Rear panel cutout, wire-room check scripts. | Built on by A17. Do not print 02 from here. |
+| [A15 bus in sponson](experimental-a15-bus-in-sponson-20261222/README.md) | I2C rail and BNO in the left sponson, build scripts. | Built on by A16. Do not print from here. |
 | [A14 one deck](experimental-a14-one-deck-20261221/README.md) | What A15 is built on: style rules, Pi bay, fit tests, scripts. | Previous master. Do not print 02 or 17 from here. |
 
 ## Possibly still used (inputs to the power system, not yet judged)
 
 | Folder | What |
 |---|---|
-| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A16.** |
+| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A17.** |
 | `rear-rail-switch-20261210/` | Rear rail-foot switch fit study. |
 
 ## `archive/` (superseded, kept for history)
 
-Earlier concepts and revisions: concept r1 to r8, deck-fit coupons, the r5/r6 body (previous master, replaced by A1), tank sponsons, third-deck study, the sponson service and hardware studies, concept A rev2 and the ground-up A/B/C concepts. Do not build on them. Reuse a part only after checking it against A16 and `measurements/`.
+Earlier concepts and revisions: concept r1 to r8, deck-fit coupons, the r5/r6 body (previous master, replaced by A1), tank sponsons, third-deck study, the sponson service and hardware studies, concept A rev2 and the ground-up A/B/C concepts. Do not build on them. Reuse a part only after checking it against A17 and `measurements/`.
 
 Source paths inside archived scripts were rewritten to `body-v3/archive/...` after the move. The scripts were not re-run.
 

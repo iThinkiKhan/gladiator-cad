@@ -16,7 +16,7 @@ Jim: "everybody is sharing a ground thanks to my star config. Power is also dist
 - **Not slimmer:** at 5 mm less depth the antenna is 1 mm from the center lid, which has to slide back 4 mm to come out, and the switch keeper runs into the spine.
 
 ## Print files
-`stl/` holds the two parts A15 changed. **17 is out of date: print from the [A16](../experimental-a16-rear-wire-cutout-20261223/README.md) `stl/`, which has the full set.**
+`stl/` holds the two parts A15 changed. **Both are out of date: print from the [A17](../experimental-a17-full-rail-20261223/README.md) `stl/`, which has the full set.**
 
 Hardware: 4x M2x5, 4x M2 heat-set inserts (2.8 bore), 4x 6 mm M2 washers. The two from the old breadboard mount can be reused.
 

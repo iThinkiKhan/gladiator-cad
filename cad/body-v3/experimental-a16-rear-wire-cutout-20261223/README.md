@@ -1,6 +1,6 @@
 # Gladiator A16: rear wire cutout and wire-room check (2026-12-23, Claude)
 
-**Experimental master since 2026-12-23** (Jim: "Promote A16"). The A15 master it replaced is in `previous_master_backup/`. No A16 part is printed or copied to Incoming.
+**Replaced as Experimental master by [A17](../experimental-a17-full-rail-20261223/README.md) later on 2026-12-23. Print from the A17 `stl/`: 02 here is out of date.** Was the master that day (Jim: "Promote A16"). The A15 master it replaced is in `previous_master_backup/`. No A16 part is printed or copied to Incoming.
 Everything not listed here is unchanged from [A15](../experimental-a15-bus-in-sponson-20261222/README.md) and [A14](../experimental-a14-one-deck-20261221/README.md).
 Open `Gladiator_A16_Rear_Wire_Cutout.FCStd`. Pictures in `pictures/`. This checks that wires fit. It is not a harness plan: the wiring itself waits for the real robot.
 
