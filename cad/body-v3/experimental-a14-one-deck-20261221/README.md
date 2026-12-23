@@ -1,6 +1,6 @@
 # Gladiator A14: one-deck styling pass (2026-12-21, Claude)
 
-**Experimental master since 2026-12-21** (Jim: "Promote A14"). A13, the base this is built from, is in `previous_master_backup/`. Nothing printed, sliced or copied to Incoming.
+**Replaced as Experimental master by A15, then [A16](../experimental-a16-rear-wire-cutout-20261223/README.md), on 2026-12-23. Print from the A16 `stl/`: 02 and 17 here are out of date.** Was the master from 2026-12-21 (Jim: "Promote A14"). A13, the base this is built from, is in `previous_master_backup/`. Nothing printed, sliced or copied to Incoming.
 Open `Gladiator_A14_One_Deck.FCStd`. Pictures in `pictures/`, STLs (turned for the bed) in `stl/`.
 
 Jim: "Consistent chamfers across all exterior panels. Continuous panel lines across neighboring lids. Recessed rather than protruding fasteners where practical. Replaceable corner impact protection. Integrated status lighting. Recessed charging and diagnostic ports. A consistent family of ventilation grilles. Keep the independent lids and make them visually read as a single continuous deck."
