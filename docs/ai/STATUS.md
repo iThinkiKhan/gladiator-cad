@@ -7,6 +7,11 @@ Authority: Project engineering files and Jim's confirmations
 
 
 
+## Competition robotics diagnostics review — 2026-12-27 (Codex; proposed branch)
+
+- A21 verified current in the body index; Jim reports printing started. The existing S3/Gladiator Link/Sensor Core design is the starting point. Do not change the current body, V1, or control firmware for this work.
+- Research and non-weapon accessory roadmap: [competition robotics review](../COMPETITION_ROBOTICS_REVIEW.md). Offline power and sensor-health JSONL-to-AdvantageScope CSV exporter added with six passing synthetic tests; CLI smoke tests passed. No live robot, Pi, or GUI import validation yet. This is a review branch only.
+
 ## Orange Pi Zero 2W bay in the masters; first test prints ready — 2026-12-22 (Claude)
 
 - **Board is now an Orange Pi Zero 2W** (Jim), not a Raspberry Pi. Only the tray (part 30) changed. Serial to the S3 is UART5 on pins 11 and 13, not 8 and 10. It needs the rear antenna. "Update the master" (Jim): done in A14 and both master copies. It is settled as the C6 replacement and the onboard compute module (Jim). Its software is planned, not started.
