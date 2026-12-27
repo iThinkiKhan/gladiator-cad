@@ -6,7 +6,8 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 
 | Folder | What | Status |
 |---|---|---|
-| [A20 lift-out left](experimental-a20-lift-out-left-20261226/README.md) | Full Experimental body with every body print file in its `stl/`. Left sponson electronics lift out (31, 32). | **Current Experimental master** (Jim, 2026-12-26). |
+| [A21 BNO stand](experimental-a21-bno-stand-20261227/README.md) | Full Experimental body with every body print file in its `stl/`. BNO stand lifts out on its own. | **Current Experimental master** (Jim, 2026-12-27). |
+| [A20 lift-out left](experimental-a20-lift-out-left-20261226/README.md) | Left sponson electronics on lift-out parts (31, 32), build scripts. | Built on by A21. Do not print 02, 31 or 32 from here. |
 | [A19 sensor pods](experimental-a19-sensor-pods-20261224/README.md) | Sensor pods for the real VL53L0X board. | Built on by A20. Do not print 02 from here. |
 | [A18 spine feet](experimental-a18-spine-feet-20261223/README.md) | Looser spine feet, build scripts. | Built on by A19. Do not print 22 from here. |
 | [A17 full rail](experimental-a17-full-rail-20261223/README.md) | Full I2C rail in the left sponson, build scripts. | Built on by A18. Do not print 00 or 01 from here. |
@@ -18,7 +19,7 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 
 | Folder | What |
 |---|---|
-| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A20.** |
+| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A21.** |
 | `rear-rail-switch-20261210/` | Rear rail-foot switch fit study. |
 
 ## `archive/` (superseded, kept for history)

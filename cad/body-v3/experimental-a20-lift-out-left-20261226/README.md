@@ -1,6 +1,6 @@
 # Gladiator A20: lift-out electronics in the left sponson (2026-12-26, Claude)
 
-**Experimental master since 2026-12-26** (Jim: "Promote A20"). The [A19](../experimental-a19-sensor-pods-20261224/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A20_Print_Set_20261226/`. Only the left sponson (02) changed; two parts are new (31, 32). The right sponson and everything else are as in A19.
+**Replaced as Experimental master by [A21](../experimental-a21-bno-stand-20261227/README.md) on 2026-12-27. Do not print 02, 31 or 32 from here.** Was the master from 2026-12-26 (Jim: "Promote A20"). The [A19](../experimental-a19-sensor-pods-20261224/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A21_Print_Set_20261227/`. Only the left sponson (02) changed; two parts are new (31, 32). The right sponson and everything else are as in A19.
 
 Jim: "Lets make sure we have the best, most modular layout possible in our sponsons and get one ready"
 
