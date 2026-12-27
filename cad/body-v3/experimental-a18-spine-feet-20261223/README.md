@@ -1,6 +1,6 @@
 # Gladiator A18: spine feet (2026-12-23, Claude)
 
-**Experimental master since 2026-12-23** (Jim: "Promote A18"). The A17 master it replaced is in `previous_master_backup/`. No A18 part is printed yet. The print set, sorted by color, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A18_Print_Set_20261223/`.
+**Replaced as Experimental master by [A19](../experimental-a19-sensor-pods-20261224/README.md) on 2026-12-24.** Do not print 22 from here. It was the master from 2026-12-23 (Jim: "Promote A18"). The A17 master it replaced is in `previous_master_backup/`. No A18 part is printed yet. The print set, sorted by color, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A20_Print_Set_20261226/`.
 Only the spine (part 01) and its deck screws changed. Everything else is as in [A17](../experimental-a17-full-rail-20261223/README.md).
 Open `Gladiator_A18_Spine_Feet.FCStd`. Picture: `pictures/feet_before_after.png`.
 
