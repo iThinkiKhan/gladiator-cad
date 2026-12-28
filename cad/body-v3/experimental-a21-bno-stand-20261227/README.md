@@ -1,6 +1,6 @@
 # Gladiator A21: BNO stand lifts out on its own (2026-12-27, Claude)
 
-**Experimental master since 2026-12-27** (Jim: "Promote A21"). The [A20](../experimental-a20-lift-out-left-20261226/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic and as ready plates, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A21_Print_Set_20261227/`. Three parts differ from A20: 02 left sponson, 31 S3 tray, 32 BNO stand. `stl/` holds every body part.
+**Replaced as Experimental master by [A23](../experimental-a23-middle-joint-20261228/README.md) on 2026-12-28. Do not print 02 or 03 from here.** Was the master from 2026-12-27 (Jim: "Promote A21"). The [A20](../experimental-a20-lift-out-left-20261226/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic and as ready plates, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A23_Print_Set_20261228/`. Three parts differ from A20: 02 left sponson, 31 S3 tray, 32 BNO stand. `stl/` holds every body part.
 
 Jim: "Take another look at the new components in the left sponson and make any improvements you can."
 

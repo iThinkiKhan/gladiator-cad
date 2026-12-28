@@ -1,6 +1,6 @@
 # Gladiator A19: sensor pods for the real board (2026-12-24, Claude)
 
-**Replaced as Experimental master by [A20](../experimental-a20-lift-out-left-20261226/README.md) on 2026-12-26. Do not print 02 from here.** Was the master from 2026-12-24 (Jim: "The new pod fits, add it to the master."). The A18 master it replaced is in `previous_master_backup/`. The print set, sorted by color, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A21_Print_Set_20261227/`.
+**Replaced as Experimental master by [A20](../experimental-a20-lift-out-left-20261226/README.md) on 2026-12-26. Do not print 02 from here.** Was the master from 2026-12-24 (Jim: "The new pod fits, add it to the master."). The A18 master it replaced is in `previous_master_backup/`. The print set, sorted by color, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A23_Print_Set_20261228/`.
 Only the four drop-off sensor pods (part 22), their boards and screws, and the left rear sensor wires changed. Everything else is as in [A18](../experimental-a18-spine-feet-20261223/README.md).
 
 **Black PETG (Jim, 2026-12-26: "split out some black pieces to be made in PETG"):** 06 power tray, 12 and 13 driver brackets, 24 corner bumpers, 30 Pi tray. All other parts PLA. Same STLs; holes are PLA-tuned, so 24 and 30 are printed first as the PETG fit check.
