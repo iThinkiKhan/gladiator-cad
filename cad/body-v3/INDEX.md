@@ -6,7 +6,8 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 
 | Folder | What | Status |
 |---|---|---|
-| [A23 middle joint](experimental-a23-middle-joint-20261228/README.md) | Full Experimental body with every body print file in its `stl/`. Looser middle spine tab on both sponsons. | **Current Experimental master** (Jim, 2026-12-28). |
+| [A24 finger fit](experimental-a24-finger-fit-20261230/README.md) | Full Experimental body with every body print file in its `stl/`. Looser spine tabs on both sponsons, plus two fit strips. | **Current Experimental master** (Jim, 2026-12-30). |
+| [A23 middle joint](experimental-a23-middle-joint-20261228/README.md) | Looser middle spine tab on both sponsons. | Built on by A24. Do not print 02 or 03 from here. |
 | [A22 lid supports](experimental-a22-lid-supports-20261227/README.md) | A21 with the lid screw mounts of both sponsons grown out of the wall. | Built on by A23. Do not print 02 or 03 from here. |
 | [A21 BNO stand](experimental-a21-bno-stand-20261227/README.md) | BNO stand lifts out on its own, build scripts. | Built on by A22. Do not print 02 or 03 from here. |
 | [A20 lift-out left](experimental-a20-lift-out-left-20261226/README.md) | Left sponson electronics on lift-out parts (31, 32), build scripts. | Built on by A21. Do not print 02, 31 or 32 from here. |
@@ -21,7 +22,7 @@ V3 body work. Folder names are `<what>-<date>`. Each folder has its own README w
 
 | Folder | What |
 |---|---|
-| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A23.** |
+| `r9-secured-power-cassette-20261209/` | Secured power cassette: carrier, BMS and buck tray, cover. **Used by A24.** |
 | `rear-rail-switch-20261210/` | Rear rail-foot switch fit study. |
 
 ## `archive/` (superseded, kept for history)

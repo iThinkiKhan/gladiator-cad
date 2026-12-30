@@ -1,6 +1,6 @@
 # Gladiator A23: looser middle spine tab (28 Dec 2026)
 
-**Experimental master since 2026-12-28** (Jim: "Promote A23"). The [A21](../experimental-a21-bno-stand-20261227/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic and as ready plates, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A23_Print_Set_20261228/`. `stl/` holds every body part. Contains the [A22](../experimental-a22-lid-supports-20261227/README.md) lid mount fix.
+**Experimental master 2026-12-28 to 12-30**, replaced by [A24](../experimental-a24-finger-fit-20261230/README.md). Do not print 02 or 03 from here: the left one was too tight by hand. The [A21](../experimental-a21-bno-stand-20261227/README.md) master it replaced is in `previous_master_backup/`. The print set, by color and plastic and as ready plates, is in cad-lab `~/3D-Printer/Incoming/Gladiator_A23_Print_Set_20261228/`. `stl/` holds every body part. Contains the [A22](../experimental-a22-lid-supports-20261227/README.md) lid mount fix.
 
 Only the two sponsons (02, 03) differ from A21. See `pictures/MIDDLE_JOINT.png`.
 
@@ -18,7 +18,7 @@ All three joints are identical in the model and in the sliced walls, so the caus
 - Test slices, supports off, 5 mm brim: left 8 h 47, 103 g; right 8 h 28, 101 g; both pass the start-code guard; nothing starts in mid-air; the sliced middle tab is 0.26 mm slimmer per side.
 - 470 objects, none invalid; only the two sponsons differ from A22. No overlaps (879 pairs). S3 tray, BNO stand and rail still come out free. STLs closed, one piece each.
 
-Not printed yet.
+Left sponson printed 29 Dec: too tight to put on or remove with fingers (Jim, 30 Dec).
 
 **Right sponson as built (Jim, 28 Dec 2026):** pressure fit in the spine, no inserts or screws in its three joints. Jim: "Its fine with a pressure fit. It will eventually work itself loose, and ill deal with it then. Otherwise, I can heat gun it out". When it comes out, put the three M3 inserts in the right spine sockets before refitting.
 
